@@ -55,6 +55,36 @@
     {"denue_id": "10661146", "osm_object": "way/1080086654", "distance_m": 5429, "hold_reason": "The nearest registry point is too far away to establish a venue match from these sources."},
     {"denue_id": "302564", "osm_object": "node/10881867574", "distance_m": 11991, "hold_reason": "The nearest registry point is too far away to establish a venue match from these sources."},
     {"denue_id": "10718856", "osm_object": "node/12038218397", "distance_m": 15006, "hold_reason": "The nearest registry point is too far away to establish a venue match from these sources."},
-    {"denue_id": "4500961", "osm_object": "node/2185820851", "distance_m": 30418, "hold_reason": "Similar name or denomination requires separate affiliation confirmation."}
+    {"denue_id": "4500961", "osm_object": "node/2185820851", "distance_m": 30418, "hold_reason": "Similar name or denomination requires separate affiliation confirmation."},
+    {"denue_id": "4474255", "osm_object": "way/1470243270", "distance_m": 5, "osm_layer": "buildings", "public_slug": "mx-ver-catemaco-centro"},
+    {"denue_id": "2790377", "osm_object": "way/1389592294", "distance_m": 12, "osm_layer": "buildings", "public_slug": "mx-mor-puente-de-ixtla-san-mateo"},
+    {"denue_id": "7774309", "osm_object": "way/1582531317", "distance_m": 15, "osm_layer": "buildings", "public_slug": "mx-ver-alvarado-pantanal"},
+    {"denue_id": "1881399", "osm_object": "way/881848973", "distance_m": 20, "osm_layer": "buildings", "public_slug": "mx-jal-guadalajara-division-del-norte"},
+    {"denue_id": "3835127", "osm_object": "way/573462678", "distance_m": 21, "osm_layer": "buildings", "public_slug": "mx-sin-culiacan-21-de-marzo"},
+    {"denue_id": "2807508", "osm_object": "way/527286459", "distance_m": 24, "osm_layer": "buildings", "public_slug": "mx-mor-tetela-del-volcan-san-bartolo"},
+    {"denue_id": "7425332", "osm_object": "way/1239353828", "distance_m": 28, "osm_layer": "buildings", "public_slug": "mx-dgo-la-ciudad"},
+    {"denue_id": "3197982", "osm_object": "way/1265002064", "distance_m": 28, "osm_layer": "buildings", "public_slug": "mx-oax-huajuapan-santa-teresa"},
+    {"denue_id": "184438", "osm_object": "way/1432100164", "distance_m": 37, "osm_layer": "buildings", "hold_reason": "Three mapped buildings share a name near the same registry record. Confirm whether they belong to a single venue."},
+    {"denue_id": "4323986", "osm_object": "way/1384386605", "distance_m": 39, "osm_layer": "buildings", "hold_reason": "The named building is too far from the nearest registry point to verify a venue match."},
+    {"denue_id": "184438", "osm_object": "way/1432100166", "distance_m": 42, "osm_layer": "buildings", "hold_reason": "Three mapped buildings share a name near the same registry record. Confirm whether they belong to a single venue."},
+    {"denue_id": "184438", "osm_object": "way/1432100165", "distance_m": 75, "osm_layer": "buildings", "hold_reason": "Three mapped buildings share a name near the same registry record. Confirm whether they belong to a single venue."},
+    {"denue_id": "517238", "osm_object": "way/388814306", "distance_m": 182, "osm_layer": "buildings", "hold_reason": "The named building is too far from the nearest registry point to verify a venue match."},
+    {"denue_id": "4452199", "osm_object": "way/1474288121", "distance_m": 7588, "osm_layer": "buildings", "hold_reason": "The named building is too far from the nearest registry point to verify a venue match."},
+    {"denue_id": "4474255", "osm_object": "way/1466358774", "distance_m": 11569, "osm_layer": "buildings", "hold_reason": "The name includes a different denomination and the mapped feature is far from the matched Catemaco venue."},
+    {"denue_id": "4216789", "osm_object": "way/1464224349", "distance_m": 12280, "osm_layer": "buildings", "hold_reason": "The named building is too far from the nearest registry point to verify a venue match."},
+    {"denue_id": "9936850", "osm_object": "way/1070496822", "distance_m": 34813, "osm_layer": "buildings", "hold_reason": "The named building is too far from the nearest registry point to verify a venue match."}
+],
+  "venue_source_reviews": [
+    {"denue_id": "192341", "public_slug": "mx-cam-calkini-kilakan", "corroboration_url": "https://mx.worldorgs.com/catalogar/calkin%C3%AD/iglesia/iglesia-la-luz-del-mundo", "precision": "street", "detail": "The mapped place and registry agree on the road and neighborhood. Postal codes differ and the second source omits the street number."},
+    {"denue_id": "9540209", "public_slug": "mx-chis-acala", "corroboration_url": "https://volviendoalabiblia.com.mx/iglesia/iglesia-la-luz-del-mundo-81/", "precision": "locality", "detail": "The locality and congregation agree. The published streets and neighborhoods differ."},
+    {"denue_id": "1477166", "public_slug": "mx-gro-cuajinicuilapa", "corroboration_url": "https://volviendoalabiblia.com.mx/iglesia/la-luz-del-mundo-cuajinicuilapa/", "precision": "locality", "detail": "The sources agree on the street and locality. The neighborhood differs and the registry has no number."},
+    {"denue_id": "1904787", "public_slug": "mx-jal-tala-jacarandas", "corroboration_url": "https://tala-jalisco.empresasenmexico.net/church/la-luz-del-mundo-tala-tala/", "precision": "street", "detail": "Both sources show Emiliano Zapata 47 and postal code 45300. The named worship points are within five meters."},
+    {"denue_id": "1803003", "public_slug": "mx-jal-ciudad-guzman", "corroboration_url": "https://firmania.mx/ciudad-guzm%C3%A1n/iglesia-la-luz-del-mundo-342487", "precision": "locality", "detail": "The sources agree on the numbered street. The venue points differ by about 750 meters."},
+    {"denue_id": "2911084", "public_slug": "mx-nay-punta-de-mita-corral-del-risco", "corroboration_url": "https://mx.worldorgs.com/catalogar/punta-de-mita/iglesia/iglesia-la-luz-del-mundo", "precision": "street", "detail": "The venue positions and street agree. The street number differs."},
+    {"denue_id": "2873652", "public_slug": "mx-nay-las-varas", "corroboration_url": "https://www.allbiz.mx/la-luz-del-mundo_262H-327-272-0147", "precision": "locality", "detail": "The locality and street agree. The number and neighborhood differ."},
+    {"denue_id": "2881299", "public_slug": "mx-nay-ixtlan-del-rio", "corroboration_url": "https://mx.worldorgs.com/catalogar/ixtl%C3%A1n-del-r%C3%ADo/iglesia/iglesia-la-luz-del-mundo", "precision": "street", "detail": "The sources locate the same worship site on Avenida Emilio M. González and omit the street number."},
+    {"denue_id": "8985488", "public_slug": "mx-oax-telixtlahuaca-centro", "corroboration_url": "https://volviendoalabiblia.com.mx/iglesia/la-luz-del-mundo-telixtlahuaca-oax/", "precision": "locality", "detail": "The locality, central neighborhood and street agree. The street number differs. A separate El Llano record needs review."},
+    {"denue_id": "7685442", "public_slug": "mx-oax-oaxaca-montoya", "corroboration_url": "https://lldmnews.com/inician-construccion-de-templo-ponen-primera-piedra-en-avenida-montoya-oaxaca-oaxaca/", "precision": "street", "detail": "The congregation publisher names Avenida Montoya and the current registry confirms a worship organization on that street. The registry has no number."},
+    {"denue_id": "2243895", "corroboration_url": "https://www.facebook.com/100070534143391/", "hold_reason": "The indexed local congregation page redirects to sign-in. The other reachable listings mirror the registry."}
   ]
 }

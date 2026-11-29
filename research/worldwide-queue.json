@@ -44,6 +44,10 @@
       "url": "https://www.facebook.com/lldm.buenosairesarg/",
       "outcome": "The congregation page is reachable. Similar church names and conflicting venue leads still require independent venue corroboration."
     },
+    "lldm-news-new-zealand": {"url": "https://lldmnews.com/nueva-zelanda-se-anade-a-la-historia-se-realiza-servicio-de-visitas-por-primera-vez-en-este-pais/", "outcome": "A 2018 report documents a first service in New Zealand. It does not confirm a current congregation or venue in Auckland."},
+    "lldm-news-santa-rosa-de-cabal": {"url": "https://lldmnews.com/colombia-sigue-siendo-prosperada-por-dios-jornada-de-oficios-sagrados-en-ciudad-santa-rosa-de-cabal/", "outcome": "The 2018 post identifies local religious services. A current public venue and independent congregation source remain open."},
+    "lldm-news-san-jose-de-pare": {"url": "https://lldmnews.com/predican-el-evangelio-en-san-jose-de-pare-iglesia-en-boyaca-colombia-se-une-al-trabajo-apostolico/", "outcome": "The 2018 account identifies a congregation in Boyacá. The current venue and any public viewing destination need review."},
+    "lldm-news-dosquebradas": {"url": "https://lldmnews.com/bendicion-se-derrama-en-colombia-se-realizan-bautismos-en-dosquebradas-risaralda/", "outcome": "A 2018 baptism report names Dosquebradas. The event does not establish a current worship venue."},
     "centenario-regional-news": {
       "url": "https://www.lldmcentenario.org/centenario-noticias/",
       "outcome": "Regional editions for Africa, Europe, Mexico and the United States provide dated congregation leads. Specific venue and viewing details still need corroboration."
@@ -150,7 +154,7 @@
     {"id": "do-santo-domingo", "locality": "Santo Domingo", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "do-villa-duarte", "locality": "Villa Duarte", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "co-bogota-paraiso", "locality": "Bogotá · El Paraíso", "country_code": "CO", "source_ids": ["central_america_review"], "needs": ["venue", "public_destination"], "public_slug": "co-bogota-paraiso"},
-    {"id": "nz-auckland", "locality": "Auckland", "country_code": "NZ", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "nz-auckland", "locality": "Auckland", "country_code": "NZ", "source_ids": ["central_america_review", "lldm-news-new-zealand"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "br-rio", "locality": "Río de Janeiro", "country_code": "BR", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "ca-toronto", "locality": "Toronto", "country_code": "CA", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "ca-on-ottawa", "locality": "Ottawa", "country_code": "CA", "source_ids": ["regional-congregation-pages", "ottawa-addresses"], "public_slug": "ca-on-ottawa", "needs": ["venue", "public_playback"]},
@@ -164,5 +168,9 @@
     {"id": "ve-caracas", "locality": "Caracas", "country_code": "VE", "source_ids": ["regional-congregation-pages", "ve-caracas-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "pr-ponce", "locality": "Ponce", "country_code": "PR", "source_ids": ["regional-congregation-pages", "pr-ponce-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "us-il-chicago", "locality": "Chicago", "country_code": "US", "source_ids": ["centenario-regional-api"], "needs": ["public_worship_venue", "public_destination"]}
+,
+    {"id": "co-santa-rosa-de-cabal", "locality": "Santa Rosa de Cabal", "country_code": "CO", "source_ids": ["lldm-news-santa-rosa-de-cabal"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "co-san-jose-de-pare", "locality": "San José de Pare", "country_code": "CO", "source_ids": ["lldm-news-san-jose-de-pare"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "co-dosquebradas", "locality": "Dosquebradas", "country_code": "CO", "source_ids": ["lldm-news-dosquebradas"], "needs": ["current_public_worship_venue", "public_destination"]}
   ]
 }
