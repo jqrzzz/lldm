@@ -65,7 +65,7 @@
     },
     "centenario-timbabe": {
       "url": "https://www.lldmcentenario.org/profundas-ensenanzas-doctrinales-a-los-fieles-en-guinea-ecuatorial/",
-      "outcome": "The report identifies a temple in Timbabe. The GeoNames search returned a river of that name, which does not establish a venue or a populated locality point."
+      "outcome": "The report identifies a temple in Timbabe. Regional coverage describes the Sampaka–Timbabe road in the Malabo area. The mapped locality and any overlap with the existing Malabo record remain unresolved."
     },
     "malabo-congregation": {
       "url": "https://www.lldmcentenario.org/centenario-africa/",
@@ -150,7 +150,17 @@
     "ec-quevedo-report": {"url": "https://lldmnews.com/5136-2/", "outcome": "A 2020 report describes baptisms near Quevedo. Identify a current congregation and public worship site."},
     "pe-huaral-report": {"url": "https://lldmnews.com/2887-2/", "outcome": "A 2019 article names the Huaral congregation. Current worship and public media need confirmation."},
     "ni-nandasmo-report": {"url": "https://lldmnews.com/2234-2/", "outcome": "A 2018 article describes a Sunday service in Nandasmo. A later national rehearsal also names the town. Current public worship needs confirmation."},
-    "bo-oruro-report": {"url": "https://www.facebook.com/noticiaslldmnews/videos/la-luz-del-mundo-bolivia-crecealmas-en-oruro-bolivia-de-forma-voluntaria-y-con-s/264471312522318/", "outcome": "The denomination's media page identifies an event in Oruro. Verify regular public worship and the local publisher."}
+    "bo-oruro-report": {"url": "https://www.facebook.com/noticiaslldmnews/videos/la-luz-del-mundo-bolivia-crecealmas-en-oruro-bolivia-de-forma-voluntaria-y-con-s/264471312522318/", "outcome": "LLDM News identifies an event in Oruro. Verify regular public worship and the local publisher."},
+    "ca-toronto-municipal": {"url": "https://open.toronto.ca/dataset/address-points-municipal-toronto-one-address-repository/", "outcome": "Toronto One Address Repository record 9038142 matches 800 Arrow Road in North York. The congregation's public listing names Unit 16, and MapQuest confirms the main street number."},
+    "ca-edmonton-congregation": {"url": "https://www.facebook.com/lldmedmontoncanada/", "outcome": "The congregation page is public. Its published invitation and municipal address point agree on the street. Current public venue use needs a separate match before directions can be published."},
+    "ca-surrey-congregation": {"url": "https://www.facebook.com/LDMVancouverBC/", "outcome": "The congregation calls itself Vancouver and identifies Surrey as its locality. MapQuest has a Surrey address. Reconcile older Delta listings before publishing directions."},
+    "ca-calgary-report": {"url": "https://lldmnews.com/2083-2/", "outcome": "An older report names a Calgary church training activity. The indexed local page requires sign-in. Confirm the present congregation."},
+    "ca-montreal-page": {"url": "https://www.facebook.com/iglesiala.luzdelmundomontreal/", "outcome": "The indexed Montréal lead requires sign-in. The Québec City congregation page identifies a separate city."},
+    "au-sydney-report": {"url": "https://www.lldmcentenario.org/sydney-eleva-sus-voces-en-gratitud-a-dios/", "outcome": "Centenario reports and an independent public congregation listing identify Sydney. Two paths to the original page require sign-in. The directory uses a city pin."},
+    "be-brussels-congregation": {"url": "https://www.findglocal.com/BE/Brussels/1964520343782745/Iglesia-La-Luz-del-Mundo---B%C3%A9lgica.", "outcome": "November 2026 congregation posts and local venue directories name Brussels. The original Facebook page requires sign-in. The published point is a city estimate while the venue point is verified."},
+    "ch-lausanne-congregation": {"url": "https://www.facebook.com/people/La-Lumiere-Du-Monde-Lausanne/61561113479504/", "outcome": "The public page identifies Lausanne and shows denomination-branded 2026 material. Vernier has a separate congregation page. The two use independent locality pins."},
+    "nl-amsterdam-report": {"url": "https://lldmnews.com/4363-2/", "outcome": "The archive describes public evangelization in Amsterdam. Confirm a current congregation or regular worship site."},
+    "nz-auckland-report": {"url": "https://lldmnews.com/1658-2/", "outcome": "The archival report names Auckland. A current congregation and venue remain open."}
   },
   "candidates": [
     {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation"], "needs": ["public_playback"], "public_slug": "national-city"},
@@ -185,15 +195,15 @@
     {"id": "do-santo-domingo", "locality": "Santo Domingo", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "do-villa-duarte", "locality": "Villa Duarte", "country_code": "DO", "source_ids": ["central_america_review", "latin-america-map-review"], "public_slug": "do-villa-duarte", "needs": ["venue", "public_playback"]},
     {"id": "co-bogota-paraiso", "locality": "Bogotá · El Paraíso", "country_code": "CO", "source_ids": ["central_america_review"], "needs": ["venue", "public_destination"], "public_slug": "co-bogota-paraiso"},
-    {"id": "nz-auckland", "locality": "Auckland", "country_code": "NZ", "source_ids": ["central_america_review", "lldm-news-new-zealand"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "nz-auckland", "locality": "Auckland", "country_code": "NZ", "source_ids": ["lldm-news-new-zealand", "nz-auckland-report"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "br-rio", "locality": "Río de Janeiro", "country_code": "BR", "source_ids": ["br-rio-publisher"], "public_slug": "br-rio", "needs": ["venue", "public_playback"]},
-    {"id": "ca-toronto", "locality": "Toronto", "country_code": "CA", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "ca-toronto", "locality": "Toronto · North York", "country_code": "CA", "source_ids": ["ca-toronto-municipal"], "public_slug": "ca-on-toronto-north-york", "needs": ["public_playback"]},
     {"id": "ca-on-ottawa", "locality": "Ottawa", "country_code": "CA", "source_ids": ["regional-congregation-pages", "ottawa-addresses"], "public_slug": "ca-on-ottawa", "needs": ["venue", "public_playback"]},
     {"id": "gb-london-old-kent-road", "locality": "Londres · Old Kent Road", "country_code": "GB", "source_ids": ["centenario-regional-api", "regional-congregation-pages"], "public_slug": "gb-london-old-kent-road", "needs": ["venue", "public_playback"]},
     {"id": "co-medellin-centro", "locality": "Medellín · Centro", "country_code": "CO", "source_ids": ["centenario-regional-api", "regional-congregation-pages"], "public_slug": "co-medellin-centro", "needs": ["venue", "public_playback"]},
     {"id": "cl-maule-puipuyen", "locality": "Puipuyén", "country_code": "CL", "source_ids": ["centenario-regional-api", "ohsome-osm"], "public_slug": "cl-maule-puipuyen", "needs": ["venue", "public_destination"]},
     {"id": "de-berlin", "locality": "Berlín", "country_code": "DE", "source_ids": ["regional-congregation-pages"], "public_slug": "de-berlin", "needs": ["venue", "public_destination"]},
-    {"id": "au-nsw-sydney", "locality": "Sídney", "country_code": "AU", "source_ids": ["regional-congregation-pages", "au-nsw-sydney-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "au-nsw-sydney", "locality": "Sídney", "country_code": "AU", "source_ids": ["au-sydney-report", "au-nsw-sydney-page"], "public_slug": "au-nsw-sydney", "needs": ["venue", "public_destination"]},
     {"id": "bo-el-alto", "locality": "El Alto", "country_code": "BO", "source_ids": ["regional-congregation-pages", "bo-el-alto-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "py-asuncion", "locality": "Asunción", "country_code": "PY", "source_ids": ["py-asuncion-page", "py-asuncion-report"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "ve-caracas", "locality": "Caracas", "country_code": "VE", "source_ids": ["regional-congregation-pages", "ve-caracas-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
@@ -237,6 +247,13 @@
     {"id": "bo-oruro", "locality": "Oruro", "country_code": "BO", "source_ids": ["bo-oruro-report"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "mx-coa-torreon-gallery", "locality": "Torreón · Carolinas", "country_code": "MX", "source_ids": ["lldm-directory", "inegi-denue"], "needs": ["separate_site_check", "public_destination"], "detail": "The gallery photo is labeled Carolinas. The Carolinas congregation mirror gives the Xochimilco location already represented by Tierra y Libertad. A separate DENUE record has a different street in Carolinas."},
     {"id": "mx-oax-oaxaca-gallery", "locality": "Oaxaca de Juárez", "country_code": "MX", "source_ids": ["lldm-directory", "inegi-denue"], "needs": ["separate_site_check", "current_public_worship_venue"], "detail": "The gallery caption names the city and its image mentions Hermosa Provincia. Match it to a current venue and check for overlap with existing city entries."},
-    {"id": "ar-buenos-aires-gallery", "locality": "Buenos Aires", "country_code": "AR", "source_ids": ["lldm-directory"], "needs": ["congregation_identity", "separate_site_check"], "detail": "The caption says Buenos Aires and the image asset says Mendoza. Verify the photographed site before assigning it to either city."}
+    {"id": "ar-buenos-aires-gallery", "locality": "Buenos Aires", "country_code": "AR", "source_ids": ["lldm-directory"], "needs": ["congregation_identity", "separate_site_check"], "detail": "The caption says Buenos Aires and the image asset says Mendoza. Verify the photographed site before assigning it to either city."},
+    {"id": "ca-ab-edmonton", "locality": "Edmonton", "country_code": "CA", "source_ids": ["ca-edmonton-congregation"], "public_slug": "ca-ab-edmonton", "needs": ["current_public_worship_venue", "public_playback"]},
+    {"id": "ca-bc-surrey", "locality": "Surrey", "country_code": "CA", "source_ids": ["ca-surrey-congregation"], "public_slug": "ca-bc-surrey", "needs": ["venue", "public_playback"]},
+    {"id": "ca-ab-calgary", "locality": "Calgary", "country_code": "CA", "source_ids": ["ca-calgary-report"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "ca-qc-montreal", "locality": "Montreal", "country_code": "CA", "source_ids": ["ca-montreal-page"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
+    {"id": "be-brussels", "locality": "Bruselas", "country_code": "BE", "source_ids": ["be-brussels-congregation"], "public_slug": "be-brussels", "needs": ["venue", "public_destination"]},
+    {"id": "ch-vaud-lausanne", "locality": "Lausana", "country_code": "CH", "source_ids": ["ch-lausanne-congregation"], "public_slug": "ch-vaud-lausanne", "needs": ["venue", "public_playback"]},
+    {"id": "nl-amsterdam", "locality": "Ámsterdam", "country_code": "NL", "source_ids": ["nl-amsterdam-report"], "needs": ["current_public_worship_venue", "public_destination"]}
   ]
 }

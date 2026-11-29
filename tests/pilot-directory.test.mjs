@@ -7,7 +7,7 @@ import { centenarioRegionalCongregations } from '../lib/directory-data/centenari
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
-  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BO', 'BR', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'IT', 'MX', 'NI', 'PA', 'PE', 'PL', 'PR', 'SV', 'US', 'UY']))
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BE', 'BO', 'BR', 'BZ', 'CA', 'CH', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'IT', 'MX', 'NI', 'PA', 'PE', 'PL', 'PR', 'SV', 'US', 'UY']))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.destinations.some(link => link.url === 'https://www.facebook.com/lldmnationalcity/'))
@@ -150,4 +150,22 @@ test('the denomination gallery supports locality pins and separately corroborate
   const richmond = churches.get('us-va-richmond')
   assert.equal(richmond.precision, 'street')
   assert.equal(richmond.address, '104 Cowardin Ave, Richmond, VA 23224')
+})
+
+test('international coverage identifies Toronto directions and distinguishes the Vancouver congregations', () => {
+  const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const toronto = churches.get('ca-on-toronto-north-york')
+  assert.equal(toronto.precision, 'street')
+  assert.equal(toronto.position_attribution, 'toronto')
+  assert.equal(toronto.address, '800 Arrow Rd, Unit 16, North York, ON M9M 2Z8')
+  assert.ok(toronto.sources.some(source => source.name.endsWith('9038142')))
+  assert.ok(toronto.sources.some(source => source.url === 'https://open.toronto.ca/open-data-licence/'))
+  const surrey = churches.get('ca-bc-surrey')
+  assert.equal(surrey.locality, 'Surrey')
+  assert.equal(surrey.precision, 'locality')
+  assert.equal(surrey.address, undefined)
+  assert.equal(churches.get('us-wa-vancouver').country_code, 'US')
+  const sydney = churches.get('au-nsw-sydney')
+  assert.equal(sydney.precision, 'locality')
+  assert.deepEqual(sydney.destinations, [])
 })

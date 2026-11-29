@@ -176,7 +176,7 @@ h1:focus { outline: none; }
   z-index: 1;
 }
 .map-controls { position: absolute; bottom: 12px; right: 12px; display: grid; gap: 6px; }
-.map-credit { position: absolute; left: 9px; bottom: 8px; font-size: .68rem; padding-inline: 5px; background: #f9fcffde; border-radius: 4px; }
+.map-credit { position: absolute; left: 9px; bottom: 8px; max-width: calc(100% - 76px); font-size: .68rem; padding-inline: 5px; background: #f9fcffde; border-radius: 4px; }
 .church-list { display: grid; gap: 11px; margin-top: 15px; }
 .church-row {
   display: flex; align-items: center; gap: 13px; text-align: start; text-decoration: none;

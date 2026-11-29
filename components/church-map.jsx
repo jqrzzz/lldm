@@ -164,6 +164,7 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
         {points.some(church => church.position_attribution === 'geonames') && <> · <a href="https://www.geonames.org/">GeoNames</a></>}
         {points.some(church => church.position_attribution === 'osm') && <> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></>}
         {points.some(church => church.position_attribution === 'inegi') && <> · <a href="https://www.inegi.org.mx/app/mapa/denue/">INEGI · DENUE</a></>}
+        {points.some(church => church.position_attribution === 'toronto') && <> · <a href="https://open.toronto.ca/open-data-licence/">City of Toronto</a></>}
       </span>
     </>}
   </div>
