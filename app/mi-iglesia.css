@@ -149,6 +149,17 @@ h1:focus { outline: none; }
 .search svg { flex: none; }
 .country-control { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 0 13px; border-radius: 16px; }
 .country-control select { width: 100%; min-width: 0; min-height: 46px; background: transparent; border: 0; }
+.directory-tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 12px; }
+.directory-views { display: flex; gap: 4px; padding: 4px; border-radius: 16px; }
+.directory-views button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 44px; padding: 6px 12px; color: var(--navy); background: transparent;
+  border: 0; border-radius: 12px; font-weight: 760;
+}
+.directory-views button[aria-pressed=true] { background: #dceeff; box-shadow: inset 0 0 0 1px #a7c3e0; }
+.directory-views button svg { width: 18px; height: 18px; flex: none; }
+.directory-summary { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; font-size: .89rem; font-weight: 720; color: var(--muted); }
+.map-hint { margin: 8px 3px 0; }
 .map-frame { position: relative; isolation: isolate; margin-top: 14px; height: clamp(275px, 45dvh, 470px); background: #e3f2fc; border: 1px solid #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
 .map-canvas, .map-fallback { width: 100%; height: 100%; }
 .map-fallback { display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 17px; }
@@ -220,4 +231,5 @@ dialog form { margin-top: 17px; }
   .glass, .action, .map-pin, .church-row, .bottom-nav [aria-current=page] { border: 2px solid ButtonText; }
   .status::before { border: 1px solid CanvasText; }
   .brand-mark path { stroke: CanvasText; }
+  .directory-views button[aria-pressed=true] { outline: 1px solid ButtonText; }
 }

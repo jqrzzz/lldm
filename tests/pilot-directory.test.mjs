@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { pilotDirectory } from '../lib/pilot-directory.mjs'
+import { hasMapPoint } from '../lib/viewer.mjs'
+import { hondurasCongregations } from '../lib/directory-data/honduras.mjs'
 import { centenarioRegionalCongregations } from '../lib/directory-data/centenario-regional.mjs'
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
-  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['US', 'MX', 'ES', 'SV', 'CR', 'AR', 'GQ']))
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['US', 'MX', 'ES', 'SV', 'CR', 'AR', 'GQ', 'GT', 'HN', 'BZ', 'DO']))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.destinations.some(link => link.url === 'https://www.facebook.com/lldmnationalcity/'))
@@ -17,10 +19,15 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   for (const church of pilotDirectory.churches) {
     assert.ok(!slugs.has(church.slug))
     slugs.add(church.slug)
-    assert.ok(Number.isFinite(church.latitude) && Math.abs(church.latitude) <= 90)
-    assert.ok(Number.isFinite(church.longitude) && Math.abs(church.longitude) <= 180)
-    assert.ok(['locality', 'street'].includes(church.precision))
-    assert.ok(church.sources.length >= 2)
+    if (church.precision) {
+      assert.ok(hasMapPoint(church))
+      assert.ok(['locality', 'street'].includes(church.precision))
+      assert.ok(church.sources.length >= 2)
+    } else {
+      assert.equal(church.latitude, null)
+      assert.equal(church.longitude, null)
+      assert.ok(church.sources.length)
+    }
     assert.match(church.reviewed_on, /^\d{4}-\d{2}-\d{2}$/)
     new Intl.DateTimeFormat('es', { timeZone: church.time_zone })
   }
@@ -42,4 +49,14 @@ test('regional congregation reports supply locality pins without inferring venue
     assert.equal(new URL(church.sources[0].url).hostname, 'www.lldmcentenario.org')
     assert.equal(new URL(church.sources[1].url).hostname, 'www.geonames.org')
   }
+})
+
+test('Honduras keeps unmatched temples in the directory without guessed pins or contact details', () => {
+  assert.equal(hondurasCongregations.length, 70)
+  assert.equal(hondurasCongregations.filter(hasMapPoint).length, 61)
+  assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 5)
+  assert.ok(hondurasCongregations.every(item => !item.address && !item.phone))
+  const unresolved = hondurasCongregations.find(item => item.slug === 'hn-cortes-pena-blanca')
+  assert.equal(unresolved.precision, null)
+  assert.equal(unresolved.sources[0].url, 'https://lldmhonduras.org/directorio-templos/')
 })

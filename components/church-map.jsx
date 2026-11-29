@@ -6,7 +6,7 @@ import world from 'world-atlas/countries-110m.json'
 import { feature, mesh } from 'topojson-client'
 import Supercluster from 'supercluster'
 import { Icon } from './icons'
-import { liveNow, watchLinks } from '../lib/viewer.mjs'
+import { hasMapPoint, liveNow, watchLinks } from '../lib/viewer.mjs'
 
 const land = feature(world, world.objects.land)
 const center = [-30, 20]
@@ -47,7 +47,7 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
   pinState.current = { churches, favorite, now, demo }
   const [fallback, setFallback] = useState(false)
   const [group, setGroup] = useState([])
-  const points = churches.filter(church => Number.isFinite(church.latitude) && Number.isFinite(church.longitude))
+  const points = churches.filter(hasMapPoint)
 
   useEffect(() => {
     let instance
@@ -77,7 +77,7 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
   useEffect(() => {
     const instance = map.current
     if (!instance || fallback) return
-    const points = churches.filter(church => Number.isFinite(church.latitude) && Number.isFinite(church.longitude))
+    const points = churches.filter(hasMapPoint)
     const bySlug = new Map(points.map(church => [church.slug, church]))
     // MapLibre uses 512px world tiles. At that extent these groups separate touch-sized pins.
     const index = new Supercluster({ radius: 58, maxZoom, extent: 512 }).load(points.map(church => ({

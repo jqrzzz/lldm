@@ -83,6 +83,13 @@
     "queens-archive": {
       "url": "https://github.com/LldmQueens/LldmQueens.github.io/blob/e4a819416610898fb23304058ecbd2d20bbdb643/en_contact.html",
       "outcome": "An archived contact page names an address. Current occupancy and a current public channel still need verification."
+    },
+    "honduras_temple_directory": {
+      "url": "https://lldmhonduras.org/directorio-templos/",
+      "outcome": "The national directory lists 71 entries. Seventy named records were retained. For 61, a GeoNames populated place could be matched. The remaining nine are listed without a point. Puerto Cortés was held pending confirmation that the record refers to a public worship venue. Affiliate pages were published only for named matches checked directly."
+    },
+    "central_america_review": {
+      "outcome": "Congregation pages for three locations in Guatemala, two in Belize and Hato Mayor del Rey in the Dominican Republic returned public metadata. Several Dominican Republic, Colombia and New Zealand leads redirected to sign-in, and similarly named Brazilian churches still need affiliation confirmation."
     }
   },
   "candidates": [
@@ -98,12 +105,28 @@
     { "id": "gq-timbabe", "locality": "Timbabe", "country_code": "GQ", "source_ids": ["centenario-timbabe"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
     { "id": "mx-monterrey", "locality": "Monterrey", "country_code": "MX", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "sv-san-salvador", "locality": "San Salvador", "country_code": "SV", "source_ids": ["world-prototype", "belen-congregation"], "needs": ["venue", "public_playback"], "public_slug": "sv-san-salvador-belen"},
-    { "id": "bz-belize", "locality": "Belice", "country_code": "BZ", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
+    {"id": "bz-belize", "locality": "Belice", "country_code": "BZ", "source_ids": ["world-prototype", "central_america_review"], "needs": ["venue", "public_playback"], "public_slug": "bz-belize-city"},
     { "id": "cr-limon", "locality": "Limón", "country_code": "CR", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     { "id": "cr-siquirres", "locality": "Siquirres", "country_code": "CR", "source_ids": ["siquirres-congregation"], "public_slug": "cr-siquirres", "needs": ["venue", "public_playback"] },
     {"id": "ar-buenos-aires", "locality": "Buenos Aires", "country_code": "AR", "source_ids": ["world-prototype", "buenos-aires-congregation"], "needs": ["venue", "public_playback"], "public_slug": "ar-buenos-aires"},
     { "id": "it-napoles", "locality": "Nápoles", "country_code": "IT", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     { "id": "pl-varsovia", "locality": "Varsovia", "country_code": "PL", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
-    {"id": "gq-malabo", "locality": "Malabo", "country_code": "GQ", "source_ids": ["world-prototype", "malabo-congregation"], "needs": ["venue", "public_playback"], "public_slug": "gq-malabo"}
+    {"id": "gq-malabo", "locality": "Malabo", "country_code": "GQ", "source_ids": ["world-prototype", "malabo-congregation"], "needs": ["venue", "public_playback"], "public_slug": "gq-malabo"},
+    {"id": "hn-el-paraiso-arenales", "locality": "Arenales", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-el-paraiso-arenales", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-santa-barbara-campanario", "locality": "Campanario", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-santa-barbara-campanario", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-santa-barbara-la-laguna", "locality": "La Laguna", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-santa-barbara-la-laguna", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-olancho-las-mesetas", "locality": "Las Mesetas", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-olancho-las-mesetas", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-santa-barbara-nuevos-horizontes", "locality": "Nuevos Horizontes", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-santa-barbara-nuevos-horizontes", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-valle-paso-hondo", "locality": "Goascorán", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-valle-paso-hondo", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-cortes-pena-blanca", "locality": "Peña Blanca", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-cortes-pena-blanca", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-copan-santa-luz", "locality": "Santa Luz", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-copan-santa-luz", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-cortes-vida-nueva", "locality": "Vida Nueva", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-cortes-vida-nueva", "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "hn-puerto-cortes", "locality": "Puerto Cortés", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "needs": ["public_worship_venue", "public_destination"]},
+    {"id": "do-santo-domingo", "locality": "Santo Domingo", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "do-villa-duarte", "locality": "Villa Duarte", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "co-bogota-paraiso", "locality": "Bogotá · El Paraíso", "country_code": "CO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "nz-auckland", "locality": "Auckland", "country_code": "NZ", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "br-rio", "locality": "Río de Janeiro", "country_code": "BR", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "ca-toronto", "locality": "Toronto", "country_code": "CA", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]}
   ]
 }
