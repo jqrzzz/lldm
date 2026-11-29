@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { LngLatBounds, Map as LibreMap, Marker } from 'maplibre-gl'
+import { LngLatBounds, Map as LibreMap, Marker, setWorkerUrl } from 'maplibre-gl'
 import world from 'world-atlas/land-110m.json'
 import { feature } from 'topojson-client'
 import { Icon } from './icons'
@@ -28,6 +28,8 @@ export default function ChurchMap({ churches, onSelect, favorite }) {
   useEffect(() => {
     let instance
     try {
+      // Webpack emits the worker as a same-origin asset alongside the application.
+      setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href)
       instance = new LibreMap({
         container: container.current, style, center, zoom: 0.65,
         minZoom: 0.5, maxZoom: 16, dragRotate: false,
