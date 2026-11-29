@@ -7,6 +7,8 @@ const icons = {
   back: <path d="m14 5-7 7 7 7M7 12h14"/>,
   next: <path d="m9 5 6 7-6 7"/>,
   search: <><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></>,
+  pin: <><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
+  list: <path d="M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1"/>,
   check: <path d="m5 12 4 4L19 6"/>,
   clock: <><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></>,
   video: <><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3"/></>,

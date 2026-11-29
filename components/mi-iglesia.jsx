@@ -6,7 +6,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './icons'
 import { BrandMark } from './brand-mark'
 import { demoChurches } from '../lib/demo.mjs'
-import { liveNow, rankedWatchLinks, searchKey, watchLinks } from '../lib/viewer.mjs'
+import { hasMapPoint, liveNow, rankedWatchLinks, searchKey, watchLinks } from '../lib/viewer.mjs'
 
 const ChurchMap = dynamic(() => import('./church-map'), {
   ssr: false,
@@ -70,6 +70,7 @@ export function MiIglesia({ directory }) {
   const [favorite, setFavorite] = useState('national-city')
   const [search, setSearch] = useState('')
   const [country, setCountry] = useState('')
+  const [mapVisible, setMapVisible] = useState(true)
   const [demo, setDemo] = useState(false)
   const [now, setNow] = useState(null)
   const [announcement, setAnnouncement] = useState('')
@@ -86,12 +87,17 @@ export function MiIglesia({ directory }) {
     const query = searchKey(search.trim())
     return churches.filter(item => (!selectedCountry || item.country_code === selectedCountry) &&
       searchKey([item.name, item.locality, item.region, item.address, item.country_code && countryNames.of(item.country_code)].filter(Boolean).join(' ')).includes(query))
+      .sort((a, b) => a.name.localeCompare(b.name, 'es'))
   }, [churches, search, selectedCountry])
+  const mappedCount = filtered.filter(hasMapPoint).length
   const publicBroadcasts = demo ? [] : directory.broadcasts
   const watchable = churches.filter(item => demo ? item.demoLive : watchLinks(item.destinations).length)
   const links = rankedWatchLinks(church?.destinations, now)
   const primary = links[0]
   const website = church?.destinations?.find(link => link.kind === 'official_site')
+  const directions = !demo && church?.address && ['street', 'parcel', 'building'].includes(church.precision)
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(church.address)}`
+    : null
 
   useEffect(() => {
     try { setFavorite(localStorage.getItem('mi-iglesia-favorite') || 'national-city') } catch {}
@@ -153,6 +159,14 @@ export function MiIglesia({ directory }) {
     setSelected(null)
     setSearch('')
     setCountry('')
+    setMapVisible(true)
+  }
+
+  function showChurchOnMap() {
+    setSearch(church.name)
+    setCountry(church.country_code ?? '')
+    setMapVisible(true)
+    go('map')
   }
 
   function saveFavorite() {
@@ -200,8 +214,8 @@ export function MiIglesia({ directory }) {
       </>}
       {view === 'map' && <>
         <h1 tabIndex={-1} ref={heading}>Iglesias del mundo</h1>
-        <p className="subtitle">Busca una ciudad o toca un pin.</p>
-        <label className="search glass"><Icon name="search" /><span className="sr-only">Buscar ciudad</span><input type="search" placeholder="Buscar ciudad" value={search} onChange={event => setSearch(event.target.value)} /></label>
+        <p className="subtitle">Encuentra una iglesia por ciudad o país.</p>
+        <label className="search glass"><Icon name="search" /><span className="sr-only">Buscar ciudad o iglesia</span><input type="search" placeholder="Buscar ciudad o iglesia" value={search} onChange={event => setSearch(event.target.value)} /></label>
         {countries.length > 1 && <label className="country-control glass">
           <Icon name="globe" /><span className="sr-only">Filtrar por país</span>
           <select value={selectedCountry} onChange={event => setCountry(event.target.value)}>
@@ -209,7 +223,26 @@ export function MiIglesia({ directory }) {
             {countries.map(code => <option key={code} value={code}>{countryNames.of(code)}</option>)}
           </select>
         </label>}
-        <ChurchMap churches={filtered} onSelect={openChurch} favorite={demo ? 'national-city' : favorite} now={now} demo={demo} />
+        <div className="directory-tools">
+          <div className="directory-views glass" role="group" aria-label="Vista del directorio">
+            <button type="button" aria-pressed={mapVisible} onClick={() => setMapVisible(true)}><Icon name="pin" /> Mapa</button>
+            <button type="button" aria-pressed={!mapVisible} onClick={() => setMapVisible(false)}><Icon name="list" /> Lista</button>
+          </div>
+          <div className="directory-summary">
+            <p role="status">{filtered.length} {filtered.length === 1 ? 'iglesia' : 'iglesias'}
+              {mapVisible && mappedCount !== filtered.length && ` · ${mappedCount} en el mapa`}
+            </p>
+            {(search || selectedCountry) && <button type="button" className="text-action" onClick={() => {
+              setSearch('')
+              setCountry('')
+            }}>Quitar filtros</button>}
+          </div>
+        </div>
+        {mapVisible && mappedCount > 0 && <>
+          <ChurchMap churches={filtered} onSelect={openChurch} favorite={demo ? 'national-city' : favorite} now={now} demo={demo} />
+          <p className="fine-print map-hint">Toca un número para acercarte o un pin para ver la iglesia.</p>
+        </>}
+        {mapVisible && filtered.length > 0 && mappedCount === 0 && <p className="notice">Las ubicaciones están por confirmar. Consulta la lista.</p>}
         <div className="church-list">
           {filtered.map(item => <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo={demo} favorite={demo ? 'national-city' : favorite} />)}
           {!filtered.length && <p className="notice">{directory.unavailable && !demo ? 'El directorio no está disponible por ahora.' : search.trim() ? 'No encontramos esa ciudad.' : 'Aún no hay congregaciones verificadas.'}</p>}
@@ -239,10 +272,14 @@ export function MiIglesia({ directory }) {
           {church.address && <p className="address">{church.address}</p>}
           {church.precision === 'locality' && <p className="fine-print">Área aproximada · {church.locality}{!church.address && ' · Dirección por confirmar'}</p>}
           {church.precision === 'street' && <p className="fine-print">Ubicación aproximada en el mapa</p>}
+          {!hasMapPoint(church) && <p className="fine-print">Ubicación por confirmar</p>}
           <Status church={church} now={now} demo={demo} />
           <div className="stack">
             {churchAction}
             {primary && website && <Action href={website.url} icon="globe" secondary>{website.label ?? 'Sitio de la iglesia'}</Action>}
+            {directions && <Action href={directions} icon="pin" secondary>Cómo llegar</Action>}
+            {hasMapPoint(church) &&
+              <button type="button" className="text-action" onClick={showChurchOnMap}><Icon name="pin" /> Ver en el mapa</button>}
             {!demo && <button type="button" className="text-action" onClick={saveFavorite}>
               <Icon name={favorite === church.slug ? 'check' : 'star'} />
               {favorite === church.slug ? 'Mi iglesia guardada' : 'Guardar mi iglesia'}
