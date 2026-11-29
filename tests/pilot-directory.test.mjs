@@ -88,6 +88,28 @@ test('regional congregation reports supply locality pins without inferring venue
   }
 })
 
+test('Latin American venue listings distinguish directions, area pins and public congregation pages', () => {
+  const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const granizal = churches.get('co-medellin-granizal')
+  assert.equal(granizal.precision, 'street')
+  assert.equal(granizal.position_attribution, 'osm')
+  assert.equal(granizal.address, 'Calle 104 #39B-21, Medellín')
+  const quiroga = churches.get('co-bogota-quiroga-sur')
+  assert.equal(quiroga.precision, 'locality')
+  assert.equal(quiroga.address, undefined)
+  const puntaArenas = churches.get('cl-punta-arenas')
+  assert.equal(puntaArenas.precision, 'locality')
+  assert.equal(puntaArenas.time_zone, 'America/Punta_Arenas')
+  assert.deepEqual(puntaArenas.destinations, [])
+  const laChorrera = churches.get('pa-la-chorrera')
+  assert.equal(laChorrera.precision, 'locality')
+  assert.equal(laChorrera.address, undefined)
+  assert.deepEqual(laChorrera.destinations, [{
+    id: 'pa-la-chorrera-facebook', provider: 'facebook', kind: 'channel',
+    url: 'https://www.facebook.com/LLDMLaChorreraPanama/', state: 'unknown',
+  }])
+})
+
 test('Honduras keeps unmatched temples in the directory without guessed pins or contact details', () => {
   assert.equal(hondurasCongregations.length, 71)
   assert.equal(hondurasCongregations.filter(hasMapPoint).length, 62)

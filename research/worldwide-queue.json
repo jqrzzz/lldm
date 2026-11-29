@@ -126,7 +126,18 @@
     "pr-ponce-page": {"url": "https://www.facebook.com/lldmponcePR/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
     "central_america_review": {
       "outcome": "Congregation pages for three locations in Guatemala, two in Belize and Hato Mayor del Rey in the Dominican Republic returned public metadata. Several Dominican Republic, Colombia and New Zealand leads redirected to sign-in, and similarly named Brazilian churches still need affiliation confirmation."
-    }
+    },
+    "latin-america-map-review": {"url": "https://download.geofabrik.de/central-america.html", "outcome": "The regional extract returned 43 name or denomination matches. Checked current OpenStreetMap objects against local pages where available. Retain similarly named, residential and overlapping leads for further review."},
+    "co-quiroga-sur-map": {"url": "https://www.openstreetmap.org/way/539099174", "outcome": "The mapped church and the directory listing both identify the Quiroga Sur area. Their points differ by approximately 150 meters, so directions remain pending."},
+    "co-dosquebradas-channel": {"url": "https://www.youtube.com/@LaLuzDelMundoDosquebradas", "outcome": "The indexed channel name matches the town. A direct request returned HTTP 403. Ownership and public availability remain open."},
+    "cl-punta-arenas-directory": {"url": "https://tuwebiglesia.cl/iglesias/punta-arenas/iglesia-la-luz-del-mundo", "outcome": "Two public sources give number 21 under different street names. The listing uses the city point while the address and Facebook access are checked."},
+    "pa-la-chorrera-temple": {"url": "https://lldm.org/inauguracion-de-nuevos-templos-en-la-luz-del-mundo/", "outcome": "The church reports opening a public temple in La Chorrera. The local public page is reachable, and the numbered street address and playback remain unconfirmed."},
+    "pa-bocas-la-barriada": {"url": "https://www.findglocal.com/PA/Bocas-del-Toro/241059946090254/LLDM-La-Barriada", "outcome": "The local page names Barriada El Mayor, Sector A. Confirm the municipality and public worship location before mapping the congregation."},
+    "gt-jutiapa-report": {"url": "https://lldmnews.com/culminan-felices-avivamientos-en-guatemala-la-iglesia-de-jutiapa-suma-un-triunfo-mas/", "outcome": "The 2018 article names the congregation. The indexed local page requires sign-in. Confirm the current public venue or congregation."},
+    "ec-quito-report": {"url": "https://lldmnews.com/mas-almas-se-anaden-al-pueblo-de-dios-se-realizan-bautismos-en-quito-ecuador/", "outcome": "The 2018 article documents a baptism event. Current public worship and affiliation of similarly named map objects remain open."},
+    "uy-montevideo-north-map": {"url": "https://www.openstreetmap.org/way/457037126", "outcome": "The northern Montevideo map object needs independent confirmation and reconciliation with the existing General Flores entry."},
+    "sv-lourdes-map": {"url": "https://www.openstreetmap.org/way/398196631", "outcome": "The field survey identifies a worship site on Calle Aarón Joaquín. A second object, way/398200141, has the same name on 2a Calle Poniente. Confirm which venues are current."},
+    "cr-chacarita-map": {"url": "https://www.openstreetmap.org/way/964072739", "outcome": "This Chacarita map object has the same name as the separately listed Quepos congregation. Confirm LLDM affiliation and current worship use."}
   },
   "candidates": [
     {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation"], "needs": ["public_playback"], "public_slug": "national-city"},
@@ -159,7 +170,7 @@
     {"id": "hn-cortes-vida-nueva", "locality": "Vida Nueva", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-cortes-vida-nueva", "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "hn-puerto-cortes", "locality": "Puerto Cortés", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "needs": ["public_worship_venue", "public_playback"], "public_slug": "hn-puerto-cortes"},
     {"id": "do-santo-domingo", "locality": "Santo Domingo", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
-    {"id": "do-villa-duarte", "locality": "Villa Duarte", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "do-villa-duarte", "locality": "Villa Duarte", "country_code": "DO", "source_ids": ["central_america_review", "latin-america-map-review"], "public_slug": "do-villa-duarte", "needs": ["venue", "public_playback"]},
     {"id": "co-bogota-paraiso", "locality": "Bogotá · El Paraíso", "country_code": "CO", "source_ids": ["central_america_review"], "needs": ["venue", "public_destination"], "public_slug": "co-bogota-paraiso"},
     {"id": "nz-auckland", "locality": "Auckland", "country_code": "NZ", "source_ids": ["central_america_review", "lldm-news-new-zealand"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "br-rio", "locality": "Río de Janeiro", "country_code": "BR", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
@@ -178,7 +189,7 @@
 ,
     {"id": "co-santa-rosa-de-cabal", "locality": "Santa Rosa de Cabal", "country_code": "CO", "source_ids": ["lldm-news-santa-rosa-de-cabal"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "co-san-jose-de-pare", "locality": "San José de Pare", "country_code": "CO", "source_ids": ["lldm-news-san-jose-de-pare"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "co-dosquebradas", "locality": "Dosquebradas", "country_code": "CO", "source_ids": ["lldm-news-dosquebradas"], "needs": ["current_public_worship_venue", "public_destination"]}
+    {"id": "co-dosquebradas", "locality": "Dosquebradas", "country_code": "CO", "source_ids": ["lldm-news-dosquebradas", "co-dosquebradas-channel"], "public_slug": "co-dosquebradas", "needs": ["venue", "public_destination"]}
 ,
     {"id": "us-ca-perris", "locality": "Perris", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["public_playback"], "public_slug": "us-ca-perris"},
     {"id": "us-ca-palm-springs", "locality": "Palm Springs", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["public_destination"], "public_slug": "us-ca-palm-springs"},
@@ -192,6 +203,15 @@
     {"id": "us-nv-henderson", "locality": "Henderson", "country_code": "US", "source_ids": ["us-osm-state-review"], "public_slug": "us-nv-henderson", "needs": ["venue", "public_playback"]}
 ,
     {"id": "us-ca-san-bernardino-highland", "locality": "San Bernardino · Highland", "country_code": "US", "source_ids": ["us-ca-san-bernardino-highland-page"], "needs": ["current_public_worship_venue", "congregation_identity"]},
-    {"id": "us-ca-west-los-angeles", "locality": "Oeste de Los Ángeles", "country_code": "US", "source_ids": ["us-ca-west-la-mirror"], "needs": ["current_public_worship_venue", "public_destination"]}
+    {"id": "us-ca-west-los-angeles", "locality": "Oeste de Los Ángeles", "country_code": "US", "source_ids": ["us-ca-west-la-mirror"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "co-bogota-quiroga-sur", "locality": "Bogotá · Quiroga Sur", "country_code": "CO", "source_ids": ["co-quiroga-sur-map"], "public_slug": "co-bogota-quiroga-sur", "needs": ["venue", "public_destination"]},
+    {"id": "cl-punta-arenas", "locality": "Punta Arenas", "country_code": "CL", "source_ids": ["cl-punta-arenas-directory"], "public_slug": "cl-punta-arenas", "needs": ["venue", "public_destination"]},
+    {"id": "pa-la-chorrera", "locality": "La Chorrera", "country_code": "PA", "source_ids": ["pa-la-chorrera-temple"], "public_slug": "pa-la-chorrera", "needs": ["venue", "public_playback"]},
+    {"id": "pa-bocas-la-barriada", "locality": "Barriada El Mayor", "country_code": "PA", "source_ids": ["pa-bocas-la-barriada"], "needs": ["locality", "current_public_worship_venue", "public_destination"]},
+    {"id": "gt-jutiapa", "locality": "Jutiapa", "country_code": "GT", "source_ids": ["gt-jutiapa-report"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "ec-quito", "locality": "Quito", "country_code": "EC", "source_ids": ["ec-quito-report"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
+    {"id": "uy-montevideo-north", "locality": "Montevideo · Norte", "country_code": "UY", "source_ids": ["uy-montevideo-north-map"], "needs": ["separate_site_check", "current_public_worship_venue", "public_destination"]},
+    {"id": "sv-lourdes-colon", "locality": "Lourdes · Colón", "country_code": "SV", "source_ids": ["latin-america-map-review", "sv-lourdes-map"], "needs": ["separate_site_check", "current_public_worship_venue", "public_destination"]},
+    {"id": "cr-puntarenas-chacarita", "locality": "Puntarenas · Chacarita", "country_code": "CR", "source_ids": ["latin-america-map-review", "cr-chacarita-map"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]}
   ]
 }

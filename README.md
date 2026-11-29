@@ -51,11 +51,11 @@ A watch target must be publicly approved and use a direct YouTube watch URL with
 
 ## Current public directory
 
-The bundled snapshot includes **278 directory entries in 25 countries and territories**, with **269 mapped locations** and **76 public viewing destinations**. In **Mapa**, search by church or city, filter by country, and switch to **Lista** to browse without the map. Tap a numbered group to zoom and a pin to open church details. Detail pages can center the map on a single entry. **Cómo llegar** uses a published address when a street-level or more precise location is available.
+The bundled snapshot includes **300 directory entries in 25 countries and territories**, with **291 mapped locations** and **83 public viewing destinations**. In **Mapa**, search by church or city, filter by country, and switch to **Lista** to browse without the map. Tap a numbered group to zoom or choose a congregation when pins share a location. Tap a pin to open church details. Detail pages can center the map on a single entry. **Cómo llegar** uses a published address when a street-level or more precise location is available.
 
 Honduras contributes 71 names from its national temple directory. Nine have no pin while their locality is under review. City and neighborhood pins indicate approximate locations. The Mexico snapshot includes 77 congregations. It uses INEGI venue records corroborated with OpenStreetMap and other public sources. The United States has 56 listings, including 20 in California. Its street pins use Census street estimates or corroborated OpenStreetMap worship locations. [Honduras temple directory](https://lldmhonduras.org/directorio-templos/) · [Spain regional listing](https://github.com/azvoice/lldm/blob/50c7510278f36d77745a2b67fac848e063745937/index.html#L496-L507)
 
-The **Ver** tab includes 75 attributable congregation Facebook pages and the Centenario broadcast page. Active playback is unverified. Sources, coordinate precision and review dates are stored with the records. [Centenario](https://www.lldmcentenario.org/en-vivo/)
+The **Ver** tab includes 82 attributable congregation Facebook pages and the Centenario broadcast page. Active playback is unverified. Sources, coordinate precision and review dates are stored with the records. [Centenario](https://www.lldmcentenario.org/en-vivo/)
 
 Use the [worldwide discovery queue](research/worldwide-queue.json) to track gaps and candidates, including National City playback. The international directory returned a challenge page, so the bundled snapshot covers only the sources reviewed so far. The research lint checks the queue independently from the public records. See the [source review and publication rules](research/README.md#worldwide-expansion) before adding records.
 
