@@ -1,7 +1,7 @@
 {
   "checked_on": "2026-11-30",
   "source": "https://download.geofabrik.de/north-america/us.html",
-  "map_states": ["AZ", "CO", "FL", "GA", "IL", "NC", "NJ", "NV", "NY", "TX", "WA"],
+  "map_states": ["AZ", "CA", "CO", "FL", "GA", "IL", "NC", "NJ", "NV", "NY", "TX", "WA"],
   "reviews": [
     {"state": "AZ", "osm_object": "way/696010317", "existing_slug": "us-az-phoenix"},
     {"state": "CO", "osm_object": "way/489709519", "public_slug": "us-co-grand-junction", "precision": "street", "census_distance_m": 23},
@@ -32,5 +32,33 @@
     {"state": "TX", "osm_object": "way/696009620", "existing_slug": "us-tx-buena-vista"},
     {"state": "TX", "osm_object": "way/772565186", "public_slug": "us-tx-port-arthur", "precision": "street", "detail": "The Census lookup did not return this highway address. Two public venue listings and the named map feature agree."},
     {"state": "WA", "osm_object": "way/224034591", "existing_slug": "us-wa-seattle"}
+,
+    {"state": "CA", "osm_object": "relation/14012818", "extract": "norcal", "hold_reason": "The similar English name lacks corroboration of LLDM affiliation."},
+    {"state": "CA", "osm_object": "way/61619119", "extract": "norcal", "existing_slug": "us-ca-fresno-nevada", "detail": "This object represents the same mapped venue as the named congregation."},
+    {"state": "CA", "osm_object": "way/270892158", "extract": "norcal", "public_slug": "us-ca-san-francisco", "precision": "street"},
+    {"state": "CA", "osm_object": "way/314440540", "extract": "socal", "public_slug": "us-ca-redlands", "precision": "street", "address_pending": true, "detail": "The two venue sources name different numbers on South 4th Street. The mapped worship point is published as approximate."},
+    {"state": "CA", "osm_object": "way/355360101", "extract": "norcal", "hold_reason": "The map marks the building as a house. The public worship status of this separate San José lead remains unverified."},
+    {"state": "CA", "osm_object": "node/358834200", "extract": "norcal", "public_slug": "us-ca-fresno-nevada", "precision": "street"},
+    {"state": "CA", "osm_object": "node/358846671", "extract": "socal", "hold_reason": "The similar English name lacks corroboration of LLDM affiliation."},
+    {"state": "CA", "osm_object": "node/358848658", "extract": "socal", "public_slug": "us-ca-paso-robles", "precision": "street"},
+    {"state": "CA", "osm_object": "way/450402325", "extract": "socal", "hold_reason": "The map identifies a Church of God in Christ congregation."},
+    {"state": "CA", "osm_object": "way/465431624", "extract": "norcal", "public_slug": "us-ca-alameda", "precision": "street"},
+    {"state": "CA", "osm_object": "way/527135317", "extract": "norcal", "public_slug": "us-ca-san-jose", "precision": "street"},
+    {"state": "CA", "osm_object": "way/596623657", "extract": "socal", "public_slug": "us-ca-el-centro", "precision": "street"},
+    {"state": "CA", "osm_object": "way/696008257", "extract": "socal", "public_slug": "us-ca-santa-maria", "precision": "street", "detail": "Two published venue sources and the mapped building support the Cypress Street site. The separate Church Street lead needs review."},
+    {"state": "CA", "osm_object": "way/1383696712", "extract": "socal", "existing_slug": "us-ca-redlands", "detail": "This object represents the same mapped venue as the named congregation."},
+    {"state": "CA", "osm_object": "node/13925380428", "extract": "socal", "public_slug": "us-ca-santa-barbara", "precision": "street"}
+  ],
+  "venue_source_reviews": [
+    {"public_slug": "us-ca-palm-springs", "precision": "street", "corroboration_url": "https://www.faithstreet.com/church/iglesia-la-luz-del-mundo-palm-springs-ca", "detail": "Two venue listings agree on the address and the Census geocoder found a street match."},
+    {"public_slug": "us-ca-perris", "precision": "street", "corroboration_url": "https://www.findglocal.com/US/Perris/475796242481194/La-Luz-Del-Mundo-Perris-CA", "detail": "Two venue listings agree on the address, which matched the Census geocoder. The congregation page independently confirms identity."},
+    {"public_slug": "us-ca-san-bernardino", "precision": "street", "corroboration_url": "https://www.findglocal.com/US/San-Bernardino/358140691436879/La-Luz-del-Mundo%2C-San-Bernardino", "detail": "The venue listings and the Census match agree on the E Street address. The Highland page is a separate unassigned lead."},
+    {"public_slug": "us-ca-salinas", "precision": "street", "corroboration_url": "https://www.findglocal.com/US/Salinas/683639261720339/Iglesia-La-Luz-Del-Mundo-Salinas-California", "detail": "Two venue listings agree on the address and the Census geocoder found a street match."},
+    {"public_slug": "us-ca-fresno-cedar", "precision": "street", "corroboration_url": "https://www.mapquest.com/us/california/iglesia-la-luz-del-mundo-264660697", "detail": "The two listings agree on Cedar Avenue and the Census match distinguishes it from the Nevada Avenue venue."},
+    {"public_slug": "us-ca-east-los-angeles", "precision": "locality", "corroboration_url": "https://www.mapquest.com/us/california/iglesia-la-luz-del-mundo-365193566", "detail": "The public listings disagree on the street address in East Los Angeles."},
+    {"public_slug": "us-ca-fallbrook", "precision": "locality", "corroboration_url": "https://www.facebook.com/people/Iglesia-La-Luz-del-Mundo-Fallbrook-CA/100064680640137/", "detail": "The page confirms the place. The two venue listings give addresses on different sides of Main Avenue."},
+    {"public_slug": "us-ca-palmdale", "precision": "locality", "corroboration_url": "https://www.findglocal.com/US/Palmdale/839690789235336/Lldm-Palmdale-Official", "detail": "The local page and venue listing support the city. Public use of the specific property still needs confirmation."},
+    {"public_slug": "us-ca-pasadena", "precision": "locality", "corroboration_url": "https://churcheslist.com/iglesia-del-dios-vivo-la-luz-del-mundo-22", "detail": "The venue listings give different numbers on Orange Grove Boulevard."},
+    {"public_slug": "us-ca-la-puente", "precision": "locality", "corroboration_url": "https://www.manta.com/c/mkd36r0/iglesia-la-luz-del-mundo-valinda", "detail": "The local listings identify Valinda but give different street numbers."}
   ]
 }

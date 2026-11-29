@@ -51,7 +51,10 @@
     "us-osm-state-review": {"url": "https://download.geofabrik.de/north-america/us.html", "outcome": "The November 29 extracts returned 29 name matches across 11 reviewed states. Eleven were added, four matched existing entries and 14 remain on hold or were identified as other denominations."},
     "us-irs-organizations": {"url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf", "outcome": "Name matches from 12 state files provide leads. The records may use a mailing or administrative address and need a separate source for public worship."},
     "us-hifld-worship": {"url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/All_Places_Of_Worship__HiFLD_Open_/FeatureServer/42", "outcome": "The layer geocodes IRS records. Thirty-four nationwide name matches were returned for the Spanish name fragment. The shared source cannot independently establish a worship venue."},
-    "us-ca-geofabrik": {"url": "https://download.geofabrik.de/north-america/us/california.html", "outcome": "The statewide shapefile is unavailable. Northern and Southern California have separate GeoPackage downloads. The tax records supply locality leads pending public venue corroboration."},
+    "us-ca-geofabrik": {"url": "https://download.geofabrik.de/north-america/us/california.html", "outcome": "The statewide shapefile is unavailable. Northern and Southern California PBF extracts yielded 15 named or denomination-tagged map objects. The published venue evidence and unresolved matches are tracked in the U.S. review ledger."},
+    "us-ca-california-venue-review": {"url": "https://download.geofabrik.de/north-america/us/california.html", "outcome": "Nineteen new congregations have local venue listings or corroborated map evidence. Some remain at locality level while street details are checked."},
+    "us-ca-san-bernardino-highland-page": {"url": "https://www.facebook.com/lldm.sb.Highland/", "outcome": "The public page identifies San Bernardino. Its venue and relationship to the published E Street congregation remain to be corroborated."},
+    "us-ca-west-la-mirror": {"url": "https://www.findglocal.com/US/Los-Angeles/1416687208634093/Iglesia-La-Luz-del-Mundo---West-Los-Angeles%2C-CA", "outcome": "The public page gives an incomplete venue address. Confirm the active worship location before adding the congregation."},
     "centenario-regional-news": {
       "url": "https://www.lldmcentenario.org/centenario-noticias/",
       "outcome": "Regional editions for Africa, Europe, Mexico and the United States provide dated congregation leads. Specific venue and viewing details still need corroboration."
@@ -177,15 +180,18 @@
     {"id": "co-san-jose-de-pare", "locality": "San José de Pare", "country_code": "CO", "source_ids": ["lldm-news-san-jose-de-pare"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "co-dosquebradas", "locality": "Dosquebradas", "country_code": "CO", "source_ids": ["lldm-news-dosquebradas"], "needs": ["current_public_worship_venue", "public_destination"]}
 ,
-    {"id": "us-ca-perris", "locality": "Perris", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-palm-springs", "locality": "Palm Springs", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-san-bernardino", "locality": "San Bernardino", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-fallbrook", "locality": "Fallbrook", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-san-jose", "locality": "San José", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-santa-maria", "locality": "Santa Maria", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-palmdale", "locality": "Palmdale", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-salinas", "locality": "Salinas", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "us-ca-la-puente", "locality": "La Puente", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-perris", "locality": "Perris", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["public_playback"], "public_slug": "us-ca-perris"},
+    {"id": "us-ca-palm-springs", "locality": "Palm Springs", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["public_destination"], "public_slug": "us-ca-palm-springs"},
+    {"id": "us-ca-san-bernardino", "locality": "San Bernardino", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["public_destination"], "public_slug": "us-ca-san-bernardino"},
+    {"id": "us-ca-fallbrook", "locality": "Fallbrook", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["venue", "public_playback"], "public_slug": "us-ca-fallbrook"},
+    {"id": "us-ca-san-jose", "locality": "San José", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["public_destination"], "public_slug": "us-ca-san-jose"},
+    {"id": "us-ca-santa-maria", "locality": "Santa Maria", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["separate_site_check", "public_destination"], "public_slug": "us-ca-santa-maria"},
+    {"id": "us-ca-palmdale", "locality": "Palmdale", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["current_public_worship_venue", "public_destination"], "public_slug": "us-ca-palmdale"},
+    {"id": "us-ca-salinas", "locality": "Salinas", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["public_playback"], "public_slug": "us-ca-salinas"},
+    {"id": "us-ca-la-puente", "locality": "La Puente", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik", "us-ca-california-venue-review"], "needs": ["venue", "public_destination"], "public_slug": "us-ca-la-puente"},
     {"id": "us-nv-henderson", "locality": "Henderson", "country_code": "US", "source_ids": ["us-osm-state-review"], "public_slug": "us-nv-henderson", "needs": ["venue", "public_playback"]}
+,
+    {"id": "us-ca-san-bernardino-highland", "locality": "San Bernardino · Highland", "country_code": "US", "source_ids": ["us-ca-san-bernardino-highland-page"], "needs": ["current_public_worship_venue", "congregation_identity"]},
+    {"id": "us-ca-west-los-angeles", "locality": "Oeste de Los Ángeles", "country_code": "US", "source_ids": ["us-ca-west-la-mirror"], "needs": ["current_public_worship_venue", "public_destination"]}
   ]
 }
