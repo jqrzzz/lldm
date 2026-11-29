@@ -271,7 +271,7 @@ export function MiIglesia({ directory }) {
           <p className="subtitle">{church.region || church.locality}</p>
           {church.address && <p className="address">{church.address}</p>}
           {church.precision === 'locality' && <p className="fine-print">Área aproximada · {church.locality}{!church.address && ' · Dirección por confirmar'}</p>}
-          {church.precision === 'street' && <p className="fine-print">Ubicación aproximada en el mapa</p>}
+          {church.precision === 'street' && <p className="fine-print">Ubicación aproximada en el mapa{!church.address && ' · Dirección por confirmar'}</p>}
           {!hasMapPoint(church) && <p className="fine-print">Ubicación por confirmar</p>}
           <Status church={church} now={now} demo={demo} />
           <div className="stack">

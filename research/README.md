@@ -1,6 +1,6 @@
 # Mi Iglesia data feasibility
 
-**Decision as of November 30, 2026.** A curated directory with independently verified links is technically feasible. Automatic live status is feasible for selected YouTube broadcasts with a working API integration. Facebook, church sites and Zoom depend on what each publisher exposes or authorizes. The pilot has **zero publishable congregation records and zero verified viewing destinations** so far. The cloud egress policy blocked the National City listing, LLDM's directory and the candidate broadcaster sites. The schema and pilot ledger are available for review. Production implementation stays gated on source verification.
+**Current review as of November 30, 2026.** The bundled directory publishes 248 congregation records in 25 countries and territories. It cites the sources for 239 approximate or street-level pins and 68 public viewing destinations. The YouTube API can support automatic live detection for selected public video IDs when credentials and publisher identities are available. Facebook, church sites and Zoom depend on what each publisher exposes or authorizes. The bundled snapshot conveys no live state. The pilot below records the initial feasibility pass.
 
 ## Prototype review
 
@@ -20,7 +20,7 @@ Keep the luminous sky-blue background, frosted white surfaces, dark navy text, c
 
 No comprehensive and current machine-readable directory was established. Start by collecting records manually. After determining a source's coverage and reuse terms, import in batches by country or admin region. Search in the local language and retain the source name and original spelling. Deduplicate using the venue and congregation identity, with human review for moves, multiple congregations in one city and distinct congregations sharing a building. Marry an address from a current first-party source or authorized host with independent location evidence. Save the retrieval date, source date when known, permitted attribution and the review decision per field. Keep conflicts and access failures in the research log. Validate the pin separately from the street address. If a point is missing, list the verified congregation without a pin. Use an approximate pin only with a visible “Ubicación aproximada” label.
 
-## Pilot order
+## Initial pilot leads
 
 | Congregation | Address and map evidence | Website, schedule and stream |
 | --- | --- | --- |
@@ -101,3 +101,41 @@ Timbabe and three temple reports in Nuevo León remain in the research queue whi
 The Honduras temple directory exposes 71 named cards. The public snapshot retains 70 congregation names with their published departments. Puerto Cortés remains in review because the card also identifies a pastoral house and the worship venue needs separate corroboration. Sixty-one entries have an attributed GeoNames locality match. The nine ambiguous localities display in the directory without pins. No contact numbers were imported. Five congregation-specific Facebook pages were checked directly. Other linked pages remain for later review. [Honduras temple directory](https://lldmhonduras.org/directorio-templos/) · [GeoNames](https://www.geonames.org/)
 
 Additional public congregation pages support locality pins for El Ahumado, La Esperanza, Barberena, Ciudad de Belice, Dangriga and Hato Mayor del Rey. A Centenario report supports the Tijuana locality entry. Guadalajara’s existing record gained a matching public page. Leads in Canada, Colombia, Brazil, New Zealand and other Dominican localities remain in the research queue while their affiliation, venue or public access is corroborated. The bundled directory has 148 entries, 139 approximate or street-level pins, and 30 public viewing destinations. The added pages convey no live state. [Tijuana report](https://www.lldmcentenario.org/la-congregacion-en-tijuana-se-reune-para-escuchar-la-palabra-de-dios/) · [Guadalajara page](https://www.facebook.com/LLDMHPGDL/)
+
+
+### Regional source and congregation-page follow-up
+
+The next batch adds 34 congregation records for a total of 182. The 173 mapped records include five U.S. street-address pins for Seattle, Bradenton, North Las Vegas and two distinct Austin congregations. North Las Vegas listings agree on the street and number. The Census address-range match corroborates ZIP code 89032. Ottawa listings give two different street addresses, so Ottawa uses a city pin. The directory includes locality pins in Australia, Canada, Chile, Colombia, Ecuador, France, Germany, Nicaragua, Panama, Peru, Puerto Rico, the United Kingdom and Uruguay. The Centenario category index and article search helped identify reports with named congregations. Convention-center reports were used as leads until local evidence was found. [Centenario category index](https://www.lldmcentenario.org/wp-json/wp/v2/categories?per_page=100) · [Austin congregation](https://lldmaustin.org/) · [London congregation](https://www.facebook.com/TlotwUK/) · [Melbourne congregation](https://www.facebook.com/tlotwmelb/)
+
+Puerto Cortés is listed at city level after checking its separate congregation page. Its directory card also refers to a pastoral house, so the worship venue remains in the queue. Twelve other congregation pages in Honduras were added after direct checks. Some directory links led to personal profiles or a different congregation. Those links were left out. The snapshot now has 61 public viewing destinations. Their live or signed-out playback status remains unknown. [Honduras directory](https://lldmhonduras.org/directorio-templos/) · [Puerto Cortés congregation](https://www.facebook.com/people/LLDM-Puerto-Cortes-Honduras/61571155254052/)
+
+A bounded search against an alternative OpenStreetMap service returned HTTP 403. Individual public OpenStreetMap objects confirmed the approximate locality pins for Puipuyén and Pudahuel. These source outcomes and venue gaps are tracked in the worldwide queue. [Puipuyén](https://www.openstreetmap.org/node/5383361278) · [Pudahuel](https://www.openstreetmap.org/node/214196191)
+
+### Mexico establishment discovery
+
+The November 2026 DENUE release contains **1,232 distinct candidate IDs across all 32 Mexican federal entities**. The discovery script scans both official nationwide sector 81 archives for religious organizations (activity code 813210) that mention “Luz del Mundo” or “LLDM” in their display or legal name. A single venue can have multiple INEGI records. Some names refer to different churches or organizations. The script retains the establishment identifier, name and locality for review. It leaves out street addresses, coordinates, contact fields and online destinations. [INEGI · DENUE, November 2026](https://www.inegi.org.mx/app/descarga/?ti=6) · [CSV part 1](https://www.inegi.org.mx/contenidos/masiva/denue/denue_00_81_1_csv.zip) · [CSV part 2](https://www.inegi.org.mx/contenidos/masiva/denue/denue_00_81_2_csv.zip) · [INEGI reuse terms](https://www.inegi.org.mx/inegi/terminos.html)
+
+Run the scanner with the two downloaded archives. The archives and generated review file can stay outside the repository.
+
+```sh
+python3 scripts/discover-denue.py --release MEX-INEGI.EEC2.11-DENUE-2026 \
+  denue_00_81_1_csv.zip denue_00_81_2_csv.zip > denue-candidates.json
+```
+
+Review by federal entity and municipality. Match existing directory entries before adding a record, confirm LLDM affiliation and public worship use, and distinguish congregations that share an address. Record the release and DENUE ID in the research evidence. Confirm position precision separately before adding a pin. The app does not load the discovery file.
+
+
+### Mexico venue cross-check and public worship reports
+
+The first DENUE venue pass compared 53 named OpenStreetMap worship objects from the Mexico Geofabrik extract to the November government register. It verified the current tags of nearby objects through the public OpenStreetMap API. Twenty-eight objects matched a compatible fixed religious-organization record within 35 meters and had adequate separation from another candidate. Those matches support 27 new entries and a street-level update to the existing Vallejo record. The app uses the INEGI coordinates as approximate street pins. Thirteen records include a published numbered address for directions. Some records have no street number. In Zitácuaro, the sources disagree on the number, so the directory displays the approximate pin and leaves the address for review. [INEGI · DENUE, November 2026](https://www.inegi.org.mx/app/descarga/?ti=6) · [Geofabrik Mexico extract](https://download.geofabrik.de/north-america/mexico/index.html) · [Vallejo worship site](https://www.openstreetmap.org/way/217900268) · [Vallejo public address](https://www.findglocal.com/MX/Gustavo-A.-Madero/213099868723610/La-Luz-del-Mundo-en-Vallejo%2C-CDMX)
+
+The [venue review ledger](mexico-venue-review.json) links each comparison to its published slug or reason for holding it. The remaining comparisons include conflicting denominations, an OSM node sourced from INEGI, duplicates near the Guadalajara headquarters and venues too far from the nearest register record. Additional DENUE candidates still need venue review. The comparison distances are straight-line estimates from the Geofabrik object points. For polygons, the comparison used GDAL’s point on surface. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+
+Twenty additional locality pins come from Centenario reports of named worship venues in Mexico, La Unión, Belmopán, Capinota, Casper and Harrisonburg. GeoNames supplies locality points. Separate matching public pages were verified for Atequiza, La Unión, Belmopán and Puebla · 21 Oriente. Playback and live status remain unknown. [Capinota report](https://www.lldmcentenario.org/fiesta-espiritual-en-bolivia-se-inaugura-una-casa-de-oracion-en-capinota-para-la-gloria-de-dios/) · [Belmopán report](https://www.lldmcentenario.org/legado-historico-en-belmopan-city-belice-se-abren-las-puertas-de-un-templo-mas/) · [Puebla congregation](https://www.facebook.com/p/La-Luz-del-Mundo-21-Oriente-Puebla-Pue-100079973927148/)
+
+
+### Mexico building and local directory follow-up
+
+The Geofabrik building layer turned up 17 additional named features. Eight matched fixed INEGI worship records within 35 meters of the average of each building's mapped vertices. Those entries use the INEGI point with street-level precision. In Puente de Ixtla and Culiacán, the source streets differ, so the app shows only the approximate point. Three named buildings in San José del Cabo may belong to the same worship venue and remain in review. [Geofabrik Mexico extract](https://download.geofabrik.de/north-america/mexico/index.html) · [INEGI · DENUE, November 2026](https://www.inegi.org.mx/app/descarga/?ti=6)
+
+Ten additional DENUE matches have evidence from local directories or the LLDM news publisher. Tala's two sources agree on the location and Emiliano Zapata 47. Calkiní and Punta de Mita have approximate street pins while the precise addresses are checked. Ciudad Guzmán, Acala and Las Varas use locality points because sources disagree on the venue point or address. Xiquila uses a locality estimate backed by a published temple inauguration. Public pages were confirmed for Calkiní, Ciudad Guzmán and Punta de Mita. The [venue review ledger](mexico-venue-review.json) records the individual decisions. [Tala directory](https://tala-jalisco.empresasenmexico.net/church/la-luz-del-mundo-tala-tala/) · [Ciudad Guzmán congregation](https://www.facebook.com/people/Iglesia-Cd-Guzm%C3%A1n-Jal-LLDM/100064420552523/) · [Xiquila report](https://lldmnews.com/un-templo-mas-en-veracruz-es-un-triunfo-mas-de-la-luz-del-mundo/)

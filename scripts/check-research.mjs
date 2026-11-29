@@ -39,3 +39,51 @@ for (const item of queue.candidates) {
   for (const source of item.source_ids) assert.ok(Object.hasOwn(queue.sources, source), `Unknown worldwide source: ${source}`)
 }
 console.log(`Checked ${candidates.size} worldwide discovery leads.`)
+
+const venueReview = JSON.parse(await readFile(new URL('../research/mexico-venue-review.json', import.meta.url)))
+const reviewedObjects = new Set()
+const matchedSlugs = new Set()
+const matchedDenueIds = new Set()
+const publishedChurches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+function checkPublishedVenue(review, precision, sourceUrl) {
+  assert.ok(!matchedDenueIds.has(review.denue_id), `Duplicate DENUE ID: ${review.denue_id}`)
+  assert.ok(!matchedSlugs.has(review.public_slug), `Duplicate DENUE match: ${review.public_slug}`)
+  const church = publishedChurches.get(review.public_slug)
+  assert.equal(church?.country_code, 'MX')
+  assert.equal(church.precision, precision)
+  assert.equal(church.position_attribution, precision === 'street' ? 'inegi' : 'geonames')
+  assert.ok(church.sources.some(source => source.name.endsWith(`Registro ${review.denue_id}`)))
+  assert.ok(church.sources.some(source => source.url === sourceUrl))
+  matchedSlugs.add(review.public_slug)
+  matchedDenueIds.add(review.denue_id)
+}
+
+for (const review of venueReview.reviews) {
+  assert.match(review.denue_id, /^\d+$/)
+  assert.match(review.osm_object, /^(node|way)\/\d+$/)
+  assert.ok(!reviewedObjects.has(review.osm_object), `Duplicate OSM object: ${review.osm_object}`)
+  reviewedObjects.add(review.osm_object)
+  assert.ok(Number.isInteger(review.distance_m) && review.distance_m >= 0)
+  if (review.public_slug) {
+    checkPublishedVenue(review, 'street', `https://www.openstreetmap.org/${review.osm_object}`)
+  } else {
+    assert.ok(review.hold_reason)
+    if (review.existing_slug) assert.ok(publishedChurches.has(review.existing_slug))
+  }
+}
+for (const review of venueReview.venue_source_reviews) {
+  assert.match(review.denue_id, /^\d+$/)
+  assert.equal(new URL(review.corroboration_url).protocol, 'https:')
+  if (review.public_slug) {
+    assert.ok(['locality', 'street'].includes(review.precision))
+    assert.ok(review.detail)
+    checkPublishedVenue(review, review.precision, review.corroboration_url)
+  } else {
+    assert.ok(review.hold_reason)
+  }
+}
+const registryChurches = pilotDirectory.churches.filter(church =>
+  church.sources.some(source => source.name.startsWith('INEGI · DENUE')),
+)
+assert.equal(matchedSlugs.size, registryChurches.length)
+console.log(`Checked ${reviewedObjects.size} Mexico map comparisons and ${venueReview.venue_source_reviews.length} venue source reviews, including ${matchedSlugs.size} published matches.`)
