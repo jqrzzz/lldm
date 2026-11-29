@@ -112,8 +112,10 @@
     },
     "inegi-denue": {
       "url": "https://www.inegi.org.mx/app/descarga/?ti=6",
-      "outcome": "The November 2026 nationwide sector 81 files yielded 1,232 candidate IDs across all 32 federal entities. The registry locality review accounted for 149 fixed establishments with the full LLDM church name. It published 85 locality pins and three corroborated street venues. The 61 other records have overlapping, multiple or unresolved locality matches."
+      "outcome": "The November 2026 nationwide sector 81 files yielded 1,232 candidate IDs across all 32 federal entities. The registry locality review accounted for 149 fixed establishments with the full LLDM church name. It published 104 locality pins and six corroborated street venues. The 39 other records need overlap or separate venue checks."
     },
+    "inegi-locality-catalogue": {"url": "https://www.inegi.org.mx/servicios/catalogounico.html", "outcome": "The public locality catalogue returned all 14 previously missing or ambiguous locality codes. Its names and locations help reconcile aliases such as Juárez, Puerto Madero (San Benito) and Ciudad Sahagún with independent GeoNames populated-place points."},
+    "mx-gro-acapulco-el-cayaco-local": {"url": "https://volviendoalabiblia.com.mx/iglesia/iglesia-la-luz-del-mundo-240/", "outcome": "A local listing names El Cayaco but gives a different street than the registry. The app uses the GeoNames El Cayaco area point while the worship address and possible additional site are reviewed."},
     "ohsome-osm": {
       "url": "https://api.ohsome.org/v1/",
       "outcome": "Bounded queries for named worship venues returned HTTP 403. Individual public OpenStreetMap objects corroborated the locality points for Puipuyén and Pudahuel."
@@ -254,6 +256,7 @@
     {"id": "ca-qc-montreal", "locality": "Montreal", "country_code": "CA", "source_ids": ["ca-montreal-page"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
     {"id": "be-brussels", "locality": "Bruselas", "country_code": "BE", "source_ids": ["be-brussels-congregation"], "public_slug": "be-brussels", "needs": ["venue", "public_destination"]},
     {"id": "ch-vaud-lausanne", "locality": "Lausana", "country_code": "CH", "source_ids": ["ch-lausanne-congregation"], "public_slug": "ch-vaud-lausanne", "needs": ["venue", "public_playback"]},
-    {"id": "nl-amsterdam", "locality": "Ámsterdam", "country_code": "NL", "source_ids": ["nl-amsterdam-report"], "needs": ["current_public_worship_venue", "public_destination"]}
+    {"id": "nl-amsterdam", "locality": "Ámsterdam", "country_code": "NL", "source_ids": ["nl-amsterdam-report"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "mx-gro-acapulco-el-cayaco", "locality": "Acapulco · El Cayaco", "country_code": "MX", "source_ids": ["inegi-denue", "inegi-locality-catalogue", "mx-gro-acapulco-el-cayaco-local"], "public_slug": "mx-gro-acapulco-el-cayaco", "needs": ["venue", "separate_site_check", "public_destination"]}
   ]
 }
