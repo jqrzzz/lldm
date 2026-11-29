@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+
+const ledger = JSON.parse(await readFile(new URL('../research/pilot-evidence.json', import.meta.url)))
+const slugs = new Set()
+for (const item of ledger.congregations) {
+  assert.ok(!slugs.has(item.slug), `Duplicate candidate: ${item.slug}`)
+  slugs.add(item.slug)
+  assert.equal(item.review_state, 'candidate')
+  assert.equal(item.verified_at, null)
+  assert.equal(item.live_status, 'unknown')
+  assert.deepEqual(item.verified_schedules, [])
+  assert.deepEqual(item.verified_public_destinations, [])
+  const point = item.location_candidate
+  assert.equal(point.verified_at, null)
+  assert.equal(point.latitude === null, point.longitude === null)
+  assert.equal(point.latitude === null, point.coordinate_precision === null)
+  if (point.latitude !== null) {
+    assert.ok(Math.abs(point.latitude) <= 90 && Math.abs(point.longitude) <= 180)
+  }
+  new Intl.DateTimeFormat('es', { timeZone: item.time_zone_candidate })
+  for (const source of [point.source, item.time_zone_reference, ...item.destination_leads ?? []]) {
+    assert.ok(Object.hasOwn(ledger.sources, source), `Unknown source: ${source}`)
+  }
+}
+console.log(`Checked ${slugs.size} research candidates. This ledger does not seed the public directory.`)
