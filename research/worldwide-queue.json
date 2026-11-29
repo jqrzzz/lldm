@@ -48,6 +48,10 @@
     "lldm-news-santa-rosa-de-cabal": {"url": "https://lldmnews.com/colombia-sigue-siendo-prosperada-por-dios-jornada-de-oficios-sagrados-en-ciudad-santa-rosa-de-cabal/", "outcome": "The 2018 post identifies local religious services. A current public venue and independent congregation source remain open."},
     "lldm-news-san-jose-de-pare": {"url": "https://lldmnews.com/predican-el-evangelio-en-san-jose-de-pare-iglesia-en-boyaca-colombia-se-une-al-trabajo-apostolico/", "outcome": "The 2018 account identifies a congregation in Boyacá. The current venue and any public viewing destination need review."},
     "lldm-news-dosquebradas": {"url": "https://lldmnews.com/bendicion-se-derrama-en-colombia-se-realizan-bautismos-en-dosquebradas-risaralda/", "outcome": "A 2018 baptism report names Dosquebradas. The event does not establish a current worship venue."},
+    "us-osm-state-review": {"url": "https://download.geofabrik.de/north-america/us.html", "outcome": "The November 29 extracts returned 29 name matches across 11 reviewed states. Eleven were added, four matched existing entries and 14 remain on hold or were identified as other denominations."},
+    "us-irs-organizations": {"url": "https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf", "outcome": "Name matches from 12 state files provide leads. The records may use a mailing or administrative address and need a separate source for public worship."},
+    "us-hifld-worship": {"url": "https://services.arcgis.com/XG15cJAlne2vxtgt/arcgis/rest/services/All_Places_Of_Worship__HiFLD_Open_/FeatureServer/42", "outcome": "The layer geocodes IRS records. Thirty-four nationwide name matches were returned for the Spanish name fragment. The shared source cannot independently establish a worship venue."},
+    "us-ca-geofabrik": {"url": "https://download.geofabrik.de/north-america/us/california.html", "outcome": "The statewide shapefile is unavailable. Northern and Southern California have separate GeoPackage downloads. The tax records supply locality leads pending public venue corroboration."},
     "centenario-regional-news": {
       "url": "https://www.lldmcentenario.org/centenario-noticias/",
       "outcome": "Regional editions for Africa, Europe, Mexico and the United States provide dated congregation leads. Specific venue and viewing details still need corroboration."
@@ -167,10 +171,21 @@
     {"id": "py-asuncion", "locality": "Asunción", "country_code": "PY", "source_ids": ["regional-congregation-pages", "py-asuncion-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "ve-caracas", "locality": "Caracas", "country_code": "VE", "source_ids": ["regional-congregation-pages", "ve-caracas-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "pr-ponce", "locality": "Ponce", "country_code": "PR", "source_ids": ["regional-congregation-pages", "pr-ponce-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
-    {"id": "us-il-chicago", "locality": "Chicago", "country_code": "US", "source_ids": ["centenario-regional-api"], "needs": ["public_worship_venue", "public_destination"]}
+    {"id": "us-il-chicago", "locality": "Chicago · Calle 26", "country_code": "US", "source_ids": ["centenario-regional-api", "us-osm-state-review"], "public_slug": "us-il-chicago-calle-26", "needs": ["public_destination"]}
 ,
     {"id": "co-santa-rosa-de-cabal", "locality": "Santa Rosa de Cabal", "country_code": "CO", "source_ids": ["lldm-news-santa-rosa-de-cabal"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "co-san-jose-de-pare", "locality": "San José de Pare", "country_code": "CO", "source_ids": ["lldm-news-san-jose-de-pare"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "co-dosquebradas", "locality": "Dosquebradas", "country_code": "CO", "source_ids": ["lldm-news-dosquebradas"], "needs": ["current_public_worship_venue", "public_destination"]}
+,
+    {"id": "us-ca-perris", "locality": "Perris", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-palm-springs", "locality": "Palm Springs", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-san-bernardino", "locality": "San Bernardino", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-fallbrook", "locality": "Fallbrook", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-san-jose", "locality": "San José", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-santa-maria", "locality": "Santa Maria", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-palmdale", "locality": "Palmdale", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-salinas", "locality": "Salinas", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-ca-la-puente", "locality": "La Puente", "country_code": "US", "source_ids": ["us-irs-organizations", "us-ca-geofabrik"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "us-nv-henderson", "locality": "Henderson", "country_code": "US", "source_ids": ["us-osm-state-review"], "public_slug": "us-nv-henderson", "needs": ["venue", "public_playback"]}
   ]
 }
