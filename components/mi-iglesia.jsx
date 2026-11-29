@@ -14,6 +14,7 @@ const ChurchMap = dynamic(() => import('./church-map'), {
 const nav = [['home', 'Inicio', 'home'], ['map', 'Mapa', 'globe'], ['streams', 'Ver', 'play']]
 const platforms = { youtube: 'YouTube', facebook: 'Facebook', website: 'Sitio web', zoom: 'Zoom' }
 const dayNames = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+const watchLabels = { join: 'Entrar a Zoom', watch: 'Ver transmisión', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
 
 function Action({ children, icon = 'play', href, onClick, secondary = false }) {
   const className = `action ${secondary ? 'secondary' : 'primary'}`
@@ -48,8 +49,8 @@ function Destination({ link, now, name, region }) {
   return <a className="church-row destination" href={link.url} referrerPolicy="no-referrer">
     <span className="row-icon"><Icon name="play" /></span>
     <span className="row-copy">
-      <strong>{name ?? (link.kind === 'join' ? 'Entrar a Zoom' : 'Ver transmisión')}</strong>
-      <span>{[region, platforms[link.provider], live ? 'En vivo' : null].filter(Boolean).join(' · ')}</span>
+      <strong>{name ?? watchLabels[link.kind]}</strong>
+      <span>{[region, platforms[link.provider], live ? 'En vivo' : link.kind === 'broadcast_page' ? 'Página de transmisiones' : link.kind === 'channel' ? 'Canal' : null].filter(Boolean).join(' · ')}</span>
     </span>
     <Icon name="next" />
   </a>
@@ -152,7 +153,7 @@ export function MiIglesia({ directory }) {
   const churchAction = demo && church?.demoLive
     ? <Action icon="video" onClick={() => dialog.current.showModal()}>Entrar</Action>
     : primary
-      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : 'play'}>{primary.kind === 'join' ? 'Entrar a Zoom' : 'Ver transmisión'}</Action>
+      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : 'play'}>{watchLabels[primary.kind]}</Action>
       : <Action onClick={() => go('streams')}>Ver transmisiones</Action>
 
   return <>
@@ -167,13 +168,13 @@ export function MiIglesia({ directory }) {
         <p className="subtitle">Tu iglesia, cerca de ti.</p>
         <section className="hero glass">
           <div className="hero-art"><Icon name="church" /></div>
-          <div className="favorite-tag"><Icon name="star" /> Mi iglesia</div>
-          <h2>{church?.name ?? 'National City'}</h2>
-          <p className="subtitle">{church?.region || church?.locality || 'California, EE. UU.'}</p>
+          <div className="favorite-tag"><Icon name={demo || church?.slug === favorite ? 'star' : 'church'} /> {demo || church?.slug === favorite ? 'Mi iglesia' : 'Congregación'}</div>
+          <h2>{church?.name ?? 'Directorio'}</h2>
+          {church && <p className="subtitle">{church.region || church.locality}</p>}
           <Status church={church} now={now} demo={demo} />
           <div className="stack">
             {churchAction}
-            {church && <button type="button" className="text-action" onClick={() => openChurch(church.slug)}>Mi iglesia <Icon name="next" /></button>}
+            {church && <button type="button" className="text-action" onClick={() => openChurch(church.slug)}>Ver detalles <Icon name="next" /></button>}
           </div>
           {!church && directory.unavailable && <p className="notice">El directorio no está disponible por ahora.</p>}
         </section>
@@ -186,7 +187,7 @@ export function MiIglesia({ directory }) {
         <h1 tabIndex={-1} ref={heading}>Iglesias del mundo</h1>
         <p className="subtitle">Busca una ciudad o toca una iglesia.</p>
         <label className="search glass"><Icon name="search" /><span className="sr-only">Buscar ciudad</span><input type="search" placeholder="Buscar ciudad" value={search} onChange={event => setSearch(event.target.value)} /></label>
-        <ChurchMap churches={filtered} onSelect={openChurch} favorite={demo ? 'national-city' : favorite} />
+        <ChurchMap churches={filtered} onSelect={openChurch} favorite={demo ? 'national-city' : favorite} now={now} demo={demo} />
         <div className="church-list">
           {filtered.map(item => <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo={demo} favorite={demo ? 'national-city' : favorite} />)}
           {!filtered.length && <p className="notice">{directory.unavailable && !demo ? 'El directorio no está disponible por ahora.' : search.trim() ? 'No encontramos esa ciudad.' : 'Aún no hay congregaciones verificadas.'}</p>}
@@ -214,7 +215,8 @@ export function MiIglesia({ directory }) {
           <h1 tabIndex={-1} ref={heading}>{church.name}</h1>
           <p className="subtitle">{church.region || church.locality}</p>
           {church.address && <p className="address">{church.address}</p>}
-          {church.precision === 'locality' && <p className="fine-print">Ubicación aproximada</p>}
+          {church.precision === 'locality' && <p className="fine-print">Área aproximada · {church.locality}</p>}
+          {church.precision === 'street' && <p className="fine-print">Ubicación aproximada en el mapa</p>}
           <Status church={church} now={now} demo={demo} />
           <div className="stack">
             {churchAction}
@@ -227,6 +229,10 @@ export function MiIglesia({ directory }) {
           </section>}
           {church.destinations?.filter(link => link.kind === 'official_site').map(link =>
             <a className="text-action source-link" key={link.id} href={link.url} referrerPolicy="no-referrer">Sitio de la congregación <Icon name="next" /></a>)}
+          {!!church.sources?.length && <details className="source-link">
+            <summary>Fuentes</summary>
+            <ul>{church.sources.map(source => <li key={source.url}><a href={source.url} referrerPolicy="no-referrer">{source.name}</a></li>)}</ul>
+          </details>}
         </section>
       </>}
       {view === 'detail' && !church && <>

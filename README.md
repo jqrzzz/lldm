@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the local Next.js URL. With no database credentials, the directory lists no verified congregations. **Probar la demostración** opens a separate example with map search and a simulated viewing flow. The example cannot launch a broadcast. The app uses bundled Natural Earth geometry in MapLibre and falls back to a searchable list without WebGL.
+Open the local Next.js URL. With neither database variable set, the directory uses the reviewed public pilot snapshot in [lib/pilot-directory.mjs](lib/pilot-directory.mjs). **Probar la demostración** opens a separate example with map search and a simulated viewing flow. The example cannot launch a broadcast. The app uses bundled Natural Earth geometry in MapLibre and falls back to a searchable list without WebGL.
 
 ```sh
 npm run research:check
@@ -41,7 +41,7 @@ The viewer shows regular local service times when verified. The model also store
 
 Apply the SQL in [the initial migration](supabase/migrations/20261130000100_directory.sql) to a Supabase project using an authorized database migration role. It expects Supabase's `anon` and `authenticated` roles. Keep `mi_iglesia_research` outside PostgREST's exposed schemas. The app reads `public.mi_iglesia_directory()` with the publishable key. Verify that an anonymous client can execute the RPC and cannot read the underlying tables.
 
-For a Vercel Next.js project, use the repository root and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as server environment variables. Omit both for a demo-only preview. A configured directory rechecks while the viewer is visible, and an already-rendered live badge expires locally even if connectivity is lost.
+For a Vercel Next.js project, use the repository root and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as server environment variables. Omit both to serve the bundled public pilot. When both are configured, Supabase is authoritative, including when it returns an empty directory. A configured directory rechecks while the viewer is visible, and an already-rendered live badge expires locally even if connectivity is lost.
 
 ## Monitoring
 
@@ -49,4 +49,10 @@ The YouTube worker is a separate command. Run it with a Postgres login granted o
 
 A watch target must be publicly approved and use a direct YouTube watch URL with the exact video and channel IDs. The worker checks up to 50 IDs per request, skips overlapping runs, and expires observations after three minutes. On provider failure it records unknown for affected targets. If running on a schedule, choose a cadence below the expiry window based on verified quota and let the worker honor the shared database cooldown and any longer `Retry-After` advertised by YouTube. Enable the worker on a real pilot target after an end-to-end public viewing check. Facebook, independent websites, and authorized Zoom are supported as approved viewing links and have no automatic monitoring adapter in this pilot.
 
-Live evidence from real broadcasts, the final pilot records, a hosted Supabase project and a Vercel deployment have yet to be verified.
+## Current public pilot
+
+San Antonio · Delgado has a congregation-published address and service times. Its pin comes from a U.S. Census address-range match. Vallejo has a borough-level pin and a public Facebook page linked by the congregation. Its pin represents Gustavo A. Madero and does not locate the actual church building. Centenario is listed as a public broadcast page. Viewing availability and real-time status have yet to be verified. Sources and review dates are recorded in the pilot file. [San Antonio](https://www.lldmsat.org/) · [Vallejo](https://lldmvallejo.org/) · [Centenario](https://www.lldmcentenario.org/en-vivo/)
+
+National City stays in the research ledger pending evidence connecting the congregation to the address. The Census geocoder confirms the street address exists and cannot establish current church occupancy.
+
+The bundled pilot requires no database writes. A hosted Supabase project and a new Vercel deployment still require verification.
