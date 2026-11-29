@@ -1,0 +1,52 @@
+# Mi Iglesia
+
+Spanish-first directory of LLDM congregations and their existing public broadcasts. The interface follows the supplied prototype with sky-blue glass, gold viewing actions, large Spanish labels and cross-free icons. Mi Iglesia is an independent project.
+
+## Run locally
+
+Use Node.js 22 or newer.
+
+```sh
+npm ci
+npm run dev
+```
+
+Open the local Next.js URL. With no database credentials, the directory lists no verified congregations. **Probar la demostración** opens a separate example with map search and a simulated viewing flow. The example cannot launch a broadcast. The app uses bundled Natural Earth geometry in MapLibre and falls back to a searchable list without WebGL.
+
+```sh
+npm run research:check
+npm test
+npm run build
+npm start
+```
+
+## Research and editorial review
+
+The [feasibility report](research/README.md) explains the public-source and platform checks. The [pilot evidence ledger](research/pilot-evidence.json) tracks unverified leads, starting with National City. The linter checks ledger references, coordinate shape and time-zone names. The ledger is separate from the public database. Review takes place manually against the source and publication criteria in the report.
+
+The initial Supabase migration defines private editorial tables and a single anonymous read-only RPC. With an editor role, use transactions to save a congregation, a current venue, source attribution and accepted field evidence. Record the date each source was retrieved and independently reviewed. The public projection requires the stored value to match accepted evidence, so an edited address, URL or coordinate must be reviewed again.
+
+| Evidence record | Field name | Accepted value |
+| --- | --- | --- |
+| Congregation | `identity` | JSON object with `name`, `locality`, `region`, `country_code`, and `time_zone` |
+| Venue | `address` | Exact public address string |
+| Venue | `coordinates` | JSON object with `latitude`, `longitude` and `precision` |
+| Public website or viewing destination | `url` | Exact verified HTTPS URL |
+| Independent media publisher | `name` | Publisher name string |
+| Recurring local service | `schedule` | JSON object with `name`, ISO `weekday`, `time` as HH:MM, `time_zone`, `effective_from` and nullable `effective_until` |
+
+The viewer shows regular local service times when verified. The model also stores exceptions, whose public display is pending. A service time does not set a live badge. Store private invitations outside the directory. A Zoom join URL can only be published with explicit approval from the host and must be safe to display anonymously.
+
+## Supabase and Vercel
+
+Apply the SQL in [the initial migration](supabase/migrations/20261130000100_directory.sql) to a Supabase project using an authorized database migration role. It expects Supabase's `anon` and `authenticated` roles. Keep `mi_iglesia_research` outside PostgREST's exposed schemas. The app reads `public.mi_iglesia_directory()` with the publishable key. Verify that an anonymous client can execute the RPC and cannot read the underlying tables.
+
+For a Vercel Next.js project, use the repository root and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as server environment variables. Omit both for a demo-only preview. A configured directory rechecks while the viewer is visible, and an already-rendered live badge expires locally even if connectivity is lost.
+
+## Monitoring
+
+The YouTube worker is a separate command. Run it with a Postgres login granted only the `mi_iglesia_monitor` group role and an API key restricted to YouTube Data API v3. Set `MONITOR_DATABASE_URL` and `YOUTUBE_API_KEY` in the worker environment and run `npm run monitor:youtube`. The connection must use verified TLS on a hosted database. Use a direct or session-pool connection so the worker's advisory lock covers the full run. Keep the worker credentials out of Vercel's viewer project.
+
+A watch target must be publicly approved and use a direct YouTube watch URL with the exact video and channel IDs. The worker checks up to 50 IDs per request, skips overlapping runs, and expires observations after three minutes. On provider failure it records unknown for affected targets. If running on a schedule, choose a cadence below the expiry window based on verified quota and let the worker honor the shared database cooldown and any longer `Retry-After` advertised by YouTube. Enable the worker on a real pilot target after an end-to-end public viewing check. Facebook, independent websites, and authorized Zoom are supported as approved viewing links and have no automatic monitoring adapter in this pilot.
+
+Live evidence from real broadcasts, the final pilot records, a hosted Supabase project and a Vercel deployment have yet to be verified.

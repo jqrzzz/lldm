@@ -1,0 +1,179 @@
+{
+  "purpose": "Research leads only. Do not import into the public directory.",
+  "review_date": "2026-11-30",
+  "review_date_time_zone": "Asia/Bangkok",
+  "congregations": [
+    {
+      "slug": "national-city",
+      "priority": 1,
+      "locality": "National City",
+      "region": "California",
+      "country_code": "US",
+      "review_state": "candidate",
+      "verified_at": null,
+      "location_candidate": {
+        "address": "605 E 8th St, National City, CA",
+        "latitude": 32.678,
+        "longitude": -117.099,
+        "coordinate_precision": "locality",
+        "source": "national-city-prototype",
+        "verified_at": null
+      },
+      "time_zone_candidate": "America/Los_Angeles",
+      "time_zone_reference": "iana",
+      "verified_website": null,
+      "verified_public_destinations": [],
+      "verified_schedules": [],
+      "live_status": "unknown"
+    },
+    {
+      "slug": "vallejo",
+      "priority": 2,
+      "locality": "Ciudad de México",
+      "region": "Ciudad de México",
+      "country_code": "MX",
+      "review_state": "candidate",
+      "verified_at": null,
+      "location_candidate": {
+        "address": null,
+        "latitude": 19.48,
+        "longitude": -99.14,
+        "coordinate_precision": "locality",
+        "source": "prototype",
+        "verified_at": null
+      },
+      "time_zone_candidate": "America/Mexico_City",
+      "time_zone_reference": "iana",
+      "destination_leads": [
+        "vallejo-site",
+        "vallejo-broadcast"
+      ],
+      "verified_website": null,
+      "verified_public_destinations": [],
+      "verified_schedules": [],
+      "live_status": "unknown"
+    },
+    {
+      "slug": "san-antonio",
+      "priority": 3,
+      "locality": "San Antonio",
+      "region": "Texas",
+      "country_code": "US",
+      "review_state": "candidate",
+      "verified_at": null,
+      "location_candidate": {
+        "address": "714 Delgado St",
+        "latitude": 29.42,
+        "longitude": -98.5,
+        "coordinate_precision": "locality",
+        "source": "san-antonio-site",
+        "verified_at": null
+      },
+      "time_zone_candidate": "America/Chicago",
+      "time_zone_reference": "iana",
+      "destination_leads": [
+        "san-antonio-site"
+      ],
+      "verified_website": null,
+      "verified_public_destinations": [],
+      "verified_schedules": [],
+      "live_status": "unknown"
+    },
+    {
+      "slug": "queens",
+      "priority": 4,
+      "locality": "Queens",
+      "region": "New York",
+      "country_code": "US",
+      "review_state": "candidate",
+      "verified_at": null,
+      "location_candidate": {
+        "address": "37-38 92nd St, Flushing, NY 11372",
+        "latitude": null,
+        "longitude": null,
+        "coordinate_precision": null,
+        "source": "queens-archive",
+        "verified_at": null
+      },
+      "time_zone_candidate": "America/New_York",
+      "time_zone_reference": "iana",
+      "verified_website": null,
+      "verified_public_destinations": [],
+      "verified_schedules": [],
+      "live_status": "unknown"
+    }
+  ],
+  "sources": {
+    "prototype": {
+      "attribution": "Mi Iglesia V0.2 supplied archive, data.js",
+      "availability": "inspected_local_artifact",
+      "scope": "Prototype data only. Its coordinates are approximate city locations."
+    },
+    "national-city-prototype": {
+      "attribution": "Waze listing cited by the supplied prototype",
+      "url": "https://www.waze.com/live-map/directions/us/ca/national-city/the-light-of-the-world-church%2C-iglesia-la-luz-del-mundo?to=place.ChIJqUFCmDdS2YARNeEHTzjAh88",
+      "availability": "page_retrieved_record_unverified",
+      "scope": "Reached the Waze directions shell with the expected place ID. The returned document did not expose the church address.",
+      "last_checked_date": "2026-11-30"
+    },
+    "lldm-directory": {
+      "attribution": "LLDM Casas de Oración, cited by the supplied prototype",
+      "url": "https://lldm.org/casas-de-oracion/",
+      "availability": "challenge_response",
+      "scope": "Returned HTTP 202 with a challenge response. No directory entries were retrieved.",
+      "last_checked_date": "2026-11-30"
+    },
+    "vallejo-site": {
+      "attribution": "Vallejo website lead from the supplied prototype",
+      "url": "https://lldmvallejo.org/",
+      "availability": "public_source_retrieved",
+      "scope": "Identifies the Vallejo congregation and links local Facebook and YouTube profiles. Platform ownership and public playback await review.",
+      "last_checked_date": "2026-11-30"
+    },
+    "vallejo-broadcast": {
+      "attribution": "Vallejo broadcast-page lead from the supplied prototype",
+      "url": "https://lldmvallejo.org/inicio/transmision-en-vivo/",
+      "availability": "page_retrieved_player_unverified",
+      "scope": "The public page opened and its main content linked to an image. The returned page did not contain a playable broadcast.",
+      "last_checked_date": "2026-11-30"
+    },
+    "san-antonio-site": {
+      "attribution": "San Antonio website lead from the supplied prototype",
+      "url": "https://www.lldmsat.org/",
+      "availability": "public_source_retrieved",
+      "scope": "The congregation site publishes 714 Delgado St and regular local service times. Its embedded YouTube video could not be checked from this cloud environment.",
+      "last_checked_date": "2026-11-30"
+    },
+    "queens-archive": {
+      "attribution": "Archived LldmQueens contact page",
+      "url": "https://github.com/LldmQueens/LldmQueens.github.io/blob/e4a819416610898fb23304058ecbd2d20bbdb643/en_contact.html",
+      "availability": "historical_page_retrieved",
+      "scope": "Embedded map references this address. Current occupancy, location and affiliation remain unverified."
+    },
+    "spain-centenary": {
+      "attribution": "Spain centenary event microsite source, published in azvoice/lldm",
+      "url": "https://github.com/azvoice/lldm/blob/50c7510278f36d77745a2b67fac848e063745937/index.html#L496-L507",
+      "availability": "public_source_retrieved",
+      "scope": "City-level discovery only. Includes Madrid and multiple same-city congregations, and points visitors to local contacts for addresses and schedules."
+    },
+    "berea-channel": {
+      "attribution": "Berea Internacional channel lead from the supplied prototype",
+      "url": "https://www.youtube.com/@BereaInternacional",
+      "availability": "proxy_blocked",
+      "scope": "Publisher lead, with no verified congregation assignment."
+    },
+    "centenario-broadcast": {
+      "attribution": "Centenario broadcast-page lead from the supplied prototype",
+      "url": "https://www.lldmcentenario.org/en-vivo/",
+      "availability": "page_retrieved_player_unverified",
+      "scope": "The page links to a specific Facebook video. Public playback and publisher identity still require verification.",
+      "last_checked_date": "2026-11-30"
+    },
+    "iana": {
+      "attribution": "IANA tz database zone1970.tab",
+      "url": "https://github.com/eggert/tz/blob/main/zone1970.tab",
+      "availability": "public_source_retrieved",
+      "scope": "Regional time-zone identifiers. Table coordinates represent time zones and must never be imported as church coordinates."
+    }
+  }
+}
