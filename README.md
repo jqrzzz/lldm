@@ -49,10 +49,12 @@ The YouTube worker is a separate command. Run it with a Postgres login granted o
 
 A watch target must be publicly approved and use a direct YouTube watch URL with the exact video and channel IDs. The worker checks up to 50 IDs per request, skips overlapping runs, and expires observations after three minutes. On provider failure it records unknown for affected targets. If running on a schedule, choose a cadence below the expiry window based on verified quota and let the worker honor the shared database cooldown and any longer `Retry-After` advertised by YouTube. Enable the worker on a real pilot target after an end-to-end public viewing check. Facebook, independent websites, and authorized Zoom are supported as approved viewing links and have no automatic monitoring adapter in this pilot.
 
-## Current public pilot
+## Current public directory
 
-San Antonio · Delgado has a congregation-published address and service times. Its pin comes from a U.S. Census address-range match. Vallejo has a borough-level pin and a public Facebook page linked by the congregation. Its pin represents Gustavo A. Madero and does not locate the actual church building. Centenario is listed as a public broadcast page. Viewing availability and real-time status have yet to be verified. Sources and review dates are recorded in the pilot file. [San Antonio](https://www.lldmsat.org/) · [Vallejo](https://lldmvallejo.org/) · [Centenario](https://www.lldmcentenario.org/en-vivo/)
+The bundled snapshot includes 50 source-backed map entries across Spain, the United States and Mexico. Use **Mapa** to filter by country or city, tap a numbered group to zoom, and tap a pin to open church details. City and neighborhood pins are labeled approximate and have no asserted street address. Texas pins use Census address-range matches for congregation-published venues.
 
-National City stays in the research ledger pending evidence connecting the congregation to the address. The Census geocoder confirms the street address exists and cannot establish current church occupancy.
+The **Ver** tab includes seven attributable congregation Facebook pages and the separate Centenario broadcast page. These are public destinations whose active playback status remains unknown. Sources, coordinate precision and review dates are stored with the records. [Spain regional listing](https://github.com/azvoice/lldm/blob/50c7510278f36d77745a2b67fac848e063745937/index.html#L496-L507) · [San Antonio](https://www.lldmsat.org/) · [Vallejo](https://lldmvallejo.org/) · [Centenario](https://www.lldmcentenario.org/en-vivo/)
 
-The bundled pilot requires no database writes. A hosted Supabase project and a new Vercel deployment still require verification.
+Use the [worldwide discovery queue](research/worldwide-queue.json) to track gaps and candidates, including National City. The international directory returned a challenge page, so the bundled snapshot covers only the sources reviewed so far. The research lint checks the queue independently from the public records. See the [source review and publication rules](research/README.md#worldwide-expansion) before adding records.
+
+The bundled directory requires no database writes. When configured, the Supabase directory continues to be authoritative. A hosted Supabase project and an updated Vercel deployment still require verification.

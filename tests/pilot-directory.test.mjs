@@ -4,6 +4,11 @@ import { pilotDirectory } from '../lib/pilot-directory.mjs'
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['US', 'MX', 'ES']))
+  const spain = pilotDirectory.churches.filter(church => church.country_code === 'ES')
+  assert.equal(spain.length, 44)
+  assert.ok(spain.every(church => !church.address && church.precision === 'locality'))
+  assert.equal(spain.find(church => church.slug === 'es-el-fraile-tenerife').time_zone, 'Atlantic/Canary')
   const slugs = new Set()
   for (const church of pilotDirectory.churches) {
     assert.ok(!slugs.has(church.slug))

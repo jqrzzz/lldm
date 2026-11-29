@@ -15,6 +15,7 @@ const ChurchMap = dynamic(() => import('./church-map'), {
 const nav = [['home', 'Inicio', 'home'], ['map', 'Mapa', 'globe'], ['streams', 'Ver', 'play']]
 const platforms = { youtube: 'YouTube', facebook: 'Facebook', website: 'Sitio web', zoom: 'Zoom' }
 const dayNames = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
+const countryNames = new Intl.DisplayNames(['es'], { type: 'region' })
 const watchLabels = { join: 'Entrar a Zoom', watch: 'Ver transmisión', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
 
 function viewingLabel(link) {
@@ -68,6 +69,7 @@ export function MiIglesia({ directory }) {
   const [selected, setSelected] = useState(null)
   const [favorite, setFavorite] = useState('national-city')
   const [search, setSearch] = useState('')
+  const [country, setCountry] = useState('')
   const [demo, setDemo] = useState(false)
   const [now, setNow] = useState(null)
   const [announcement, setAnnouncement] = useState('')
@@ -75,12 +77,16 @@ export function MiIglesia({ directory }) {
   const dialog = useRef(null)
   const moveFocus = useRef(false)
   const churches = demo ? demoChurches : directory.churches
+  const countries = useMemo(() => [...new Set(churches.map(item => item.country_code).filter(Boolean))]
+    .sort((a, b) => countryNames.of(a).localeCompare(countryNames.of(b), 'es')), [churches])
+  const selectedCountry = countries.includes(country) ? country : ''
   const homeChurch = churches.find(church => church.slug === (demo ? 'national-city' : favorite)) ?? (demo ? demoChurches[0] : churches[0])
   const church = view === 'detail' ? churches.find(item => item.slug === selected) : homeChurch
   const filtered = useMemo(() => {
     const query = searchKey(search.trim())
-    return churches.filter(item => searchKey([item.name, item.locality, item.region, item.address].filter(Boolean).join(' ')).includes(query))
-  }, [churches, search])
+    return churches.filter(item => (!selectedCountry || item.country_code === selectedCountry) &&
+      searchKey([item.name, item.locality, item.region, item.address, item.country_code && countryNames.of(item.country_code)].filter(Boolean).join(' ')).includes(query))
+  }, [churches, search, selectedCountry])
   const publicBroadcasts = demo ? [] : directory.broadcasts
   const watchable = churches.filter(item => demo ? item.demoLive : watchLinks(item.destinations).length)
   const links = rankedWatchLinks(church?.destinations, now)
@@ -146,6 +152,7 @@ export function MiIglesia({ directory }) {
     setView('home')
     setSelected(null)
     setSearch('')
+    setCountry('')
   }
 
   function saveFavorite() {
@@ -161,7 +168,7 @@ export function MiIglesia({ directory }) {
     : primary
       ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primary.kind === 'watch' ? 'play' : 'globe'}>{viewingLabel(primary)}</Action>
       : website
-        ? <Action href={website.url} icon="globe">Sitio de la iglesia</Action>
+        ? <Action href={website.url} icon="globe">{website.label ?? 'Sitio de la iglesia'}</Action>
         : <Action onClick={() => go('streams')}>Buscar transmisiones</Action>
 
   return <>
@@ -193,8 +200,15 @@ export function MiIglesia({ directory }) {
       </>}
       {view === 'map' && <>
         <h1 tabIndex={-1} ref={heading}>Iglesias del mundo</h1>
-        <p className="subtitle">Busca una ciudad o toca una iglesia.</p>
+        <p className="subtitle">Busca una ciudad o toca un pin.</p>
         <label className="search glass"><Icon name="search" /><span className="sr-only">Buscar ciudad</span><input type="search" placeholder="Buscar ciudad" value={search} onChange={event => setSearch(event.target.value)} /></label>
+        {countries.length > 1 && <label className="country-control glass">
+          <Icon name="globe" /><span className="sr-only">Filtrar por país</span>
+          <select value={selectedCountry} onChange={event => setCountry(event.target.value)}>
+            <option value="">Todos los países</option>
+            {countries.map(code => <option key={code} value={code}>{countryNames.of(code)}</option>)}
+          </select>
+        </label>}
         <ChurchMap churches={filtered} onSelect={openChurch} favorite={demo ? 'national-city' : favorite} now={now} demo={demo} />
         <div className="church-list">
           {filtered.map(item => <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo={demo} favorite={demo ? 'national-city' : favorite} />)}
@@ -223,12 +237,12 @@ export function MiIglesia({ directory }) {
           <h1 tabIndex={-1} ref={heading}>{church.name}</h1>
           <p className="subtitle">{church.region || church.locality}</p>
           {church.address && <p className="address">{church.address}</p>}
-          {church.precision === 'locality' && <p className="fine-print">Área aproximada · {church.locality}</p>}
+          {church.precision === 'locality' && <p className="fine-print">Área aproximada · {church.locality}{!church.address && ' · Dirección por confirmar'}</p>}
           {church.precision === 'street' && <p className="fine-print">Ubicación aproximada en el mapa</p>}
           <Status church={church} now={now} demo={demo} />
           <div className="stack">
             {churchAction}
-            {primary && website && <Action href={website.url} icon="globe" secondary>Sitio de la iglesia</Action>}
+            {primary && website && <Action href={website.url} icon="globe" secondary>{website.label ?? 'Sitio de la iglesia'}</Action>}
             {!demo && <button type="button" className="text-action" onClick={saveFavorite}>
               <Icon name={favorite === church.slug ? 'check' : 'star'} />
               {favorite === church.slug ? 'Mi iglesia guardada' : 'Guardar mi iglesia'}

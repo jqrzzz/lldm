@@ -25,11 +25,11 @@ body {
     linear-gradient(150deg, #edf5ff, #d6e7fb 59%, #f4f8ff);
   background-attachment: fixed;
 }
-button, input { font: inherit; color: inherit; }
+button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button, a, input { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
-button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
@@ -147,6 +147,8 @@ h1:focus { outline: none; }
 .search input { width: 100%; min-width: 0; height: 57px; border: 0; border-radius: 5px; background: transparent; font-size: 1.11rem; }
 .search input::placeholder { color: #4c657a; }
 .search svg { flex: none; }
+.country-control { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 0 13px; border-radius: 16px; }
+.country-control select { width: 100%; min-width: 0; min-height: 46px; background: transparent; border: 0; }
 .map-frame { position: relative; isolation: isolate; margin-top: 14px; height: clamp(275px, 45dvh, 470px); background: #e3f2fc; border: 1px solid #fff; border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); }
 .map-canvas, .map-fallback { width: 100%; height: 100%; }
 .map-fallback { display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 17px; }
@@ -154,6 +156,7 @@ h1:focus { outline: none; }
 .map-pin, .map-controls button { display: grid; place-items: center; border-radius: 14px; min-width: 48px; min-height: 48px; border: 1px solid #aac3db; color: var(--navy); background: #fff; font-weight: 750; font-size: 1.35rem; }
 .map-pin { border: 2px solid white; width: 48px; height: 48px; border-radius: 50%; padding: 0; color: white; background: #235b85; box-shadow: 0 3px 11px #1c486744; }
 .map-pin.favorite { background: linear-gradient(145deg, #fff1c5, #dfb365); color: #50350c; }
+.map-pin.map-group { background: #fff; color: var(--blue); border-color: #739bc0; font-size: 1.05rem; }
 .map-pin.live {
   background: #176343;
   color: #fff;
