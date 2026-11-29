@@ -16,9 +16,9 @@ const style = {
     borders: { type: 'geojson', data: mesh(world, world.objects.countries, (a, b) => a !== b) },
   },
   layers: [
-    { id: 'water', type: 'background', paint: { 'background-color': '#e3f2fc' } },
-    { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#99bedc', 'fill-outline-color': '#f1f9ff' } },
-    { id: 'borders', type: 'line', source: 'borders', paint: { 'line-color': '#e8f5fe', 'line-width': 1 } },
+    { id: 'water', type: 'background', paint: { 'background-color': '#e9f4ff' } },
+    { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#a7c7e6', 'fill-outline-color': '#f6faff' } },
+    { id: 'borders', type: 'line', source: 'borders', paint: { 'line-color': '#f3f7ff', 'line-width': 1 } },
   ],
 }
 

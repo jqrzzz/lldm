@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './icons'
+import { BrandMark } from './brand-mark'
 import { demoChurches } from '../lib/demo.mjs'
 import { liveNow, rankedWatchLinks, searchKey, watchLinks } from '../lib/viewer.mjs'
 
@@ -165,7 +166,7 @@ export function MiIglesia({ directory }) {
 
   return <>
     <header className="app-header">
-      <span className="brand-icon"><Icon name="church" /></span>
+      <span className="brand-icon"><BrandMark /></span>
       <div><span className="eyebrow">LA LUZ DEL MUNDO</span><span className="wordmark">Mi Iglesia</span></div>
     </header>
     <main className={view === 'map' ? 'main wide' : 'main'}>
@@ -174,7 +175,7 @@ export function MiIglesia({ directory }) {
         <h1 tabIndex={-1} ref={heading}>Bienvenida</h1>
         <p className="subtitle">Tu iglesia, cerca de ti.</p>
         <section className="hero glass">
-          <div className="hero-art"><Icon name="church" /></div>
+          <div className="hero-art hero-art-brand"><span className="hero-mark"><BrandMark /></span></div>
           <div className="favorite-tag"><Icon name={demo || church?.slug === favorite ? 'star' : 'church'} /> {demo || church?.slug === favorite ? 'Mi iglesia' : 'Congregación'}</div>
           <h2>{church?.name ?? 'Directorio'}</h2>
           {church && <p className="subtitle">{church.region || church.locality}</p>}
@@ -218,7 +219,7 @@ export function MiIglesia({ directory }) {
       {view === 'detail' && church && <>
         <button type="button" className="text-action back" onClick={() => go(previous)}><Icon name="back" /> Volver</button>
         <section className="hero glass detail">
-          <div className="hero-art"><Icon name="church" /></div>
+          <div className="hero-art hero-art-brand"><span className="hero-mark"><BrandMark /></span></div>
           <h1 tabIndex={-1} ref={heading}>{church.name}</h1>
           <p className="subtitle">{church.region || church.locality}</p>
           {church.address && <p className="address">{church.address}</p>}
