@@ -7,7 +7,7 @@ import { centenarioRegionalCongregations } from '../lib/directory-data/centenari
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
-  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BO', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'SV', 'US', 'UY']))
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BO', 'BR', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'SV', 'US', 'UY']))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.destinations.some(link => link.url === 'https://www.facebook.com/lldmnationalcity/'))
@@ -108,14 +108,29 @@ test('Latin American venue listings distinguish directions, area pins and public
     id: 'pa-la-chorrera-facebook', provider: 'facebook', kind: 'channel',
     url: 'https://www.facebook.com/LLDMLaChorreraPanama/', state: 'unknown',
   }])
+  const laBarriada = churches.get('pa-bocas-la-barriada')
+  assert.equal(laBarriada.locality, 'Changuinola')
+  assert.equal(laBarriada.precision, 'locality')
+  assert.equal(laBarriada.address, undefined)
+  assert.deepEqual(laBarriada.destinations, [])
+  const rio = churches.get('br-rio')
+  assert.equal(rio.time_zone, 'America/Sao_Paulo')
+  assert.equal(rio.precision, 'locality')
+  assert.equal(rio.destinations[0].url, 'https://www.facebook.com/aluzdomundobrasil/')
 })
 
 test('Honduras keeps unmatched temples in the directory without guessed pins or contact details', () => {
   assert.equal(hondurasCongregations.length, 71)
-  assert.equal(hondurasCongregations.filter(hasMapPoint).length, 62)
-  assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 18)
+  assert.equal(hondurasCongregations.filter(hasMapPoint).length, 67)
+  assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 22)
   assert.ok(hondurasCongregations.every(item => !item.address && !item.phone))
   const unresolved = hondurasCongregations.find(item => item.slug === 'hn-cortes-pena-blanca')
   assert.equal(unresolved.precision, null)
   assert.equal(unresolved.sources[0].url, 'https://lldmhonduras.org/directorio-templos/')
+  const pasoHondo = hondurasCongregations.find(item => item.slug === 'hn-valle-paso-hondo')
+  assert.equal(pasoHondo.locality, 'Goascorán')
+  assert.equal(pasoHondo.precision, 'locality')
+  const vidaNueva = hondurasCongregations.find(item => item.slug === 'hn-cortes-vida-nueva')
+  assert.equal(vidaNueva.precision, null)
+  assert.equal(vidaNueva.destinations[0].state, 'unknown')
 })
