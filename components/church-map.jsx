@@ -158,7 +158,14 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
         <button type="button" aria-label="Acercar" onClick={() => zoom(1)}>+</button>
         <button type="button" aria-label="Alejar" onClick={() => zoom(-1)}>−</button>
         <button type="button" aria-label="Ver todos los pines" onClick={() => fitPins(map.current, points)}><Icon name="globe" /></button>
-      </div><span className="map-credit">Natural Earth{points.some(church => church.position_attribution === 'geonames') && <> · <a href="https://www.geonames.org/">GeoNames</a></>}{points.some(church => church.position_attribution === 'osm') && <> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></>}</span></>}
+      </div>
+      <span className="map-credit">
+        Natural Earth
+        {points.some(church => church.position_attribution === 'geonames') && <> · <a href="https://www.geonames.org/">GeoNames</a></>}
+        {points.some(church => church.position_attribution === 'osm') && <> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></>}
+        {points.some(church => church.position_attribution === 'inegi') && <> · <a href="https://www.inegi.org.mx/app/mapa/denue/">INEGI · DENUE</a></>}
+      </span>
+    </>}
   </div>
     <dialog ref={groupDialog} className="glass" aria-labelledby="map-group-title">
       <h2 id="map-group-title">Iglesias en esta zona</h2>

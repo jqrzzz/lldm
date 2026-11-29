@@ -39,3 +39,30 @@ for (const item of queue.candidates) {
   for (const source of item.source_ids) assert.ok(Object.hasOwn(queue.sources, source), `Unknown worldwide source: ${source}`)
 }
 console.log(`Checked ${candidates.size} worldwide discovery leads.`)
+
+
+const venueReview = JSON.parse(await readFile(new URL('../research/mexico-venue-review.json', import.meta.url)))
+const reviewedObjects = new Set()
+const matchedSlugs = new Set()
+const publishedChurches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+for (const review of venueReview.reviews) {
+  assert.match(review.denue_id, /^\d+$/)
+  assert.match(review.osm_object, /^(node|way)\/\d+$/)
+  assert.ok(!reviewedObjects.has(review.osm_object), `Duplicate OSM object: ${review.osm_object}`)
+  reviewedObjects.add(review.osm_object)
+  assert.ok(Number.isInteger(review.distance_m) && review.distance_m >= 0)
+  if (review.public_slug) {
+    assert.ok(!matchedSlugs.has(review.public_slug), `Duplicate DENUE match: ${review.public_slug}`)
+    const church = publishedChurches.get(review.public_slug)
+    assert.equal(church?.country_code, 'MX')
+    assert.equal(church.position_attribution, 'inegi')
+    assert.ok(church.sources.some(source => source.name.endsWith(`Registro ${review.denue_id}`)))
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/${review.osm_object}`))
+    matchedSlugs.add(review.public_slug)
+  } else {
+    assert.ok(review.hold_reason)
+    if (review.existing_slug) assert.ok(publishedChurches.has(review.existing_slug))
+  }
+}
+assert.equal(matchedSlugs.size, pilotDirectory.churches.filter(church => church.position_attribution === 'inegi').length)
+console.log(`Checked ${reviewedObjects.size} Mexico venue comparisons, including ${matchedSlugs.size} published matches.`)

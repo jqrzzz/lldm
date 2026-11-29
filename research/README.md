@@ -1,6 +1,6 @@
 # Mi Iglesia data feasibility
 
-**Current review as of November 30, 2026.** The bundled directory publishes 182 congregation records in 24 countries and territories. The directory cites its sources for 173 approximate or street-level pins and 61 public viewing destinations. The YouTube API can support automatic live detection for selected public video IDs when credentials and publisher identities are available. Facebook, church sites and Zoom depend on what each publisher exposes or authorizes. The bundled snapshot conveys no live state. The pilot below records the initial feasibility pass.
+**Current review as of November 30, 2026.** The bundled directory publishes 229 congregation records in 25 countries and territories. It cites the sources for 220 approximate or street-level pins and 65 public viewing destinations. The YouTube API can support automatic live detection for selected public video IDs when credentials and publisher identities are available. Facebook, church sites and Zoom depend on what each publisher exposes or authorizes. The bundled snapshot conveys no live state. The pilot below records the initial feasibility pass.
 
 ## Prototype review
 
@@ -123,3 +123,12 @@ python3 scripts/discover-denue.py --release MEX-INEGI.EEC2.11-DENUE-2026 \
 ```
 
 Review by federal entity and municipality. Match existing directory entries before adding a record, confirm LLDM affiliation and public worship use, and distinguish congregations that share an address. Record the release and DENUE ID in the research evidence. Confirm position precision separately before adding a pin. The app does not load the discovery file.
+
+
+### Mexico venue cross-check and public worship reports
+
+The first DENUE venue pass compared 53 named OpenStreetMap worship objects from the Mexico Geofabrik extract to the November government register. It verified the current tags of nearby objects through the public OpenStreetMap API. Twenty-eight objects matched a compatible fixed religious-organization record within 35 meters and had adequate separation from another candidate. Those matches support 27 new entries and a street-level update to the existing Vallejo record. The app uses the INEGI coordinates as approximate street pins. Thirteen records include a published numbered address for directions. Some records have no street number. In Zitácuaro, the sources disagree on the number, so the directory displays the approximate pin and leaves the address for review. [INEGI · DENUE, November 2026](https://www.inegi.org.mx/app/descarga/?ti=6) · [Geofabrik Mexico extract](https://download.geofabrik.de/north-america/mexico/index.html) · [Vallejo worship site](https://www.openstreetmap.org/way/217900268) · [Vallejo public address](https://www.findglocal.com/MX/Gustavo-A.-Madero/213099868723610/La-Luz-del-Mundo-en-Vallejo%2C-CDMX)
+
+The [venue review ledger](mexico-venue-review.json) links each comparison to its published slug or reason for holding it. The remaining comparisons include conflicting denominations, an OSM node sourced from INEGI, duplicates near the Guadalajara headquarters and venues too far from the nearest register record. Additional DENUE candidates still need venue review. The comparison distances are straight-line estimates from the Geofabrik object points. For polygons, the comparison used GDAL’s point on surface. [OpenStreetMap attribution](https://www.openstreetmap.org/copyright)
+
+Twenty additional locality pins come from Centenario reports of named worship venues in Mexico, La Unión, Belmopán, Capinota, Casper and Harrisonburg. GeoNames supplies locality points. Separate matching public pages were verified for Atequiza, La Unión, Belmopán and Puebla · 21 Oriente. Playback and live status remain unknown. [Capinota report](https://www.lldmcentenario.org/fiesta-espiritual-en-bolivia-se-inaugura-una-casa-de-oracion-en-capinota-para-la-gloria-de-dios/) · [Belmopán report](https://www.lldmcentenario.org/legado-historico-en-belmopan-city-belice-se-abren-las-puertas-de-un-templo-mas/) · [Puebla congregation](https://www.facebook.com/p/La-Luz-del-Mundo-21-Oriente-Puebla-Pue-100079973927148/)

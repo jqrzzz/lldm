@@ -7,7 +7,7 @@ import { centenarioRegionalCongregations } from '../lib/directory-data/centenari
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
-  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'SV', 'US', 'UY']))
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BO', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'SV', 'US', 'UY']))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.destinations.some(link => link.url === 'https://www.facebook.com/lldmnationalcity/'))
@@ -17,6 +17,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const northAustin = pilotDirectory.churches.find(church => church.slug === 'us-tx-austin-north')
   assert.equal(northAustin.precision, 'street')
   assert.equal(northAustin.address, '507 E Wonsley Dr, Austin, TX 78753')
+  const vallejo = pilotDirectory.churches.find(church => church.slug === 'vallejo')
+  assert.equal(vallejo.address, 'Avenida Insurgentes Norte 1113, Vallejo, 07870 Gustavo A. Madero, Ciudad de México')
+  assert.equal(vallejo.precision, 'street')
+  assert.equal(vallejo.position_attribution, 'inegi')
+  assert.ok(vallejo.destinations.some(link => link.url === 'https://lldmvallejo.org/'))
   const spain = pilotDirectory.churches.filter(church => church.country_code === 'ES')
   assert.equal(spain.length, 44)
   assert.ok(spain.every(church => !church.address && church.precision === 'locality'))
@@ -46,8 +51,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional congregation reports supply locality pins without inferring venue or live status', () => {
-  assert.equal(centenarioRegionalCongregations.length, 14)
-  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 3)
+  assert.equal(centenarioRegionalCongregations.length, 34)
+  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 6)
   for (const church of centenarioRegionalCongregations) {
     assert.equal(church.precision, 'locality')
     assert.equal(church.address, undefined)
