@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { pilotDirectory } from '../lib/pilot-directory.mjs'
+import { centenarioRegionalCongregations } from '../lib/directory-data/centenario-regional.mjs'
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
@@ -28,5 +29,17 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     assert.equal(new URL(target.url).protocol, 'https:')
     assert.equal(target.state, 'unknown')
     assert.equal(target.live_until, undefined)
+  }
+})
+
+test('regional congregation reports supply locality pins without inferring venue or live status', () => {
+  assert.equal(centenarioRegionalCongregations.length, 14)
+  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 3)
+  for (const church of centenarioRegionalCongregations) {
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.equal(church.position_attribution, 'geonames')
+    assert.equal(new URL(church.sources[0].url).hostname, 'www.lldmcentenario.org')
+    assert.equal(new URL(church.sources[1].url).hostname, 'www.geonames.org')
   }
 })

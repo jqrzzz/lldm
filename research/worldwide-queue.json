@@ -48,6 +48,14 @@
       "url": "https://www.lldmcentenario.org/centenario-noticias/",
       "outcome": "Regional editions for Africa, Europe, Mexico and the United States provide dated congregation leads. Specific venue and viewing details still need corroboration."
     },
+    "centenario-nuevo-leon": {
+      "url": "https://www.lldmcentenario.org/Categoria/centenario-lldm/mexico/monterey/",
+      "outcome": "Temple reports name El Porvenir, Fomerrey 24 and Eulalio Villarreal. The posts contain photos and names but do not identify a street address or unambiguous locality for each pin."
+    },
+    "centenario-timbabe": {
+      "url": "https://www.lldmcentenario.org/profundas-ensenanzas-doctrinales-a-los-fieles-en-guinea-ecuatorial/",
+      "outcome": "The report identifies a temple in Timbabe. The GeoNames search returned a river of that name, which does not establish a venue or a populated locality point."
+    },
     "malabo-congregation": {
       "url": "https://www.lldmcentenario.org/centenario-africa/",
       "outcome": "Regional coverage and a named congregation page corroborate Malabo. The map point represents the city; venue and playback remain unverified."
@@ -84,6 +92,10 @@
     { "id": "us-los-angeles", "locality": "Los Ángeles", "country_code": "US", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "us-houston", "locality": "Houston", "country_code": "US", "source_ids": ["world-prototype", "houston-congregation"], "needs": ["public_playback"], "public_slug": "us-tx-houston-central"},
     { "id": "mx-ensenada", "locality": "Ensenada", "country_code": "MX", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
+    { "id": "mx-nl-el-porvenir", "locality": "El Porvenir", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
+    { "id": "mx-nl-fomerrey-24", "locality": "Fomerrey 24", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
+    { "id": "mx-nl-eulalio-villarreal", "locality": "Eulalio Villarreal", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
+    { "id": "gq-timbabe", "locality": "Timbabe", "country_code": "GQ", "source_ids": ["centenario-timbabe"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
     { "id": "mx-monterrey", "locality": "Monterrey", "country_code": "MX", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "sv-san-salvador", "locality": "San Salvador", "country_code": "SV", "source_ids": ["world-prototype", "belen-congregation"], "needs": ["venue", "public_playback"], "public_slug": "sv-san-salvador-belen"},
     { "id": "bz-belize", "locality": "Belice", "country_code": "BZ", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
