@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the local Next.js URL. With no database credentials, the directory lists no verified congregations. **Probar la demostración** opens a separate example with map search and a simulated viewing flow. The example cannot launch a broadcast. The app uses bundled Natural Earth geometry in MapLibre and falls back to a searchable list without WebGL.
+Open the local Next.js URL. With neither database variable set, the directory uses the reviewed public pilot snapshot in [lib/pilot-directory.mjs](lib/pilot-directory.mjs). **Probar la demostración** opens a separate example with map search and a simulated viewing flow. The example cannot launch a broadcast. The app uses bundled Natural Earth geometry in MapLibre and falls back to a searchable list without WebGL.
 
 ```sh
 npm run research:check
@@ -41,7 +41,7 @@ The viewer shows regular local service times when verified. The model also store
 
 Apply the SQL in [the initial migration](supabase/migrations/20261130000100_directory.sql) to a Supabase project using an authorized database migration role. It expects Supabase's `anon` and `authenticated` roles. Keep `mi_iglesia_research` outside PostgREST's exposed schemas. The app reads `public.mi_iglesia_directory()` with the publishable key. Verify that an anonymous client can execute the RPC and cannot read the underlying tables.
 
-For a Vercel Next.js project, use the repository root and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as server environment variables. Omit both for a demo-only preview. A configured directory rechecks while the viewer is visible, and an already-rendered live badge expires locally even if connectivity is lost.
+For a Vercel Next.js project, use the repository root and configure `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as server environment variables. Omit both to serve the bundled public pilot. When both are configured, Supabase is authoritative, including when it returns an empty directory. A configured directory rechecks while the viewer is visible, and an already-rendered live badge expires locally even if connectivity is lost.
 
 ## Monitoring
 
@@ -49,4 +49,12 @@ The YouTube worker is a separate command. Run it with a Postgres login granted o
 
 A watch target must be publicly approved and use a direct YouTube watch URL with the exact video and channel IDs. The worker checks up to 50 IDs per request, skips overlapping runs, and expires observations after three minutes. On provider failure it records unknown for affected targets. If running on a schedule, choose a cadence below the expiry window based on verified quota and let the worker honor the shared database cooldown and any longer `Retry-After` advertised by YouTube. Enable the worker on a real pilot target after an end-to-end public viewing check. Facebook, independent websites, and authorized Zoom are supported as approved viewing links and have no automatic monitoring adapter in this pilot.
 
-Live evidence from real broadcasts, the final pilot records, a hosted Supabase project and a Vercel deployment have yet to be verified.
+## Current public directory
+
+The bundled snapshot includes 57 source-backed map entries across Spain, the United States, Mexico, El Salvador, Costa Rica, Argentina and Equatorial Guinea. Use **Mapa** to filter by country or city, tap a numbered group to zoom, and tap a pin to open church details. City and neighborhood pins are labeled approximate and have no asserted street address. The U.S. street pins use Census address-range matches for published venues.
+
+The **Ver** tab includes 14 attributable congregation Facebook pages and the separate Centenario broadcast page. These are public destinations whose active playback status remains unknown. Sources, coordinate precision and review dates are stored with the records. [Spain regional listing](https://github.com/azvoice/lldm/blob/50c7510278f36d77745a2b67fac848e063745937/index.html#L496-L507) · [San Antonio](https://www.lldmsat.org/) · [Vallejo](https://lldmvallejo.org/) · [Centenario](https://www.lldmcentenario.org/en-vivo/)
+
+Use the [worldwide discovery queue](research/worldwide-queue.json) to track gaps and candidates, including National City playback. The international directory returned a challenge page, so the bundled snapshot covers only the sources reviewed so far. The research lint checks the queue independently from the public records. See the [source review and publication rules](research/README.md#worldwide-expansion) before adding records.
+
+The bundled directory requires no database writes. When configured, the Supabase directory continues to be authoritative. A hosted Supabase project and an updated Vercel deployment still require verification.
