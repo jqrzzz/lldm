@@ -50,7 +50,7 @@
     },
     "centenario-nuevo-leon": {
       "url": "https://www.lldmcentenario.org/Categoria/centenario-lldm/mexico/monterey/",
-      "outcome": "Temple reports name El Porvenir, Fomerrey 24 and Eulalio Villarreal. The posts contain photos and names but do not identify a street address or unambiguous locality for each pin."
+      "outcome": "Temple reports name El Porvenir, Fomerrey 24 and Eulalio Villarreal. The named neighborhoods were independently matched to locality points. Street-level venue and viewing information remain under review."
     },
     "centenario-timbabe": {
       "url": "https://www.lldmcentenario.org/profundas-ensenanzas-doctrinales-a-los-fieles-en-guinea-ecuatorial/",
@@ -86,8 +86,33 @@
     },
     "honduras_temple_directory": {
       "url": "https://lldmhonduras.org/directorio-templos/",
-      "outcome": "The national directory lists 71 entries. Seventy named records were retained. For 61, a GeoNames populated place could be matched. The remaining nine are listed without a point. Puerto Cortés was held pending confirmation that the record refers to a public worship venue. Affiliate pages were published only for named matches checked directly."
+      "outcome": "The national directory lists 71 entries. All 71 named congregations are retained. Sixty-two have a GeoNames populated-place match and nine are listed without a point. Puerto Cortés is published at city level after a separate congregation page confirmed identity; the worship venue remains unverified. Only pages with direct named matches were published."
     },
+    "centenario-regional-api": {
+      "url": "https://www.lldmcentenario.org/wp-json/wp/v2/categories?per_page=100",
+      "outcome": "Published categories and search results led to corroborated congregations and worship venues in Mexico, Chile, Colombia and the United States. Reports covering convention-center events in Ottawa, London, Chicago, Durango, Morelos and San José were treated as discovery evidence only. Ottawa and London also have congregation pages."
+    },
+    "regional-congregation-pages": {
+      "outcome": "Named public congregation pages and venue listings corroborate additions across Europe, the Americas and Australia. Indexed Facebook leads for El Alto, Sydney, Naples, Caracas, Ponce and Asunción redirected to sign-in during direct checks. Related names alone do not establish affiliation, locality or playback."
+    },
+    "ottawa-addresses": {
+      "url": "https://canada.chamberofcommerce.com/business-directory/ontario/ottawa/religious-organization/864692-light-of-the-world-church-iglesia-luz-del-mundo",
+      "outcome": "The Ottawa congregation page is public. Venue listings give different street addresses; only the city point is published."
+    },
+    "inegi-denue": {
+      "url": "https://www.inegi.org.mx/app/descarga/?ti=6",
+      "outcome": "The November 2026 nationwide sector 81 CSV files opened and yielded 1,232 named religious-organization candidate IDs across all 32 federal entities. The scanner output stays in research. Review each match for LLDM affiliation, duplicate records and public worship use before publication."
+    },
+    "ohsome-osm": {
+      "url": "https://api.ohsome.org/v1/",
+      "outcome": "Bounded queries for named worship venues returned HTTP 403. Individual public OpenStreetMap objects corroborated the locality points for Puipuyén and Pudahuel."
+    },
+    "au-nsw-sydney-page": {"url": "https://www.facebook.com/lldmsydneyaus/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
+    "bo-el-alto-page": {"url": "https://www.facebook.com/p/Iglesia-La-Luz-Del-Mundo-El-Alto-La-Paz-Bolivia-100069293484638/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
+    "it-napoles-page": {"url": "https://www.facebook.com/lldmnapoli/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
+    "py-asuncion-page": {"url": "https://www.facebook.com/LldmParaguayOficial/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
+    "ve-caracas-page": {"url": "https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
+    "pr-ponce-page": {"url": "https://www.facebook.com/lldmponcePR/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
     "central_america_review": {
       "outcome": "Congregation pages for three locations in Guatemala, two in Belize and Hato Mayor del Rey in the Dominican Republic returned public metadata. Several Dominican Republic, Colombia and New Zealand leads redirected to sign-in, and similarly named Brazilian churches still need affiliation confirmation."
     }
@@ -99,9 +124,9 @@
     { "id": "us-los-angeles", "locality": "Los Ángeles", "country_code": "US", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "us-houston", "locality": "Houston", "country_code": "US", "source_ids": ["world-prototype", "houston-congregation"], "needs": ["public_playback"], "public_slug": "us-tx-houston-central"},
     { "id": "mx-ensenada", "locality": "Ensenada", "country_code": "MX", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
-    { "id": "mx-nl-el-porvenir", "locality": "El Porvenir", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
-    { "id": "mx-nl-fomerrey-24", "locality": "Fomerrey 24", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
-    { "id": "mx-nl-eulalio-villarreal", "locality": "Eulalio Villarreal", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
+    {"id": "mx-nl-el-porvenir", "locality": "El Porvenir", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-el-porvenir"},
+    {"id": "mx-nl-fomerrey-24", "locality": "Fomerrey 24", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-fomerrey-24"},
+    {"id": "mx-nl-eulalio-villarreal", "locality": "Eulalio Villarreal", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-eulalio-villarreal"},
     { "id": "gq-timbabe", "locality": "Timbabe", "country_code": "GQ", "source_ids": ["centenario-timbabe"], "needs": ["venue_or_locality_coordinates", "public_destination"] },
     { "id": "mx-monterrey", "locality": "Monterrey", "country_code": "MX", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "sv-san-salvador", "locality": "San Salvador", "country_code": "SV", "source_ids": ["world-prototype", "belen-congregation"], "needs": ["venue", "public_playback"], "public_slug": "sv-san-salvador-belen"},
@@ -109,7 +134,7 @@
     { "id": "cr-limon", "locality": "Limón", "country_code": "CR", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     { "id": "cr-siquirres", "locality": "Siquirres", "country_code": "CR", "source_ids": ["siquirres-congregation"], "public_slug": "cr-siquirres", "needs": ["venue", "public_playback"] },
     {"id": "ar-buenos-aires", "locality": "Buenos Aires", "country_code": "AR", "source_ids": ["world-prototype", "buenos-aires-congregation"], "needs": ["venue", "public_playback"], "public_slug": "ar-buenos-aires"},
-    { "id": "it-napoles", "locality": "Nápoles", "country_code": "IT", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
+    {"id": "it-napoles", "locality": "Nápoles", "country_code": "IT", "source_ids": ["world-prototype", "regional-congregation-pages", "it-napoles-page"], "needs": ["venue", "public_destination"]},
     { "id": "pl-varsovia", "locality": "Varsovia", "country_code": "PL", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "gq-malabo", "locality": "Malabo", "country_code": "GQ", "source_ids": ["world-prototype", "malabo-congregation"], "needs": ["venue", "public_playback"], "public_slug": "gq-malabo"},
     {"id": "hn-el-paraiso-arenales", "locality": "Arenales", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-el-paraiso-arenales", "needs": ["venue_or_locality_coordinates", "public_destination"]},
@@ -121,12 +146,23 @@
     {"id": "hn-cortes-pena-blanca", "locality": "Peña Blanca", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-cortes-pena-blanca", "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "hn-copan-santa-luz", "locality": "Santa Luz", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-copan-santa-luz", "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "hn-cortes-vida-nueva", "locality": "Vida Nueva", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-cortes-vida-nueva", "needs": ["venue_or_locality_coordinates", "public_destination"]},
-    {"id": "hn-puerto-cortes", "locality": "Puerto Cortés", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "needs": ["public_worship_venue", "public_destination"]},
+    {"id": "hn-puerto-cortes", "locality": "Puerto Cortés", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "needs": ["public_worship_venue", "public_playback"], "public_slug": "hn-puerto-cortes"},
     {"id": "do-santo-domingo", "locality": "Santo Domingo", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "do-villa-duarte", "locality": "Villa Duarte", "country_code": "DO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
-    {"id": "co-bogota-paraiso", "locality": "Bogotá · El Paraíso", "country_code": "CO", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "co-bogota-paraiso", "locality": "Bogotá · El Paraíso", "country_code": "CO", "source_ids": ["central_america_review"], "needs": ["venue", "public_destination"], "public_slug": "co-bogota-paraiso"},
     {"id": "nz-auckland", "locality": "Auckland", "country_code": "NZ", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "br-rio", "locality": "Río de Janeiro", "country_code": "BR", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
-    {"id": "ca-toronto", "locality": "Toronto", "country_code": "CA", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]}
+    {"id": "ca-toronto", "locality": "Toronto", "country_code": "CA", "source_ids": ["central_america_review"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "ca-on-ottawa", "locality": "Ottawa", "country_code": "CA", "source_ids": ["regional-congregation-pages", "ottawa-addresses"], "public_slug": "ca-on-ottawa", "needs": ["venue", "public_playback"]},
+    {"id": "gb-london-old-kent-road", "locality": "Londres · Old Kent Road", "country_code": "GB", "source_ids": ["centenario-regional-api", "regional-congregation-pages"], "public_slug": "gb-london-old-kent-road", "needs": ["venue", "public_playback"]},
+    {"id": "co-medellin-centro", "locality": "Medellín · Centro", "country_code": "CO", "source_ids": ["centenario-regional-api", "regional-congregation-pages"], "public_slug": "co-medellin-centro", "needs": ["venue", "public_playback"]},
+    {"id": "cl-maule-puipuyen", "locality": "Puipuyén", "country_code": "CL", "source_ids": ["centenario-regional-api", "ohsome-osm"], "public_slug": "cl-maule-puipuyen", "needs": ["venue", "public_destination"]},
+    {"id": "de-berlin", "locality": "Berlín", "country_code": "DE", "source_ids": ["regional-congregation-pages"], "public_slug": "de-berlin", "needs": ["venue", "public_destination"]},
+    {"id": "au-nsw-sydney", "locality": "Sídney", "country_code": "AU", "source_ids": ["regional-congregation-pages", "au-nsw-sydney-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "bo-el-alto", "locality": "El Alto", "country_code": "BO", "source_ids": ["regional-congregation-pages", "bo-el-alto-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "py-asuncion", "locality": "Asunción", "country_code": "PY", "source_ids": ["regional-congregation-pages", "py-asuncion-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "ve-caracas", "locality": "Caracas", "country_code": "VE", "source_ids": ["regional-congregation-pages", "ve-caracas-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "pr-ponce", "locality": "Ponce", "country_code": "PR", "source_ids": ["regional-congregation-pages", "pr-ponce-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "us-il-chicago", "locality": "Chicago", "country_code": "US", "source_ids": ["centenario-regional-api"], "needs": ["public_worship_venue", "public_destination"]}
   ]
 }

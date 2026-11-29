@@ -51,9 +51,9 @@ A watch target must be publicly approved and use a direct YouTube watch URL with
 
 ## Current public directory
 
-The bundled snapshot includes **148 directory entries in 11 countries**, with **139 mapped locations**. In **Mapa**, search by church or city, filter by country, and switch to **Lista** to browse without the map. Tap a numbered group to zoom and a pin to open church details. Detail pages can center the map on a single entry. **Cómo llegar** uses a published address when a street-level or more precise location is available.
+The bundled snapshot includes **182 directory entries in 24 countries and territories**, with **173 mapped locations** and **61 public viewing destinations**. In **Mapa**, search by church or city, filter by country, and switch to **Lista** to browse without the map. Tap a numbered group to zoom and a pin to open church details. Detail pages can center the map on a single entry. **Cómo llegar** uses a published address when a street-level or more precise location is available.
 
-Honduras contributes 70 names from its national temple directory. Nine have no pin while their locality is under review. City and neighborhood pins indicate approximate locations. The United States street pins use Census address-range matches for published venues. [Honduras temple directory](https://lldmhonduras.org/directorio-templos/) · [Spain regional listing](https://github.com/azvoice/lldm/blob/50c7510278f36d77745a2b67fac848e063745937/index.html#L496-L507)
+Honduras contributes 71 names from its national temple directory. Nine have no pin while their locality is under review. City and neighborhood pins indicate approximate locations. The United States street pins use Census address-range matches for published venues. [Honduras temple directory](https://lldmhonduras.org/directorio-templos/) · [Spain regional listing](https://github.com/azvoice/lldm/blob/50c7510278f36d77745a2b67fac848e063745937/index.html#L496-L507)
 
 The **Ver** tab includes 29 attributable congregation Facebook pages and the Centenario broadcast page. Active playback is unverified. Sources, coordinate precision and review dates are stored with the records. [Centenario](https://www.lldmcentenario.org/en-vivo/)
 

@@ -7,10 +7,16 @@ import { centenarioRegionalCongregations } from '../lib/directory-data/centenari
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
-  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['US', 'MX', 'ES', 'SV', 'CR', 'AR', 'GQ', 'GT', 'HN', 'BZ', 'DO']))
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'SV', 'US', 'UY']))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.destinations.some(link => link.url === 'https://www.facebook.com/lldmnationalcity/'))
+  const ottawa = pilotDirectory.churches.find(church => church.slug === 'ca-on-ottawa')
+  assert.equal(ottawa.precision, 'locality')
+  assert.equal(ottawa.address, undefined)
+  const northAustin = pilotDirectory.churches.find(church => church.slug === 'us-tx-austin-north')
+  assert.equal(northAustin.precision, 'street')
+  assert.equal(northAustin.address, '507 E Wonsley Dr, Austin, TX 78753')
   const spain = pilotDirectory.churches.filter(church => church.country_code === 'ES')
   assert.equal(spain.length, 44)
   assert.ok(spain.every(church => !church.address && church.precision === 'locality'))
@@ -52,9 +58,9 @@ test('regional congregation reports supply locality pins without inferring venue
 })
 
 test('Honduras keeps unmatched temples in the directory without guessed pins or contact details', () => {
-  assert.equal(hondurasCongregations.length, 70)
-  assert.equal(hondurasCongregations.filter(hasMapPoint).length, 61)
-  assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 5)
+  assert.equal(hondurasCongregations.length, 71)
+  assert.equal(hondurasCongregations.filter(hasMapPoint).length, 62)
+  assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 18)
   assert.ok(hondurasCongregations.every(item => !item.address && !item.phone))
   const unresolved = hondurasCongregations.find(item => item.slug === 'hn-cortes-pena-blanca')
   assert.equal(unresolved.precision, null)
