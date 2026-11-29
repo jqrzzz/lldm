@@ -3,7 +3,7 @@
   "sources": {
     "lldm-directory": {
       "url": "https://lldm.org/casas-de-oracion/",
-      "outcome": "The directory and sitemap returned HTTP 202 challenge pages. Coverage and reuse terms remain unknown."
+      "outcome": "The Spanish gallery rendered 36 captioned slides on November 29, 2026. Its last modification metadata is February 2021. It describes a selection of houses of prayer. The English churches page returned an unexpanded slideshow shortcode. Neither page supplied a worldwide list or recurring schedules."
     },
     "world-prototype": {
       "outcome": "The supplied prototype names these localities and cites Casas de Oración. Its records remain leads until the church, address and any public destination can be corroborated."
@@ -158,7 +158,7 @@
     {"id": "us-phoenix", "locality": "Phoenix", "country_code": "US", "source_ids": ["world-prototype", "phoenix-congregation"], "needs": ["public_playback"], "public_slug": "us-az-phoenix"},
     { "id": "us-los-angeles", "locality": "Los Ángeles", "country_code": "US", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "us-houston", "locality": "Houston", "country_code": "US", "source_ids": ["world-prototype", "houston-congregation"], "needs": ["public_playback"], "public_slug": "us-tx-houston-central"},
-    { "id": "mx-ensenada", "locality": "Ensenada", "country_code": "MX", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
+    { "id": "mx-ensenada", "locality": "Ensenada · Revolución", "country_code": "MX", "source_ids": ["lldm-directory", "inegi-denue"], "public_slug": "mx-ensenada", "needs": ["public_broadcast_destination"] },
     {"id": "mx-nl-el-porvenir", "locality": "El Porvenir", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-el-porvenir"},
     {"id": "mx-nl-fomerrey-24", "locality": "Fomerrey 24", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-fomerrey-24"},
     {"id": "mx-nl-eulalio-villarreal", "locality": "Eulalio Villarreal", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-eulalio-villarreal"},
@@ -166,11 +166,11 @@
     { "id": "mx-monterrey", "locality": "Monterrey", "country_code": "MX", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
     {"id": "sv-san-salvador", "locality": "San Salvador", "country_code": "SV", "source_ids": ["world-prototype", "belen-congregation"], "needs": ["venue", "public_playback"], "public_slug": "sv-san-salvador-belen"},
     {"id": "bz-belize", "locality": "Belice", "country_code": "BZ", "source_ids": ["world-prototype", "central_america_review"], "needs": ["venue", "public_playback"], "public_slug": "bz-belize-city"},
-    { "id": "cr-limon", "locality": "Limón", "country_code": "CR", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
+    { "id": "cr-limon", "locality": "Limón", "country_code": "CR", "source_ids": ["lldm-directory"], "public_slug": "cr-limon", "needs": ["venue", "public_destination"] },
     { "id": "cr-siquirres", "locality": "Siquirres", "country_code": "CR", "source_ids": ["siquirres-congregation"], "public_slug": "cr-siquirres", "needs": ["venue", "public_playback"] },
     {"id": "ar-buenos-aires", "locality": "Buenos Aires", "country_code": "AR", "source_ids": ["world-prototype", "buenos-aires-congregation"], "needs": ["venue", "public_playback"], "public_slug": "ar-buenos-aires"},
-    {"id": "it-napoles", "locality": "Nápoles", "country_code": "IT", "source_ids": ["world-prototype", "regional-congregation-pages", "it-napoles-page"], "needs": ["venue", "public_destination"]},
-    { "id": "pl-varsovia", "locality": "Varsovia", "country_code": "PL", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
+    {"id": "it-napoles", "locality": "Nápoles", "country_code": "IT", "source_ids": ["lldm-directory", "it-napoles-page"], "public_slug": "it-napoles", "needs": ["venue", "public_destination"]},
+    { "id": "pl-varsovia", "locality": "Varsovia", "country_code": "PL", "source_ids": ["lldm-directory"], "public_slug": "pl-varsovia", "needs": ["venue", "public_destination"] },
     {"id": "gq-malabo", "locality": "Malabo", "country_code": "GQ", "source_ids": ["world-prototype", "malabo-congregation"], "needs": ["venue", "public_playback"], "public_slug": "gq-malabo"},
     {"id": "hn-el-paraiso-arenales", "locality": "Arenales", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-el-paraiso-arenales", "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "hn-santa-barbara-campanario", "locality": "Campanario", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-santa-barbara-campanario", "needs": ["venue", "public_playback"]},
@@ -234,6 +234,9 @@
     {"id": "ec-quevedo", "locality": "Quevedo", "country_code": "EC", "source_ids": ["ec-quevedo-report"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
     {"id": "pe-huaral", "locality": "Huaral", "country_code": "PE", "source_ids": ["pe-huaral-report"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "ni-nandasmo", "locality": "Nandasmo", "country_code": "NI", "source_ids": ["ni-nandasmo-report"], "needs": ["current_public_worship_venue", "public_destination"]},
-    {"id": "bo-oruro", "locality": "Oruro", "country_code": "BO", "source_ids": ["bo-oruro-report"], "needs": ["current_public_worship_venue", "public_destination"]}
+    {"id": "bo-oruro", "locality": "Oruro", "country_code": "BO", "source_ids": ["bo-oruro-report"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "mx-coa-torreon-gallery", "locality": "Torreón · Carolinas", "country_code": "MX", "source_ids": ["lldm-directory", "inegi-denue"], "needs": ["separate_site_check", "public_destination"], "detail": "The gallery photo is labeled Carolinas. The Carolinas congregation mirror gives the Xochimilco location already represented by Tierra y Libertad. A separate DENUE record has a different street in Carolinas."},
+    {"id": "mx-oax-oaxaca-gallery", "locality": "Oaxaca de Juárez", "country_code": "MX", "source_ids": ["lldm-directory", "inegi-denue"], "needs": ["separate_site_check", "current_public_worship_venue"], "detail": "The gallery caption names the city and its image mentions Hermosa Provincia. Match it to a current venue and check for overlap with existing city entries."},
+    {"id": "ar-buenos-aires-gallery", "locality": "Buenos Aires", "country_code": "AR", "source_ids": ["lldm-directory"], "needs": ["congregation_identity", "separate_site_check"], "detail": "The caption says Buenos Aires and the image asset says Mendoza. Verify the photographed site before assigning it to either city."}
   ]
 }

@@ -7,7 +7,7 @@ import { centenarioRegionalCongregations } from '../lib/directory-data/centenari
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
-  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BO', 'BR', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'MX', 'NI', 'PA', 'PE', 'PR', 'SV', 'US', 'UY']))
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BO', 'BR', 'BZ', 'CA', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'IT', 'MX', 'NI', 'PA', 'PE', 'PL', 'PR', 'SV', 'US', 'UY']))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.destinations.some(link => link.url === 'https://www.facebook.com/lldmnationalcity/'))
@@ -133,4 +133,21 @@ test('Honduras keeps unmatched temples in the directory without guessed pins or 
   const vidaNueva = hondurasCongregations.find(item => item.slug === 'hn-cortes-vida-nueva')
   assert.equal(vidaNueva.precision, null)
   assert.equal(vidaNueva.destinations[0].state, 'unknown')
+})
+
+test('the denomination gallery supports locality pins and separately corroborated directions', () => {
+  const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const varsovia = churches.get('pl-varsovia')
+  assert.equal(varsovia.precision, 'locality')
+  assert.equal(varsovia.address, undefined)
+  assert.equal(varsovia.time_zone, 'Europe/Warsaw')
+  assert.deepEqual(varsovia.destinations, [])
+  const ensenada = churches.get('mx-ensenada')
+  assert.equal(ensenada.precision, 'street')
+  assert.match(ensenada.address, /Calle Mexicali 102/)
+  assert.equal(ensenada.destinations[0].kind, 'official_site')
+  assert.equal(ensenada.destinations[0].url, 'https://www.lldmensenada.org.mx/')
+  const richmond = churches.get('us-va-richmond')
+  assert.equal(richmond.precision, 'street')
+  assert.equal(richmond.address, '104 Cowardin Ave, Richmond, VA 23224')
 })
