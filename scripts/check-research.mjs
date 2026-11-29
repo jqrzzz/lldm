@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { pilotDirectory } from '../lib/pilot-directory.mjs'
+import { mexicoRegistryLocalityCongregations, mexicoRegistryStreetCongregations } from '../lib/directory-data/mexico-registry-localities.mjs'
 
 const ledger = JSON.parse(await readFile(new URL('../research/pilot-evidence.json', import.meta.url)))
 const slugs = new Set()
@@ -82,11 +83,46 @@ for (const review of venueReview.venue_source_reviews) {
     assert.ok(review.hold_reason)
   }
 }
+
+const registryLocalityReview = JSON.parse(await readFile(new URL('../research/mexico-registry-locality-review.json', import.meta.url)))
+const reviewedRegistrationIds = new Set()
+function trackRegistration(id) {
+  assert.match(id ?? '', /^\d+$/)
+  assert.ok(!reviewedRegistrationIds.has(id), `Duplicate registration in locality review: ${id}`)
+  reviewedRegistrationIds.add(id)
+}
+
+assert.equal(mexicoRegistryLocalityCongregations.length, registryLocalityReview.published_locality_count)
+assert.deepEqual(mexicoRegistryStreetCongregations.map(church => church.slug), registryLocalityReview.published_street_slugs)
+const matchedPlaceUrls = new Set()
+for (const church of mexicoRegistryLocalityCongregations) {
+  const denueId = church.sources[0].name.match(/Registro (\d+)$/)?.[1]
+  const placeUrl = church.sources[1].url
+  trackRegistration(denueId)
+  assert.match(placeUrl, /^https:\/\/www\.geonames\.org\/\d+\/$/)
+  assert.ok(!matchedPlaceUrls.has(placeUrl), `Duplicate place in registry locality review: ${placeUrl}`)
+  matchedPlaceUrls.add(placeUrl)
+  assert.equal(church.address, undefined)
+  checkPublishedVenue({ denue_id: denueId, public_slug: church.slug }, 'locality', placeUrl)
+}
+for (const church of mexicoRegistryStreetCongregations) {
+  trackRegistration(church.sources[0].name.match(/Registro (\d+)$/)?.[1])
+  assert.ok(matchedSlugs.has(church.slug), `Street venue needs corroboration: ${church.slug}`)
+}
+for (const hold of registryLocalityReview.held_localities) {
+  assert.ok(hold.reason)
+  assert.ok(hold.denue_ids.length)
+  for (const id of hold.denue_ids) trackRegistration(id)
+  for (const slug of hold.existing_slugs ?? []) assert.equal(publishedChurches.get(slug)?.country_code, 'MX')
+}
+assert.equal(reviewedRegistrationIds.size, registryLocalityReview.reviewed_registration_count)
+
 const registryChurches = pilotDirectory.churches.filter(church =>
   church.sources.some(source => source.name.startsWith('INEGI · DENUE')),
 )
 assert.equal(matchedSlugs.size, registryChurches.length)
 console.log(`Checked ${reviewedObjects.size} Mexico map comparisons and ${venueReview.venue_source_reviews.length} venue source reviews, including ${matchedSlugs.size} published matches.`)
+console.log(`Checked ${reviewedRegistrationIds.size} registrations in the Mexico locality review.`)
 
 
 const usVenueReview = JSON.parse(await readFile(new URL('../research/us-venue-review.json', import.meta.url)))

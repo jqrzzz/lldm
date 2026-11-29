@@ -112,7 +112,7 @@
     },
     "inegi-denue": {
       "url": "https://www.inegi.org.mx/app/descarga/?ti=6",
-      "outcome": "The November 2026 nationwide sector 81 CSV files opened and yielded 1,232 named religious-organization candidate IDs across all 32 federal entities. The scanner output stays in research. Review each match for LLDM affiliation, duplicate records and public worship use before publication."
+      "outcome": "The November 2026 nationwide sector 81 files yielded 1,232 candidate IDs across all 32 federal entities. The registry locality review accounted for 149 fixed establishments with the full LLDM church name. It published 85 locality pins and three corroborated street venues. The 61 other records have overlapping, multiple or unresolved locality matches."
     },
     "ohsome-osm": {
       "url": "https://api.ohsome.org/v1/",

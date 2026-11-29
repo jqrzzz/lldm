@@ -14,6 +14,9 @@ RELIGIOUS_ORGANIZATION = '813210'
 NAME_PATTERN = re.compile(r'\bLUZ\s+DEL\s+MUNDO\b|\bLLDM\b')
 WORSHIP_PATTERN = re.compile(r'\b(?:IGLESIA|TEMPLO|CASA DE ORACION)\b')
 OTHER_ORGANIZATION_PATTERN = re.compile(r'\b(?:BAUTISTA|PRESBITERIANA|PENTECOSTAL|CRISTO ES LA LUZ|JESUS LA LUZ)\b')
+FULL_LLDM_NAME = re.compile(
+    r'IGLESIA DEL DIOS VIVO COLUMNA Y APOYO DE LA VERDAD LA LUZ DEL MUNDO(?: A R)?'
+)
 
 
 def normalize_name(value):
@@ -35,6 +38,8 @@ def candidates(archive_path):
                 search_name = f"{display_name} {normalize_name(row['RAZ_SOCIAL'])}"
                 if not NAME_PATTERN.search(search_name):
                     continue
+                display_words = ' '.join(re.sub(r'[^A-Z0-9]+', ' ', display_name).split())
+                locality_code = ''.join(row.get(field, '').strip() for field in ('CVE_ENT', 'CVE_MUN', 'CVE_LOC'))
                 yield {
                     'denue_id': row['ID'],
                     'source_file': Path(csv_name).name,
@@ -42,6 +47,9 @@ def candidates(archive_path):
                     'state': row['ENTIDAD'],
                     'municipality': row['MUNICIPIO'],
                     'locality': row['LOCALIDAD'],
+                    'locality_code': locality_code,
+                    'is_fixed_establishment': normalize_name(row.get('TIPOUNIECO', '').strip()) == 'FIJO',
+                    'has_full_lldm_name': bool(FULL_LLDM_NAME.fullmatch(display_words)),
                     'has_worship_term': bool(WORSHIP_PATTERN.search(display_name)),
                     'has_conflicting_identity_term': bool(OTHER_ORGANIZATION_PATTERN.search(search_name)),
                 }

@@ -169,3 +169,18 @@ test('international coverage identifies Toronto directions and distinguishes the
   assert.equal(sydney.precision, 'locality')
   assert.deepEqual(sydney.destinations, [])
 })
+
+test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
+  const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const palenque = churches.get('mx-chis-palenque')
+  assert.equal(palenque.precision, 'locality')
+  assert.equal(palenque.address, undefined)
+  assert.equal(palenque.time_zone, 'America/Mexico_City')
+  assert.ok(palenque.sources.some(source => source.name.endsWith('Registro 8542331')))
+  const miguelAleman = churches.get('mx-tam-ciudad-miguel-aleman')
+  assert.equal(miguelAleman.time_zone, 'America/Matamoros')
+  const orizaba = churches.get('mx-ver-orizaba-centro')
+  assert.equal(orizaba.precision, 'street')
+  assert.equal(orizaba.address, 'Calle Norte 2 #1314, Centro, Orizaba, Veracruz')
+  assert.deepEqual(orizaba.destinations, [])
+})
