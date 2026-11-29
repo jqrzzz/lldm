@@ -14,13 +14,17 @@ RELIGIOUS_ORGANIZATION = '813210'
 NAME_PATTERN = re.compile(r'\bLUZ\s+DEL\s+MUNDO\b|\bLLDM\b')
 WORSHIP_PATTERN = re.compile(r'\b(?:IGLESIA|TEMPLO|CASA DE ORACION)\b')
 OTHER_ORGANIZATION_PATTERN = re.compile(r'\b(?:BAUTISTA|PRESBITERIANA|PENTECOSTAL|CRISTO ES LA LUZ|JESUS LA LUZ)\b')
-FULL_LLDM_NAME = re.compile(
-    r'IGLESIA DEL DIOS VIVO COLUMNA Y APOYO DE LA VERDAD LA LUZ DEL MUNDO(?: A R)?'
-)
+LLDM_NAME = 'IGLESIA DEL DIOS VIVO COLUMNA Y APOYO DE LA VERDAD LA LUZ DEL MUNDO'
+FULL_LLDM_NAME = re.compile(LLDM_NAME + r'(?: A R)?')
+FULL_LLDM_LEGAL_NAME = re.compile(LLDM_NAME + r'(?: A ?R)?')
 
 
 def normalize_name(value):
     return unicodedata.normalize('NFKD', value).encode('ascii', 'ignore').decode().upper()
+
+
+def name_words(value):
+    return ' '.join(re.sub(r'[^A-Z0-9]+', ' ', value).split())
 
 
 def candidates(archive_path):
@@ -35,10 +39,10 @@ def candidates(archive_path):
                     continue
                 name = row['NOM_ESTAB'].strip()
                 display_name = normalize_name(name)
-                search_name = f"{display_name} {normalize_name(row['RAZ_SOCIAL'])}"
+                legal_name = normalize_name(row['RAZ_SOCIAL'])
+                search_name = f"{display_name} {legal_name}"
                 if not NAME_PATTERN.search(search_name):
                     continue
-                display_words = ' '.join(re.sub(r'[^A-Z0-9]+', ' ', display_name).split())
                 locality_code = ''.join(row.get(field, '').strip() for field in ('CVE_ENT', 'CVE_MUN', 'CVE_LOC'))
                 yield {
                     'denue_id': row['ID'],
@@ -49,7 +53,8 @@ def candidates(archive_path):
                     'locality': row['LOCALIDAD'],
                     'locality_code': locality_code,
                     'is_fixed_establishment': normalize_name(row.get('TIPOUNIECO', '').strip()) == 'FIJO',
-                    'has_full_lldm_name': bool(FULL_LLDM_NAME.fullmatch(display_words)),
+                    'has_full_lldm_name': bool(FULL_LLDM_NAME.fullmatch(name_words(display_name))),
+                    'has_full_lldm_legal_name': bool(FULL_LLDM_LEGAL_NAME.fullmatch(name_words(legal_name))),
                     'has_worship_term': bool(WORSHIP_PATTERN.search(display_name)),
                     'has_conflicting_identity_term': bool(OTHER_ORGANIZATION_PATTERN.search(search_name)),
                 }

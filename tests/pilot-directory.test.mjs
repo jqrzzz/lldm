@@ -205,6 +205,16 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.equal(otilioMontano.precision, 'locality')
   assert.equal(otilioMontano.address, undefined)
   assert.equal(otilioMontano.destinations[0].state, 'unknown')
+  const valleHermoso = churches.get('mx-tam-valle-hermoso')
+  assert.equal(valleHermoso.time_zone, 'America/Matamoros')
+  assert.equal(valleHermoso.precision, 'locality')
+  const santiago = churches.get('mx-tlax-san-pablo-del-monte-santiago')
+  assert.equal(santiago.address, 'La Paz Norte 103, Santiago, 90940 San Pablo del Monte, Tlaxcala')
+  assert.equal(santiago.precision, 'street')
+  const rioBlanco = churches.get('mx-ver-rio-blanco-modelo')
+  assert.equal(rioBlanco.precision, 'street')
+  assert.equal(rioBlanco.address, undefined)
+  assert.equal(rioBlanco.destinations[0].url, 'https://www.facebook.com/LaLuzDelMundoRioBlanco/videos/')
 })
 
 test('Guatemala and Chile use documented localities and distinguish congregation and publisher pages', () => {
