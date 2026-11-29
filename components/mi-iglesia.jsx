@@ -16,6 +16,10 @@ const platforms = { youtube: 'YouTube', facebook: 'Facebook', website: 'Sitio we
 const dayNames = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 const watchLabels = { join: 'Entrar a Zoom', watch: 'Ver transmisión', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
 
+function viewingLabel(link) {
+  return link.kind === 'channel' && link.provider === 'facebook' ? 'Página de Facebook' : watchLabels[link.kind]
+}
+
 function Action({ children, icon = 'play', href, onClick, secondary = false }) {
   const className = `action ${secondary ? 'secondary' : 'primary'}`
   const contents = <><Icon name={icon} />{children}</>
@@ -28,7 +32,7 @@ function Status({ church, now, demo }) {
   const links = watchLinks(church?.destinations)
   const live = demo ? church?.demoLive : links.some(link => liveNow(link, now))
   const label = live ? (demo ? 'En vivo · ejemplo' : 'En vivo')
-    : links.length ? 'Enlace disponible' : 'Sin enlace confirmado'
+    : links.length ? 'Enlace público disponible' : 'Sin transmisión confirmada'
   return <span className={`status ${live ? 'live' : ''}`}>{label}</span>
 }
 
@@ -49,8 +53,8 @@ function Destination({ link, now, name, region }) {
   return <a className="church-row destination" href={link.url} referrerPolicy="no-referrer">
     <span className="row-icon"><Icon name="play" /></span>
     <span className="row-copy">
-      <strong>{name ?? watchLabels[link.kind]}</strong>
-      <span>{[region, platforms[link.provider], live ? 'En vivo' : link.kind === 'broadcast_page' ? 'Página de transmisiones' : link.kind === 'channel' ? 'Canal' : null].filter(Boolean).join(' · ')}</span>
+      <strong>{name ?? viewingLabel(link)}</strong>
+      <span>{[region, name ? viewingLabel(link) : platforms[link.provider], live ? 'En vivo' : null].filter(Boolean).join(' · ')}</span>
     </span>
     <Icon name="next" />
   </a>
@@ -80,6 +84,7 @@ export function MiIglesia({ directory }) {
   const watchable = churches.filter(item => demo ? item.demoLive : watchLinks(item.destinations).length)
   const links = rankedWatchLinks(church?.destinations, now)
   const primary = links[0]
+  const website = church?.destinations?.find(link => link.kind === 'official_site')
 
   useEffect(() => {
     try { setFavorite(localStorage.getItem('mi-iglesia-favorite') || 'national-city') } catch {}
@@ -153,8 +158,10 @@ export function MiIglesia({ directory }) {
   const churchAction = demo && church?.demoLive
     ? <Action icon="video" onClick={() => dialog.current.showModal()}>Entrar</Action>
     : primary
-      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : 'play'}>{watchLabels[primary.kind]}</Action>
-      : <Action onClick={() => go('streams')}>Ver transmisiones</Action>
+      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primary.kind === 'watch' ? 'play' : 'globe'}>{viewingLabel(primary)}</Action>
+      : website
+        ? <Action href={website.url} icon="globe">Sitio de la iglesia</Action>
+        : <Action onClick={() => go('streams')}>Buscar transmisiones</Action>
 
   return <>
     <header className="app-header">
@@ -195,7 +202,7 @@ export function MiIglesia({ directory }) {
       </>}
       {view === 'streams' && <>
         <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
-        <p className="subtitle">{demo ? 'Ejemplo de una transmisión.' : 'Elige una transmisión.'}</p>
+        <p className="subtitle">{demo ? 'Ejemplo de una transmisión.' : 'Toca un enlace para abrirlo.'}</p>
         <div className="church-list">
           {watchable.map(item => demo
             ? <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo favorite={favorite} />
@@ -220,15 +227,17 @@ export function MiIglesia({ directory }) {
           <Status church={church} now={now} demo={demo} />
           <div className="stack">
             {churchAction}
-            {!demo && <Action icon={favorite === church.slug ? 'check' : 'star'} onClick={saveFavorite} secondary>{favorite === church.slug ? 'Mi iglesia guardada' : 'Guardar mi iglesia'}</Action>}
+            {primary && website && <Action href={website.url} icon="globe" secondary>Sitio de la iglesia</Action>}
+            {!demo && <button type="button" className="text-action" onClick={saveFavorite}>
+              <Icon name={favorite === church.slug ? 'check' : 'star'} />
+              {favorite === church.slug ? 'Mi iglesia guardada' : 'Guardar mi iglesia'}
+            </button>}
           </div>
           {links.length > 1 && <div className="church-list">{links.slice(1).map(link => <Destination key={link.id} link={link} now={now} />)}</div>}
           {!!church.schedules?.length && <section className="schedule">
             <h2>Horarios habituales</h2>
             <ul>{church.schedules.map(rule => <li key={rule.id}><Icon name="clock" /><span>{dayNames[rule.weekday - 1]} · {rule.time} · {rule.name}</span></li>)}</ul>
           </section>}
-          {church.destinations?.filter(link => link.kind === 'official_site').map(link =>
-            <a className="text-action source-link" key={link.id} href={link.url} referrerPolicy="no-referrer">Sitio de la congregación <Icon name="next" /></a>)}
           {!!church.sources?.length && <details className="source-link">
             <summary>Fuentes</summary>
             <ul>{church.sources.map(source => <li key={source.url}><a href={source.url} referrerPolicy="no-referrer">{source.name}</a></li>)}</ul>
