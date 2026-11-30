@@ -7,7 +7,10 @@ import { centenarioRegionalCongregations } from '../lib/directory-data/centenari
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
-  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set(['AR', 'AU', 'BE', 'BO', 'BR', 'BZ', 'CA', 'CH', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB', 'GQ', 'GT', 'HN', 'IT', 'MX', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'SV', 'US', 'UY']))
+  assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set([
+    'AR', 'AU', 'BE', 'BO', 'BR', 'BZ', 'CA', 'CH', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB',
+    'GQ', 'GT', 'HN', 'IT', 'MX', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'PY', 'SV', 'US', 'UY',
+  ]))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.sources.some(source => source.url === 'https://www.facebook.com/lldmnationalcity/'))
@@ -181,6 +184,16 @@ test('regional congregation reports supply locality pins without inferring venue
 
 test('Latin American venue listings distinguish directions, area pins and public congregation pages', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const rafaelCastillo = churches.get('ar-buenos-aires')
+  assert.equal(rafaelCastillo.locality, 'Rafael Castillo')
+  assert.equal(rafaelCastillo.precision, 'street')
+  assert.equal(rafaelCastillo.address, undefined)
+  assert.deepEqual(rafaelCastillo.destinations, [])
+  const laLomita = churches.get('py-nemby-la-lomita')
+  assert.equal(laLomita.country_code, 'PY')
+  assert.equal(laLomita.time_zone, 'America/Asuncion')
+  assert.equal(laLomita.precision, 'locality')
+  assert.ok(laLomita.sources.some(source => source.url === 'https://www.geonames.org/3437665/'))
   const granizal = churches.get('co-medellin-granizal')
   assert.equal(granizal.precision, 'street')
   assert.equal(granizal.position_attribution, 'osm')
