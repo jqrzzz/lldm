@@ -167,15 +167,25 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   }
 })
 
-test('regional congregation reports supply locality pins without inferring venue or live status', () => {
-  assert.equal(centenarioRegionalCongregations.length, 31)
-  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 4)
+test('regional reports distinguish corroborated directions, street estimates and locality pins', () => {
+  assert.equal(centenarioRegionalCongregations.length, 32)
+  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 3)
+  const verifiedAddresses = new Map([
+    ['us-ak-anchorage', '106 E Fireweed Ln, Anchorage, AK 99503'],
+    ['us-or-canby', '311 N Juniper St, Canby, OR 97013'],
+    ['us-or-portland', '4700 NE 105th Ave, Portland, OR 97220'],
+    ['us-or-salem', '580 Highland Ave NE, Salem, OR 97301'],
+    ['us-or-woodburn', '195 E Lincoln St, Woodburn, OR 97071'],
+    ['us-wa-vancouver', '3214 N St, Vancouver, WA 98663'],
+  ])
+  const streetEstimates = new Set(['us-hi-hilo', 'us-id-nampa', 'us-or-aurora'])
   for (const church of centenarioRegionalCongregations) {
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.address, undefined)
-    assert.equal(church.position_attribution, 'geonames')
+    const expectedAddress = verifiedAddresses.get(church.slug)
+    const estimate = streetEstimates.has(church.slug)
+    assert.equal(church.precision, expectedAddress || estimate ? 'street' : 'locality')
+    assert.equal(church.address, expectedAddress)
+    assert.equal(church.position_attribution, expectedAddress ? 'osm' : (estimate ? 'census' : 'geonames'))
     assert.equal(new URL(church.sources[0].url).hostname, 'www.lldmcentenario.org')
-    assert.equal(new URL(church.sources[1].url).hostname, 'www.geonames.org')
   }
   const arizona = new Map(pilotDirectory.churches.filter(church => church.time_zone === 'America/Phoenix').map(church => [church.slug, church]))
   for (const [slug, address] of [
@@ -415,8 +425,11 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
   assert.ok(ottawa.sources.some(source => source.url.startsWith('https://apps.cra-arc.gc.ca/')))
   const surrey = churches.get('ca-bc-surrey')
   assert.equal(surrey.locality, 'Surrey')
-  assert.equal(surrey.precision, 'locality')
-  assert.equal(surrey.address, undefined)
+  assert.equal(surrey.precision, 'street')
+  assert.equal(surrey.address, '10705 King George Blvd, Surrey, BC, Canada')
+  const quebec = churches.get('ca-qc-quebec-city')
+  assert.equal(quebec.precision, 'street')
+  assert.equal(quebec.address, undefined)
   assert.equal(churches.get('us-wa-vancouver').country_code, 'US')
   for (const slug of ['ca-qc-montreal', 'ca-on-ottawa', 'ca-ab-edmonton', 'ca-bc-surrey', 'ca-qc-quebec-city']) {
     assert.deepEqual(churches.get(slug).destinations, [])

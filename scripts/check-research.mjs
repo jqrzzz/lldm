@@ -204,4 +204,4 @@ for (const review of usVenueReview.venue_source_reviews) {
     assert.equal(church.position_attribution, 'geonames')
   }
 }
-console.log(`Checked ${usReviewedObjects.size} U.S. map reviews and ${usVenueReview.venue_source_reviews.length} venue source reviews, including ${usPublicSlugs.size} new listings.`)
+console.log(`Checked ${usReviewedObjects.size} U.S. map reviews and ${usVenueReview.venue_source_reviews.length} venue source reviews, including ${usPublicSlugs.size} published listings.`)
