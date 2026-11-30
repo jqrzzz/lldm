@@ -214,6 +214,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
     'cl-quinta-normal-recording', 'cl-colina-recording', 'cl-maule-recording',
     'cl-villa-hurtado-recording', 'cl-valdivia-choir-recording',
+    'do-hato-fiesta-recording', 'do-la-romana-baptism-excerpt', 'do-la-romana-ministerial-greeting',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -370,13 +371,6 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(nuevaEsperanza.locality, 'Nueva Esperanza')
   assert.notEqual(tocumen.longitude, nuevaEsperanza.longitude)
   assert.equal(nuevaEsperanza.destinations[0].state, 'unknown')
-  const laMilagrosa = churches.get('do-santo-domingo-este-la-milagrosa')
-  const villaDuarte = churches.get('do-villa-duarte')
-  assert.equal(laMilagrosa.precision, 'locality')
-  assert.equal(laMilagrosa.address, undefined)
-  assert.notEqual(laMilagrosa.longitude, villaDuarte.longitude)
-  assert.deepEqual(villaDuarte.destinations, [])
-  assert.deepEqual(churches.get('do-hato-mayor-del-rey').destinations, [])
   const laBarriada = churches.get('pa-bocas-la-barriada')
   assert.equal(laBarriada.locality, 'Changuinola')
   assert.equal(laBarriada.precision, 'locality')
@@ -490,6 +484,42 @@ test('Peru has corroborated directions, approximate pins and signed-out recordin
   const welcome = pilotDirectory.broadcasts.find(link => link.id === 'lldm-peru-santa-cena-welcome')
   assert.equal(welcome.url, 'https://www.facebook.com/reel/4051024655109925/')
   assert.equal(welcome.state, 'ended')
+})
+
+test('Dominican listings distinguish the Santo Domingo areas and label recordings separately from live services', () => {
+  const churches = new Map(pilotDirectory.churches
+    .filter(church => church.country_code === 'DO')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 5)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/Santo_Domingo')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.schedules, [])
+  }
+
+  const milagrosa = churches.get('do-santo-domingo-este-la-milagrosa')
+  const duarte = churches.get('do-villa-duarte')
+  assert.equal(milagrosa.precision, 'street')
+  assert.ok(milagrosa.sources.some(source => source.url === 'https://www.openstreetmap.org/way/28089644'))
+  assert.equal(duarte.precision, 'locality')
+  assert.notEqual(milagrosa.longitude, duarte.longitude)
+  assert.deepEqual(duarte.destinations, [])
+
+  const santiago = churches.get('do-santiago-ciruelitos')
+  assert.equal(santiago.locality, 'Los Ciruelitos')
+  assert.equal(santiago.precision, 'locality')
+  assert.deepEqual(santiago.destinations, [])
+  const romana = churches.get('do-la-romana')
+  assert.equal(romana.precision, 'locality')
+  assert.deepEqual(romana.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/745384794073508/',
+    'https://www.facebook.com/reel/1453691935257730/',
+  ])
+  const hatoMayor = churches.get('do-hato-mayor-del-rey')
+  assert.equal(hatoMayor.precision, 'street')
+  assert.deepEqual(hatoMayor.destinations.map(link => link.url), ['https://www.facebook.com/reel/1532378538931544/'])
+  assert.ok([...romana.destinations, ...hatoMayor.destinations].every(link => link.kind === 'watch' && link.state === 'ended'))
 })
 
 test('Costa Rica distinguishes nearby area pins and identifies archived recordings', () => {

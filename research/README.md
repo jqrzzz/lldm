@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,188 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nineteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,190 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nineteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -90,7 +90,7 @@ The November 30 snapshot includes 1,188 mapped listings in 35 countries and terr
 | Chile | 25 | 25 | 7 | 5 |
 | Colombia | 34 | 34 | 2 | 8 |
 | Costa Rica | 21 | 21 | 0 | 5 |
-| Dominican Republic | 3 | 3 | 0 | 0 |
+| Dominican Republic | 5 | 5 | 0 | 3 |
 | Ecuador | 7 | 7 | 0 | 0 |
 | El Salvador | 36 | 36 | 2 | 13 |
 | Equatorial Guinea | 3 | 3 | 0 | 0 |
@@ -808,3 +808,11 @@ The directory gives directions to seven corroborated street addresses. Antofagas
 Talca · 3½ Sur, Villa Hurtado and Los Paltos have separate map points. The town of Maule has its own congregation recording and worship profile on Los Tulipanes. The Renca worship profile and congregation page are separate sources from the concert in the public square. Linares has the 131 and 0131 variants, and Temuco's house numbers differ. Those pins stay approximate while the addresses are corroborated. Puipuyén keeps the locality point while its reported entrance is checked. [Villa Hurtado publisher](https://www.facebook.com/LldmVillaHurtado/reels/) · [Maule recording](https://www.facebook.com/reel/1259113379216447/) · [Renca concert](https://www.lldmcentenario.org/la-luz-del-mundo-celebro-su-concierto-de-centenario-en-renca-chile/) · [Puipuyén report](https://www.lldmcentenario.org/inauguran-casa-de-oracion-en-puipuyen-chile-un-refugio-para-el-alma/)
 
 Five recordings played without signing in on mobile. The national publisher names Colina, Quinta Normal, Villa Hurtado and Maule in the dated May 7, 2025 clips. Valdivia's local publisher shows the visiting Talca choir before Sunday school. The country's Reels page opened with public clips. Chile's national Live tab, the sampled congregation Live tabs and National City's Live tab showed no videos. [Chile video archive](https://www.facebook.com/LaLuzdelMundoChile/reels/) · [Valdivia choir](https://www.facebook.com/reel/1239774644320229/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Dominican Republic locality and recording checks
+
+The directory adds Santiago de los Caballeros · Los Ciruelitos and La Romana. The Santiago congregation page links Berea Internacional and identifies Los Ciruelitos on Carretera Jacagua. The map profile lists the same road and a different address description. GeoNames supplies the neighborhood point. The La Romana publisher identifies the congregation and its former linked worship profile is marked permanently closed. The listing uses the city point while the current venue is located. [Santiago congregation](https://www.facebook.com/291697681734550/about/) · [Ciruelitos locality](https://www.geonames.org/3509584/) · [La Romana congregation](https://www.facebook.com/100083143631729/about/)
+
+The Hato Mayor worship profile identifies Calle San Antonio and the La Milagrosa profile agrees with the congregation mirror on the vicinity of Carretera Mella. Their street pins use OpenStreetMap. The Hato Mayor number needs another source and the two La Milagrosa addresses need reconciliation. Villa Duarte's signed-out local information confirms its locality. Boca Chica · Andrés and El Tamarindo need affiliation evidence. The Baní listing and indexed Banilejo page need a locality match. The address 144 on Hermanas Mirabal remains open after a similarly named church appeared at 154. [Calle San Antonio](https://www.openstreetmap.org/way/178355056) · [Carretera Mella](https://www.openstreetmap.org/way/28089644) · [Villa Duarte information](https://www.facebook.com/lldmvilladuarte/about_contact_and_basic_info) · [Worldwide queue](worldwide-queue.json)
+
+The signed-out mobile check confirmed a 1:35 Hato Mayor recording, a 20-second baptism excerpt published by La Romana, and a 2:29 ministerial greeting from the same publisher. **Ver** opens the primary recordings and the La Romana detail also links the greeting. Villa Duarte's two clips remained paused. Hato Mayor, La Romana, Santiago, Villa Duarte and National City Live tabs showed no videos. The tax lookup shell opened and its related directory page returned HTTP 403. [Hato Mayor recording](https://www.facebook.com/reel/1532378538931544/) · [Baptism excerpt](https://www.facebook.com/reel/745384794073508/) · [Tax registry](https://dgii.gov.do/app/WebApps/ConsultasWeb/consultas/rnc.aspx)
