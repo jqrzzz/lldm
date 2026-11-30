@@ -302,6 +302,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'ca-edmonton-alberta-hymn-recording', 'ca-toronto-anniversary-recording', 'ca-toronto-choir-recording',
     'fr-lhay-paris-choir-recording', 'fr-lhay-paris-centennial-recording',
     'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'de-berlin-may-2024-recording', 'it-naples-anniversary-recording',
+    'it-naples-august-2021-recording', 'lldm-italy-bari-introduction-recording',
     'ch-vernier-may-2024-recording', 'ch-lausanne-anniversary-recording',
     'us-hi-hilo-anniversary-recording', 'us-id-nampa-anniversary-recording', 'us-az-phoenix-centennial-recording',
     'us-az-tucson-anniversary-recording', 'us-nv-henderson-may-2026-recording', 'us-nv-north-las-vegas-anniversary-recording',
@@ -1686,7 +1687,10 @@ test('the denomination gallery supports locality pins and separately corroborate
   assert.equal(naples.precision, 'locality')
   assert.equal(naples.address, undefined)
   assert.ok(naples.sources.some(source => source.url === 'https://www.facebook.com/lldmnapoli/about/'))
-  assert.deepEqual(naples.destinations.map(link => link.url), ['https://www.facebook.com/reel/699613202472670/'])
+  assert.deepEqual(naples.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/699613202472670/',
+    'https://www.facebook.com/reel/961403724715957/',
+  ])
   const rome = churches.get('it-roma-pigneto')
   assert.equal(rome.precision, 'street')
   assert.equal(rome.locality, 'Pigneto')
@@ -1694,6 +1698,15 @@ test('the denomination gallery supports locality pins and separately corroborate
   assert.equal(rome.position_attribution, 'osm')
   assert.ok(rome.sources.some(source => source.url === 'https://www.openstreetmap.org/node/7236635261'))
   assert.deepEqual(rome.destinations, [])
+  const milan = churches.get('it-milan')
+  assert.equal(milan.locality, 'Milano')
+  assert.equal(milan.address, 'F6R3+JG, Milano, Italia')
+  assert.equal(milan.precision, 'street')
+  assert.equal(milan.position_attribution, 'osm')
+  assert.equal(milan.time_zone, 'Europe/Rome')
+  assert.ok(milan.sources.some(source => source.url === 'https://dati.comune.milano.it/dataset/ds634-numeri-civici-coordinate'))
+  assert.deepEqual(milan.schedules, [])
+  assert.deepEqual(milan.destinations, [])
   const berlin = churches.get('de-berlin')
   assert.equal(berlin.precision, 'locality')
   assert.equal(berlin.address, undefined)
@@ -1715,6 +1728,11 @@ test('the denomination gallery supports locality pins and separately corroborate
   assert.equal(bariRecording.publisher, 'Italia · Nápoles y Bari')
   assert.equal(bariRecording.url, 'https://www.facebook.com/reel/337716808432446/')
   assert.equal(bariRecording.state, 'ended')
+  const bariIntroduction = pilotDirectory.broadcasts.find(link => link.id === 'lldm-italy-bari-introduction-recording')
+  assert.equal(bariIntroduction.publisher, 'La Luce del Mondo · Bari')
+  assert.equal(bariIntroduction.url, 'https://www.facebook.com/reel/318993043854066/')
+  assert.equal(bariIntroduction.state, 'ended')
+  assert.equal(churches.has('it-bari'), false)
   const varsovia = churches.get('pl-varsovia')
   assert.equal(varsovia.precision, 'locality')
   assert.equal(varsovia.address, undefined)

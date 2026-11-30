@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,325 mapped listings in 38 countries and territories, with 408 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,326 mapped listings in 38 countries and territories, with 409 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 67 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -99,7 +99,7 @@ The November 30 snapshot includes 1,325 mapped listings in 38 countries and terr
 | Guatemala | 29 | 29 | 9 | 14 |
 | Honduras | 72 | 72 | 10 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
-| Italy | 2 | 2 | 1 | 1 |
+| Italy | 3 | 3 | 2 | 2 |
 | Mexico | 765 | 765 | 131 | 19 |
 | Mozambique | 2 | 2 | 1 | 1 |
 | Netherlands | 1 | 1 | 1 | 0 |
@@ -373,6 +373,14 @@ The central Italy map extract returned one matching worship location, La Luce de
 The southern Italy map extract returned no matching name, operator, denomination or publisher tags. The Naples municipal open-data catalogue returned no dataset for `culto`. A worldwide Wikidata query for items with LLDM as their religion returned one coordinate at the existing Salt Lake City listing. [Southern Italy map extract](https://download.geofabrik.de/europe/italy/sud.html) · [Naples open-data search](https://dati.comune.napoli.it/api/3/action/package_search?q=culto) · [Wikidata denomination](https://www.wikidata.org/wiki/Q3497836) · [Worldwide queue](worldwide-queue.json)
 
 The public Mi Iglesia site opened National City’s map detail and directions on mobile. The congregation page and video routes redirected to sign-in in fresh sessions. The directory keeps the congregation page under **Fuentes** and leaves the viewing destination open for verification. San Antonio’s congregation website opened with its worship schedule. Centenario’s broadcast page opened and linked a dated Guápiles concert recording. Facebook requested sign-in during the playback test. [National City congregation](https://www.facebook.com/lldmnationalcity/) · [San Antonio congregation](https://www.lldmsat.org/) · [Centenario broadcast page](https://www.lldmcentenario.org/en-vivo/)
+
+### Milan directions and Italy publisher follow-up
+
+Milan joins the map. Its denomination-linked worship profile gives 86 Via Melchiorre Gioia, and the November municipal civic register confirms that number. A second profile gives number 88, a distinct civic record. The app uses the first profile's **F6R3+JG** location code, which returned a 270-metre walking route from Sondrio station. OpenStreetMap supplies the approximate street point. The checked Milan Live tab showed no videos. [Milan worship profile](https://www.google.com/maps/search/?api=1&query=Chiesa+La+Luce+del+Mondo+86+Via+Melchiorre+Gioia+Milano+Italia) · [Municipal civic register](https://dati.comune.milano.it/dataset/ds634-numeri-civici-coordinate) · [OpenStreetMap street](https://www.openstreetmap.org/way/264931695)
+
+The separate Bari publisher's August 2023 introduction names the denomination and played for about six seconds without signing in. It appears in **Ver** with Bari attribution. The visible archive did not establish a current worship address. A map result in the province refers to a differently named church in Conversano. The Bagnoli profile is marked permanently closed, and Naples retains its city estimate. The Naples publisher's August 13, 2021 recording and the joint Naples–Bari greeting both played for more than seven seconds while signed out. The app labels them recordings. [Bari congregation Reels](https://www.facebook.com/lldmbari/reels/) · [Bari introduction](https://www.facebook.com/reel/318993043854066/) · [Naples recording](https://www.facebook.com/reel/961403724715957/) · [Worldwide queue](worldwide-queue.json)
+
+Polish- and Spanish-name map searches in Warsaw and Kraków did not match a current LLDM worship address. Warsaw retains its city pin and the national religious-register source. The sampled Polish and neighboring-country archive searches produced no additional corroborated congregation venue. [Polish religious register](https://www.gov.pl/web/mswia/rejestr-kosciolow-i-innych-zwiazkow-wyznaniowych) · [Worldwide queue](worldwide-queue.json)
 
 ### Arizona directory and pilot viewing review
 
