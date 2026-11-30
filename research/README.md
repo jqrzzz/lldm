@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,331 mapped listings in 38 countries and territories, with 422 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 71 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,331 mapped listings in 38 countries and territories, with 431 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 71 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -97,7 +97,7 @@ The November 30 snapshot includes 1,331 mapped listings in 38 countries and terr
 | France | 1 | 1 | 1 | 2 |
 | Germany | 1 | 1 | 0 | 2 |
 | Guatemala | 29 | 29 | 9 | 14 |
-| Honduras | 72 | 72 | 10 | 22 |
+| Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
 | Italy | 3 | 3 | 2 | 2 |
 | Mexico | 765 | 765 | 131 | 19 |
@@ -1092,7 +1092,11 @@ The national directory gives street or landmark descriptions for the 71 temple c
 
 Eight more named worship profiles returned directions in signed-out mobile checks. Choluteca retains its pin at 7ª Avenida SO and 8ª Calle SO. La Lima retains its street estimate by Bulevar de las Fuerzas Armadas, and the school's exact location remains open. Barrio Ojo de Agua, Peña Blanca, Santa Cruz de Yojoa, Ciudad España, Colonia 14 de Febrero and La Esperanza now use approximate OpenStreetMap street points. The La Esperanza route was a 350-metre walk from Hotel El Way, the landmark in the temple directory. [Choluteca junction](https://www.openstreetmap.org/node/1681030593) · [La Lima boulevard](https://www.openstreetmap.org/way/754385246) · [Route sources](worldwide-queue.json)
 
+Nine additional location codes returned local walking directions in signed-out mobile checks. The app shows their pins as approximate street locations for Siguatepeque, Antigua Ocotepeque, Roatán's Flowers Bay, Las Delicias in La Ceiba, San Lorenzo, Yoro, La Paz, Guaimaca and Omoa. The cemetery at Flowers Bay and the Quebrada de la Venada by CA-13 also appear in OpenStreetMap. The reviewed national page displays a maps prompt as text on its temple cards. The street or landmark descriptions, corroborating public worship profiles and mapped streets supply the published directions. [Honduras temple directory](https://lldmhonduras.org/directorio-templos/) · [Flowers Bay cemetery](https://www.openstreetmap.org/way/1190478336) · [Quebrada de la Venada](https://www.openstreetmap.org/way/754918108) · [Route sources](worldwide-queue.json)
+
 Barrio Abajo retains its area pin while the 4ª and 5ª Calle NE references are reconciled. Monte Fresco's location code routed in Siguatepeque, and the path next to the river still needs an independently mapped point. Puerto Cortés and Santa Rosa de Copán retain area pins while their church landmarks are checked. The separate Catacamas candidate in Colonia Maestro Samuel Joaquín still needs affiliation and duplicate checks. [Worldwide queue](worldwide-queue.json)
+
+Tocoa, Colonia Emanuel and Cofradía have multiple similarly named worship profiles. Colonia Villanueva's candidate still needs a match to Sector 7A. The Colonia San Francisco search in Tegucigalpa and the Hermosa Provincia search in San Pedro Sula need venue matches against the national directory. These entries retain area pins. [Worldwide queue](worldwide-queue.json)
 
 A choir clip from the Ciudad España publisher and a temple video from the Barrio Ojo de Agua publisher played without signing in on mobile. Both appear as recordings. The Torocagua New Year's Eve clip played and identifies itself as an invitation to the service. A recurring public service stream remains unverified. The National City recording played in the earlier signed-out mobile check, and its Live tab still showed no videos. [Ciudad España choir](https://www.facebook.com/reel/1027156619680340/) · [Barrio Ojo de Agua temple](https://www.facebook.com/reel/2003124977294145/) · [Torocagua invitation](https://www.facebook.com/reel/581795684760628/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 

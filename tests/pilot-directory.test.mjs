@@ -1552,7 +1552,7 @@ test('Honduras publishes corroborated directions and attributes approximate pins
   assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 20)
   assert.ok(hondurasCongregations.every(item => !item.phone))
   const churches = new Map(hondurasCongregations.map(church => [church.slug, church]))
-  assert.equal(hondurasCongregations.filter(item => item.address).length, 10)
+  assert.equal(hondurasCongregations.filter(item => item.address).length, 19)
   for (const [slug, address, precision, source] of [
     ['hn-francisco-morazan-colonia-torocagua', '3QX9+9C6, Tegucigalpa, Honduras', 'street', 'way/320881709'],
     ['hn-olancho-barrio-el-campo', 'R4X5+J6M, Catacamas, Honduras', 'street', 'way/1025941151'],
@@ -1564,6 +1564,15 @@ test('Honduras publishes corroborated directions and attributes approximate pins
     ['hn-francisco-morazan-ciudad-espana', '5JQC+33, Ciudad España, Francisco Morazán, Honduras', 'street', 'way/414276154'],
     ['hn-cortes-colonia-14-de-febrero', 'G3H6+R2, San Pedro Sula, Honduras', 'street', 'way/401676168'],
     ['hn-intibuca-la-esperanza', '8R3P+X4H, La Esperanza, Intibucá, Honduras', 'street', 'way/332585918'],
+    ['hn-comayagua-siguatepeque', 'H5P6+WQQ, Siguatepeque, Honduras', 'street', 'way/44520886'],
+    ['hn-ocotepeque-antigua-ocotepeque', 'CQ2X+QR3, Antigua Ocotepeque, Honduras', 'street', 'way/489975733'],
+    ['hn-islas-de-la-bahia-roatan', '7CVH+5GP, Flowers Bay, Roatán, Honduras', 'street', 'way/1190478337'],
+    ['hn-atlantida-las-delicias', 'Q52P+RR8, La Ceiba, Honduras', 'street', 'way/119129343'],
+    ['hn-valle-san-lorenzo', 'CGWW+7WF, San Lorenzo, Valle, Honduras', 'street', 'way/401514439'],
+    ['hn-yoro-yoro', '4VPH+H2, Yoro, Honduras', 'street', 'way/333353240'],
+    ['hn-la-paz-la-paz', '8878+CG7, La Paz, Honduras', 'street', 'way/277178890'],
+    ['hn-francisco-morazan-guaimaca', 'G5XF+2VJ, Guaimaca, Honduras', 'street', 'way/631619357'],
+    ['hn-cortes-omoa', 'QXJG+6QV, Omoa, Cortés, Honduras', 'street', 'way/202554283'],
   ]) {
     const church = churches.get(slug)
     assert.equal(church.address, address)
@@ -1571,7 +1580,10 @@ test('Honduras publishes corroborated directions and attributes approximate pins
     assert.equal(church.position_attribution, 'osm')
     assert.ok(church.sources.some(item => item.url === `https://www.openstreetmap.org/${source}`))
   }
-  for (const slug of ['hn-cortes-barrio-abajo', 'hn-comayagua-colonia-monte-fresco', 'hn-puerto-cortes']) {
+  for (const slug of [
+    'hn-cortes-barrio-abajo', 'hn-comayagua-colonia-monte-fresco', 'hn-puerto-cortes',
+    'hn-cortes-cofradia', 'hn-colon-tocoa', 'hn-francisco-morazan-colonia-villanueva',
+  ]) {
     const church = churches.get(slug)
     assert.equal(church.address, undefined)
     assert.equal(church.precision, 'locality')
