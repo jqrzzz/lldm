@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,346 mapped listings in 38 countries and territories, with 463 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 80 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,365 mapped listings in 38 countries and territories, with 477 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 81 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -85,22 +85,22 @@ The current snapshot includes 1,346 mapped listings in 38 countries and territor
 | Belgium | 1 | 1 | 1 | 3 |
 | Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 12 | 12 | 7 | 13 |
-| Brazil | 3 | 3 | 1 | 5 |
+| Brazil | 3 | 3 | 1 | 10 |
 | Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
-| Colombia | 57 | 57 | 14 | 26 |
+| Colombia | 58 | 58 | 15 | 27 |
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 10 | 8 |
 | El Salvador | 41 | 41 | 19 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 7 |
 | France | 1 | 1 | 1 | 2 |
-| Germany | 1 | 1 | 0 | 2 |
-| Guatemala | 29 | 29 | 9 | 18 |
+| Germany | 1 | 1 | 0 | 3 |
+| Guatemala | 29 | 29 | 11 | 18 |
 | Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
-| Italy | 3 | 3 | 2 | 2 |
-| Mexico | 770 | 770 | 145 | 19 |
+| Italy | 4 | 4 | 3 | 5 |
+| Mexico | 782 | 782 | 155 | 19 |
 | Mozambique | 2 | 2 | 1 | 4 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 5 |
@@ -115,11 +115,21 @@ The current snapshot includes 1,346 mapped listings in 38 countries and territor
 | Spain | 45 | 45 | 38 | 13 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 146 | 146 | 99 | 54 |
+| United States | 151 | 151 | 99 | 55 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's temple directory have approximate pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+
+### Jalisco and regional verification
+
+The Jalisco pass compared public worship profiles against the INEGI registry. Twelve new street-level listings include Colotlán, Mezcala, Ocotlán · San Felipe, Atotonilco el Alto, San Miguel el Alto, San José del Valle, and distinct sites in Guadalajara, Tonalá and Zapopan. Ten have tested directions. Sayula, Encarnación de Díaz and Zapopan · Nuevo Vergel now have approximate venue pins, with routes held while the public entrance is checked. Coyula and Tonalá · Jalisco I Sección remain in review because their recorded addresses or points differ. [Mexico venue review](mexico-venue-review.json) · [Tonalá · Jalisco IV profile](https://www.google.com/maps?cid=14361045264898820501) · [Ocotlán · San Felipe profile](https://www.google.com/maps?cid=8201709044404901697)
+
+The District 1 recording and named worship profile identify Medellín · 7 de Mayo at the same OpenStreetMap footprint as the La Pradera lead. Its existing recording now appears on that congregation's detail page. Signed-out directions also worked for Chimaltenango and Villa Nueva. Turín · Moncalieri gained a pin and directions, and Milan's congregation page confirmed Via Melchiorre Gioia 86. [7 de Mayo worship point](https://www.openstreetmap.org/way/279258702) · [Villa Nueva approach](https://www.openstreetmap.org/way/50877778) · [Milan civic dataset](https://dati.comune.milano.it/dataset/ds634-numeri-civici-coordinate)
+
+The Pennsylvania and Tennessee pass screened 121,949 IRS records. Allentown, Lancaster, Philadelphia, Memphis and Nashville · Pegram have GeoNames locality pins backed by named worship profiles and denomination references. Numbered routes returned for all five. Their street pins and directions remain in review pending independent civic points. Reading, Pittsburgh, Hancock Street in Philadelphia and Clarksville have separate follow-up records. [IRS exempt organizations extract](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf) · [Memphis congregation report](https://lldmnews.com/4755-2/) · [Worldwide queue](worldwide-queue.json)
+
+Twelve recordings advanced on signed-out mobile. The app credits the local publishers in Curitiba, Rio de Janeiro, Milan, Turin, Berlin and Nashville, and the national publishers for a Brazil hymn and a joint Paris–Lyon greeting. The six-municipality IBGE scan reviewed 1,336,045 address rows and recorded 16 name matches. The matches still need current LLDM venue corroboration. The Loma Larga archive photo shows the historic temple. Its current worship occupancy remains unverified. The London and Québec exact-address image files were unavailable for visual review. [Curitiba hymn](https://www.facebook.com/100068493614724/videos/2520686921365268/) · [Turin recording](https://www.facebook.com/reel/3009108205908267/) · [Nashville recording](https://www.facebook.com/reel/3642835715930129/) · [Worldwide queue](worldwide-queue.json)
 
 ### Cancún, Veracruz, and international verification
 

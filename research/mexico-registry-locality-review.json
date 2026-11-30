@@ -3,7 +3,7 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 90,
+  "published_locality_count": 89,
   "published_street_slugs": [
     "mx-mex-san-martin-azcatepec",
     "mx-hgo-zimapan",
@@ -26,7 +26,8 @@
     "mx-tam-ciudad-madero",
     "mx-cdmx-iztapalapa",
     "mx-cdmx-venustiano-carranza",
-    "mx-ver-coatepec"
+    "mx-ver-coatepec",
+    "mx-jal-sayula"
   ],
   "held_localities": [
     {"state": "Colima", "locality": "Tecomán", "denue_ids": ["7083479"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-col-tecoman"]},
@@ -63,8 +64,8 @@
   "legal_name_review": {
     "scope": "Previously unreviewed fixed establishments with the full LLDM legal name, a worship term at the start of the display name, and no conflicting identity or administrative term.",
     "reviewed_registration_count": 97,
-    "published_locality_count": 55,
-    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio", "mx-coa-saltillo-santa-teresa", "mx-nl-pesqueria", "mx-tam-tampico", "mx-tam-valle-hermoso"],
+    "published_locality_count": 54,
+    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio", "mx-coa-saltillo-santa-teresa", "mx-nl-pesqueria", "mx-tam-tampico", "mx-tam-valle-hermoso", "mx-jal-encarnacion-de-diaz"],
     "held_registrations": [
       {"denue_id": "3623644", "state": "Quintana Roo", "municipality": "Cozumel", "locality": "Cozumel", "locality_key": "230010001", "reason": "resolved_in_venue_review", "existing_slugs": ["mx-roo-cozumel"]},
       {"denue_id": "204520", "state": "Campeche", "municipality": "Campeche", "locality": "San Francisco de Campeche", "locality_key": "040020001", "reason": "existing_directory_locality", "existing_slugs": ["mx-cam-campeche"]},
