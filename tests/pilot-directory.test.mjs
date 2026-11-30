@@ -237,6 +237,17 @@ test('Latin American venue listings distinguish directions, area pins and public
   }
   assert.equal(urena.sources.filter(source => source.url.includes('query_place_id=')).length, 2)
   assert.notEqual(urena.latitude, sanFernando.latitude)
+  const marroquin = churches.get('co-cali-marroquin')
+  const laureano = churches.get('co-cali-laureano-gomez')
+  const sanJoseDePare = churches.get('co-san-jose-de-pare')
+  assert.equal(marroquin.locality, 'Cali')
+  assert.notEqual(marroquin.longitude, laureano.longitude)
+  for (const church of [marroquin, sanJoseDePare]) {
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.position_attribution, 'geonames')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.destinations, [])
+  }
   const rafaelCastillo = churches.get('ar-buenos-aires')
   assert.equal(rafaelCastillo.locality, 'Rafael Castillo')
   assert.equal(rafaelCastillo.precision, 'street')

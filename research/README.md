@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,102 listings in 35 countries and territories, with 1,099 map pins and 183 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,104 listings in 35 countries and territories, with 1,101 map pins and 183 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -88,7 +88,7 @@ The November 30 snapshot includes 1,102 listings in 35 countries and territories
 | Brazil | 2 | 2 | 0 | 1 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 5 | 5 | 0 | 1 |
-| Colombia | 32 | 32 | 2 | 8 |
+| Colombia | 34 | 34 | 2 | 8 |
 | Costa Rica | 9 | 9 | 0 | 4 |
 | Dominican Republic | 3 | 3 | 0 | 0 |
 | Ecuador | 7 | 7 | 0 | 0 |
@@ -708,3 +708,9 @@ The Maracaibo profile names the denomination and places it behind Materno Che Gu
 The national Videos tab and Caracas Reels tab opened signed out on retry. The local Videos tab requested sign-in. The direct Venezuelan players sampled did not establish compatible public playback. The case remains open for a confirmed service provider and schedule. [Caracas Reels](https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/reels/) · [Venezuela Videos](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/)
 
 National City's Videos page also opened signed out on retry. It showed the established May 25 recording and older clips. Two older clips opened as Reels, where the playback controls did not respond. The Live page showed no visible content or schedule. [National City Videos](https://www.facebook.com/lldmnationalcity/videos/) · [Worldwide queue](worldwide-queue.json)
+
+### Colombia locality and publisher follow-up
+
+San José de Pare and Cali · Marroquín bring Colombia to 34 listings. The archived LLDM News article and the current denomination-linked map listing corroborate San José de Pare. Both Cali map sources list Sede Marroquín on Calle 103A. The older Yandex listing identifies José Manuel Marroquín I. A separate geographic search returned Marroquín II and the city boundary service could not be reached. The published pin uses Cali's GeoNames city point. The existing Laureano Gómez entry and the Marroquín site have separate sources. [San José de Pare report](https://lldmnews.com/predican-el-evangelio-en-san-jose-de-pare-iglesia-en-boyaca-colombia-se-une-al-trabajo-apostolico/) · [Marroquín listing](https://yandex.com/maps/org/la_luz_del_mundo_sede_marroquin_church/64229885128/) · [Cali locality](https://www.geonames.org/3687925/)
+
+Antonio Nariño's mirror gives a different street from the newly corroborated listing. The Bucaramanga Norte publisher and the Ministry's directory route returned HTTP 503. The available Manizales profile title could not be reconciled with its reported street number. The Misión #4 map object has a Pentecostal tag and omits its municipality. Four additional Cali worship profiles are in the queue for separate-site and denomination checks. No new public player or recurring service time was confirmed. [Colombia coverage and leads](worldwide-queue.json) · [Misión #4 map object](https://www.openstreetmap.org/node/14195631120)
