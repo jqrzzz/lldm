@@ -179,7 +179,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional reports distinguish corroborated directions, street estimates and locality pins', () => {
-  assert.equal(centenarioRegionalCongregations.length, 29)
+  assert.equal(centenarioRegionalCongregations.length, 28)
   assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 2)
   const verifiedAddresses = new Map([
     ['us-ak-anchorage', '106 E Fireweed Ln, Anchorage, AK 99503'],
@@ -452,6 +452,18 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const casitas = churches.get('mx-ver-tecolutla-casitas')
+  assert.equal(casitas.precision, 'locality')
+  assert.equal(casitas.address, undefined)
+  assert.equal([...churches.values()].filter(church => church.locality === 'Casitas' && church.region === 'Veracruz, México').length, 1)
+  assert.equal(churches.get('mx-ver-teocelo-centro').address, 'Calle Cohetería 57, Centro, 91615 Teocelo, Veracruz')
+  assert.equal(churches.get('mx-ver-xico-san-marcos-de-leon').address, 'Calle Los Carriles Viejos 16, Centro, 91247 San Marcos de León, Veracruz')
+  const losRobles = churches.get('mx-ver-medellin-los-robles')
+  assert.ok(losRobles.sources.some(source => source.name.endsWith('Registro 4465325')))
+  assert.ok(losRobles.sources.some(source => source.url.includes('un-faro-de-fe-inauguran-majestuosa-casa-de-oracion-en-los-robles-veracruz')))
+  const sumidero = churches.get('mx-ver-ixtaczoquitlan-sumidero')
+  assert.ok(sumidero.sources.some(source => source.url === 'https://www.facebook.com/profile.php?id=61551726275433'))
+  assert.deepEqual(sumidero.destinations, [])
   const elSol = churches.get('mx-mex-nezahualcoyotl')
   assert.equal(elSol.name, 'Nezahualcóyotl · El Sol')
   assert.equal(elSol.address, 'Calle 32 120, El Sol, 57200 Ciudad Nezahualcóyotl, Estado de México')

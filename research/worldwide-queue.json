@@ -1,6 +1,10 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-ver-sumidero-videos": {"url": "https://www.facebook.com/61551726275433/videos/", "outcome": "The signed-out congregation profile and Videos tab name Sumidero in Ixtaczoquitlán. A sampled recording page opened and its player did not advance. A fresh playback attempt also failed to verify public access. The profile appears under Fuentes."},
+    "mx-ver-el-carrizal-publisher-lead": {"url": "https://www.facebook.com/share/19W8p3si26/", "outcome": "The public temple profile links this Facebook share. It opened without an identifiable local publisher or working player."},
+    "mx-ver-rio-blanco-playback-recheck": {"url": "https://www.facebook.com/LaLuzDelMundoRioBlanco/videos/", "outcome": "The existing congregation link and its Reels route returned HTTP 503 in the November 30 signed-out check. Playback remains unverified."},
+    "mx-ver-xalapa-centenario-concert": {"url": "https://www.lldmcentenario.org/xalapa-celebra-el-centenario-con-un-concierto-de-voces/", "outcome": "The report documents a dated Xalapa Centenario concert. Its linked Facebook post opened while signed out and exposed no video player."},
     "mx-mex-nicolas-romero-zaragoza-publisher": {"url": "https://www.facebook.com/lldmnredomex/", "outcome": "The map-linked publisher opened signed out and identifies Nicolás Romero. The Videos and Reels routes yielded no verified service playback."},
     "mx-mex-naucalpan-video-lead": {"url": "https://www.facebook.com/LLDMNaucalpan/videos/", "outcome": "The temple profile at Vesubio 10 links this publisher. The profile, Videos and Reels checks returned HTTP 503 in the verification environment."},
     "mx-mex-otumba-video-lead": {"url": "https://www.facebook.com/lldmotumba/videos/", "outcome": "The worship profile names Otumba and uses a misspelled publisher domain. The prospective Facebook handle and its Videos tab returned HTTP 503. Confirm publisher identity before publication."},
@@ -384,6 +388,10 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-ver-ixtaczoquitlan-sumidero", "locality": "Sumidero · Ixtaczoquitlán", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-sumidero-videos"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-ixtaczoquitlan-sumidero"},
+    {"id": "mx-ver-el-carrizal", "locality": "El Carrizal · Emiliano Zapata", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-el-carrizal-publisher-lead"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-el-carrizal"},
+    {"id": "mx-ver-rio-blanco-modelo", "locality": "Río Blanco · Modelo", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-rio-blanco-playback-recheck"], "needs": ["venue", "public_playback"], "public_slug": "mx-ver-rio-blanco-modelo"},
+    {"id": "mx-ver-xalapa-centenario-viewing", "locality": "Xalapa", "country_code": "MX", "source_ids": ["mx-ver-xalapa-centenario-concert"], "needs": ["public_destination"]},
     {"id": "mx-mex-nezahualcoyotl-gallery-venue", "locality": "Ciudad Nezahualcóyotl", "country_code": "MX", "source_ids": ["lldm-directory", "inegi-denue"], "needs": ["separate_site_check", "current_public_worship_venue"]},
     {"id": "mx-mex-nicolas-romero-zaragoza", "locality": "Nicolás Romero · Zaragoza", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mex-nicolas-romero-zaragoza-publisher"], "needs": ["venue", "public_destination"], "public_slug": "mx-mex-nicolas-romero-zaragoza"},
     {"id": "mx-mex-naucalpan-benito-juarez", "locality": "Naucalpan · Benito Juárez", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mex-naucalpan-video-lead"], "needs": ["public_destination"], "public_slug": "mx-mex-naucalpan-benito-juarez"},
