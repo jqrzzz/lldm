@@ -3,18 +3,19 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 105,
+  "published_locality_count": 104,
   "published_street_slugs": [
     "mx-hgo-zimapan",
     "mx-son-guaymas-san-vicente",
     "mx-ver-orizaba-centro",
     "mx-gto-leon-la-soledad",
     "mx-mich-apatzingan-lazaro-cardenas",
-    "mx-mor-jiutepec-san-lucas"
+    "mx-mor-jiutepec-san-lucas",
+    "mx-bcs-la-paz",
+    "mx-son-ciudad-obregon"
   ],
   "held_localities": [
     {"state": "Baja California", "locality": "Tijuana", "denue_ids": ["108381", "148974", "152958"], "reason": "multiple_records_in_locality"},
-    {"state": "Baja California Sur", "locality": "La Paz", "denue_ids": ["165139"], "reason": "existing_locality", "existing_slugs": ["mx-bcs-la-paz"]},
     {"state": "Campeche", "locality": "San Francisco de Campeche", "denue_ids": ["187165"], "reason": "existing_locality", "existing_slugs": ["mx-cam-campeche"]},
     {"state": "Campeche", "locality": "Sihochac", "denue_ids": ["197909"], "reason": "existing_registry_record", "existing_slugs": ["mx-cam-sihochac"]},
     {"state": "Chiapas", "locality": "Tapachula de Córdova y Ordóñez", "denue_ids": ["513789", "517238"], "reason": "multiple_records_in_locality"},
@@ -126,7 +127,7 @@
     "scope": "Previously unreviewed fixed establishments with a worship label and either a denomination jurisdiction legal name or a full legal name without the short name paired with an LLDM display name. Hold administrative and overlapping sites unless a separate current worship locality is supported.",
     "reviewed_registration_count": 44,
     "published_locality_count": 23,
-    "published_street_slugs": [],
+    "published_street_slugs": ["mx-son-puerto-penasco-lopez-portillo"],
     "held_registrations": [
       {"denue_id": "136248", "state": "Baja California", "municipality": "Mexicali", "locality": "Mexicali", "locality_key": "020020001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-bc-mexicali"]},
       {"denue_id": "151985", "state": "Baja California", "municipality": "Tijuana", "locality": "Tijuana", "locality_key": "020040001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-bc-tijuana"]},
@@ -141,7 +142,6 @@
       {"denue_id": "1525368", "state": "Hidalgo", "municipality": "Pachuca de Soto", "locality": "Pachuca de Soto", "locality_key": "130480001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-hgo-pachuca"]},
       {"denue_id": "8163287", "state": "Morelos", "municipality": "Cuautla", "locality": "Cuautla", "locality_key": "170060001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-mor-cuautla"]},
       {"denue_id": "3636584", "state": "Quintana Roo", "municipality": "Bacalar", "locality": "Bacalar", "locality_key": "230100001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "nearby_presbyterian_registration_needs_a_separate_site_check"},
-      {"denue_id": "3880666", "state": "Sonora", "municipality": "Puerto Peñasco", "locality": "Puerto Peñasco", "locality_key": "260480001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-son-puerto-penasco-ferrocarril"]},
       {"denue_id": "4038264", "state": "Tamaulipas", "municipality": "Matamoros", "locality": "Heroica Matamoros", "locality_key": "280220001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "public_worship_use_of_jurisdiction_site_unconfirmed"},
       {"denue_id": "4116657", "state": "Tamaulipas", "municipality": "Victoria", "locality": "Ciudad Victoria", "locality_key": "280410001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-tam-ciudad-victoria"]},
       {"denue_id": "4337899", "state": "Veracruz de Ignacio de la Llave", "municipality": "Coatzacoalcos", "locality": "Coatzacoalcos", "locality_key": "300390001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
