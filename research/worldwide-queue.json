@@ -24,6 +24,8 @@
       "url": "https://www.facebook.com/lldmnationalcity/",
       "outcome": "The congregation page and an independent directory identify the same venue. U.S. Census address-range coordinates corroborate 605 E 8th St. The page, profile and video routes redirected to sign-in in signed-out mobile browser checks, so the page remains a congregation source."
     },
+    "national-city-videos": {"url": "https://www.facebook.com/lldmnationalcity/videos/", "outcome": "The November 30 signed-out mobile retry redirected to Facebook sign-in. Public search did not produce a direct local service player."},
+    "mx-ver-tequila-map": {"url": "https://www.openstreetmap.org/way/1543303228", "outcome": "The mapped church and DENUE record 4359784 both identify Tequila in Veracruz. Their points differ by 137 meters. GeoNames 3515799 supplies the municipal seat point. Verify the public entrance and congregation broadcast link."},
     "phoenix-congregation": {
       "url": "https://lldmphoenix.org/",
       "outcome": "The site gives 1206 N Laurel Ave and the Census geocoder matched it; the congregation Facebook page is public."
@@ -369,7 +371,8 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
-    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation"], "needs": ["public_destination"], "public_slug": "national-city"},
+    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation", "national-city-videos"], "needs": ["public_destination"], "public_slug": "national-city"},
+    {"id": "mx-ver-tequila", "locality": "Tequila, Veracruz", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-tequila-map"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-tequila"},
     { "id": "us-queens", "locality": "Queens", "country_code": "US", "source_ids": ["queens-archive"], "needs": ["venue", "public_destination"] },
     {"id": "us-phoenix", "locality": "Phoenix", "country_code": "US", "source_ids": ["world-prototype", "phoenix-congregation"], "needs": ["public_playback"], "public_slug": "us-az-phoenix"},
     { "id": "us-los-angeles", "locality": "Los Ángeles", "country_code": "US", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
