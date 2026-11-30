@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 405 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,325 mapped listings in 38 countries and territories, with 406 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -93,7 +93,7 @@ The November 30 snapshot includes 1,324 mapped listings in 38 countries and terr
 | Dominican Republic | 5 | 5 | 3 | 5 |
 | Ecuador | 13 | 13 | 9 | 6 |
 | El Salvador | 38 | 38 | 6 | 14 |
-| Equatorial Guinea | 4 | 4 | 2 | 5 |
+| Equatorial Guinea | 4 | 4 | 2 | 7 |
 | France | 1 | 1 | 1 | 2 |
 | Germany | 1 | 1 | 0 | 2 |
 | Guatemala | 29 | 29 | 9 | 14 |
@@ -101,7 +101,7 @@ The November 30 snapshot includes 1,324 mapped listings in 38 countries and terr
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 1 | 1 |
 | Mexico | 765 | 765 | 131 | 19 |
-| Mozambique | 1 | 1 | 0 | 0 |
+| Mozambique | 2 | 2 | 1 | 1 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 2 |
 | Nicaragua | 14 | 14 | 10 | 6 |
@@ -691,9 +691,19 @@ The Bata history and Africa outreach clips each advanced more than seven seconds
 
 ### Mozambique and Angola congregation and recording review
 
-The Africa jurisdiction's outreach report names Maputo and describes local church members. The LLDM News archive reports activity in Mozambique in 2018 and 2019, and the Santa Convocación publisher identifies a Mozambique choir. The Maputo listing uses the GeoNames city point while the worship address is checked. Dondo has a similarly named publisher whose affiliation needs corroboration. Map searches in Maputo, Matola and Chimoio produced unavailable or unrelated results, and the Mozambique OpenStreetMap extract had no denomination-named worship point. A public Maputo-labelled video shows travel footage and supplies no address. [Maputo outreach](https://www.facebook.com/100094155125118/posts/644848968663602/) · [Maputo locality](https://www.geonames.org/1040652/) · [Mozambique choir](https://www.facebook.com/SantaConvocacionLLDM/posts/907811845738300/) · [Dondo lead](https://www.facebook.com/100080351985310/live/) · [Mozambique map extract](https://download.geofabrik.de/africa/mozambique.html)
+The Africa jurisdiction's outreach report names Maputo and describes local church members. The LLDM News archive reports activity in Mozambique in 2018 and 2019, and the Santa Convocación publisher identifies a Mozambique choir. The initial Maputo listing used the GeoNames city point while the worship address was checked. The first Dondo publisher check left affiliation open. Map searches in Maputo, Matola and Chimoio produced unavailable or unrelated results, and the Mozambique OpenStreetMap extract had no denomination-named worship point. A public Maputo-labelled video shows travel footage and supplies no address. [Maputo outreach](https://www.facebook.com/100094155125118/posts/644848968663602/) · [Maputo locality](https://www.geonames.org/1040652/) · [Mozambique choir](https://www.facebook.com/SantaConvocacionLLDM/posts/907811845738300/) · [Dondo publisher](https://www.facebook.com/100080351985310/live/) · [Mozambique map extract](https://download.geofabrik.de/africa/mozambique.html)
 
 The Bata publisher's 3:29 Luanda baptism recording and Lectura Semanal Biblia's 55-second Mozambique baptism recording played in signed-out mobile Chrome. Their cards in **Ver** name their publishers and the places given in the captions. The Mozambique recording identifies the country. The worship site and current congregation in Luanda remain in the queue. The Angola OpenStreetMap extract and reviewed AngoLEX decree index yielded no attributable LLDM venue, and public results in Luanda included the separate IERA parish. Initial searches in Cameroon, Gabon and both Congos established no additional sites. [Luanda recording](https://www.facebook.com/100064986181868/videos/2509306846199633/) · [Mozambique recording](https://www.facebook.com/61554408388503/videos/899844652818844/) · [AngoLEX decree index](https://angolex.com/paginas/tabelas-legislacoes/decretos-que-reconhece-confissoes-religiosas-em-angola.html) · [Worldwide queue](worldwide-queue.json)
+
+### Maputo directions, Dondo and regional recordings
+
+Maputo's named worship profile gives **3H4W+C3V** at Rua José Carlos Lobo and Avenida Vladimir Lenine, consistent with the jurisdiction's report identifying the congregation. OpenStreetMap supplies the street point. The code returned walking routes from the Saul and Instituto bus stops in signed-out mobile checks. The shorter route was about 120 metres along Avenida Vladimir Lenine. The app gives the code under **Cómo llegar** and shows an approximate street pin. [Maputo worship profile](https://www.google.com/maps/search/?api=1&query=Igreja+Coluna+e+Baluarte+da+Verdade+Luz+do+Mundo+3H4W%2BC3V+Maputo+Mo%C3%A7ambique) · [Rua José Carlos Lobo](https://www.openstreetmap.org/way/255783928) · [Saul bus stop](https://www.openstreetmap.org/node/5287125215)
+
+Dondo's public publisher names the local church and identifies a Sunday-school recording that advanced more than six seconds while signed out. The About page names Dondo and links the local LLDM YouTube channel. Its public channel and Streams pages could not connect during testing. The similarly named map profile gives a Consito parcel and associates the location with a rural health centre. The numbered route failed, and the route to the profile name supplies insufficient evidence of the worship entrance. GeoNames supplies the approximate Dondo city pin. [Dondo congregation](https://www.facebook.com/profile.php?id=100080351985310&sk=about) · [Dondo recording](https://www.facebook.com/reel/2265891887304596/) · [Dondo locality](https://www.geonames.org/1024696/)
+
+Ela Nguema's choir and history clips each played for more than six seconds. The new Beira publisher's outreach recording and the Africa jurisdiction's Guinea-Bissau baptism report each played for more than seven seconds. They appear with their publishers in **Ver**. The Beira report announces a new outreach effort while the congregation and regular worship venue are checked. The Guinea-Bissau report names the country while the city is checked. A Bissau map search returned a Baptist mission. [Ela Nguema choir](https://www.facebook.com/reel/1521010919525711/) · [Beira outreach](https://www.facebook.com/reel/1979881455989992/) · [Guinea-Bissau recording](https://www.facebook.com/reel/1621043865713208/) · [Worldwide queue](worldwide-queue.json)
+
+The denomination's English centenary report names houses of prayer in South Africa and Gabon at country level. Targeted searches in Pretoria, Johannesburg and Libreville did not corroborate a local worship venue. The Cabinda profile uses a short name without a denomination link. Independent affiliation and a current venue remain open, as does corroboration of a current worship site in Luanda. The Mongó and Sampaka searches returned existing Bata and Ela Nguema profiles, respectively. [Denomination report](https://tlotw.org/the-light-of-the-world-centennial-of-the-restoration-of-the-church-of-jesus-christ/) · [Worldwide queue](worldwide-queue.json)
 
 ### Israel and Pacific viewing follow-up
 

@@ -31,7 +31,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(malabo.locality, 'Ela Nguema')
   assert.ok(malabo.sources.some(source => source.url === 'https://www.openstreetmap.org/way/197139838'))
   assert.ok(timbabe.sources.some(source => source.url === 'https://www.geonames.org/2309527/'))
-  assert.deepEqual(malabo.destinations, [])
+  assert.deepEqual(malabo.destinations.map(destination => destination.url), [
+    'https://www.facebook.com/reel/1521010919525711/',
+    'https://www.facebook.com/reel/2156337898269738/',
+  ])
   const israel = pilotDirectory.churches.filter(church => church.country_code === 'IL')
   assert.deepEqual(israel.map(church => church.slug).sort(), ['il-nazareth', 'il-tel-aviv'])
   for (const church of israel) {
@@ -333,9 +336,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'pr-guayama-anniversary-recording', 'pr-ponce-hymn-recording', 'pr-ponce-greeting-recording',
     'mx-bc-tijuana-valle-dorado-song-recording', 'mx-bc-tijuana-camino-verde-bienaventurados-recording',
     'gq-bata-sunday-school-excerpt', 'gq-bata-temple-inauguration-recording', 'gq-bata-history-recording',
+    'gq-ela-nguema-choir-recording', 'gq-ela-nguema-history-recording',
     'lldm-bata-africa-outreach-recording',
     'gq-timbabe-choir-recording', 'gq-niefang-mongo-bible-study-recording', 'lldm-malabo-anniversary-recording',
     'lldm-mozambique-baptism-recording', 'lldm-luanda-baptism-recording',
+    'mz-dondo-sunday-school-recording', 'lldm-mozambique-beira-outreach-recording', 'lldm-guinea-bissau-baptism-recording',
     'co-antioquia-caucasia-greeting-recording', 'co-antioquia-sopetran-greeting-recording',
     'co-antioquia-taraza-greeting-recording', 'co-antioquia-vegachi-greeting-recording',
     'co-antioquia-yarumal-greeting-recording', 'co-pereira-alfonso-lopez-anniversary-recording',
@@ -721,18 +726,31 @@ test('Colombia attributes street and locality estimates and credits the district
   assert.equal(pilotDirectory.churches.some(church => church.slug === 'co-medellin-7-de-mayo'), false)
 })
 
-test('Maputo has a city estimate and both baptism recordings give their publishers', () => {
+test('Mozambique distinguishes tested directions and locality pins from regional recordings', () => {
   const maputo = pilotDirectory.churches.find(church => church.slug === 'mz-maputo')
   assert.ok(hasMapPoint(maputo))
   assert.equal(maputo.country_code, 'MZ')
   assert.equal(maputo.time_zone, 'Africa/Maputo')
-  assert.equal(maputo.precision, 'locality')
-  assert.equal(maputo.position_attribution, 'geonames')
-  assert.equal(maputo.address, undefined)
+  assert.equal(maputo.precision, 'street')
+  assert.equal(maputo.position_attribution, 'osm')
+  assert.equal(maputo.address, '3H4W+C3V, Maputo, Moçambique')
   assert.deepEqual(maputo.schedules, [])
-  assert.ok(maputo.sources.some(source => source.url === 'https://www.geonames.org/1040652/'))
+  assert.ok(maputo.sources.some(source => source.url === 'https://www.openstreetmap.org/way/255783928'))
   assert.deepEqual(maputo.destinations, [])
+  const dondo = pilotDirectory.churches.find(church => church.slug === 'mz-dondo')
+  assert.ok(hasMapPoint(dondo))
+  assert.equal(dondo.country_code, 'MZ')
+  assert.equal(dondo.time_zone, 'Africa/Maputo')
+  assert.equal(dondo.precision, 'locality')
+  assert.equal(dondo.address, undefined)
+  assert.deepEqual(dondo.schedules, [])
+  assert.ok(dondo.sources.some(source => source.url === 'https://www.geonames.org/1024696/'))
+  const [sundaySchool] = dondo.destinations
+  assert.equal(sundaySchool.url, 'https://www.facebook.com/reel/2265891887304596/')
+  assert.equal(sundaySchool.state, 'ended')
+  assert.ok(dondo.sources.some(source => source.url === sundaySchool.url))
   assert.equal(pilotDirectory.churches.some(church => church.country_code === 'AO'), false)
+  assert.equal(pilotDirectory.churches.some(church => church.country_code === 'GW'), false)
   const mozambique = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-mozambique-baptism-recording')
   assert.equal(mozambique.publisher, 'Lectura Semanal Biblia')
   assert.match(mozambique.label, /Mozambique/)
@@ -741,6 +759,12 @@ test('Maputo has a city estimate and both baptism recordings give their publishe
   assert.equal(luanda.publisher, 'La Luz del Mundo · Bata')
   assert.match(luanda.label, /Luanda, Angola/)
   assert.equal(luanda.state, 'ended')
+  const beira = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-mozambique-beira-outreach-recording')
+  assert.equal(beira.publisher, 'La Luz del Mundo · Beira, Mozambique')
+  assert.equal(beira.state, 'ended')
+  const guineaBissau = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-guinea-bissau-baptism-recording')
+  assert.equal(guineaBissau.publisher, 'La Luz del Mundo · Jurisdicción de África')
+  assert.equal(guineaBissau.state, 'ended')
 })
 
 test('Equatorial Guinea keeps corroborated directions and area estimates distinct', () => {
@@ -751,7 +775,7 @@ test('Equatorial Guinea keeps corroborated directions and area estimates distinc
   assert.equal(elaNguema.address, 'QR42+46, Malabo, Guinea Ecuatorial')
   assert.equal(elaNguema.precision, 'street')
   assert.equal(elaNguema.position_attribution, 'osm')
-  assert.equal(elaNguema.destinations.length, 0)
+  assert.equal(elaNguema.destinations.length, 2)
   const bata = churches.get('gq-bata')
   assert.equal(bata.address, 'VQ4Q+GHW, Bata, Guinea Ecuatorial')
   assert.equal(bata.precision, 'street')
