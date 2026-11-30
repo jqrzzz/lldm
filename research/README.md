@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 392 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 404 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -112,7 +112,7 @@ The November 30 snapshot includes 1,324 mapped listings in 38 countries and terr
 | Portugal | 3 | 3 | 2 | 3 |
 | Puerto Rico | 2 | 2 | 1 | 5 |
 | São Tomé and Príncipe | 1 | 1 | 1 | 0 |
-| Spain | 45 | 45 | 23 | 11 |
+| Spain | 45 | 45 | 35 | 12 |
 | Switzerland | 2 | 2 | 0 | 4 |
 | United Kingdom | 2 | 2 | 2 | 2 |
 | United States | 140 | 140 | 90 | 47 |
@@ -1029,6 +1029,14 @@ The Madrid public worship listing and Cylex agree on Paseo de Santa María de la
 Barcelona's sources give 70, 72 and 76 on the same Almogàvers block. Its approximate pin stays in use. Both Valencia searches returned the La Saïdia profile, and the inauguration article names the city without a street. Fuengirola's public map confirms Calle Núñez Balboa without a number. Mijas returned the Fuengirola result, and the Pamplona and Berriozar profiles need relocation confirmation. The Ministry search form opened once and returned HTTP 503 on retry. [Catalonia worship register](https://analisi.transparenciacatalunya.cat/d/fmpi-m3ni) · [Valencia inauguration](https://www.lldmcentenario.org/inauguracion-de-hermoso-templo-en-valencia-espana/) · [Spanish Ministry search](https://maper.mjusticia.gob.es/Maper/) · [Worldwide queue](worldwide-queue.json)
 
 The Madrid Centro publisher links a 59-second Sunday-school excerpt posted May 21, 2026. The direct player advanced past 12 seconds while signed out on mobile and started muted. The Madrid detail and **Ver** open the clip as **Grabación · Escuela dominical**. The post date is separate from the date of the service. A recurring Madrid or National City service link remains unverified. [Madrid Centro Videos](https://www.facebook.com/MadridLLDM/videos/) · [Worldwide queue](worldwide-queue.json)
+
+### Spain civic directories and congregation directions
+
+All 44 congregations named in the regional event map already have entries. Fuengirola brings the country to 45. The national Observatory's public table returned 8,438 worship listings. A name search for La Luz del Mundo returned six. Searches for Columna y Apoyo and Llum del Món returned zero. The six include matching addresses in Getafe, Parla and Almería, the former Pamplona site, the distinct Barcelona Pentecostal listing and a bilingual church in Fuente Álamo de Murcia whose affiliation remains open. The linked Facebook tabs for Parla, Almería and Pamplona showed no playable items while signed out. The bulk export did not return, so the national check covers these search results. [Regional event map](https://azvoice.github.io/lldm/) · [Observatory directory](https://observatorioreligion.es/directorio/) · [Name search results](https://observatorioreligion.es/wp-json/lugar-mapa/v1/lista?s=La%20Luz%20del%20Mundo&page=1&per_page=20&orderby=titulo&order=ASC)
+
+Thirteen Spanish listings gained directions from named worship profiles. CartoCiudad confirmed the street numbers in Granada, Motril, Tordesillas, Vitoria-Gasteiz, Cuenca, Badajoz and Alcázar de San Juan. Lorca, Guarnizo, Tarancón, Port de Sagunt, Bullas and Fuengirola use public location codes and approximate street pins. Each published destination returned a route from a local public landmark in a signed-out mobile check. The Mijas search still returns the Fuengirola site, so Mijas retains an area pin. [Spain records](../lib/directory-data/spain-venues.mjs) · [IGN data license](https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf) · [Worldwide queue](worldwide-queue.json)
+
+The Arrecife worship profile marks the Calle Doctor Gómez Ulla location temporarily closed. The map now opens an Arrecife area pin while the worship address is checked. The congregation’s Lanzarote recording played for more than six seconds on a signed-out mobile player and appears in the church detail and **Ver**. A recurring public stream remains unverified. El Ejido's search returned an educational profile, Vigo's worship profile was also marked temporarily closed, and the Barcelona door and San Isidro affiliation still need confirmation. [Arrecife worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Calle+Doctor+G%C3%B3mez+Ulla+78+Arrecife+Lanzarote+Espa%C3%B1a) · [Lanzarote recording](https://www.facebook.com/reel/896763096063001/) · [Worldwide queue](worldwide-queue.json)
 
 ### Honduras temple-list map coverage
 

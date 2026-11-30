@@ -159,8 +159,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   }
   const spain = pilotDirectory.churches.filter(church => church.country_code === 'ES')
   assert.equal(spain.length, 45)
-  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 23)
-  assert.equal(spain.find(church => church.slug === 'es-fuengirola').precision, 'locality')
+  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 35)
+  assert.equal(spain.find(church => church.slug === 'es-fuengirola').precision, 'street')
   const barcelona = spain.find(church => church.slug === 'es-barcelona')
   assert.equal(barcelona.precision, 'street')
   assert.equal(barcelona.address, undefined)
@@ -350,7 +350,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'ni-juigalpa-recording', 'ni-nandasmo-recording', 'ni-posoltega-recording',
     'ni-ometepe-san-marcos-recording', 'ni-ometepe-tichana-recording', 'lldm-nicaragua-el-fortin-recording',
     'lldm-brazil-aflicao-recording', 'lldm-brazil-centennial-testimony-recording',
-    'es-gijon-meeting-place-recording', 'lldm-spain-tenerife-september-recording',
+    'es-gijon-meeting-place-recording', 'es-arrecife-lanzarote-recording', 'lldm-spain-tenerife-september-recording',
     'lldm-spain-tenerife-santa-cena-recording', 'lldm-spain-tenerife-outreach-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
@@ -1538,9 +1538,32 @@ test('Spain publishes corroborated directions and keeps uncertain venues and isl
   assert.equal(valencia.address, 'Camí de Montcada 37, 46009 València')
   assert.equal(churches.get('es-valencia').address, undefined)
   assert.equal(churches.get('es-almeria').address, 'Carretera de Níjar 36, Los Molinos, 04006 Almería')
-  for (const slug of ['es-lorca', 'es-santander']) {
-    assert.equal(churches.get(slug).precision, 'street')
-    assert.equal(churches.get(slug).address, undefined)
+  assert.equal([...churches.values()].filter(church => church.address).length, 35)
+  for (const [slug, address] of [
+    ['es-granada', 'Calle Ziríes 1, 18005 Granada'],
+    ['es-motril', 'Calle Santísimo 27, 18600 Motril'],
+    ['es-tordesillas', 'Calle Las Flores 35, 47100 Tordesillas'],
+    ['es-vitoria-gasteiz', 'Helsinki Kalea 8, 01002 Vitoria-Gasteiz'],
+    ['es-cuenca', 'Calle Julio Larrañaga 5, 16004 Cuenca'],
+    ['es-badajoz', 'Camino de Madre Vieja 29, 06006 Badajoz'],
+    ['es-alcazar-de-san-juan', 'Calle Recreo 55, 13600 Alcázar de San Juan'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'cartociudad')
+  }
+  for (const [slug, address] of [
+    ['es-lorca', 'M79X+Q5, Lorca, Murcia, España'],
+    ['es-santander', 'C524+6H, Guarnizo, El Astillero, España'],
+    ['es-tarancon', '2X5V+VG, Tarancón, Cuenca, España'],
+    ['es-puerto-de-sagunto', 'MQ68+XX, Port de Sagunt, España'],
+    ['es-bullas', '28RG+H6, Bullas, Murcia, España'],
+    ['es-fuengirola', 'G9RF+65, Fuengirola, España'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
   }
   assert.equal(churches.get('es-vigo').precision, 'locality')
   assert.equal(churches.get('es-vigo').address, undefined)
@@ -1552,6 +1575,12 @@ test('Spain publishes corroborated directions and keeps uncertain venues and isl
   const [arrival] = gijon.destinations
   assert.equal(arrival.state, 'ended')
   assert.ok(gijon.sources.some(source => source.url === arrival.url))
+  const arrecife = churches.get('es-arrecife-lanzarote')
+  assert.equal(arrecife.address, undefined)
+  assert.equal(arrecife.precision, 'locality')
+  assert.equal(arrecife.time_zone, 'Atlantic/Canary')
+  assert.equal(arrecife.destinations[0].url, 'https://www.facebook.com/reel/896763096063001/')
+  assert.equal(arrecife.destinations[0].state, 'ended')
   const tenerife = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Tenerife')
   assert.equal(tenerife.length, 3)
   assert.ok(tenerife.every(destination => destination.kind === 'watch' && destination.state === 'ended'))
