@@ -203,9 +203,15 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const paris = pilotDirectory.churches.find(church => church.slug === 'fr-val-de-marne-lhay-les-roses')
   assert.equal(paris.name, 'París · L’Haÿ-les-Roses')
   assert.equal(paris.locality, 'L’Haÿ-les-Roses')
-  assert.equal(paris.precision, 'locality')
-  assert.equal(paris.address, undefined)
+  assert.equal(paris.precision, 'street')
+  assert.equal(paris.position_attribution, 'osm')
+  assert.equal(paris.address, '58 Boulevard Paul Vaillant Couturier, 94240 L’Haÿ-les-Roses, France')
   assert.ok(paris.sources.some(source => source.url === 'https://recherche-entreprises.api.gouv.fr/search?q=904056447'))
+  assert.ok(paris.sources.some(source => source.url === 'https://www.openstreetmap.org/node/8270283138'))
+  assert.deepEqual(paris.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/791956636802552/',
+    'https://www.facebook.com/reel/1690521569041352/',
+  ])
   const warsaw = pilotDirectory.churches.find(church => church.slug === 'pl-varsovia')
   assert.equal(warsaw.name, 'Varsovia')
   assert.equal(warsaw.locality, 'Warszawa')
@@ -279,6 +285,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-sydney-hymn-recording', 'au-melbourne-anniversary-recording',
     'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
+    'ca-edmonton-alberta-hymn-recording', 'ca-toronto-anniversary-recording', 'ca-toronto-choir-recording',
+    'fr-lhay-paris-choir-recording', 'fr-lhay-paris-centennial-recording',
     'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'de-berlin-may-2024-recording', 'it-naples-anniversary-recording',
     'ch-vernier-may-2024-recording', 'ch-lausanne-anniversary-recording',
     'us-hi-hilo-anniversary-recording', 'us-id-nampa-anniversary-recording', 'us-az-phoenix-centennial-recording',
@@ -1696,6 +1704,10 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
   assert.ok(toronto.sources.some(source => source.name.endsWith('9038142')))
   assert.ok(toronto.sources.some(source => source.url === 'https://open.toronto.ca/open-data-licence/'))
   assert.ok(toronto.destinations.some(link => link.url === 'https://www.facebook.com/people/LLDM-Toronto-Canada/100064713367486/'))
+  assert.deepEqual(toronto.destinations.filter(link => link.state === 'ended').map(link => link.url), [
+    'https://www.facebook.com/reel/993040690092436/',
+    'https://www.facebook.com/reel/1086751643638350/',
+  ])
   const montreal = churches.get('ca-qc-montreal')
   assert.equal(montreal.address, '547 32e Avenue, Pointe-aux-Trembles, Montréal, QC H1A 3L3')
   assert.equal(montreal.precision, 'street')
@@ -1717,9 +1729,11 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
   assert.equal(quebec.address, '98 Rue Saint-Jean, Québec, QC G1R 1N5')
   assert.deepEqual(quebec.destinations.map(link => link.url), ['https://www.facebook.com/reel/2063851941196023/'])
   assert.equal(churches.get('us-wa-vancouver').country_code, 'US')
-  for (const slug of ['ca-qc-montreal', 'ca-ab-edmonton']) {
-    assert.deepEqual(churches.get(slug).destinations, [])
-  }
+  assert.deepEqual(montreal.destinations, [])
+  const edmonton = churches.get('ca-ab-edmonton')
+  assert.equal(edmonton.precision, 'locality')
+  assert.equal(edmonton.address, undefined)
+  assert.deepEqual(edmonton.destinations.map(link => link.url), ['https://www.facebook.com/reel/255689408543259/'])
   const sydney = churches.get('au-nsw-sydney')
   assert.equal(sydney.precision, 'locality')
   assert.equal(sydney.address, undefined)

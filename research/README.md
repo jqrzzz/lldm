@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 404 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 405 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ The November 30 snapshot includes 1,324 mapped listings in 38 countries and terr
 | Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 10 | 10 | 7 | 11 |
 | Brazil | 3 | 3 | 1 | 3 |
-| Canada | 6 | 6 | 4 | 4 |
+| Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
 | Colombia | 53 | 53 | 9 | 18 |
 | Costa Rica | 23 | 23 | 11 | 7 |
@@ -94,7 +94,7 @@ The November 30 snapshot includes 1,324 mapped listings in 38 countries and terr
 | Ecuador | 13 | 13 | 9 | 6 |
 | El Salvador | 38 | 38 | 6 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 5 |
-| France | 1 | 1 | 0 | 1 |
+| France | 1 | 1 | 1 | 2 |
 | Germany | 1 | 1 | 0 | 2 |
 | Guatemala | 29 | 29 | 9 | 14 |
 | Honduras | 72 | 72 | 10 | 22 |
@@ -318,6 +318,12 @@ The October 2026 national association export returned 11 matches in 1,213,282 ol
 
 The Official Journal's May 2000 notice names Bagnols-sur-Cèze as the original registered locality. The February 2018 notice records a transfer to L’Haÿ-les-Roses. IGN and OpenStreetMap agree on the numbered address in L’Haÿ-les-Roses, and its public worship use remains under review. The app keeps the city point. The 329 records from six municipal or metropolitan worship directories yielded no matching name. Similar association titles in Bagneux, Saintes, Réunion and French Guiana still need affiliation evidence. [Creation notice](https://www.journal-officiel.gouv.fr/pages/associations-detail-annonce/?q.id=id:200000210565) · [Transfer notice](https://www.journal-officiel.gouv.fr/pages/associations-detail-annonce/?q.id=id:201800081891) · [OpenStreetMap address point](https://www.openstreetmap.org/node/8270283138) · [Lyon worship dataset](https://www.data.gouv.fr/datasets/lieux-de-culte-de-la-metropole-de-lyon-point-dinteret) · [Worldwide queue](worldwide-queue.json)
 
+### Paris worship directions and public recordings
+
+The named Christian church profile gives 58 Boulevard Paul Vaillant Couturier in L’Haÿ-les-Roses. The active business register uses the denomination's full name and the same address. France's national geocoder and OpenStreetMap agree on the civic point. The named church and numbered address both returned signed-out walking routes from local public landmarks. The app shows an approximate street pin. [Worship profile](https://www.google.com/maps/search/?api=1&query=%C3%89glise+La+Lumi%C3%A8re+du+Monde+L%E2%80%99Ha%C3%BF-les-Roses+France) · [Business register record](https://recherche-entreprises.api.gouv.fr/search?q=904056447) · [OpenStreetMap civic point](https://www.openstreetmap.org/node/8270283138)
+
+The Paris publisher's choir and centenary clips each played for more than six seconds while signed out on mobile. Both are labeled recordings. The publisher page stays under **Fuentes**, and its public Live tab showed no videos. The same publisher's New Year 2026 recording names a group in Lyon. Local worship searches and three denomination archive searches yielded no corresponding venue or additional report. Bagnols-sur-Cèze searches returned the Paris profile and other local churches. Lyon and Bagnols remain in the research queue. [Paris choir](https://www.facebook.com/reel/791956636802552/) · [Paris centenary](https://www.facebook.com/reel/1690521569041352/) · [Paris and Lyon greeting](https://www.facebook.com/reel/1288354843058321/) · [Worldwide queue](worldwide-queue.json)
+
 ### Belgium and Netherlands registry review
 
 The Brussels church listing gives 29 Boulevard d’Anvers, also called Antwerpselaan. Belgium’s enterprise register confirms the same association name and registered address. OpenStreetMap identifies the address point. The register’s separate business unit at number 9 is classified as a restaurant. The map now uses the number 29 church listing for directions. The Facebook video tab returned matching publisher metadata in an HTTP check. A fresh signed-out Chromium session redirected to sign-in, so the viewing destination remains under review. [Belgian registry](https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=664616779&lang=fr) · [Church listing](https://fr.mappy.com/poi/69a413710fc4bb5efb134137) · [OpenStreetMap address](https://www.openstreetmap.org/way/242855642) · [Brussels videos](https://www.facebook.com/lldmbruselasbelgica/videos/)
@@ -351,6 +357,12 @@ The Québec enterprise export dated November 16, 2026 included 4,680,989 name ro
 The Canada Revenue Agency returned three registered charities for the Spanish name search, in Toronto, Ottawa and Vanier. Toronto's current congregation page reconfirms its North York worship address. Ottawa retains its city pin while the conflicting venue listings are resolved. The Vanier registration enters the queue pending evidence of a separate worship venue. A Centenario report describes a joint event with members from Quebec, Ontario and Alberta at the Rogers Centre in Ottawa. The event venue supplies no recurring worship address. [Canadian charity register](https://apps.cra-arc.gc.ca/ebci/hacc/srch/pub/bscSrch?q.srchNmFltr=La%20Luz%20del%20Mundo) · [Toronto congregation](https://www.facebook.com/people/LLDM-Toronto-Canada/100064713367486/) · [Centenario report](https://www.lldmcentenario.org/con-oraciones-en-canada-celebran-el-centenario/)
 
 Signed-out browser checks of the Ottawa, Edmonton, Surrey, Québec City and Montréal congregation pages redirected to sign-in. The existing Ottawa, Edmonton, Surrey and Québec City links moved from **Ver** to the congregation sources. Toronto's page opened with recent posts. Playback and live status remain unverified. The Alberta map extract returned no matching name, operator, denomination or publisher tags. Venue checks in Calgary, Edmonton, Surrey and Québec City remain in the queue. [Alberta map extract](https://download.geofabrik.de/north-america/canada/alberta.html) · [Worldwide queue](worldwide-queue.json)
+
+### Toronto and Edmonton public recordings
+
+The Toronto congregation's anniversary and choir recordings and the Edmonton publisher's joint Edmonton–Calgary hymn each played for more than seven seconds in a signed-out mobile browser. Edmonton retains its city pin. A targeted map search gave the civic address from an older invitation without a matching worship profile. The other results were the already listed Portland church and a distinct local church. Calgary has a denomination report and the joint hymn, with the current congregation and venue still to verify. [Toronto anniversary](https://www.facebook.com/reel/993040690092436/) · [Toronto choir](https://www.facebook.com/reel/1086751643638350/) · [Alberta hymn](https://www.facebook.com/reel/255689408543259/) · [Calgary report](https://lldmnews.com/2083-2/)
+
+The Montréal map result matches the principal establishment of similarly named NEQ 1163581649 on Boulevard Saint-Laurent. Independent LLDM affiliation is still open. The existing Pointe-aux-Trembles venue has a different registration. Ottawa and Vanier searches both returned the 89 Montréal Road profile, and the relationship to 600 Bank Street and current occupancy remain under review. The existing Ottawa city pin and choir recording are available. [Québec enterprise register](https://www.donneesquebec.ca/recherche/dataset/registre-des-entreprises) · [Ottawa Chamber listing](https://canada.chamberofcommerce.com/business-directory/ontario/ottawa/religious-organization/864692-light-of-the-world-church-iglesia-luz-del-mundo) · [Worldwide queue](worldwide-queue.json)
 
 ### Italy and National City follow-up
 
