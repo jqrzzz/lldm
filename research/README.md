@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,223 mapped listings in 35 countries and territories, with 205 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 37 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,224 mapped listings in 35 countries and territories, with 206 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 38 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -93,7 +93,7 @@ The November 30 snapshot includes 1,223 mapped listings in 35 countries and terr
 | Dominican Republic | 5 | 5 | 0 | 3 |
 | Ecuador | 11 | 11 | 0 | 4 |
 | El Salvador | 36 | 36 | 2 | 13 |
-| Equatorial Guinea | 3 | 3 | 0 | 0 |
+| Equatorial Guinea | 4 | 4 | 1 | 4 |
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 0 |
 | Guatemala | 24 | 24 | 1 | 13 |
@@ -582,9 +582,15 @@ The first Paraguay listing is La Lomita in Ñemby. The 2018 Sunday school report
 The Paraguay, Brazil and Buenos Aires Videos tabs requested sign-in. The Oruro baptism clip and Curitiba greeting opened while signed out. These are dated congregation sources. The Buenos Aires publisher stays under **Fuentes**, and the Centenario broadcast page still links to the Guápiles recording. [Buenos Aires publisher](https://www.facebook.com/lldm.buenosairesarg/videos/) · [Brazil greeting](https://www.facebook.com/aluzdomundobrasil/videos/239866197556642/) · [Centenario broadcast page](https://www.lldmcentenario.org/en-vivo/)
 
 
-### Equatorial Guinea, Israel and Pacific viewing follow-up
+### Equatorial Guinea congregation and recording review
 
-Bata's named worship profile links the denomination and corroborates the older congregation report. Malabo's public worship profile identifies Barrio Argentina in Ela Nguema. The June 2026 denomination report names a temple in Timbabé, and local coverage places the Sampaka–Timbabé corridor in Malabo Urban District 5. The directory uses the Bata and Malabo city points for Bata and Timbabé. The existing Malabo listing uses the Ela Nguema neighborhood point. The similarly named Timbabé map profile belongs to a Wesleyan congregation. The Malabo Facebook Videos tab redirected to sign-in and the congregation profile is under **Fuentes**. [Bata report](https://lldmnews.com/crece-la-luz-del-mundo-en-bata-sorprendente-aumento-de-fieles-en-africa/) · [Timbabé temple](https://www.lldmcentenario.org/profundas-ensenanzas-doctrinales-a-los-fieles-en-guinea-ecuatorial/) · [Malabo district reporting](https://realequatorialguinea.com/destacado/politica/inaugurada-la-carretera-sampaka-timbabe-en-malabo/)
+The Ela Nguema congregation and the denomination-linked map profile agree on 322 Calle Moka Bioko in Barrio Argentina. The pin uses the OpenStreetMap street segment, and the detail gives the published address. In Bata, the congregation About page gives Cruce Sialo, the worship map gives a plus code, and the publisher shows the new temple in a July 2026 recording. The city pin remains approximate while the information is reconciled. The June 2026 Timbabé report names a temple in Malabo Urban District 5. The city pin remains while its entrance is checked. [Ela Nguema congregation](https://www.facebook.com/61553222822488/about/) · [Calle Moka Bioko](https://www.openstreetmap.org/way/197139838) · [Bata congregation](https://www.facebook.com/LLDMBataGuineaEcuatorial/about/) · [Timbabé temple](https://www.lldmcentenario.org/profundas-ensenanzas-doctrinales-a-los-fieles-en-guinea-ecuatorial/) · [Malabo district reporting](https://realequatorialguinea.com/destacado/politica/inaugurada-la-carretera-sampaka-timbabe-en-malabo/)
+
+The Bata publisher shows Sunday school and Bible study in Mongó, Niefang. Two GeoNames locality records have the same name, so the new listing uses the Niefang district point. Five recordings played while signed out on mobile. They include Bata's Sunday-school excerpt and inauguration, the Timbabé choir, the Mongó Bible study, and the Malabo publisher's citywide anniversary clip. Checked congregation Live tabs and National City's Live tab showed no previous videos. [Mongó report](https://www.facebook.com/LLDMBataGuineaEcuatorial/posts/1415809193928607/) · [Niefang district](https://www.geonames.org/12168421/) · [Bata excerpt](https://www.facebook.com/LLDMBataGuineaEcuatorial/videos/1898338470699358/) · [Timbabé choir](https://www.facebook.com/100064780990674/videos/790374518712556/)
+
+The government notice describes registration requirements. The review found no public congregation roster. The OpenStreetMap extract yielded the Ela Nguema street and no named LLDM worship point. Regional map searches returned out-of-area or other-denomination results, and several routes returned HTTP 503. Sampaka has a named 2021 youth greeting. The Bata publisher posted a report on Luanda, Angola baptisms in May 2026. Both remain in the queue while current congregations and venues are checked. [Government notice](https://www.guineaecuatorialpress.com/noticias/el_gobierno_analiza_un_comunicado_con_medidas_estrictas_para_regular_el_ejercicio_de_culto) · [Sampaka greeting](https://www.facebook.com/100064780990674/videos/146838330797993/) · [Luanda report](https://www.facebook.com/100064986181868/videos/2509306846199633/) · [Worldwide queue](worldwide-queue.json)
+
+### Israel and Pacific viewing follow-up
 
 The first two Israel listings use the GeoNames city points for Nazaret and Tel Aviv. The Nazaret map profile displays the denomination's full name and links tlotw.org. The Tel Aviv profile names Levinski Street and links the denomination's Berea publisher. The archived local reports corroborate both cities. The Haifa search returned a venue in Nazaret, and two more targeted searches did not find a current Haifa site. The Maputo and Manila searches yielded no attributable local worship venue. [Nazaret report](https://lldmnews.com/1661-2/) · [Tel Aviv report](https://lldmnews.com/932-2/) · [Worldwide queue](worldwide-queue.json)
 

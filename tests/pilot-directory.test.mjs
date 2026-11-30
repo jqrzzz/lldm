@@ -24,7 +24,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const malabo = pilotDirectory.churches.find(church => church.slug === 'gq-malabo')
   const timbabe = pilotDirectory.churches.find(church => church.slug === 'gq-malabo-timbabe')
   assert.equal(malabo.locality, 'Ela Nguema')
-  assert.ok(malabo.sources.some(source => source.url === 'https://www.geonames.org/2309529/'))
+  assert.ok(malabo.sources.some(source => source.url === 'https://www.openstreetmap.org/way/197139838'))
   assert.ok(timbabe.sources.some(source => source.url === 'https://www.geonames.org/2309527/'))
   assert.deepEqual(malabo.destinations, [])
   const israel = pilotDirectory.churches.filter(church => church.country_code === 'IL')
@@ -234,6 +234,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'bz-orange-walk-invitation-recording', 'lldm-belize-anniversary-recording',
     'pr-guayama-anniversary-recording', 'pr-ponce-hymn-recording', 'pr-ponce-greeting-recording',
     'mx-bc-tijuana-valle-dorado-song-recording', 'mx-bc-tijuana-camino-verde-bienaventurados-recording',
+    'gq-bata-sunday-school-excerpt', 'gq-bata-temple-inauguration-recording',
+    'gq-timbabe-choir-recording', 'gq-niefang-mongo-bible-study-recording', 'lldm-malabo-anniversary-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -368,6 +370,36 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
+})
+
+test('Equatorial Guinea keeps corroborated directions and area estimates distinct', () => {
+  const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'GQ')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 4)
+  const elaNguema = churches.get('gq-malabo')
+  assert.equal(elaNguema.address, '322 Calle Moka Bioko, Barrio Argentina, Malabo, Guinea Ecuatorial')
+  assert.equal(elaNguema.precision, 'street')
+  assert.equal(elaNguema.position_attribution, 'osm')
+  assert.equal(elaNguema.destinations.length, 0)
+  const mongo = churches.get('gq-niefang-mongo')
+  assert.equal(mongo.locality, 'Distrito de Niefang')
+  assert.ok(mongo.sources.some(source => source.url === 'https://www.geonames.org/12168421/'))
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'Africa/Malabo')
+    assert.deepEqual(church.schedules, [])
+    if (church !== elaNguema) {
+      assert.equal(church.precision, 'locality')
+      assert.equal(church.address, undefined)
+      assert.ok(church.destinations.length > 0)
+    }
+    for (const target of church.destinations) {
+      assert.equal(target.kind, 'watch')
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  assert.equal(pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-malabo-anniversary-recording').state, 'ended')
 })
 
 test('Puerto Rico keeps the two worship locations approximate and links local recordings', () => {
