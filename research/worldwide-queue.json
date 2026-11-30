@@ -188,7 +188,21 @@
     "il-tel-aviv-report": {"url": "https://lldmnews.com/932-2/", "outcome": "A 2018 report names a gathering in Tel Aviv. The text supplies no recurring public venue."},
     "il-nazareth-report": {"url": "https://lldmnews.com/1661-2/", "outcome": "A 2018 event report names Nazareth. The text supplies no recurring public venue."},
     "mx-qro-vista-hermosa-channel": {"url": "https://www.youtube.com/channel/UCMUEZnMJglvVt79NV4FLU4w", "outcome": "The indexed YouTube channel names Vista Hermosa. Direct access returned 403 and publisher ownership and playback could not be corroborated. The reachable Facebook page names the separate San Cayetano congregation."},
-    "mx-gto-irapuato-juarez-page": {"url": "https://www.facebook.com/laluzdelmundoenirapuato/", "outcome": "The indexed page names the Juárez congregation. Its direct video tab required sign-in. Other public venue listings identify different congregations in Irapuato."}
+    "mx-gto-irapuato-juarez-page": {"url": "https://www.facebook.com/laluzdelmundoenirapuato/", "outcome": "The indexed page names the Juárez congregation. Its direct video tab required sign-in. Other public venue listings identify different congregations in Irapuato."},
+    "co-pereira-religious-centres": {"url": "https://www.datos.gov.co/d/m7ny-e6v7", "outcome": "Pereira's municipal dataset identifies Villa Navarra in El Oso under the denomination's full name. The directory publishes the neighborhood map point."},
+    "co-pereira-navarra-report": {"url": "https://www.facebook.com/LLDMDistrito5/posts/1162538100542012/", "outcome": "The district publisher names the Villa Navarra congregation. The district account now identifies Apartadó, so it remains an evidence source for the historical Villa Navarra post."},
+    "co-national-religious-register": {"url": "https://www.mininterior.gov.co/registro-publico-de-entidades-religiosas/", "outcome": "The Ministry of the Interior landing page opened, and its linked September 2021 XLS returned HTTP 404. The page concerns the registration of legal entities."},
+    "co-cali-culto-catalogue": {"url": "https://datos.cali.gov.co/dataset/pot-culto", "outcome": "The city's planning layer returned 157 worship facilities, including a Fundación Luz del Mundo temple. The listed name needs a denomination and current worship match."},
+    "co-bogota-geographic-names": {"url": "https://datosabiertos.bogota.gov.co/dataset/nombre-geo-bogota-d-c", "outcome": "The municipal service returned no matches for Luz del Mundo in the primary and alternate name fields. Separate congregation and OpenStreetMap sources support Caracolí."},
+    "co-cali-antonio-listing": {"url": "https://www.findglocal.com/CO/Santiago-de-Cali/258976034119674/Luz-del-Mundo-Cali-Col", "outcome": "An older public mirror names Antonio Nariño and a street address. Current affiliation and a distinct worship site remain open."},
+    "co-cali-marroquin-listing": {"url": "https://yandex.com/maps/org/la_luz_del_mundo_sede_marroquin_church/64229885128/", "outcome": "The map listing names Sede Marroquín in Comuna 14. Check affiliation and whether it is a distinct congregation."},
+    "co-manizales-listing": {"url": "https://colombiabz.com/caldas/iglesia-la-luz-del-mundo-281327", "outcome": "A public listing names a Manizales worship site. It needs a second source that confirms affiliation and current use."},
+    "co-bucaramanga-norte-profile": {"url": "https://www.facebook.com/61569849601759/", "outcome": "The indexed profile identifies Bucaramanga Norte. Its video tab required sign-in. Confirm a separate venue and an available public link."},
+    "co-atlantico-congregation": {"url": "https://www.facebook.com/p/Iglesia-la-luz-del-mundo-en-barranquilla-Y-soledad-100080523845786/", "outcome": "The page names both cities and identifies Soledad as its locality. The Barranquilla venue requires separate evidence."},
+    "co-medellin-pradera-map": {"url": "https://www.openstreetmap.org/way/279258702", "outcome": "The map identifies a similarly named worship site in La Pradera. The indexed social page identifies San Miguel. The Medellín site needs an independent denomination match."},
+    "co-medellin-santander-map": {"url": "https://www.openstreetmap.org/way/402976954", "outcome": "The map identifies a similarly named worship site in Santander, Medellín. The indexed video could not be opened. Confirm the current congregation and publisher."},
+    "co-santa-rosa-local-listing": {"url": "https://citymaps.com.co/iglesia/risaralda/la-luz-del-mundo-santa-rosa-risaralda/", "outcome": "The local listing and the denomination's report identify Santa Rosa de Cabal. A publishable street point and viewing page remain open."},
+    "co-cartagena-el-pozon-video": {"url": "https://www.facebook.com/ElPozonCartagenaLLDM/videos/", "outcome": "Public profile details and a congregation post identify El Pozón. The video tab redirected to sign-in."}
   },
   "candidates": [
     {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation"], "needs": ["public_playback"], "public_slug": "national-city"},
@@ -238,7 +252,7 @@
     {"id": "pr-ponce", "locality": "Ponce", "country_code": "PR", "source_ids": ["regional-congregation-pages", "pr-ponce-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
     {"id": "us-il-chicago", "locality": "Chicago · Calle 26", "country_code": "US", "source_ids": ["centenario-regional-api", "us-osm-state-review"], "public_slug": "us-il-chicago-calle-26", "needs": ["public_destination"]}
 ,
-    {"id": "co-santa-rosa-de-cabal", "locality": "Santa Rosa de Cabal", "country_code": "CO", "source_ids": ["lldm-news-santa-rosa-de-cabal"], "needs": ["current_public_worship_venue", "public_destination"]},
+    {"id": "co-santa-rosa-de-cabal", "locality": "Santa Rosa de Cabal", "country_code": "CO", "source_ids": ["lldm-news-santa-rosa-de-cabal", "co-santa-rosa-local-listing"], "public_slug": "co-santa-rosa-de-cabal", "needs": ["venue", "public_destination"]},
     {"id": "co-san-jose-de-pare", "locality": "San José de Pare", "country_code": "CO", "source_ids": ["lldm-news-san-jose-de-pare"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "co-dosquebradas", "locality": "Dosquebradas", "country_code": "CO", "source_ids": ["lldm-news-dosquebradas", "co-dosquebradas-channel"], "public_slug": "co-dosquebradas", "needs": ["venue", "public_destination"]}
 ,
@@ -307,6 +321,16 @@
     {"id": "il-tel-aviv", "locality": "Tel Aviv", "country_code": "IL", "source_ids": ["il-tel-aviv-report"], "needs": ["congregation_identity", "current_public_worship_venue"]},
     {"id": "il-nazareth", "locality": "Nazaret", "country_code": "IL", "source_ids": ["il-nazareth-report"], "needs": ["congregation_identity", "current_public_worship_venue"]},
     {"id": "mx-qro-san-juan-del-rio-vista-hermosa", "locality": "San Juan del Río · Vista Hermosa", "country_code": "MX", "source_ids": ["inegi-denue", "mx-qro-vista-hermosa-channel"], "public_slug": "mx-qro-san-juan-del-rio-vista-hermosa", "needs": ["public_destination"]},
-    {"id": "mx-gto-irapuato", "locality": "Irapuato", "country_code": "MX", "source_ids": ["inegi-denue", "mx-gto-irapuato-juarez-page"], "public_slug": "mx-gto-irapuato", "needs": ["venue", "public_destination"]}
+    {"id": "mx-gto-irapuato", "locality": "Irapuato", "country_code": "MX", "source_ids": ["inegi-denue", "mx-gto-irapuato-juarez-page"], "public_slug": "mx-gto-irapuato", "needs": ["venue", "public_destination"]},
+    {"id": "co-pereira-villa-navarra", "locality": "Pereira · Villa Navarra", "country_code": "CO", "source_ids": ["co-pereira-religious-centres", "co-pereira-navarra-report"], "public_slug": "co-pereira-villa-navarra", "needs": ["public_destination"]},
+    {"id": "co-cali-antonio-narino", "locality": "Cali · Antonio Nariño", "country_code": "CO", "source_ids": ["co-cali-antonio-listing"], "needs": ["congregation_identity", "current_public_worship_venue"]},
+    {"id": "co-cali-marroquin", "locality": "Cali · Marroquín", "country_code": "CO", "source_ids": ["co-cali-marroquin-listing"], "needs": ["congregation_identity", "separate_site_check", "public_destination"]},
+    {"id": "co-cali-fundacion", "locality": "Cali", "country_code": "CO", "source_ids": ["co-cali-culto-catalogue"], "needs": ["congregation_identity", "current_public_worship_venue"]},
+    {"id": "co-manizales", "locality": "Manizales", "country_code": "CO", "source_ids": ["co-manizales-listing"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
+    {"id": "co-bucaramanga-norte", "locality": "Bucaramanga · Norte", "country_code": "CO", "source_ids": ["co-bucaramanga-norte-profile"], "needs": ["separate_site_check", "public_destination"]},
+    {"id": "co-barranquilla", "locality": "Barranquilla", "country_code": "CO", "source_ids": ["co-atlantico-congregation"], "needs": ["separate_site_check", "current_public_worship_venue"]},
+    {"id": "co-medellin-la-pradera", "locality": "Medellín · La Pradera", "country_code": "CO", "source_ids": ["co-medellin-pradera-map"], "needs": ["congregation_identity", "public_destination"]},
+    {"id": "co-medellin-santander", "locality": "Medellín · Santander", "country_code": "CO", "source_ids": ["co-medellin-santander-map"], "needs": ["congregation_identity", "public_destination"]},
+    {"id": "co-cartagena-el-pozon", "locality": "Cartagena · El Pozón", "country_code": "CO", "source_ids": ["co-cartagena-el-pozon-video"], "public_slug": "co-cartagena-el-pozon", "needs": ["venue", "public_destination"]}
   ]
 }
