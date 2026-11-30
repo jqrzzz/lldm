@@ -1,6 +1,10 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-hgo-centenario-regional-video": {"url": "https://www.facebook.com/122129853470955253/videos/1435942725074027/", "outcome": "The first-party Hidalgo Centenario page links this video. The signed-out mobile page showed a login prompt and no public player. The specific event and playback remain unverified."},
+    "mx-hgo-san-cayetano-orfeon": {"url": "https://www.lldmcentenario.org/orfeon-de-la-luz-del-mundo-engalana-el-centenario-en-hidalgo/", "outcome": "The October 12 report names the San Cayetano temple in Pachuca. The linked signed-out post identifies the Orfeón report but does not provide a verified public player."},
+    "mx-hgo-huejutla-pozo-limon-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+EL+CAMPAMENTO+Huejutla+de+Reyes+Hidalgo", "outcome": "The denomination-linked profile gives Cuauhtémoc 233 in Pozo Limón. The sampled registry match is a different address and names Diócesis de Huejutla A.R. Verify the distinct LLDM worship venue."},
+    "mx-zac-ayuntamiento-map": {"url": "https://www.google.com/maps?q=Iglesia+La+Luz+del+Mundo+Jos%C3%A9+In%C3%A9s+Medina+116+H+Ayuntamiento+Zacatecas", "outcome": "The search points to the corroborated Estrella de Oro temple. The H. Ayuntamiento registry gives a different street, José Inés Medina 116. Confirm a distinct venue."},
     "mx-pue-tecali-inauguration": {"url": "https://www.lldmcentenario.org/un-obrero-silencioso-se-levanta-en-tecali-puebla-mexico/", "outcome": "The July 25 report describes a temple opening in Tecali. Its linked Facebook post opened signed out without a player. Confirm which worship site the report depicts."},
     "mx-pue-san-matias-santa-anita-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+CENTRO+San+Mat%C3%ADas+Tlalancaleca+Puebla", "outcome": "The public Santa Anita search returned the existing San Matías highway temple. The former registry gives Santa Anita 310. A separate worship site remains unverified."},
     "mx-slp-ebano-americas-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+AMERICAS+Ebano+San+Luis+Potos%C3%AD", "outcome": "The map and registry use Melchor Ocampo in Las Américas with different numbers and postal codes. The registry identifies Fraternidad Levítica A.R."},
@@ -442,6 +446,10 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-hgo-centenario-viewing", "locality": "Hidalgo", "country_code": "MX", "source_ids": ["mx-hgo-centenario-regional-video"], "needs": ["signed_out_playback", "event_date"]},
+    {"id": "mx-hgo-san-cayetano-media", "locality": "Pachuca · San Cayetano el Bordo", "country_code": "MX", "source_ids": ["mx-hgo-san-cayetano-orfeon"], "needs": ["public_destination", "signed_out_playback"], "public_slug": "mx-hgo-pachuca-san-cayetano-el-bordo"},
+    {"id": "mx-hgo-huejutla-pozo-limon", "locality": "Huejutla de Reyes · Pozo Limón", "country_code": "MX", "source_ids": ["mx-hgo-huejutla-pozo-limon-map"], "needs": ["denomination_affiliation", "current_public_worship_venue"]},
+    {"id": "mx-zac-ayuntamiento", "locality": "Zacatecas · H. Ayuntamiento", "country_code": "MX", "source_ids": ["mx-zac-ayuntamiento-map"], "needs": ["separate_site_check", "current_public_worship_venue"]},
     {"id": "mx-pue-tecali-reported-venue", "locality": "Tecali de Herrera", "country_code": "MX", "source_ids": ["mx-pue-tecali-inauguration"], "needs": ["separate_site_check", "current_public_worship_venue"], "public_slug": "mx-pue-tecali"},
     {"id": "mx-pue-san-matias-santa-anita", "locality": "San Matías Tlalancaleca · Santa Anita", "country_code": "MX", "source_ids": ["mx-pue-san-matias-santa-anita-map"], "needs": ["separate_site_check", "current_public_worship_venue"]},
     {"id": "mx-slp-ebano-americas", "locality": "Ébano · Las Américas", "country_code": "MX", "source_ids": ["mx-slp-ebano-americas-map"], "needs": ["denomination_affiliation", "current_public_worship_venue"]},

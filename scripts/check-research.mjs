@@ -58,7 +58,16 @@ function checkPublishedVenue(review, precision, sourceUrl) {
   const church = publishedChurches.get(review.public_slug)
   assert.equal(church?.country_code, 'MX')
   assert.equal(church.precision, precision)
-  assert.equal(church.position_attribution, precision === 'street' ? 'inegi' : 'geonames')
+  const localityCode = review.inegi_locality_code
+  const positionAttribution = precision === 'street' || localityCode !== undefined ? 'inegi' : 'geonames'
+  assert.equal(church.position_attribution, positionAttribution)
+  if (localityCode !== undefined) {
+    assert.equal(precision, 'locality')
+    assert.match(localityCode, /^\d{9}$/)
+    const localityUrl = `https://gaia.inegi.org.mx/wscatgeo/v2/localidades/${localityCode}`
+    assert.ok(church.sources.some(source => source.url === localityUrl))
+    assert.equal(church.address, undefined)
+  }
   assert.ok(church.sources.some(source => source.name.endsWith(`Registro ${review.denue_id}`)))
   assert.ok(church.sources.some(source => source.url === sourceUrl))
   matchedSlugs.add(review.public_slug)
