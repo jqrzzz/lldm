@@ -1,6 +1,6 @@
 # Mi Iglesia data feasibility
 
-The current bundled directory publishes 761 congregation records in 32 countries and territories. It cites the sources for 758 approximate or street-level pins and 122 public viewing destinations. The YouTube API can support automatic live detection for selected public video IDs when credentials and publisher identities are available. Facebook, church sites and Zoom depend on what each publisher exposes or authorizes. The bundled snapshot conveys no live state. The pilot below records the initial feasibility pass.
+The current bundled directory publishes 771 congregation records in 32 countries and territories. It cites the sources for 768 approximate or street-level pins and 122 public viewing destinations. The YouTube API can support automatic live detection for selected public video IDs when credentials and publisher identities are available. Facebook, church sites and Zoom depend on what each publisher exposes or authorizes. The bundled snapshot conveys no live state. The pilot below records the initial feasibility pass.
 
 ## Prototype review
 
@@ -409,3 +409,12 @@ Eulalio Villarreal keeps its congregation reports and adds directions to Villa d
 The four Monterrey service reports contained photographs and no player. The Villaldama Videos tab opened while signed out, and two sampled clips did not play. Two fresh signed-out mobile checks of the previously accessible Walhalla tab requested sign-in. Both links appear under **Fuentes** while public playback is checked. [Villaldama Videos](https://www.facebook.com/100063621154521/videos/) · [Walhalla Videos](https://www.facebook.com/100067101715782/videos/) · [Worldwide queue](worldwide-queue.json)
 
 The Guápiles recording advanced for more than six seconds in fresh mobile and desktop sessions after the prompt was dismissed. One earlier attempt stayed at zero seconds. Playback started muted in both successful checks. [Guápiles recording](https://www.facebook.com/122129853470955253/videos/1617458167061062/)
+
+
+### Tamaulipas venue and publisher checks
+
+This pass compared 35 registry candidates with public temple profiles and rechecked 24 with targeted map queries. Ten new congregations and seven existing listings gained corroboration. The directory gives numbered directions for Ciudad Madero · Heriberto Kehoe, San Fernando · Américo Villarreal, Tampico · Garza Leal, Tampico · Tolteca, and Valle Hermoso · Las Palmas. The Ciudad Madero opening report corroborates the church at the registry and public map address. Border congregations in Matamoros, Reynosa and Valle Hermoso follow their seasonal municipal time rules. [Mexico venue review](mexico-venue-review.json) · [Ciudad Madero opening](https://www.lldmcentenario.org/en-el-centenario-la-fe-sigue-dejando-huella-en-tamaulipas/) · [Mexico time zone law](https://www.diputados.gob.mx/LeyesBiblio/pdf/LHHEUM.pdf)
+
+Carboneras uses the GeoNames town point. Its registry and OpenStreetMap venue points are about 39 meters apart. In Ciudad Victoria, the Las Palmas and Simón Torres de la Garza congregations use separate approximate street points. The listed street numbers for Las Palmas differ. The González · Práxedis Balboa temple profile and registry support a town point separate from La Reforma. The Estación Manuel search returned no separate worship profile. Two Jacarandas registrations in Matamoros share a street and number about two meters apart and remain one lead. The Soto la Marina search returned the unrelated Matamoros temple. [Carboneras worship map](https://www.openstreetmap.org/way/795459228) · [INEGI · Carboneras](https://gaia.inegi.org.mx/wscatgeo/v2/localidades/280350542) · [Worldwide queue](worldwide-queue.json)
+
+The Centenario posts for Ciudad Madero and La Reforma and the Ciudad Victoria · Las Palmas profile and Videos tab returned HTTP 503 in signed-out browser checks. A public service player remains unverified for these locations. [La Reforma opening](https://www.lldmcentenario.org/la-reforma-vive-un-dia-de-bendicion-inauguracion-de-un-nuevo-templo/) · [Las Palmas Videos](https://www.facebook.com/LLDMLasPalmas/videos/)

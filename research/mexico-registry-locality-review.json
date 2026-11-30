@@ -3,7 +3,7 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 97,
+  "published_locality_count": 96,
   "published_street_slugs": [
     "mx-hgo-zimapan",
     "mx-son-guaymas-san-vicente",
@@ -21,7 +21,8 @@
     "mx-dgo-victoria-de-durango",
     "mx-nl-fraccionamiento-real-palmas",
     "mx-nl-monterrey-arboledas-de-escobedo",
-    "mx-nl-monterrey-san-bernabe"
+    "mx-nl-monterrey-san-bernabe",
+    "mx-tam-ciudad-madero"
   ],
   "held_localities": [
     {"state": "Baja California", "locality": "Tijuana", "denue_ids": ["108381", "148974", "152958"], "reason": "multiple_records_in_locality"},
@@ -54,8 +55,8 @@
   "legal_name_review": {
     "scope": "Previously unreviewed fixed establishments with the full LLDM legal name, a worship term at the start of the display name, and no conflicting identity or administrative term.",
     "reviewed_registration_count": 97,
-    "published_locality_count": 58,
-    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio", "mx-coa-saltillo-santa-teresa", "mx-nl-pesqueria"],
+    "published_locality_count": 56,
+    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio", "mx-coa-saltillo-santa-teresa", "mx-nl-pesqueria", "mx-tam-tampico", "mx-tam-valle-hermoso"],
     "held_registrations": [
       {"denue_id": "204520", "state": "Campeche", "municipality": "Campeche", "locality": "San Francisco de Campeche", "locality_key": "040020001", "reason": "existing_directory_locality", "existing_slugs": ["mx-cam-campeche"]},
       {"denue_id": "475804", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
@@ -94,8 +95,8 @@
   "name_variant_review": {
     "scope": "Previously unreviewed fixed worship sites with distinctive LLDM display-name variants, the official denomination domain and an LLDM worship label, or a specific worship label and distinctive legal-name variant. Reviews exclude administrative and conflicting denominational names.",
     "reviewed_registration_count": 102,
-    "published_locality_count": 66,
-    "published_street_slugs": ["mx-bc-mexicali-lucerna", "mx-gto-celaya-lagos", "mx-mich-uruapan-28-de-octubre", "mx-nay-bucerias-javier-ovando", "mx-qro-san-juan-del-rio-vista-hermosa", "mx-roo-playa-del-carmen-colosio", "mx-son-navojoa-tierra-blanca", "mx-dgo-gomez-palacio-ruben-jaramillo", "mx-nl-linares"],
+    "published_locality_count": 65,
+    "published_street_slugs": ["mx-bc-mexicali-lucerna", "mx-gto-celaya-lagos", "mx-mich-uruapan-28-de-octubre", "mx-nay-bucerias-javier-ovando", "mx-qro-san-juan-del-rio-vista-hermosa", "mx-roo-playa-del-carmen-colosio", "mx-son-navojoa-tierra-blanca", "mx-dgo-gomez-palacio-ruben-jaramillo", "mx-nl-linares", "mx-tam-ciudad-victoria"],
     "held_registrations": [
       {"denue_id": "469911", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "identity": ["denomination_display_variant", "denomination_website_in_registry"], "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
       {"denue_id": "476949", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
@@ -131,7 +132,7 @@
     "scope": "Previously unreviewed fixed establishments with a worship label and either a denomination jurisdiction legal name or a full legal name without the short name paired with an LLDM display name. Hold administrative and overlapping sites unless a separate current worship locality is supported.",
     "reviewed_registration_count": 44,
     "published_locality_count": 23,
-    "published_street_slugs": ["mx-son-puerto-penasco-lopez-portillo"],
+    "published_street_slugs": ["mx-son-puerto-penasco-lopez-portillo", "mx-tam-ciudad-victoria-simon-torres"],
     "held_registrations": [
       {"denue_id": "136248", "state": "Baja California", "municipality": "Mexicali", "locality": "Mexicali", "locality_key": "020020001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-bc-mexicali"]},
       {"denue_id": "151985", "state": "Baja California", "municipality": "Tijuana", "locality": "Tijuana", "locality_key": "020040001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-bc-tijuana"]},
@@ -147,7 +148,6 @@
       {"denue_id": "8163287", "state": "Morelos", "municipality": "Cuautla", "locality": "Cuautla", "locality_key": "170060001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-mor-cuautla"]},
       {"denue_id": "3636584", "state": "Quintana Roo", "municipality": "Bacalar", "locality": "Bacalar", "locality_key": "230100001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "nearby_presbyterian_registration_needs_a_separate_site_check"},
       {"denue_id": "4038264", "state": "Tamaulipas", "municipality": "Matamoros", "locality": "Heroica Matamoros", "locality_key": "280220001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "public_worship_use_of_jurisdiction_site_unconfirmed"},
-      {"denue_id": "4116657", "state": "Tamaulipas", "municipality": "Victoria", "locality": "Ciudad Victoria", "locality_key": "280410001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-tam-ciudad-victoria"]},
       {"denue_id": "4337899", "state": "Veracruz de Ignacio de la Llave", "municipality": "Coatzacoalcos", "locality": "Coatzacoalcos", "locality_key": "300390001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
       {"denue_id": "4443175", "state": "Veracruz de Ignacio de la Llave", "municipality": "Coatzacoalcos", "locality": "Coatzacoalcos", "locality_key": "300390001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
       {"denue_id": "4234839", "state": "Veracruz de Ignacio de la Llave", "municipality": "Martínez de la Torre", "locality": "Martínez de la Torre", "locality_key": "301020001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
