@@ -539,17 +539,27 @@ test('Georgia and the Carolinas distinguish the Lexingtons, corroborated address
   }
 })
 
-test('Colombia uses attributable locality estimates and separately credits the district recording', () => {
+test('Colombia attributes street and locality estimates and credits the district recording', () => {
   assert.equal(colombiaCongregations.length, 19)
+  const reviewedStreets = new Map([
+    ['co-fusagasuga', [630040328, '8JWV+24, Fusagasugá, Colombia']],
+    ['co-girardot', [727424922]],
+    ['co-palmira', [414284212]],
+    ['co-tulua', [577838368]],
+    ['co-tunja', [1432325064, 'GMH2+VH, Tunja, Boyacá, Colombia']],
+  ])
   for (const church of colombiaCongregations) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.country_code, 'CO')
     assert.equal(church.time_zone, 'America/Bogota')
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.position_attribution, 'geonames')
-    assert.equal(church.address, undefined)
+    const [way, address] = reviewedStreets.get(church.slug) ?? []
+    assert.equal(church.precision, way ? 'street' : 'locality')
+    assert.equal(church.position_attribution, way ? 'osm' : 'geonames')
+    assert.equal(church.address, address)
     assert.deepEqual(church.schedules, [])
-    assert.ok(church.sources.some(source => source.url.startsWith('https://www.geonames.org/')))
+    assert.ok(church.sources.some(source => way
+      ? source.url === `https://www.openstreetmap.org/way/${way}`
+      : source.url.startsWith('https://www.geonames.org/')))
     for (const destination of church.destinations) {
       assert.equal(destination.kind, 'watch')
       assert.equal(destination.state, 'ended')

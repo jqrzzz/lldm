@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,301 mapped listings in 36 countries and territories, with 264 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 53 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,301 mapped listings in 36 countries and territories, with 266 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 53 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -88,7 +88,7 @@ The November 30 snapshot includes 1,301 mapped listings in 36 countries and terr
 | Brazil | 3 | 3 | 1 | 3 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 25 | 25 | 7 | 5 |
-| Colombia | 53 | 53 | 2 | 18 |
+| Colombia | 53 | 53 | 4 | 18 |
 | Costa Rica | 23 | 23 | 3 | 7 |
 | Dominican Republic | 5 | 5 | 0 | 3 |
 | Ecuador | 13 | 13 | 7 | 5 |
@@ -829,6 +829,12 @@ Nineteen additions bring Colombia to 53 mapped listings. Denomination-linked wor
 Fusagasugá's congregation and map profile publish Calle 5 #1-37 Este, Barrio Pekín. The app uses a city pin while the mapped entrance is checked. Tunja's congregation mirror gives Calle 18 #2-50 Este in Curubal, and its worship profile omits Este. The Yopal sources give Calle 40B and Calle 41. Villavicencio's sources disagree on Calle versus Carrera. Buenaventura has two full-name worship profiles whose separate venues still need confirmation. Santa Marta's similarly named evangelical and trinitarian results were excluded. The Pereira municipal file returned 56 entries and still corroborates Villa Navarra. The Palmira regional facilities data and the national registry were unavailable in this pass. [Fusagasugá congregation](https://www.facebook.com/share/1Air2N7zym/) · [Tunja publisher mirror](https://www.findglocal.com/CO/Tunja/104596334255647/Iglesia-la-luz-del-mundo-Tunja-Boyac%C3%A1) · [Yopal publisher mirror](https://www.findglocal.com/CO/Yopal/260886397106299/La-Luz-Del-Mundo-Yopal) · [Pereira municipal register](https://www.datos.gov.co/d/m7ny-e6v7) · [Worldwide queue](worldwide-queue.json)
 
 Eleven published recordings advanced in a signed-out mobile browser. The District 1 archive identifies five Antioquia congregations in its greetings. The publisher currently labeled Distrito 10 identifies Alfonso López and Marsella, and the Marsella caption uses its earlier Distrito 5 label. **Ver** includes the District 7 recording honoring seniors in Bucaramanga Norte while research checks its relationship to the existing Bucaramanga listing. Two replay samples from a similarly named Montería-area publisher played. Its affiliation remains open, along with the candidate venues in Montería, San Andrés, Pasto, Ipiales, Cazucá, Jamundí and Sogamoso. [District 1 archive](https://www.facebook.com/LldmDistrito1Col/reels/) · [Alfonso López recording](https://www.facebook.com/reel/2240803889739459/) · [Bucaramanga Norte recording](https://www.facebook.com/reel/1319544372913754/) · [Worldwide queue](worldwide-queue.json)
+
+### Colombia address and routing follow-up
+
+Fusagasugá and Tunja now have **Cómo llegar** links. Their published location codes returned routes from Plaza Mayor and Estadio La Independencia in signed-out Google Maps. The Fusagasugá congregation gives Calle 5 #1-37 Este in Barrio Pekín. Its public worship profile gives the same address. In Tunja, the congregation’s mirror gives Calle 18 #2-50 Este and the worship profile omits Este. OpenStreetMap confirms Calle 18E near the location code. Both pins are approximate street points. [Fusagasugá congregation](https://www.facebook.com/share/1Air2N7zym/) · [Fusagasugá street](https://www.openstreetmap.org/way/630040328) · [Tunja congregation](https://www.findglocal.com/CO/Tunja/104596334255647/Iglesia-la-luz-del-mundo-Tunja-Boyac%C3%A1) · [Tunja street](https://www.openstreetmap.org/way/1432325064)
+
+Girardot, Palmira and Tuluá now use approximate points on Calle 31, Calle 42 and Carrera 22. Each way aligns with a denomination-linked public worship profile. Route requests for these three destinations returned service errors or an incomplete route view, and directions remain in verification. A Jamundí route resolved from the municipal building. The worship profile still needs affiliation corroboration before publication. The Palmira municipal dataset was unavailable during the review. [Girardot street](https://www.openstreetmap.org/way/727424922) · [Palmira street](https://www.openstreetmap.org/way/414284212) · [Tuluá street](https://www.openstreetmap.org/way/577838368) · [Worldwide queue](worldwide-queue.json)
 
 ### Georgia and the Carolinas congregation and playback review
 
