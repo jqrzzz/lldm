@@ -4,6 +4,7 @@ import { pilotDirectory } from '../lib/pilot-directory.mjs'
 import { hasMapPoint } from '../lib/viewer.mjs'
 import { hondurasCongregations } from '../lib/directory-data/honduras.mjs'
 import { centenarioRegionalCongregations } from '../lib/directory-data/centenario-regional.mjs'
+import { colombiaCongregations } from '../lib/directory-data/colombia.mjs'
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
@@ -237,6 +238,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'gq-bata-sunday-school-excerpt', 'gq-bata-temple-inauguration-recording',
     'gq-timbabe-choir-recording', 'gq-niefang-mongo-bible-study-recording', 'lldm-malabo-anniversary-recording',
     'lldm-mozambique-baptism-recording', 'lldm-luanda-baptism-recording',
+    'co-antioquia-caucasia-greeting-recording', 'co-antioquia-sopetran-greeting-recording',
+    'co-antioquia-taraza-greeting-recording', 'co-antioquia-vegachi-greeting-recording',
+    'co-antioquia-yarumal-greeting-recording', 'co-pereira-alfonso-lopez-anniversary-recording',
+    'co-santa-marta-choir-recording', 'co-viterbo-greeting-recording', 'co-ocana-greeting-recording',
+    'co-marsella-baptism-recording', 'lldm-colombia-bucaramanga-norte-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -355,7 +361,7 @@ test('Latin American venue listings distinguish directions, area pins and public
   const sopetran = churches.get('co-antioquia-sopetran')
   assert.equal(sopetran.time_zone, 'America/Bogota')
   assert.ok(sopetran.sources.some(source => source.url === 'https://www.geonames.org/11885795/'))
-  assert.deepEqual(sopetran.destinations, [])
+  assert.equal(sopetran.destinations[0].url, 'https://www.facebook.com/reel/315718954043761/')
   const neiva = churches.get('co-neiva')
   assert.equal(neiva.precision, 'locality')
   assert.equal(neiva.address, undefined)
@@ -371,6 +377,32 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
+})
+
+test('Colombia uses attributable locality estimates and separately credits the district recording', () => {
+  assert.equal(colombiaCongregations.length, 19)
+  for (const church of colombiaCongregations) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.country_code, 'CO')
+    assert.equal(church.time_zone, 'America/Bogota')
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.position_attribution, 'geonames')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.schedules, [])
+    assert.ok(church.sources.some(source => source.url.startsWith('https://www.geonames.org/')))
+    for (const destination of church.destinations) {
+      assert.equal(destination.kind, 'watch')
+      assert.equal(destination.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === destination.url))
+    }
+  }
+  const ocaña = colombiaCongregations.find(church => church.slug === 'co-ocana')
+  assert.equal(ocaña.region, 'Norte de Santander, Colombia')
+  const marsella = colombiaCongregations.find(church => church.slug === 'co-marsella')
+  assert.equal(marsella.destinations[0].url, 'https://www.facebook.com/reel/1607882203210809/')
+  const districtRecording = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-colombia-bucaramanga-norte-recording')
+  assert.equal(districtRecording.publisher, 'La Luz del Mundo · Distrito 7 Colombia')
+  assert.equal(districtRecording.state, 'ended')
 })
 
 test('Maputo has a city estimate and both baptism recordings give their publishers', () => {

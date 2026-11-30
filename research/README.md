@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,225 mapped listings in 36 countries and territories, with 206 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 40 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,244 mapped listings in 36 countries and territories, with 206 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 41 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -88,7 +88,7 @@ The November 30 snapshot includes 1,225 mapped listings in 36 countries and terr
 | Brazil | 3 | 3 | 1 | 2 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 25 | 25 | 7 | 5 |
-| Colombia | 34 | 34 | 2 | 8 |
+| Colombia | 53 | 53 | 2 | 18 |
 | Costa Rica | 21 | 21 | 0 | 5 |
 | Dominican Republic | 5 | 5 | 0 | 3 |
 | Ecuador | 11 | 11 | 0 | 4 |
@@ -797,6 +797,14 @@ National City's Videos page also opened signed out on retry. It showed the estab
 San José de Pare and Cali · Marroquín bring Colombia to 34 listings. The archived LLDM News article and the current denomination-linked map listing corroborate San José de Pare. Both Cali map sources list Sede Marroquín on Calle 103A. The older Yandex listing identifies José Manuel Marroquín I. A separate geographic search returned Marroquín II and the city boundary service could not be reached. The published pin uses Cali's GeoNames city point. The existing Laureano Gómez entry and the Marroquín site have separate sources. [San José de Pare report](https://lldmnews.com/predican-el-evangelio-en-san-jose-de-pare-iglesia-en-boyaca-colombia-se-une-al-trabajo-apostolico/) · [Marroquín listing](https://yandex.com/maps/org/la_luz_del_mundo_sede_marroquin_church/64229885128/) · [Cali locality](https://www.geonames.org/3687925/)
 
 Antonio Nariño's mirror gives a different street from the newly corroborated listing. The Bucaramanga Norte publisher and the Ministry's directory route returned HTTP 503. The available Manizales profile title could not be reconciled with its reported street number. The Misión #4 map object has a Pentecostal tag and omits its municipality. Four additional Cali worship profiles are in the queue for separate-site and denomination checks. No new public player or recurring service time was confirmed. [Colombia coverage and leads](worldwide-queue.json) · [Misión #4 map object](https://www.openstreetmap.org/node/14195631120)
+
+### Colombia municipality and district recording review
+
+Nineteen additions bring Colombia to 53 mapped listings. Denomination-linked worship profiles and local publishers support city pins in Arauca, Buenaventura, Florencia, Fusagasugá, Girardot, Leticia, Mocoa, Palmira, Riohacha, Sincelejo, Tuluá, Tunja, Valledupar, Villavicencio and Yopal. The Santa Marta publisher and district recordings identify congregations in Santa Marta, Marsella, Ocaña and Viterbo. GeoNames city points mark their approximate locations. [Colombia listing sources](../lib/directory-data/colombia.mjs) · [Ocaña greeting](https://www.facebook.com/reel/1028841718758280/) · [Marsella baptism recording](https://www.facebook.com/reel/1607882203210809/)
+
+Fusagasugá's congregation and map profile publish Calle 5 #1-37 Este, Barrio Pekín. The app uses a city pin while the mapped entrance is checked. Tunja's congregation mirror gives Calle 18 #2-50 Este in Curubal, and its worship profile omits Este. The Yopal sources give Calle 40B and Calle 41. Villavicencio's sources disagree on Calle versus Carrera. Buenaventura has two full-name worship profiles whose separate venues still need confirmation. Santa Marta's similarly named evangelical and trinitarian results were excluded. The Pereira municipal file returned 56 entries and still corroborates Villa Navarra. The Palmira regional facilities data and the national registry were unavailable in this pass. [Fusagasugá congregation](https://www.facebook.com/share/1Air2N7zym/) · [Tunja publisher mirror](https://www.findglocal.com/CO/Tunja/104596334255647/Iglesia-la-luz-del-mundo-Tunja-Boyac%C3%A1) · [Yopal publisher mirror](https://www.findglocal.com/CO/Yopal/260886397106299/La-Luz-Del-Mundo-Yopal) · [Pereira municipal register](https://www.datos.gov.co/d/m7ny-e6v7) · [Worldwide queue](worldwide-queue.json)
+
+Eleven published recordings advanced in a signed-out mobile browser. The District 1 archive identifies five Antioquia congregations in its greetings. The publisher currently labeled Distrito 10 identifies Alfonso López and Marsella, and the Marsella caption uses its earlier Distrito 5 label. **Ver** includes the District 7 recording honoring seniors in Bucaramanga Norte while research checks its relationship to the existing Bucaramanga listing. Two replay samples from a similarly named Montería-area publisher played. Its affiliation remains open, along with the candidate venues in Montería, San Andrés, Pasto, Ipiales, Cazucá, Jamundí and Sogamoso. [District 1 archive](https://www.facebook.com/LldmDistrito1Col/reels/) · [Alfonso López recording](https://www.facebook.com/reel/2240803889739459/) · [Bucaramanga Norte recording](https://www.facebook.com/reel/1319544372913754/) · [Worldwide queue](worldwide-queue.json)
 
 ### U.S. venue and pilot playback follow-up
 
