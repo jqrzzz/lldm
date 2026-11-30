@@ -1,6 +1,12 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-gro-cumbres-youtube": {"url": "https://www.youtube.com/watch?v=ltSVeCzruY0", "outcome": "Public search identifies this exact YouTube video as an emission by the Cumbres del Poniente congregation. The signed-out watch and official embed-metadata requests could not connect. No playback, event date or current live state was established."},
+    "mx-gro-cumbres-facebook": {"url": "https://www.facebook.com/lldmcumbresdelponiente/", "outcome": "Public search associates this page with Chilpancingo · Cumbres del Poniente. The profile and Videos requests returned HTTP 503 while signed out."},
+    "mx-gro-arcelia-facebook": {"url": "https://www.facebook.com/profile.php?id=100086228551380", "outcome": "The Abasolo worship profile identifies Arcelia and links this publisher. The signed-out profile and Videos routes returned HTTP 503."},
+    "mx-gro-omiltemi-ceremony": {"url": "https://www.lldmcentenario.org/ceremonia-de-bautismos-en-omiltemi-guerrero/", "outcome": "The May 31 Centenario report identifies a baptism ceremony in Omiltemi, Guerrero. It gives no fixed worship venue. Compare the rural locality and the similarly named Chilpancingo neighborhood before assigning the source to a directory pin."},
+    "mx-gro-olinala-san-sebastian-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+SAN+SEBASTIAN+Olinal%C3%A1+Guerrero", "outcome": "The public map identifies a temple in San Sebastián, Olinalá. The registry names Restauración La Primitiva A.R. Confirm the current affiliation and worship address independently."},
+    "mx-gro-acapulco-moctezuma-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+MOCTEZUMA+5+Acapulco+de+Ju%C3%A1rez+Guerrero", "outcome": "The public map gives Moctezuma 6 in La Sabana. The registry gives number 5 in Libertad and a different postal code. Confirm whether both refer to the same fixed worship site."},
     "mx-cdmx-teotongo-publisher": {"url": "https://www.facebook.com/profile.php?id=100084763497278", "outcome": "The San Miguel Teotongo temple points to this publisher. The profile and Videos path returned HTTP 503 in signed-out mobile checks."},
     "mx-cdmx-cuajimalpa-publisher": {"url": "https://www.facebook.com/CuajimalpaLLDMCDMX/", "outcome": "The named Cuajimalpa temple links this page. Signed-out profile and Videos checks returned HTTP 503. The registry and public map name different entrance numbers and neighborhoods."},
     "mx-cdmx-francisco-villa-publisher": {"url": "https://www.facebook.com/lldmfranciscovillacdmx/", "outcome": "The map for the Francisco Villa worship site links this publisher. The signed-out profile and Videos checks returned HTTP 503."},
@@ -418,6 +424,11 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-gro-cumbres-viewing", "locality": "Chilpancingo · Cumbres del Poniente", "country_code": "MX", "source_ids": ["mx-gro-cumbres-youtube", "mx-gro-cumbres-facebook"], "needs": ["public_destination", "signed_out_playback", "street_confirmation"], "public_slug": "mx-gro-chilpancingo-cumbres-del-poniente"},
+    {"id": "mx-gro-arcelia-viewing", "locality": "Arcelia · Progreso", "country_code": "MX", "source_ids": ["mx-gro-arcelia-facebook"], "needs": ["public_destination", "signed_out_playback"], "public_slug": "mx-gro-arcelia-progreso"},
+    {"id": "mx-gro-omiltemi", "locality": "Omiltemi, Guerrero", "country_code": "MX", "source_ids": ["mx-gro-omiltemi-ceremony"], "needs": ["separate_site_check", "current_public_worship_venue"]},
+    {"id": "mx-gro-olinala-san-sebastian", "locality": "Olinalá · San Sebastián", "country_code": "MX", "source_ids": ["mx-gro-olinala-san-sebastian-map"], "needs": ["denomination_affiliation", "current_public_worship_venue"]},
+    {"id": "mx-gro-acapulco-moctezuma", "locality": "Acapulco · Moctezuma", "country_code": "MX", "source_ids": ["mx-gro-acapulco-moctezuma-map"], "needs": ["separate_site_check", "current_public_worship_venue"]},
     {"id": "mx-cdmx-teotongo-video", "locality": "Iztapalapa · San Miguel Teotongo", "country_code": "MX", "source_ids": ["mx-cdmx-teotongo-publisher"], "needs": ["public_destination", "signed_out_playback"], "public_slug": "mx-cdmx-iztapalapa-san-miguel-teotongo"},
     {"id": "mx-cdmx-cuajimalpa-page", "locality": "Cuajimalpa", "country_code": "MX", "source_ids": ["mx-cdmx-cuajimalpa-publisher"], "needs": ["current_public_worship_venue", "public_destination"], "public_slug": "mx-cdmx-cuajimalpa"},
     {"id": "mx-cdmx-francisco-villa-video", "locality": "Iztapalapa · Francisco Villa", "country_code": "MX", "source_ids": ["mx-cdmx-francisco-villa-publisher"], "needs": ["public_destination", "signed_out_playback"], "public_slug": "mx-cdmx-iztapalapa"},
