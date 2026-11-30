@@ -168,8 +168,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional reports distinguish corroborated directions, street estimates and locality pins', () => {
-  assert.equal(centenarioRegionalCongregations.length, 32)
-  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 3)
+  assert.equal(centenarioRegionalCongregations.length, 30)
+  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 2)
   const verifiedAddresses = new Map([
     ['us-ak-anchorage', '106 E Fireweed Ln, Anchorage, AK 99503'],
     ['us-or-canby', '311 N Juniper St, Canby, OR 97013'],
@@ -441,6 +441,15 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const pueblaOriente = churches.get('mx-pue-puebla-21-oriente')
+  assert.equal(pueblaOriente.address, 'Avenida 21 Oriente 1009, Puebla, Puebla')
+  assert.deepEqual(pueblaOriente.destinations, [])
+  const tehuacan = ['gabino-barreda', 'mexico-sur', 'san-vicente-ferrer']
+    .map(suffix => churches.get(`mx-pue-tehuacan-${suffix}`))
+  assert.equal(new Set(tehuacan.map(church => church.latitude)).size, 3)
+  assert.ok(!churches.has('mx-pue-tehuacan'))
+  assert.equal(tehuacan[0].address, 'Calle Gabino Barreda 728, 75780 Tehuacán, Puebla')
+  assert.equal(tehuacan[1].address, undefined)
   const palenque = churches.get('mx-chis-palenque')
   assert.equal(palenque.precision, 'locality')
   assert.equal(palenque.address, undefined)

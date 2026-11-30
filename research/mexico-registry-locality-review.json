@@ -42,7 +42,7 @@
     {"state": "Oaxaca", "locality": "Santo Domingo Tehuantepec", "denue_ids": ["3211775"], "reason": "existing_registry_record", "existing_slugs": ["mx-oax-tehuantepec-la-soledad"]},
     {"state": "Oaxaca", "locality": "San Francisco Telixtlahuaca", "denue_ids": ["11185526"], "reason": "existing_locality", "existing_slugs": ["mx-oax-telixtlahuaca-centro"]},
     {"state": "Puebla", "locality": "San Lucas Atzala", "denue_ids": ["8154996"], "reason": "existing_locality", "existing_slugs": ["mx-pue-san-lucas-atzala"]},
-    {"state": "Puebla", "locality": "Tehuacán", "denue_ids": ["3519670"], "reason": "existing_locality", "existing_slugs": ["mx-pue-tehuacan"]},
+    {"state": "Puebla", "locality": "Tehuacán", "denue_ids": ["3519670"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-pue-tehuacan-mexico-sur"]},
     {"state": "San Luis Potosí", "locality": "Ciudad Valles", "denue_ids": ["3677125", "3679677"], "reason": "multiple_records_in_locality"},
     {"state": "Sinaloa", "locality": "Culiacán Rosales", "denue_ids": ["3846072"], "reason": "existing_locality", "existing_slugs": ["mx-sin-culiacan-21-de-marzo"]},
     {"state": "Veracruz de Ignacio de la Llave", "locality": "Fortín de las Flores", "denue_ids": ["4233388"], "reason": "existing_registry_record", "existing_slugs": ["mx-ver-fortin"]},
