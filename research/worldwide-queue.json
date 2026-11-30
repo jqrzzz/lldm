@@ -1,6 +1,11 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-mich-apatzingan-videos": {"url": "https://www.facebook.com/LldmApatzingan/videos/", "outcome": "The Lázaro Cárdenas congregation's Videos tab opened while signed out. Three sampled short recordings advanced in initial mobile checks. A recurring public service destination remains unverified."},
+    "mx-mich-apatzingan-welcome-recording": {"url": "https://www.facebook.com/LldmApatzingan/videos/595773859521313/", "outcome": "The 102-second welcome recording advanced while signed out in the initial mobile check. The player stalled on a separate mobile check. Later mobile and desktop requests returned HTTP 503."},
+    "mx-mich-canindo-videos": {"url": "https://www.facebook.com/61586756891911/videos/", "outcome": "The linked publisher identifies the Canindo congregation. Its Videos tab opened publicly and showed no direct player in the sample."},
+    "mx-mich-morelia-hermosa-provincia-videos": {"url": "https://www.facebook.com/142960569103812/videos/", "outcome": "The Nazaret 15 temple profile links this publisher. The profile and Videos routes redirected to sign-in in signed-out checks."},
+    "mx-mich-guacamayas-publisher": {"url": "https://www.facebook.com/iglesia.guacamayas12/", "outcome": "Two candidate searches returned the same Carapan 140 worship profile in Aníbal Ponce. Registry names and streets conflict, and the publisher and Videos tab requested sign-in."},
     "mx-chis-siltepec-videos": {"url": "https://www.facebook.com/Batallon.Siltepec.chiapas.lldm/videos/", "outcome": "The public temple profile links a Facebook publisher using the Siltepec and LLDM names. The profile, Videos and Reels routes returned HTTP 503 in the verification environment. Publisher identity and public playback remain unverified."},
     "mx-ver-sumidero-videos": {"url": "https://www.facebook.com/61551726275433/videos/", "outcome": "The signed-out congregation profile and Videos tab name Sumidero in Ixtaczoquitlán. A sampled recording page opened and its player did not advance. A fresh playback attempt also failed to verify public access. The profile appears under Fuentes."},
     "mx-ver-el-carrizal-publisher-lead": {"url": "https://www.facebook.com/share/19W8p3si26/", "outcome": "The public temple profile links this Facebook share. It opened without an identifiable local publisher or working player."},
@@ -389,6 +394,10 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-mich-apatzingan-lazaro-cardenas", "locality": "Apatzingán · Lázaro Cárdenas", "country_code": "MX", "source_ids": ["mx-mich-apatzingan-videos", "mx-mich-apatzingan-welcome-recording"], "needs": ["public_destination", "public_playback"], "public_slug": "mx-mich-apatzingan-lazaro-cardenas"},
+    {"id": "mx-mich-zamora-canindo", "locality": "Canindo · Zamora", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mich-canindo-videos"], "needs": ["venue", "public_destination"], "public_slug": "mx-mich-zamora-canindo"},
+    {"id": "mx-mich-morelia-hermosa-provincia", "locality": "Morelia · Hermosa Provincia", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mich-morelia-hermosa-provincia-videos"], "needs": ["public_destination"], "public_slug": "mx-mich-morelia-hermosa-provincia"},
+    {"id": "mx-mich-las-guacamayas", "locality": "Las Guacamayas", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mich-guacamayas-publisher"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
     {"id": "mx-chis-siltepec", "locality": "Siltepec", "country_code": "MX", "source_ids": ["inegi-denue", "mx-chis-siltepec-videos"], "needs": ["venue", "public_destination"], "public_slug": "mx-chis-siltepec"},
     {"id": "mx-ver-ixtaczoquitlan-sumidero", "locality": "Sumidero · Ixtaczoquitlán", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-sumidero-videos"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-ixtaczoquitlan-sumidero"},
     {"id": "mx-ver-el-carrizal", "locality": "El Carrizal · Emiliano Zapata", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-el-carrizal-publisher-lead"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-el-carrizal"},

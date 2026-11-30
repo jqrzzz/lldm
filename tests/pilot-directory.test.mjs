@@ -452,6 +452,17 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  assert.equal(churches.get('mx-mich-morelia-hermosa-provincia').address, 'Calle Nazaret 15, Hermosa Provincia, Morelia, Michoacán')
+  assert.equal(churches.get('mx-mich-zacapu-libertadores-de-america').address,
+    'Calle Augusto César Sandino 83, Libertadores de América, 58685 Zacapu, Michoacán')
+  const patzcuaro = churches.get('mx-mich-patzcuaro-morelos')
+  assert.equal(patzcuaro.precision, 'street')
+  assert.equal(patzcuaro.address, undefined)
+  assert.equal([...churches.values()].filter(church => church.locality === 'Pátzcuaro' && church.region === 'Michoacán, México').length, 1)
+  const canindo = churches.get('mx-mich-zamora-canindo')
+  assert.equal(canindo.precision, 'locality')
+  assert.ok(canindo.sources.some(source => source.url.endsWith('/61586756891911/')))
+  assert.deepEqual(canindo.destinations, [])
   const teran = churches.get('mx-chis-tuxtla-teran')
   assert.equal(teran.address, 'Calle Tercera Oriente Sur 625, Terán, 29050 Tuxtla Gutiérrez, Chiapas')
   assert.equal(teran.precision, 'street')
