@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,328 mapped listings in 38 countries and territories, with 409 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 70 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,331 mapped listings in 38 countries and territories, with 422 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 71 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -92,7 +92,7 @@ The November 30 snapshot includes 1,328 mapped listings in 38 countries and terr
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 5 |
 | Ecuador | 13 | 13 | 9 | 6 |
-| El Salvador | 38 | 38 | 6 | 14 |
+| El Salvador | 41 | 41 | 19 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 7 |
 | France | 1 | 1 | 1 | 2 |
 | Germany | 1 | 1 | 0 | 2 |
@@ -1121,6 +1121,14 @@ The El Salvador review adds 14 listings. Matching public worship profiles and Op
 Belén gives Calle San Carlos #509 on 5a Avenida Norte. The public temple profile shares the congregation's contact and OpenStreetMap identifies the denomination at the temple. Santa Tecla's publisher, mirror and worship profile agree on 1-3 B, 6a Calle Oriente, and the pin estimates its location on that street. Lourdes Centro uses a separate 2a Calle Poniente street point while the numbered entrance is corroborated. [Belén congregation](https://www.facebook.com/laluzdelmundobelen/about/) · [Santa Tecla congregation](https://www.facebook.com/LaLuzdelMundoSantaTecla/about/) · [Lourdes Centro map](https://www.openstreetmap.org/way/398200141)
 
 Four clips advanced past 11 seconds on signed-out mobile. The Belén publisher names Sunday school and baptisms. El Salvador's national publisher labels the baptism montage and the two temple openings, including Chirilagua on May 19, 2024 and San José Las Flores on June 28, 2026. The app opens each clip as a recording. The national and Santa Tecla Reels pages show clips while signed out. The Centenario La Unión post is a photo album. National City's Live tab again reported no videos. [Belén recording](https://www.facebook.com/reel/1074602314094910/) · [National baptisms](https://www.facebook.com/reel/741216672386546/) · [Chirilagua](https://www.facebook.com/reel/2729729030510274/) · [San José Las Flores](https://www.facebook.com/reel/2242221546612643/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### El Salvador neighborhood routes and temple report
+
+Thirteen published location codes returned walking routes in signed-out mobile checks. The codes for Hermosa Provincia, El Tránsito, La Pradera, Montreal and Ciudad Barrios are within about 25 metres of their existing OpenStreetMap points. Primavera, Usulután, San Genaro, Chirilagua and La Joya now use approximate OpenStreetMap street points. La Joya's route was about 230 metres from its canton's school. Chirilagua retains the temple inauguration recording while its map detail also offers directions. [El Salvador venue records](../lib/directory-data/el-salvador.mjs) · [La Joya lane](https://www.openstreetmap.org/way/835877606) · [Chirilagua street](https://www.openstreetmap.org/way/741088077)
+
+Las Palmas in Mejicanos, Colonia Maestro Aarón Joaquín in Ilopango, and El Borbollón near El Tránsito join the map. The first two worship profiles link the denomination's Berea publisher. The Maestro Aarón Joaquín congregation's own page distinguishes it from the similarly named Guadalajara church. The El Borbollón profile names the community on CA-2, and OpenStreetMap identifies the community and nearby highway. Their tested directions use the published location codes. The pins are approximate street points. [Las Palmas gazetteer](https://www.geonames.org/12101357/) · [Ilopango congregation](https://www.facebook.com/MaestroAaronJoaquinSV/reels/) · [El Borbollón community](https://www.openstreetmap.org/way/586428575) · [Worldwide queue](worldwide-queue.json)
+
+The El Tamarindo inauguration recording advanced for more than six seconds while signed out and appears under the national publisher. Its caption names San Miguel, while the matching-name worship profile returned a coastal El Tamarindo in La Unión. The inauguration site stays in verification. Cinquera's first-stone recording and named worship profile leave regular worship use open. The San José Las Flores profile and school route use different district labels, and the La Unión opening report does not identify its relationship to the Bethel site. [El Tamarindo recording](https://www.facebook.com/reel/1164653225803733/) · [Cinquera report](https://www.facebook.com/reel/7859551554097781/) · [La Unión report](https://www.lldmcentenario.org/un-nuevo-templo-engalana-la-celebracion-del-centenario-en-el-salvador/) · [Worldwide queue](worldwide-queue.json)
 
 ### Guatemala national and local congregation follow-up
 

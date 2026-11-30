@@ -286,6 +286,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-brazil-centennial-choir', 'lldm-brazil-encontro-choir', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
     'sv-melara-anniversary-recording', 'lldm-el-salvador-western-concert-recording',
+    'lldm-el-salvador-el-tamarindo-opening-recording',
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
@@ -1410,7 +1411,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 38)
+  assert.equal(churches.size, 41)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
 
   const reviewedDirections = [
@@ -1418,6 +1419,19 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     ['sv-jiquilisco', '8CHJ+5P7, Jiquilisco, El Salvador', 'node/3974076473'],
     ['sv-san-salvador-san-marcos', 'Pasaje Ira 2, San Marcos, El Salvador', 'way/764018997'],
     ['sv-sonsonate', 'P77C+VVV, Sonsonate, El Salvador', 'way/397528815'],
+    ['sv-colon-hermosa-provincia', 'PJPF+C58, Lourdes, El Salvador', 'way/398196631'],
+    ['sv-ciudad-barrios', 'QP7H+CHC, Ciudad Barrios, El Salvador', 'node/3987114007'],
+    ['sv-el-transito', '9M42+GFR, El Tránsito, El Salvador', 'node/3982897918'],
+    ['sv-el-transito-la-pradera', '8MW2+3P9, El Tránsito, El Salvador', 'node/4698364496'],
+    ['sv-el-transito-primavera', '9M3F+39Q, El Tránsito, El Salvador', 'way/390889456'],
+    ['sv-el-transito-el-borbollon', '9P2V+CC4, El Tránsito, El Salvador', 'way/431060127'],
+    ['sv-mejicanos-montreal', 'PRV7+4HP, Mejicanos, El Salvador', 'node/12800588203'],
+    ['sv-mejicanos-las-palmas', 'PRJ4+69M, Mejicanos, El Salvador', 'way/388293672'],
+    ['sv-colonia-maestro-aaron-joaquin', 'PW99+92C, Ilopango, El Salvador', 'way/182083821'],
+    ['sv-usulutan', '8HV4+8JP, Usulután, El Salvador', 'way/169406276'],
+    ['sv-sonsonate-san-genaro', 'P7M9+HP9, Sonsonate, El Salvador', 'way/386534213'],
+    ['sv-chirilagua', '6VC6+MFP, Chirilagua, El Salvador', 'way/741088077'],
+    ['sv-yayantique-la-joya', 'FX88+J9, Yayantique, El Salvador', 'way/835877606'],
   ]
   for (const [slug, address, osmId] of reviewedDirections) {
     const church = churches.get(slug)
@@ -1449,19 +1463,20 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
 
   const laPradera = churches.get('sv-el-transito-la-pradera')
   assert.notEqual(laPradera.latitude, churches.get('sv-el-transito').latitude)
-  assert.equal(laPradera.address, undefined)
   const lasFlores = churches.get('sv-tonacatepeque-san-jose-las-flores')
   assert.equal(lasFlores.precision, 'locality')
   assert.equal(lasFlores.locality, 'Tonacatepeque')
   assert.equal(lasFlores.destinations[0].state, 'ended')
   const laJoya = churches.get('sv-yayantique-la-joya')
-  assert.equal(laJoya.precision, 'locality')
-  assert.equal(laJoya.address, undefined)
   assert.deepEqual(laJoya.destinations, [])
   assert.ok(laJoya.sources.some(source => source.url === 'https://www.openstreetmap.org/node/6024131275'))
   const baptisms = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-national-baptism-replay')
   assert.equal(baptisms.url, 'https://www.facebook.com/reel/741216672386546/')
   assert.equal(baptisms.state, 'ended')
+  const tamarindo = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-el-tamarindo-opening-recording')
+  assert.equal(tamarindo.url, 'https://www.facebook.com/reel/1164653225803733/')
+  assert.equal(tamarindo.state, 'ended')
+  assert.equal(churches.has('sv-san-miguel-el-tamarindo'), false)
 })
 
 test('Nicaragua distinguishes approximate pins, verified directions and congregation recordings', () => {
