@@ -211,6 +211,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
+    'lldm-guatemala-las-pozas-anniversary', 'gt-huehuetenango-la-laguna-greeting',
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
@@ -1629,8 +1630,24 @@ test('the Mexico registry keeps locality points, numbered venues and border time
 test('Guatemala uses documented localities and distinguishes congregation and publisher pages', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
   const guatemala = pilotDirectory.churches.filter(church => church.country_code === 'GT')
-  assert.equal(guatemala.length, 24)
+  assert.equal(guatemala.length, 28)
   assert.ok(guatemala.every(church => hasMapPoint(church) && church.time_zone === 'America/Guatemala'))
+  for (const [slug, region, attribution, sourceUrl] of [
+    ['gt-alta-verapaz-coban', 'Alta Verapaz, Guatemala', 'geonames', 'https://www.geonames.org/3598119/'],
+    ['gt-chimaltenango', 'Chimaltenango, Guatemala', 'geonames', 'https://www.geonames.org/3598572/'],
+    ['gt-guatemala-ciudad-peronia', 'Guatemala, Guatemala', 'osm', 'https://www.openstreetmap.org/node/4842066676'],
+    ['gt-peten-san-benito', 'Petén, Guatemala', 'geonames', 'https://www.geonames.org/3590389/'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.region, region)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.position_attribution, attribution)
+    assert.equal(church.address, undefined)
+    assert.ok(church.sources.some(source => source.url === sourceUrl))
+    assert.deepEqual(church.destinations, [])
+  }
+  assert.equal(churches.has('gt-peten-santa-elena'), false)
+  assert.equal(churches.has('gt-el-progreso-sanarate'), false)
   const laEsperanza = churches.get('gt-la-esperanza-quetzaltenango')
   assert.equal(laEsperanza.address, '4a Calle 6-48, Zona 1, La Esperanza, Quetzaltenango, Guatemala')
   assert.equal(laEsperanza.precision, 'street')
@@ -1644,6 +1661,15 @@ test('Guatemala uses documented localities and distinguishes congregation and pu
   const publisher = pilotDirectory.broadcasts.find(link => link.id === 'lldm-guatemala-reels')
   assert.equal(publisher.url, 'https://www.facebook.com/lldmgt/reels/')
   assert.equal(publisher.state, 'unknown')
+  const lasPozas = pilotDirectory.broadcasts.find(link => link.id === 'lldm-guatemala-las-pozas-anniversary')
+  assert.equal(lasPozas.publisher, publisher.publisher)
+  assert.equal(lasPozas.url, 'https://www.facebook.com/reel/694467377077337/')
+  assert.equal(lasPozas.state, 'ended')
+  assert.equal(churches.has('gt-barberena-las-pozas'), false)
+  const laLaguna = pilotDirectory.broadcasts.find(link => link.id === 'gt-huehuetenango-la-laguna-greeting')
+  assert.equal(laLaguna.url, 'https://www.facebook.com/122141103146779066/videos/651195481229037/')
+  assert.equal(laLaguna.state, 'ended')
+  assert.equal(churches.has('gt-huehuetenango-la-laguna'), false)
   const jutiapa = churches.get('gt-jutiapa')
   assert.notEqual(jutiapa.latitude, churches.get('gt-jutiapa-el-progreso').latitude)
   assert.equal(jutiapa.destinations[0].url, 'https://www.facebook.com/reel/410066938212316/')

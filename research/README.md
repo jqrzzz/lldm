@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,291 mapped listings in 36 countries and territories, with 247 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 49 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,295 mapped listings in 36 countries and territories, with 247 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 51 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,7 +96,7 @@ The November 30 snapshot includes 1,291 mapped listings in 36 countries and terr
 | Equatorial Guinea | 4 | 4 | 1 | 4 |
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 0 |
-| Guatemala | 24 | 24 | 1 | 13 |
+| Guatemala | 28 | 28 | 1 | 13 |
 | Honduras | 72 | 72 | 0 | 20 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
@@ -903,6 +903,14 @@ Ten additions bring Guatemala to 24 mapped congregations. The national church pu
 The La Esperanza congregation lists 4a Calle 6-48, Zona 1. Its About page and the named Xela worship profile identify the same vicinity, and OpenStreetMap supplies the street estimate. The current Chichicastenango worship profile agrees with the RN-15 map object, so the existing record now uses a street estimate. The Xabiyaguach object and Las Pozas in Barberena remain in the queue while separate worship use is checked. The Zona 5 profile confirms 30 Calle, and independent confirmation of the street number is still pending. [La Esperanza address](https://www.facebook.com/reel/289209123986989/) · [La Esperanza map](https://www.openstreetmap.org/way/173385881) · [Chichicastenango map](https://www.openstreetmap.org/way/404284013)
 
 Six congregation recordings played signed out on mobile. They include a Jutiapa doctrinal discussion, the Escuintla choir service from October 23, 2025, the Barberena choir and anniversary clips from Amatitlán, El Carmen and Jumaytepeque. The national Reels page appears in **Ver** as a country publisher. The Teculután, Brasilia and Chipacá Primero clips support congregation identity and did not advance during playback checks. The National City Live tab reported no videos. [Jutiapa discussion](https://www.facebook.com/reel/410066938212316/) · [Escuintla choir](https://www.facebook.com/reel/1145043187754678/) · [Barberena choir](https://www.facebook.com/reel/673976547501355/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Guatemala department search and locality evidence
+
+A 27-locality search added four area pins. The Cobán worship profile shows a facade sign with the denomination's full name. The San Benito profile gives that name and shows a photograph of the signed church facade. The sign in the Chimaltenango profile points toward the church from 8vo Callejón. The Ciudad Peronia profile links the denomination and identifies El Mirador in Villa Nueva. GeoNames supplies three locality points and OpenStreetMap supplies the Ciudad Peronia neighborhood point. The four entries need verified venue addresses and public viewing destinations. [Cobán profile](https://www.google.com/maps/search/?api=1&query=Iglesia+la+luz+del+mundo+Cob%C3%A1n+Guatemala&query_place_id=ChIJx674EI9HioURgvok57wjjno) · [San Benito profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+Del+Mundo+Columna+y+Apoyo+de+la+Verdad+San+Benito+Pet%C3%A9n+Guatemala&query_place_id=ChIJw0L36maNX48R35ruQIJO4S4) · [Chimaltenango profile](https://www.google.com/maps/search/?api=1&query=Iglesia+la+Luz+del+Mundo+Chimaltenango+Guatemala&query_place_id=ChIJ61haARVriYUR-rsFpOf3vyM) · [Ciudad Peronia neighborhood](https://www.openstreetmap.org/node/4842066676)
+
+The Sayaxché search returned San Benito, the Sanarate search returned El Progreso in Jutiapa, and the Puerto Barrios search returned Ciudad Barrios in El Salvador. Santa Elena in Petén has a separate candidate profile. Its affiliation and relationship to San Benito need corroboration. La Laguna's local page confirms worship in Huehuetenango, where several communities share the name. The municipality still needs confirmation. The news archive found a 2020 exhibition in Antigua Guatemala and a 2019 baptism service in San Juan de Arana. Current worship venues are still being checked. [La Laguna congregation mirror](https://www.findglocal.com/GT/Huehuetenango/605218452664702/iglesia-LLDM--La-laguna-Huehuetenango-Guatemala) · [Antigua report](https://lldmnews.com/5149-2/) · [San Juan de Arana report](https://lldmnews.com/3711-2/) · [Worldwide queue](worldwide-queue.json)
+
+The Las Pozas anniversary clip and La Laguna's greeting advanced in signed-out mobile Chromium and appear in **Ver**. The captions identify their publishers and communities. Their separate map locations remain under review. The May 25, 2026 National City recording also played in the signed-out recheck. [Las Pozas recording](https://www.facebook.com/reel/694467377077337/) · [La Laguna recording](https://www.facebook.com/122141103146779066/videos/651195481229037/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Venezuela locality and public playback recheck
 
