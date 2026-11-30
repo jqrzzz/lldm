@@ -9,7 +9,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.ok(pilotDirectory.churches.length > 1)
   assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set([
     'AR', 'AU', 'BE', 'BO', 'BR', 'BZ', 'CA', 'CH', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB',
-    'GQ', 'GT', 'HN', 'IL', 'IT', 'MX', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'PY', 'SV', 'US', 'UY',
+    'GQ', 'GT', 'HN', 'IL', 'IT', 'MX', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'PY', 'SV', 'US', 'UY', 'VE',
   ]))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
@@ -218,6 +218,13 @@ test('regional reports distinguish corroborated directions, street estimates and
 
 test('Latin American venue listings distinguish directions, area pins and public congregation pages', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const caracas = churches.get('ve-caracas')
+  assert.equal(caracas.country_code, 'VE')
+  assert.equal(caracas.time_zone, 'America/Caracas')
+  assert.equal(caracas.precision, 'locality')
+  assert.equal(caracas.address, undefined)
+  assert.deepEqual(caracas.destinations, [])
+  assert.ok(caracas.sources.some(source => source.url === 'https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/'))
   const rafaelCastillo = churches.get('ar-buenos-aires')
   assert.equal(rafaelCastillo.locality, 'Rafael Castillo')
   assert.equal(rafaelCastillo.precision, 'street')
@@ -792,6 +799,17 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.deepEqual(churches.get('mx-roo-isla-mujeres').destinations, [])
   assert.equal(churches.get('mx-col-manzanillo').name, 'Manzanillo · Francisco Villa')
   assert.equal(churches.get('mx-col-manzanillo-jalipa').precision, 'locality')
+  assert.equal(churches.get('mx-coa-torreon-tlaloc').address, 'Calle Tláloc 2062, 27020 Torreón, Coahuila')
+  assert.equal(churches.get('mx-mor-jiutepec-atenatitlan').address, 'Prolongación 6 Este 6, Atenatitlán, 62570 Jiutepec, Morelos')
+  const sanCarlos = churches.get('mx-coa-jimenez-san-carlos')
+  assert.equal(sanCarlos.time_zone, 'America/Matamoros')
+  assert.equal(sanCarlos.precision, 'locality')
+  assert.equal(sanCarlos.address, undefined)
+  const campestre = churches.get('mx-son-san-luis-rio-colorado')
+  assert.equal(campestre.name, 'San Luis Río Colorado · Campestre')
+  assert.equal(campestre.precision, 'street')
+  assert.equal(campestre.address, undefined)
+  assert.equal([...churches.values()].filter(church => church.locality === 'San Luis Río Colorado').length, 1)
   const celaya = churches.get('mx-gto-celaya-lagos')
   assert.equal(celaya.precision, 'street')
   assert.equal(celaya.address, undefined)

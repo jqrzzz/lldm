@@ -74,6 +74,52 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ## Worldwide expansion
 
+### Current source coverage
+
+The November 30 snapshot includes 1,100 listings in 35 countries and territories, with 1,097 map pins and 183 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+
+| Country or territory | Listings | Map pins | Directions | Viewing links |
+| --- | ---: | ---: | ---: | ---: |
+| Argentina | 2 | 2 | 0 | 0 |
+| Australia | 3 | 3 | 1 | 0 |
+| Belgium | 1 | 1 | 1 | 0 |
+| Belize | 4 | 4 | 0 | 3 |
+| Bolivia | 4 | 4 | 0 | 1 |
+| Brazil | 2 | 2 | 0 | 1 |
+| Canada | 6 | 6 | 3 | 1 |
+| Chile | 5 | 5 | 0 | 1 |
+| Colombia | 32 | 32 | 2 | 8 |
+| Costa Rica | 9 | 9 | 0 | 4 |
+| Dominican Republic | 3 | 3 | 0 | 0 |
+| Ecuador | 7 | 7 | 0 | 0 |
+| El Salvador | 22 | 22 | 0 | 10 |
+| Equatorial Guinea | 3 | 3 | 0 | 0 |
+| France | 1 | 1 | 0 | 1 |
+| Germany | 1 | 1 | 0 | 0 |
+| Guatemala | 14 | 14 | 0 | 7 |
+| Honduras | 71 | 68 | 0 | 22 |
+| Israel | 2 | 2 | 0 | 0 |
+| Italy | 2 | 2 | 0 | 0 |
+| Mexico | 754 | 754 | 118 | 16 |
+| New Zealand | 1 | 1 | 0 | 0 |
+| Nicaragua | 1 | 1 | 0 | 1 |
+| Panama | 4 | 4 | 0 | 1 |
+| Paraguay | 1 | 1 | 0 | 0 |
+| Peru | 5 | 5 | 1 | 3 |
+| Poland | 1 | 1 | 0 | 0 |
+| Portugal | 2 | 2 | 0 | 1 |
+| Puerto Rico | 1 | 1 | 0 | 1 |
+| Spain | 45 | 45 | 6 | 9 |
+| Switzerland | 2 | 2 | 0 | 2 |
+| United Kingdom | 2 | 2 | 1 | 0 |
+| United States | 85 | 85 | 50 | 16 |
+| Uruguay | 1 | 1 | 0 | 0 |
+| Venezuela | 1 | 1 | 0 | 0 |
+
+Mexico has a reconciled government registry release across all 32 federal entities. Honduras has a first-party national temple list with three unmatched localities. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+
+### Initial expansion
+
 The first worldwide batch added **50 locations**. It includes 44 names from the pinned Spain regional listing, four street-range pins for distinct worship sites reported by the San Antonio site, and two approximate locations in Mexico. The Spain page documents locality names. It provides no assurance of exact venue, current schedule, or public playback. GeoNames and OpenStreetMap supply the separate place coordinates and receive attribution. Spanish mainland and Canary Island time zones are recorded separately. [Spain source](https://github.com/azvoice/lldm/blob/50c7510278f36d77745a2b67fac848e063745937/index.html#L496-L507) · [GeoNames](https://www.geonames.org/) · [OpenStreetMap](https://www.openstreetmap.org/copyright)
 
 The San Antonio site identifies Delgado, Buena Vista, Kirby and the I-10 Temple. The Census geocoder returned two matches for the I-10 street number. The position of the church's own linked map listing corroborates the west-side 78201 match. Kirby's listed Facebook link is shared with Buena Vista on the source page. It was assigned only to Buena Vista, whose name appears on the Facebook page. The two Mexico records represent Vallejo's borough and Guadalajara's Hermosa Provincia headquarters area. [San Antonio](https://www.lldmsat.org/) · [I-10 venue map](https://maps.app.goo.gl/NDzEhrmrhoBMUjHRA) · [Guadalajara headquarters reference](https://es.wikipedia.org/wiki/La_Luz_del_Mundo)
@@ -641,3 +687,16 @@ The sources agree on numbered directions in Ojocaliente III, San Pedro, Nuevo Pa
 The Isla Mujeres, Cozumel, Cuauhtémoc and Armería publisher pages returned HTTP 503 in signed-out mobile checks. Their linked profiles stay in the verification queue. The existing Cancún · Región 97 publisher also returned HTTP 503 during the retry. The latest pass found no verified new recording or recurring broadcast. [Worldwide queue](worldwide-queue.json)
 
 The Hidalgo Centenario article links a direct Facebook video. The signed-out mobile page displayed a sign-in prompt and no public player. The linked San Cayetano Orfeón post identified the report without verified playback. Both remain in the research queue. [Hidalgo Centenario](https://www.lldmcentenario.org/centenario-estado-de-hidalgo/) · [Worldwide queue](worldwide-queue.json)
+
+
+### Completion of the November Mexico registry review
+
+The final pass records outcomes for 28 previously pending IDs in ten states, adds nine congregations and refines San Luis Río Colorado · Campestre under its existing slug. Numbered directions are available at Calle Tláloc 2062 in Torreón and Prolongación 6 Este 6 in Jiutepec. The two Campestre registrations are approximately 16 meters apart. They match one temple and support an approximate street pin. San Carlos in Jiménez uses northern-border time and an approximate town pin. [Venue review](mexico-venue-review.json) · [San Carlos locality](https://www.geonames.org/8701677/)
+
+Running the discovery script again with both original INEGI archives reproduced the same 1,232 candidate IDs. The review matched 726 to published congregation records and recorded holds or duplicate outcomes for 506. The total covers all 32 Mexican federal entities and this release's identified candidates. New registrations, additional names and venues absent from DENUE can enter later verification. [Mexico discovery procedure](#mexico-establishment-discovery) · [INEGI release](https://www.inegi.org.mx/app/descarga/?ti=6)
+
+National City's Videos page loaded without visible clips. Its Live route and three of four additional Reels returned HTTP 503 in signed-out checks. The fourth Reel showed its description without a player. The Nombre de Dios linked Videos page also returned HTTP 503. The existing National City recording remains the local viewing link. A recurring local public service and schedule still need confirmation. [National City publisher](https://www.facebook.com/lldmnationalcity/reels/) · [Worldwide queue](worldwide-queue.json)
+
+### Venezuela congregation and publisher follow-up
+
+The first Venezuela listing is Caracas · Agua Salud. The congregation's signed-out Facebook page identifies the denomination and gives Calle Nueva Agua Salud in Caracas. A public map search showed a named Caracas worship profile and a separate evangelical congregation. The listing uses the attributed GeoNames city point and cites both congregation and map sources. The local Videos and Reels tabs and the national Videos page returned HTTP 503. The entrance and public playback remain in the queue. [Caracas congregation](https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/) · [Caracas locality](https://www.geonames.org/3646738/) · [Worldwide queue](worldwide-queue.json)
