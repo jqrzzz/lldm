@@ -3,7 +3,7 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 102,
+  "published_locality_count": 98,
   "published_street_slugs": [
     "mx-hgo-zimapan",
     "mx-son-guaymas-san-vicente",
@@ -14,7 +14,11 @@
     "mx-bcs-la-paz",
     "mx-son-ciudad-obregon",
     "mx-chh-cuauhtemoc",
-    "mx-chh-ciudad-juarez"
+    "mx-chh-ciudad-juarez",
+    "mx-coa-saltillo",
+    "mx-dgo-canatlan",
+    "mx-dgo-gomez-palacio",
+    "mx-dgo-victoria-de-durango"
   ],
   "held_localities": [
     {"state": "Baja California", "locality": "Tijuana", "denue_ids": ["108381", "148974", "152958"], "reason": "multiple_records_in_locality"},
@@ -49,12 +53,11 @@
     "scope": "Previously unreviewed fixed establishments with the full LLDM legal name, a worship term at the start of the display name, and no conflicting identity or administrative term.",
     "reviewed_registration_count": 97,
     "published_locality_count": 59,
-    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio"],
+    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio", "mx-coa-saltillo-santa-teresa"],
     "held_registrations": [
       {"denue_id": "204520", "state": "Campeche", "municipality": "Campeche", "locality": "San Francisco de Campeche", "locality_key": "040020001", "reason": "existing_directory_locality", "existing_slugs": ["mx-cam-campeche"]},
       {"denue_id": "475804", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
       {"denue_id": "824344", "state": "Ciudad de México", "municipality": "Iztapalapa", "locality": "Iztapalapa", "locality_key": "090070001", "reason": "existing_directory_locality", "existing_slugs": ["mx-cdmx-iztapalapa"]},
-      {"denue_id": "224779", "state": "Coahuila de Zaragoza", "municipality": "Saltillo", "locality": "Saltillo", "locality_key": "050300001", "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-saltillo"]},
       {"denue_id": "286823", "state": "Coahuila de Zaragoza", "municipality": "Torreón", "locality": "Torreón", "locality_key": "050350001", "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-torreon-lazaro-cardenas", "mx-coa-torreon-tierra-y-libertad"]},
       {"denue_id": "1482835", "state": "Guerrero", "municipality": "Acapulco de Juárez", "locality": "Acapulco de Juárez", "locality_key": "120010001", "reason": "existing_directory_locality", "existing_slugs": ["mx-gro-acapulco-el-cayaco"]},
       {"denue_id": "1487388", "state": "Guerrero", "municipality": "Acapulco de Juárez", "locality": "Acapulco de Juárez", "locality_key": "120010001", "reason": "existing_directory_locality", "existing_slugs": ["mx-gro-acapulco-el-cayaco"]},
@@ -90,13 +93,12 @@
     "scope": "Previously unreviewed fixed worship sites with distinctive LLDM display-name variants, the official denomination domain and an LLDM worship label, or a specific worship label and distinctive legal-name variant. Reviews exclude administrative and conflicting denominational names.",
     "reviewed_registration_count": 102,
     "published_locality_count": 67,
-    "published_street_slugs": ["mx-bc-mexicali-lucerna", "mx-gto-celaya-lagos", "mx-mich-uruapan-28-de-octubre", "mx-nay-bucerias-javier-ovando", "mx-qro-san-juan-del-rio-vista-hermosa", "mx-roo-playa-del-carmen-colosio", "mx-son-navojoa-tierra-blanca"],
+    "published_street_slugs": ["mx-bc-mexicali-lucerna", "mx-gto-celaya-lagos", "mx-mich-uruapan-28-de-octubre", "mx-nay-bucerias-javier-ovando", "mx-qro-san-juan-del-rio-vista-hermosa", "mx-roo-playa-del-carmen-colosio", "mx-son-navojoa-tierra-blanca", "mx-dgo-gomez-palacio-ruben-jaramillo"],
     "held_registrations": [
       {"denue_id": "469911", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "identity": ["denomination_display_variant", "denomination_website_in_registry"], "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
       {"denue_id": "476949", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
       {"denue_id": "9598190", "state": "Ciudad de México", "municipality": "Azcapotzalco", "locality": "Azcapotzalco", "locality_key": "090020001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-cdmx-azcapotzalco"]},
       {"denue_id": "7711423", "state": "Coahuila de Zaragoza", "municipality": "Torreón", "locality": "Torreón", "locality_key": "050350001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-torreon-lazaro-cardenas", "mx-coa-torreon-tierra-y-libertad"]},
-      {"denue_id": "1064028", "state": "Durango", "municipality": "Gómez Palacio", "locality": "Gómez Palacio", "locality_key": "100070001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-dgo-gomez-palacio"]},
       {"denue_id": "10386473", "state": "Hidalgo", "municipality": "Tulancingo de Bravo", "locality": "Tulancingo", "locality_key": "130770001", "identity": ["denomination_website_in_registry"], "reason": "multiple_registry_records", "related_ids": ["1598550"]},
       {"denue_id": "1598550", "state": "Hidalgo", "municipality": "Tulancingo de Bravo", "locality": "Tulancingo", "locality_key": "130770001", "identity": ["denomination_display_variant"], "reason": "multiple_registry_records", "related_ids": ["10386473"]},
       {"denue_id": "1941434", "state": "Jalisco", "municipality": "Guadalajara", "locality": "Guadalajara", "locality_key": "140390001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-guadalajara-hermosa-provincia", "mx-jal-guadalajara-division-del-norte"]},
