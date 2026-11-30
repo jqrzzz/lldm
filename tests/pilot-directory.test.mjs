@@ -38,9 +38,6 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(sanAntonio.destinations.map(link => link.url), ['https://www.lldmsat.org/'])
   const houston = pilotDirectory.churches.find(church => church.slug === 'us-tx-houston-central')
   assert.deepEqual(houston.destinations.map(link => link.url), ['https://lldmhoustoncentral.org/'])
-  const guayama = pilotDirectory.churches.find(church => church.slug === 'pr-guayama')
-  assert.equal(guayama.precision, 'locality')
-  assert.equal(guayama.destinations[0].url, 'https://www.facebook.com/LldmPuertoRico/videos/')
   const northAustin = pilotDirectory.churches.find(church => church.slug === 'us-tx-austin-north')
   assert.equal(northAustin.precision, 'street')
   assert.equal(northAustin.address, '507 E Wonsley Dr, Austin, TX 78753')
@@ -235,6 +232,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-uruguay-montevideo-baptism-excerpt', 'lldm-uruguay-rivera-presentation-excerpt',
     'bz-pomona-english-song-recording', 'bz-santa-elena-english-song-recording',
     'bz-orange-walk-invitation-recording', 'lldm-belize-anniversary-recording',
+    'pr-guayama-anniversary-recording', 'pr-ponce-hymn-recording', 'pr-ponce-greeting-recording',
+    'mx-bc-tijuana-valle-dorado-song-recording', 'mx-bc-tijuana-camino-verde-bienaventurados-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -369,6 +368,27 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
+})
+
+test('Puerto Rico keeps the two worship locations approximate and links local recordings', () => {
+  const churches = pilotDirectory.churches.filter(church => church.country_code === 'PR')
+  assert.deepEqual(churches.map(church => church.slug), ['pr-guayama', 'pr-ponce'])
+  for (const church of churches) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.position_attribution, 'geonames')
+    assert.equal(church.address, undefined)
+    assert.equal(church.time_zone, 'America/Puerto_Rico')
+    assert.deepEqual(church.schedules, [])
+    for (const target of church.destinations) {
+      assert.equal(target.kind, 'watch')
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  const [guayama, ponce] = churches
+  assert.equal(guayama.destinations[0].url, 'https://www.facebook.com/reel/552735407912930/')
+  assert.equal(ponce.destinations[0].url, 'https://www.facebook.com/reel/307320173943678/')
 })
 
 test('Belize separates approximate church locations from national videos and local recordings', () => {
@@ -1130,7 +1150,14 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   const valleDorado = churches.get('mx-bc-tijuana-valle-dorado')
   assert.equal(valleDorado.precision, 'locality')
   assert.ok(valleDorado.sources.some(source => source.url === 'https://www.facebook.com/lldmvdtj/'))
-  assert.deepEqual(valleDorado.destinations, [])
+  const caminoVerde = churches.get('mx-bc-tijuana-camino-verde')
+  for (const [church, videoId] of [[valleDorado, '644363821833290'], [caminoVerde, '676903501698273']]) {
+    const url = `https://www.facebook.com/reel/${videoId}/`
+    assert.deepEqual(church.destinations.map(link => link.url), [url])
+    assert.ok(church.sources.some(source => source.url === url))
+    assert.equal(church.time_zone, 'America/Tijuana')
+    assert.deepEqual(church.schedules, [])
+  }
   const cortinas = churches.get('mx-son-ciudad-obregon')
   assert.equal(cortinas.address, 'Boulevard Ignacio Ramírez 134, Cortinas, Ciudad Obregón, Sonora')
   assert.equal(cortinas.precision, 'street')

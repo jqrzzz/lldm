@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,222 mapped listings in 35 countries and territories, with 205 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 37 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,223 mapped listings in 35 countries and territories, with 205 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 37 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -100,7 +100,7 @@ The November 30 snapshot includes 1,222 mapped listings in 35 countries and terr
 | Honduras | 72 | 72 | 0 | 20 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
-| Mexico | 754 | 754 | 118 | 16 |
+| Mexico | 754 | 754 | 118 | 18 |
 | New Zealand | 1 | 1 | 0 | 0 |
 | Nicaragua | 14 | 14 | 0 | 1 |
 | Panama | 12 | 12 | 0 | 9 |
@@ -108,7 +108,7 @@ The November 30 snapshot includes 1,222 mapped listings in 35 countries and terr
 | Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 2 | 2 | 0 | 1 |
-| Puerto Rico | 1 | 1 | 0 | 1 |
+| Puerto Rico | 2 | 2 | 0 | 3 |
 | Spain | 45 | 45 | 9 | 10 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
@@ -355,7 +355,13 @@ Signed-out checks found sign-in prompts for Avondale, San Antonio · Delgado and
 
 ### Puerto Rico congregation and publisher review
 
-The federal tax-exempt file has 2,607 Puerto Rico organizations and three similar names, including Baptist, Pentecostal and restoration churches. The corporate register returned HTTP 503. The expanded map tag search returned no matching Puerto Rico points. The archive identifies Guayama and a 2019 San Juan outreach event. Ponce's page requires sign-in. Guayama still uses an approximate city pin, and its signed-out video tab opened with older posts. Current public playback and worship addresses remain in the queue. [Federal tax-exempt file](https://www.irs.gov/pub/irs-soi/eo_pr.csv) · [Regional map extract](https://download.geofabrik.de/central-america.html) · [Guayama report](https://lldmnews.com/2660-2/) · [Guayama video tab](https://www.facebook.com/LldmPuertoRico/videos/)
+The Ponce publisher's public Reels page and its October 2026 property announcement confirm the congregation. The denomination-linked worship profile gives 1261 Avenida Muñoz Rivera and shows a restaurant at the same site. The property announcement omits the street number. In Guayama, the Berea-linked worship profile identifies Calle Enrique González. OpenCorporates mirrors the denomination's legal registration at number 41, and the worship listing omits the number. Both pins mark their cities while the entrances are checked. The corporate registry, Census geocoder and OpenStreetMap address search returned HTTP 503 during this review. [Ponce publisher](https://www.facebook.com/lldmponcePR/reels/) · [Ponce property announcement](https://www.findglocal.com/PR/Ponce/361009224538352/La-Luz-del-Mundo-Ponce%2C-Puerto-Rico) · [Guayama registration mirror](https://opencorporates.com/companies/pr/334021-121)
+
+Ponce's 6:45 hymn and 2:00 greeting and Guayama's 1:16 anniversary recording advanced while signed out on mobile. The Guayama archive remains under **Fuentes**. The 2019 San Juan report covers outreach, and current map results in San Juan and Bayamón identify other denominations. Arecibo, Caguas, Humacao and Mayagüez searches did not establish additional worship sites. The federal tax-exempt and regional map files yielded no independent venue matches. [Ponce hymn](https://www.facebook.com/reel/307320173943678/) · [Guayama recording](https://www.facebook.com/reel/552735407912930/) · [San Juan outreach](https://lldmnews.com/2653-2/) · [Federal tax-exempt file](https://www.irs.gov/pub/irs-soi/eo_pr.csv) · [Worldwide queue](worldwide-queue.json)
+
+### San Diego and Tijuana playback follow-up
+
+The Camino Verde publisher's 3:45 Bienaventurados clip and Valle Dorado's 6:41 alabanza dated September 28, 2025 played while signed out on mobile. Each recording opens from its own Tijuana listing and appears in **Ver**. Valle Dorado's About field gives 13246 on Valle de las Palmas. The map and two registry records leave the current numbered entrance unresolved. Camino Verde's About page links a YouTube channel whose Streams route returned HTTP 403. National City and Camino Verde showed empty Live tabs. Valle Dorado's Live tab listed one older 1:22 clip, Júbilo en la Tierra. The South Bay website returned a challenge, and the Chula Vista archive describes a 2019 concert. A recurring public service remains unverified. [Camino Verde recording](https://www.facebook.com/reel/676903501698273/) · [Valle Dorado recording](https://www.facebook.com/reel/644363821833290/) · [Valle Dorado Live](https://www.facebook.com/lldmvdtj/live/) · [Camino Verde publisher](https://www.facebook.com/lldmtj/about/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/) · [Chula Vista report](https://lldmnews.com/4195-2/)
 
 ### Carolinas records and congregation gallery
 
