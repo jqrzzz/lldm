@@ -15,6 +15,7 @@ const ChurchMap = dynamic(() => import('./church-map'), {
   loading: () => <div className="map-frame map-fallback" role="status"><Icon name="globe" />Cargando mapa…</div>,
 })
 const nav = [['home', 'Inicio', 'home'], ['map', 'Mapa', 'pin'], ['streams', 'Ver', 'play']]
+const directoryPageSize = 24
 const platforms = { youtube: 'YouTube', facebook: 'Facebook', website: 'Sitio web', zoom: 'Zoom' }
 const dayNames = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 const countryNames = new Intl.DisplayNames(['es'], { type: 'region' })
@@ -51,8 +52,8 @@ function Status({ church, now, demo }) {
   return label && <span className={`status ${live ? 'live' : ''}`}>{label}</span>
 }
 
-function ChurchRow({ church, onSelect, favorite, demo, now }) {
-  return <button className="church-row" type="button" onClick={() => onSelect(church.slug)}>
+function ChurchRow({ church, onSelect, favorite, demo, now, id }) {
+  return <button id={id} className="church-row" type="button" onClick={() => onSelect(church.slug)}>
     <span className="row-icon"><Icon name={church.slug === favorite ? 'star' : 'church'} /></span>
     <span className="row-copy">
       <strong>{church.name}</strong>
@@ -83,8 +84,10 @@ function SearchField({ label, placeholder = label, value, onChange }) {
   </label>
 }
 
-function Results({ items, pageSize, moreLabel, render }) {
-  const [limit, setLimit] = useState(pageSize)
+function Results({ items, pageSize, moreLabel, render, limit: controlledLimit, onLimitChange }) {
+  const [localLimit, setLocalLimit] = useState(pageSize)
+  const limit = controlledLimit ?? localLimit
+  const setLimit = onLimitChange ?? setLocalLimit
   const list = useRef(null)
   const firstNewResult = useRef(null)
   useEffect(() => {
@@ -97,7 +100,7 @@ function Results({ items, pageSize, moreLabel, render }) {
     {items.slice(0, limit).map(render)}
     {items.length > limit && <button type="button" className="text-action more-results" onClick={() => {
       firstNewResult.current = limit
-      setLimit(count => count + pageSize)
+      setLimit(limit + pageSize)
     }}>{moreLabel}</button>}
   </div>
 }
@@ -124,17 +127,22 @@ export function MiIglesia({ directory }) {
   const [country, setCountry] = useState('')
   const [mapChurchSlug, setMapChurchSlug] = useState(null)
   const [mapVisible, setMapVisible] = useState(true)
+  const [directoryPage, setDirectoryPage] = useState(null)
   const [demo, setDemo] = useState(false)
   const [now, setNow] = useState(null)
   const [announcement, setAnnouncement] = useState('')
   const heading = useRef(null)
   const dialog = useRef(null)
   const moveFocus = useRef(false)
+  const focusTarget = useRef(null)
+  const openedResult = useRef(null)
   const mapCamera = useRef(null)
   const churches = demo ? demoChurches : directory.churches
   const countries = useMemo(() => [...new Set(churches.map(item => item.country_code).filter(Boolean))]
     .sort((a, b) => countryNames.of(a).localeCompare(countryNames.of(b), 'es')), [churches])
   const selectedCountry = countries.includes(country) ? country : ''
+  const directoryKey = JSON.stringify([search, selectedCountry, mapChurchSlug])
+  const directoryLimit = directoryPage?.key === directoryKey ? directoryPage.limit : directoryPageSize
   const homeChurch = churches.find(church => church.slug === (demo ? 'national-city' : favorite)) ?? (demo ? demoChurches[0] : churches[0])
   const church = view === 'detail' ? churches.find(item => item.slug === selected) : homeChurch
   const filtered = useMemo(() => {
@@ -199,23 +207,32 @@ export function MiIglesia({ directory }) {
 
   useEffect(() => {
     if (moveFocus.current) {
-      heading.current?.focus()
+      const target = focusTarget.current && document.getElementById(focusTarget.current)
+      const nextFocus = target || heading.current
+      nextFocus?.focus()
+      focusTarget.current = null
       moveFocus.current = false
     }
   }, [view, selected, demo])
 
-  function go(next) {
+  function go(next, focusId = null) {
     if (next === view) return
     moveFocus.current = true
+    focusTarget.current = focusId
     setView(next)
     setSelected(null)
   }
 
-  function openChurch(slug) {
+  function openChurch(slug, resultId = null) {
     moveFocus.current = true
+    openedResult.current = resultId
     setPrevious(view)
     setSelected(slug)
     setView('detail')
+  }
+
+  function returnFromChurch() {
+    go(previous, openedResult.current)
   }
 
   function toggleDemo() {
@@ -326,8 +343,13 @@ export function MiIglesia({ directory }) {
           <p className="fine-print map-hint">Toca un número para acercarte o un pin para ver la iglesia.</p>
         </>}
         {mapVisible && filtered.length > 0 && mappedCount === 0 && <p className="notice">Las ubicaciones están por confirmar. Consulta la lista.</p>}
-        {filtered.length ? <Results key={JSON.stringify([search, selectedCountry, mapChurchSlug])} items={filtered} pageSize={24}
-          moreLabel="Mostrar más iglesias" render={item => <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo={demo} favorite={demo ? 'national-city' : favorite} />} />
+        {filtered.length ? <Results key={directoryKey} items={filtered} pageSize={directoryPageSize}
+          limit={directoryLimit} onLimitChange={limit => setDirectoryPage({ key: directoryKey, limit })}
+          moreLabel="Mostrar más iglesias" render={item => {
+            const id = `directory-result-${item.slug}`
+            return <ChurchRow key={item.slug} id={id} church={item} onSelect={slug => openChurch(slug, id)}
+              now={now} demo={demo} favorite={demo ? 'national-city' : favorite} />
+          }} />
           : <p className="notice">{directory.unavailable && !demo ? 'El directorio no está disponible por ahora.' : search.trim() ? 'No encontramos iglesias para esta búsqueda.' : 'Aún no hay congregaciones verificadas.'}</p>}
       </>}
       {view === 'streams' && <>
@@ -350,7 +372,7 @@ export function MiIglesia({ directory }) {
         </div>}
       </>}
       {view === 'detail' && church && <>
-        <button type="button" className="text-action back" onClick={() => go(previous)}><Icon name="back" /> Volver</button>
+        <button type="button" className="text-action back" onClick={returnFromChurch}><Icon name="back" /> Volver</button>
         <section className="hero glass detail">
           <h1 tabIndex={-1} ref={heading}>{church.name}</h1>
           <p className="subtitle">{church.region || church.locality}</p>
@@ -385,7 +407,7 @@ export function MiIglesia({ directory }) {
       {view === 'detail' && !church && <>
         <h1 tabIndex={-1} ref={heading}>Congregación no disponible</h1>
         <p className="subtitle">Vuelve al directorio.</p>
-        <button type="button" className="text-action back" onClick={() => go(previous)}><Icon name="back" /> Volver</button>
+        <button type="button" className="text-action back" onClick={returnFromChurch}><Icon name="back" /> Volver</button>
       </>}
       <dialog ref={dialog} className="glass" aria-labelledby="demo-title" aria-describedby="demo-description"><div className="hero-art"><Icon name="video" /></div><h2 id="demo-title">¡Lista para entrar!</h2><p id="demo-description" className="subtitle">Esto es una demostración.</p><form method="dialog"><button className="action primary" autoFocus><Icon name="back" /> Volver</button></form></dialog>
       <div className="sr-only" aria-live="polite">{announcement}</div>
