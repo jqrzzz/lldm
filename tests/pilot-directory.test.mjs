@@ -1429,23 +1429,24 @@ test('Nicaragua distinguishes approximate pins, verified directions and congrega
   assert.equal(channel.state, 'unknown')
 })
 
-test('Honduras attributes locality pins and records the reported La Jimerita congregation', () => {
+test('Honduras publishes corroborated directions and attributes approximate pins', () => {
   assert.equal(hondurasCongregations.length, 71)
   assert.ok(hondurasCongregations.every(hasMapPoint))
   assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 20)
   assert.ok(hondurasCongregations.every(item => !item.phone))
   const churches = new Map(hondurasCongregations.map(church => [church.slug, church]))
-  assert.deepEqual(hondurasCongregations.filter(item => item.address).map(item => item.slug), [
-    'hn-francisco-morazan-colonia-torocagua', 'hn-olancho-barrio-el-campo',
-  ])
+  assert.equal(hondurasCongregations.filter(item => item.address).length, 10)
   for (const [slug, address, precision, source] of [
     ['hn-francisco-morazan-colonia-torocagua', '3QX9+9C6, Tegucigalpa, Honduras', 'street', 'way/320881709'],
     ['hn-olancho-barrio-el-campo', 'R4X5+J6M, Catacamas, Honduras', 'street', 'way/1025941151'],
-    ['hn-choluteca-choluteca', undefined, 'street', 'way/43659131'],
-    ['hn-cortes-la-lima', undefined, 'street', 'way/754385246'],
-    ['hn-cortes-colonia-14-de-febrero', undefined, 'locality', 'node/13480364449'],
-    ['hn-intibuca-la-esperanza', undefined, 'locality', 'node/11117086062'],
-    ['hn-francisco-morazan-ciudad-espana', undefined, 'locality', 'node/2810358820'],
+    ['hn-choluteca-choluteca', '7RV5+PMH, Choluteca, Honduras', 'street', 'way/43659131'],
+    ['hn-cortes-la-lima', 'C3P7+6V3, La Lima, Cortés, Honduras', 'street', 'way/754385246'],
+    ['hn-olancho-barrio-ojo-de-agua', 'R4Q3+M9X, Catacamas, Honduras', 'street', 'way/322340660'],
+    ['hn-cortes-pena-blanca', 'XX99+RQF, Peña Blanca, Cortés, Honduras', 'street', 'way/404132461'],
+    ['hn-cortes-santa-cruz-de-yojoa', 'X4H7+MW8, Santa Cruz de Yojoa, Cortés, Honduras', 'street', 'way/754357698'],
+    ['hn-francisco-morazan-ciudad-espana', '5JQC+33, Ciudad España, Francisco Morazán, Honduras', 'street', 'way/414276154'],
+    ['hn-cortes-colonia-14-de-febrero', 'G3H6+R2, San Pedro Sula, Honduras', 'street', 'way/401676168'],
+    ['hn-intibuca-la-esperanza', '8R3P+X4H, La Esperanza, Intibucá, Honduras', 'street', 'way/332585918'],
   ]) {
     const church = churches.get(slug)
     assert.equal(church.address, address)
@@ -1453,7 +1454,11 @@ test('Honduras attributes locality pins and records the reported La Jimerita con
     assert.equal(church.position_attribution, 'osm')
     assert.ok(church.sources.some(item => item.url === `https://www.openstreetmap.org/${source}`))
   }
-  assert.equal(churches.get('hn-cortes-barrio-abajo').address, undefined)
+  for (const slug of ['hn-cortes-barrio-abajo', 'hn-comayagua-colonia-monte-fresco', 'hn-puerto-cortes']) {
+    const church = churches.get(slug)
+    assert.equal(church.address, undefined)
+    assert.equal(church.precision, 'locality')
+  }
   for (const [slug, url] of [
     ['hn-francisco-morazan-ciudad-espana', 'https://www.facebook.com/reel/1027156619680340/'],
     ['hn-olancho-barrio-ojo-de-agua', 'https://www.facebook.com/reel/2003124977294145/'],
@@ -1465,9 +1470,7 @@ test('Honduras attributes locality pins and records the reported La Jimerita con
   }
   const penaBlanca = hondurasCongregations.find(item => item.slug === 'hn-cortes-pena-blanca')
   assert.equal(penaBlanca.locality, 'Peña Blanca')
-  assert.equal(penaBlanca.precision, 'locality')
   assert.equal(penaBlanca.sources[0].url, 'https://lldmhonduras.org/directorio-templos/')
-  assert.ok(penaBlanca.sources.some(source => source.url === 'https://www.geonames.org/3603860/'))
   const arenales = hondurasCongregations.find(item => item.slug === 'hn-el-paraiso-arenales')
   assert.equal(arenales.locality, 'Trojes')
   assert.equal(arenales.precision, 'locality')

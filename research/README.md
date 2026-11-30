@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 352 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 360 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -97,7 +97,7 @@ The November 30 snapshot includes 1,320 mapped listings in 38 countries and terr
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 2 |
 | Guatemala | 28 | 28 | 4 | 13 |
-| Honduras | 72 | 72 | 2 | 22 |
+| Honduras | 72 | 72 | 10 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 1 | 1 |
 | Mexico | 765 | 765 | 131 | 19 |
@@ -119,7 +119,7 @@ The November 30 snapshot includes 1,320 mapped listings in 38 countries and terr
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
-Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's temple directory have approximate pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
 
 ### Initial expansion
 
@@ -1016,9 +1016,11 @@ The Vida Nueva and Santa Cruz de Yojoa Videos tabs reported no videos while sign
 
 The national directory gives street or landmark descriptions for the 71 temple cards. The Torocagua congregation identifies the road toward the power plant. The matching worship profile provides a location code, and the OpenStreetMap church footprint supplies the building point. In Catacamas, the Barrio El Campo profile locates the church between the municipal market and sports center described in the directory. OpenStreetMap supplies a nearby street point. Both published location codes returned routes in a signed-out Google Maps test from local public landmarks. [National temple directory](https://lldmhonduras.org/directorio-templos/) · [Torocagua building](https://www.openstreetmap.org/way/320881709) · [Barrio El Campo street](https://www.openstreetmap.org/way/1025941151)
 
-The Choluteca pin marks the 7ª Avenida SO and 8ª Calle SO intersection, near the published worship profile. La Lima uses a street estimate on Bulevar de las Fuerzas Armadas while the school landmark in the directory is reconciled. The Colonia 14 de Febrero, Ciudad España and La Esperanza records now use OpenStreetMap neighborhood points. The Barrio Abajo profile is closer to 5ª Calle NE and the directory gives 4ª Calle NE. Its city pin remains in place pending a venue check. The Catacamas search returned a candidate in Colonia Maestro Samuel Joaquín. Its affiliation and relationship to the existing congregations remain open. [Choluteca junction](https://www.openstreetmap.org/node/1681030593) · [La Lima boulevard](https://www.openstreetmap.org/way/754385246) · [Worldwide queue](worldwide-queue.json)
+Eight more named worship profiles returned directions in signed-out mobile checks. Choluteca retains its pin at 7ª Avenida SO and 8ª Calle SO. La Lima retains its street estimate by Bulevar de las Fuerzas Armadas, and the school's exact location remains open. Barrio Ojo de Agua, Peña Blanca, Santa Cruz de Yojoa, Ciudad España, Colonia 14 de Febrero and La Esperanza now use approximate OpenStreetMap street points. The La Esperanza route was a 350-metre walk from Hotel El Way, the landmark in the temple directory. [Choluteca junction](https://www.openstreetmap.org/node/1681030593) · [La Lima boulevard](https://www.openstreetmap.org/way/754385246) · [Route sources](worldwide-queue.json)
 
-A choir clip from the Ciudad España publisher and a temple video from the Barrio Ojo de Agua publisher played without signing in on mobile. Both appear as recordings. A recurring public service stream remains unverified. The National City recording played again in the signed-out mobile check. [Ciudad España choir](https://www.facebook.com/reel/1027156619680340/) · [Barrio Ojo de Agua temple](https://www.facebook.com/reel/2003124977294145/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
+Barrio Abajo retains its area pin while the 4ª and 5ª Calle NE references are reconciled. Monte Fresco's location code routed in Siguatepeque, and the path next to the river still needs an independently mapped point. Puerto Cortés and Santa Rosa de Copán retain area pins while their church landmarks are checked. The separate Catacamas candidate in Colonia Maestro Samuel Joaquín still needs affiliation and duplicate checks. [Worldwide queue](worldwide-queue.json)
+
+A choir clip from the Ciudad España publisher and a temple video from the Barrio Ojo de Agua publisher played without signing in on mobile. Both appear as recordings. The Torocagua New Year's Eve clip played and identifies itself as an invitation to the service. A recurring public service stream remains unverified. The National City recording played in the earlier signed-out mobile check, and its Live tab still showed no videos. [Ciudad España choir](https://www.facebook.com/reel/1027156619680340/) · [Barrio Ojo de Agua temple](https://www.facebook.com/reel/2003124977294145/) · [Torocagua invitation](https://www.facebook.com/reel/581795684760628/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Nicaragua jurisdiction and Rio de Janeiro playback
 
