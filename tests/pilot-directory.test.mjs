@@ -282,7 +282,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 
   const recordingIds = new Set([
     replay.id, puertoReplay.id, baptismReplay.id, nationalCityRecording.id, madridRecording.id,
-    'br-rio-anniversary-recording', 'br-curitiba-greeting-recording',
+    'br-rio-anniversary-recording', 'br-rio-baptism-talk-recording', 'br-curitiba-greeting-recording', 'br-curitiba-choir-recording',
     'lldm-brazil-centennial-choir', 'lldm-brazil-encontro-choir', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
     'sv-melara-anniversary-recording', 'lldm-el-salvador-western-concert-recording',
@@ -377,6 +377,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'ni-juigalpa-recording', 'ni-nandasmo-recording', 'ni-posoltega-recording',
     'ni-ometepe-san-marcos-recording', 'ni-ometepe-tichana-recording', 'lldm-nicaragua-el-fortin-recording',
     'lldm-brazil-aflicao-recording', 'lldm-brazil-centennial-testimony-recording',
+    'lldm-brazil-brasilia-hymn-recording', 'lldm-brazil-salvador-testimony-recording',
     'es-gijon-meeting-place-recording', 'es-arrecife-lanzarote-recording', 'lldm-spain-tenerife-september-recording',
     'lldm-spain-tenerife-santa-cena-recording', 'lldm-spain-tenerife-outreach-recording',
   ])
@@ -1180,10 +1181,13 @@ test('Brazil displays corroborated directions and keeps locality pins and record
   assert.match(rio.address, /Intendente Magalhães 10, Madureira/)
   assert.ok(rio.sources.some(source => source.name.endsWith('43649782')))
   assert.ok(rio.sources.some(source => source.url === 'https://cnpja.com/office/68772300000122'))
-  const [rioRecording] = rio.destinations
+  const [rioRecording, rioTalk] = rio.destinations
   assert.equal(rioRecording.state, 'ended')
   assert.match(rioRecording.url, /\/1499340951736955\/$/)
   assert.ok(rio.sources.some(source => source.url === rioRecording.url))
+  assert.equal(rioTalk.url, 'https://www.facebook.com/reel/1103982960531404/')
+  assert.equal(rioTalk.state, 'ended')
+  assert.ok(rio.sources.some(source => source.url === rioTalk.url))
 
   const curitiba = churches.get('br-curitiba')
   const saude = churches.get('br-sao-paulo-saude')
@@ -1191,10 +1195,13 @@ test('Brazil displays corroborated directions and keeps locality pins and record
     assert.equal(church.precision, 'locality')
     assert.equal(church.address, undefined)
   }
-  const [curitibaRecording, curitibaArchive] = curitiba.destinations
+  const [curitibaRecording, curitibaChoir, curitibaArchive] = curitiba.destinations
   assert.equal(curitibaRecording.kind, 'watch')
   assert.equal(curitibaRecording.state, 'ended')
   assert.match(curitibaRecording.url, /\/379884930547736\/$/)
+  assert.equal(curitibaChoir.url, 'https://www.facebook.com/reel/153223412710821/')
+  assert.equal(curitibaChoir.state, 'ended')
+  assert.ok(curitiba.sources.some(source => source.url === curitibaChoir.url))
   assert.equal(curitibaArchive.kind, 'channel')
   assert.equal(curitibaArchive.state, 'unknown')
   assert.equal(curitibaArchive.url, 'https://www.facebook.com/100068493614724/videos/')
@@ -1204,10 +1211,12 @@ test('Brazil displays corroborated directions and keeps locality pins and record
   const brazilLinks = pilotDirectory.broadcasts.filter(link => link.id.startsWith('lldm-brazil-'))
   const countryRecordings = brazilLinks.filter(link => link.kind === 'watch')
   assert.deepEqual(countryRecordings.map(link => link.id).sort(), [
-    'lldm-brazil-aflicao-recording', 'lldm-brazil-centennial-choir',
-    'lldm-brazil-centennial-testimony-recording', 'lldm-brazil-encontro-choir',
+    'lldm-brazil-aflicao-recording', 'lldm-brazil-brasilia-hymn-recording', 'lldm-brazil-centennial-choir',
+    'lldm-brazil-centennial-testimony-recording', 'lldm-brazil-encontro-choir', 'lldm-brazil-salvador-testimony-recording',
   ])
   assert.ok(countryRecordings.every(link => link.state === 'ended'))
+  assert.equal(brazilLinks.find(link => link.id === 'lldm-brazil-brasilia-hymn-recording').publisher,
+    'Igreja a Luz do Mundo Brasil')
   const nationalArchive = brazilLinks.find(link => link.kind === 'channel')
   assert.equal(nationalArchive.url, 'https://www.facebook.com/100064860991502/videos/')
   assert.equal(nationalArchive.state, 'unknown')

@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,328 mapped listings in 38 countries and territories, with 409 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 68 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,328 mapped listings in 38 countries and territories, with 409 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 70 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -85,7 +85,7 @@ The November 30 snapshot includes 1,328 mapped listings in 38 countries and terr
 | Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 12 | 12 | 7 | 13 |
-| Brazil | 3 | 3 | 1 | 3 |
+| Brazil | 3 | 3 | 1 | 5 |
 | Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
 | Colombia | 53 | 53 | 9 | 18 |
@@ -1221,6 +1221,14 @@ The review searched the Rio, Curitiba and São Paulo CNEFE CSVs by `DSC_ESTABELE
 The Curitiba greeting, June 15 Brazil centenary choir and August 24 Encontro Glorioso videos advanced past twelve seconds in signed-out mobile checks. The videos start muted. The national publisher landing page requested sign-in, and its direct public recordings appear in **Ver**. The Brazil national, Rio, Curitiba and National City Facebook Live tabs showed no videos. The Brazil YouTube Streams route was unreachable during the check. [Curitiba greeting](https://www.facebook.com/aluzdomundobrasil/videos/379884930547736/) · [Brazil choir](https://www.facebook.com/100064860991502/videos/2189118691861626/) · [Encontro Glorioso](https://www.facebook.com/100064860991502/videos/2550696195398356/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
 
 Centenario's article for the November 29 Puerto de la Libertad concert links a 92-minute public Facebook recording. It advanced past thirteen seconds while signed out on mobile. **Ver** lists the dated event with the regional publisher. [Centenario article](https://www.lldmcentenario.org/puerto-de-la-libertad-el-salvador-concierto-cultural-29-de-noviembre-de-2026/) · [Concert recording](https://www.facebook.com/122129853470955253/videos/1139103082044719/)
+
+### Brazil recordings and venue recheck
+
+Four recordings played while signed out. Rio's publisher identifies its teaching on baptism, and Curitiba's publisher names its choir and the April 5, 2020 performance. Both open from the congregation details. **Ver** also credits the publisher of the Brasília hymn and the national publisher of the Salvador testimony. Those two recordings identify a city in their captions. Current worship sites in Brasília and Salvador remain unverified. [Rio recording](https://www.facebook.com/reel/1103982960531404/) · [Curitiba choir](https://www.facebook.com/reel/153223412710821/) · [Brasília hymn](https://www.facebook.com/reel/328297822377725/) · [Salvador testimony](https://www.facebook.com/reel/1036833888774567/)
+
+The Curitiba profile gives Rua Eurides Cândido Pinheiro and a location code. The local congregation's public About page gives no street address. The nearby 2022 census record for a church under another name remains unresolved. São Paulo's named profile again gives Rua Décio 120, and the separate street result identifies a building. The census classification and current worship use still need reconciliation. Curitiba retains its city pin and Saúde its neighborhood pin. [Curitiba worship profile](https://www.google.com/maps/search/?api=1&query=IGREJA+A+LUZ+DO+MUNDO+Rua+Eurides+C%C3%A2ndido+Pinheiro+Curitiba+Brasil) · [Curitiba publisher](https://www.facebook.com/profile.php?id=100068493614724&sk=about_contact_and_basic_info) · [São Paulo census files](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/35_SP/)
+
+The name variants using Coluna e Apoio and Coluna e Baluarte returned the existing Saúde profile for several other cities or similarly named churches. The Recife search returned a short-name congregation in Garapu, Cabo de Santo Agostinho, whose affiliation remains unverified. The CNPJ check reconfirmed the one active establishment under the Rio registration root. [Recife map search](https://www.google.com/maps/search/?api=1&query=Igreja+Do+Deus+Vivo+Coluna+E+Baluarte+Da+Verdade+A+Luz+Do+Mundo+Recife+Pernambuco+Brasil) · [Rio establishment register](https://cnpja.com/company/68772300) · [Worldwide queue](worldwide-queue.json)
 
 ### Peru congregation directions and playback
 
