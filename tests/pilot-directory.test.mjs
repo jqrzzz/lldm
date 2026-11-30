@@ -203,6 +203,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'br-rio-anniversary-recording', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
+    'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
+    'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -956,6 +958,34 @@ test('the Mexico registry keeps locality points, numbered venues and border time
 
 test('Guatemala and Chile use documented localities and distinguish congregation and publisher pages', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const guatemala = pilotDirectory.churches.filter(church => church.country_code === 'GT')
+  assert.equal(guatemala.length, 24)
+  assert.ok(guatemala.every(church => hasMapPoint(church) && church.time_zone === 'America/Guatemala'))
+  const laEsperanza = churches.get('gt-la-esperanza-quetzaltenango')
+  assert.equal(laEsperanza.address, '4a Calle 6-48, Zona 1, La Esperanza, Quetzaltenango, Guatemala')
+  assert.equal(laEsperanza.precision, 'street')
+  assert.ok(laEsperanza.sources.some(source => source.url === 'https://www.openstreetmap.org/way/173385881'))
+  const zona5 = churches.get('gt-guatemala-ciudad-de-guatemala')
+  const zona21 = churches.get('gt-guatemala-zona-21')
+  assert.notEqual(zona5.latitude, zona21.latitude)
+  assert.equal(zona21.precision, 'locality')
+  assert.equal(zona21.address, undefined)
+  assert.deepEqual(zona5.destinations, [])
+  const publisher = pilotDirectory.broadcasts.find(link => link.id === 'lldm-guatemala-reels')
+  assert.equal(publisher.url, 'https://www.facebook.com/lldmgt/reels/')
+  assert.equal(publisher.state, 'unknown')
+  const jutiapa = churches.get('gt-jutiapa')
+  assert.notEqual(jutiapa.latitude, churches.get('gt-jutiapa-el-progreso').latitude)
+  assert.equal(jutiapa.destinations[0].url, 'https://www.facebook.com/reel/410066938212316/')
+  assert.equal(jutiapa.destinations[0].state, 'ended')
+  const escuintla = churches.get('gt-escuintla')
+  const elCarmen = churches.get('gt-escuintla-el-carmen')
+  assert.notEqual(escuintla.latitude, elCarmen.latitude)
+  assert.ok(escuintla.destinations.some(link => link.url === 'https://www.facebook.com/reel/1145043187754678/' && link.state === 'ended'))
+  const chichicastenango = churches.get('gt-quiche-chichicastenango')
+  assert.equal(chichicastenango.precision, 'street')
+  assert.ok(chichicastenango.sources.some(source => source.url === 'https://www.openstreetmap.org/way/404284013'))
+  assert.equal(churches.has('gt-quiche-xabiyaguach'), false)
   const chipaca = churches.get('gt-quiche-chipaca')
   assert.equal(chipaca.locality, 'Chipacá')
   assert.equal(chipaca.precision, 'locality')

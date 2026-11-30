@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,138 mapped listings in 35 countries and territories, with 190 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes eight regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,148 mapped listings in 35 countries and territories, with 191 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nine regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,7 +96,7 @@ The November 30 snapshot includes 1,138 mapped listings in 35 countries and terr
 | Equatorial Guinea | 3 | 3 | 0 | 0 |
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 0 |
-| Guatemala | 14 | 14 | 0 | 7 |
+| Guatemala | 24 | 24 | 1 | 13 |
 | Honduras | 72 | 72 | 0 | 20 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
@@ -752,3 +752,11 @@ The El Salvador review adds 14 listings. Matching public worship profiles and Op
 Belén gives Calle San Carlos #509 on 5a Avenida Norte. The public temple profile shares the congregation's contact and OpenStreetMap identifies the denomination at the temple. Santa Tecla's publisher, mirror and worship profile agree on 1-3 B, 6a Calle Oriente, and the pin estimates its location on that street. Lourdes Centro uses a separate 2a Calle Poniente street point while the numbered entrance is corroborated. [Belén congregation](https://www.facebook.com/laluzdelmundobelen/about/) · [Santa Tecla congregation](https://www.facebook.com/LaLuzdelMundoSantaTecla/about/) · [Lourdes Centro map](https://www.openstreetmap.org/way/398200141)
 
 Four clips advanced past 11 seconds on signed-out mobile. The Belén publisher names Sunday school and baptisms. El Salvador's national publisher labels the baptism montage and the two temple openings, including Chirilagua on May 19, 2024 and San José Las Flores on June 28, 2026. The app opens each clip as a recording. The national and Santa Tecla Reels pages show clips while signed out. The Centenario La Unión post is a photo album. National City's Live tab again reported no videos. [Belén recording](https://www.facebook.com/reel/1074602314094910/) · [National baptisms](https://www.facebook.com/reel/741216672386546/) · [Chirilagua](https://www.facebook.com/reel/2729729030510274/) · [San José Las Flores](https://www.facebook.com/reel/2242221546612643/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Guatemala national and local congregation follow-up
+
+Ten additions bring Guatemala to 24 mapped congregations. The national church publisher names Amatitlán, El Carmen in Escuintla, Teculután and Brasilia in San Andrés Villa Seca. The Brasilia pin marks the municipal seat. The Jutiapa worship profile links the local congregation and is separate from El Progreso. Named worship profiles support the Jalapa, Chicuá Primero, Godínez and Villa Nueva area pins. The Zona 21 congregation gives a numbered lot in Santa María La Paz 1, and the pin marks the district while the entrance is verified. [Guatemala publisher](https://www.facebook.com/lldmgt/reels/) · [Jutiapa congregation](https://www.facebook.com/lldmjutiapagt/) · [Zona 21 congregation](https://www.facebook.com/100095393770867/about/) · [Worldwide queue](worldwide-queue.json)
+
+The La Esperanza congregation lists 4a Calle 6-48, Zona 1. Its About page and the named Xela worship profile identify the same vicinity, and OpenStreetMap supplies the street estimate. The current Chichicastenango worship profile agrees with the RN-15 map object, so the existing record now uses a street estimate. The Xabiyaguach object and Las Pozas in Barberena remain in the queue while separate worship use is checked. The Zona 5 profile confirms 30 Calle, and independent confirmation of the street number is still pending. [La Esperanza address](https://www.facebook.com/reel/289209123986989/) · [La Esperanza map](https://www.openstreetmap.org/way/173385881) · [Chichicastenango map](https://www.openstreetmap.org/way/404284013)
+
+Six congregation recordings played signed out on mobile. They include a Jutiapa doctrinal discussion, the Escuintla choir service from October 23, 2025, the Barberena choir and anniversary clips from Amatitlán, El Carmen and Jumaytepeque. The national Reels page appears in **Ver** as a country publisher. The Teculután, Brasilia and Chipacá Primero clips support congregation identity and did not advance during playback checks. The National City Live tab reported no videos. [Jutiapa discussion](https://www.facebook.com/reel/410066938212316/) · [Escuintla choir](https://www.facebook.com/reel/1145043187754678/) · [Barberena choir](https://www.facebook.com/reel/673976547501355/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
