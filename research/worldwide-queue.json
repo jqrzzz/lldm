@@ -1,6 +1,8 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-jal-lazaro-cardenas-baptism-replay": {"url": "https://www.facebook.com/LldmLCardenas/videos/1898690304009413/", "outcome": "The named Lázaro Cárdenas, Jalisco publisher identifies a baptism ceremony from September 7, 2025. The 73-second recording played in signed-out mobile Chromium. The regional publisher's relationship to the specific Cocula worship site remains under review."},
+    "mx-jal-hermosa-provincia-temple": {"url": "https://www.openstreetmap.org/way/695998100", "outcome": "Geofabrik maps the international worship building. The nearby DENUE jurisdiction entries do not resolve the numbered entrance. The Guadalajara congregation profile opened in mobile Chromium and its Videos tab requested Facebook sign-in."},
     "mx-mor-cuautla-pablo-publisher": {"url": "https://www.facebook.com/lldm.fmadero/", "outcome": "The public temple map for Pablo Torres Burgos links this page. Its title names Francisco I. Madero in Cuautla. Verify the relationship before assigning this publisher to Pablo Torres Burgos."},
     "mx-mor-cuernavaca-satelite-publisher": {"url": "https://www.facebook.com/LLDMSateliteCuernavaca/", "outcome": "The current worship listing at Jazmín 119 links the congregation page. The signed-out profile asked for Facebook sign-in and the Videos request returned HTTP 503."},
     "mx-mor-antonio-barona-videos": {"url": "https://www.facebook.com/LLDMAntonioBaronaCuernavaca/videos/", "outcome": "The November 30 signed-out mobile retry redirected to Facebook sign-in. The page remains a source for the existing Antonio Barona congregation."},
@@ -374,6 +376,8 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-jal-lazaro-cardenas-publisher", "locality": "Ejido Lázaro Cárdenas, Jalisco", "country_code": "MX", "source_ids": ["mx-jal-lazaro-cardenas-baptism-replay"], "needs": ["separate_site_check", "current_public_worship_venue", "public_destination"]},
+    {"id": "mx-jal-guadalajara-hermosa-provincia", "locality": "Guadalajara · Hermosa Provincia", "country_code": "MX", "source_ids": ["mx-jal-hermosa-provincia-temple", "lldm-official-youtube"], "public_slug": "mx-guadalajara-hermosa-provincia", "needs": ["street_number", "public_destination"]},
     {"id": "mx-mor-cuautla-pablo-torres-burgos", "locality": "Cuautla · Pablo Torres Burgos", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mor-cuautla-pablo-publisher"], "public_slug": "mx-mor-cuautla-pablo-torres-burgos", "needs": ["venue", "public_destination"]},
     {"id": "mx-mor-cuernavaca-satelite", "locality": "Cuernavaca · Satélite", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mor-cuernavaca-satelite-publisher"], "public_slug": "mx-mor-cuernavaca-satelite", "needs": ["public_destination"]},
     {"id": "mx-mor-cuernavaca-antonio-barona", "locality": "Cuernavaca · Antonio Barona", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mor-antonio-barona-videos"], "public_slug": "mx-mor-cuernavaca", "needs": ["venue", "public_destination"]},

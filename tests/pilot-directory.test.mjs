@@ -59,6 +59,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(replay.state, 'ended')
   assert.equal(replay.label, 'Grabación · 8 nov. 2026')
   assert.equal(replay.url, 'https://www.facebook.com/122129853470955253/videos/1617458167061062/')
+  const baptismReplay = pilotDirectory.broadcasts.find(link => link.id === 'lldm-jalisco-lazaro-cardenas-baptism-replay')
+  assert.equal(baptismReplay.state, 'ended')
+  assert.equal(baptismReplay.label, 'Grabación · 7 sep. 2025')
+  assert.equal(baptismReplay.url, 'https://www.facebook.com/LldmLCardenas/videos/1898690304009413/')
   const tala = pilotDirectory.churches.find(church => church.slug === 'mx-jal-tala-jacarandas')
   assert.equal(tala.precision, 'street')
   assert.match(tala.address, /Emiliano Zapata 47/)
@@ -162,7 +166,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
-    if (target !== replay) assert.equal(target.state, 'unknown')
+    if (target !== replay && target !== baptismReplay) assert.equal(target.state, 'unknown')
     assert.equal(target.live_until, undefined)
   }
 })
@@ -441,6 +445,17 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const acatic = churches.get('mx-jal-acatic-agua-blanca')
+  assert.equal(acatic.address, 'Calle Ignacio Altamirano 62, Agua Blanca, 45470 Acatic, Jalisco')
+  const tequilaJalisco = churches.get('mx-jal-tequila')
+  const tequilaVeracruz = churches.get('mx-ver-tequila')
+  assert.equal(tequilaJalisco.name, 'Tequila · Jalisco')
+  assert.equal(tequilaVeracruz.name, 'Tequila · Veracruz')
+  assert.notEqual(tequilaJalisco.latitude, tequilaVeracruz.latitude)
+  assert.ok(tequilaJalisco.sources.some(source => source.url === 'https://www.geonames.org/3981885/'))
+  const headquarters = churches.get('mx-guadalajara-hermosa-provincia')
+  assert.equal(headquarters.position_attribution, 'osm')
+  assert.deepEqual(headquarters.destinations, [])
   const pueblaOriente = churches.get('mx-pue-puebla-21-oriente')
   assert.equal(pueblaOriente.address, 'Avenida 21 Oriente 1009, Puebla, Puebla')
   assert.deepEqual(pueblaOriente.destinations, [])
