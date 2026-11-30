@@ -266,6 +266,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-new-york-veterans-parade-recording',
     'us-ga-alma-temple-recording', 'us-ga-norcross-choir-recording',
     'us-nc-lexington-new-year-recording', 'us-nc-lexington-century-invitation-recording',
+    'ni-juigalpa-recording', 'ni-nandasmo-recording', 'ni-posoltega-recording',
+    'ni-ometepe-san-marcos-recording', 'ni-ometepe-tichana-recording', 'lldm-nicaragua-el-fortin-recording',
     'es-gijon-meeting-place-recording', 'lldm-spain-tenerife-september-recording',
     'lldm-spain-tenerife-santa-cena-recording', 'lldm-spain-tenerife-outreach-recording',
   ])
@@ -1008,7 +1010,7 @@ test('Dominican listings distinguish the Santo Domingo areas and label recording
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/Santo_Domingo')
-    assert.equal(church.address, undefined)
+    if (church.slug !== 'do-hato-mayor-del-rey') assert.equal(church.address, undefined)
     assert.deepEqual(church.schedules, [])
   }
 
@@ -1032,6 +1034,7 @@ test('Dominican listings distinguish the Santo Domingo areas and label recording
   ])
   const hatoMayor = churches.get('do-hato-mayor-del-rey')
   assert.equal(hatoMayor.precision, 'street')
+  assert.equal(hatoMayor.address, 'QP7W+G8, Hato Mayor del Rey, República Dominicana')
   assert.deepEqual(hatoMayor.destinations.map(link => link.url), ['https://www.facebook.com/reel/1532378538931544/'])
   assert.ok([...romana.destinations, ...hatoMayor.destinations].every(link => link.kind === 'watch' && link.state === 'ended'))
 })
@@ -1149,16 +1152,29 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   assert.equal(baptisms.state, 'ended')
 })
 
-test('Nicaragua keeps island and mainland localities distinct and identifies the national recording', () => {
+test('Nicaragua distinguishes approximate pins, verified directions and congregation recordings', () => {
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'NI')
     .map(church => [church.slug, church]))
   assert.equal(churches.size, 14)
+  const routes = new Map([
+    ['ni-esteli', ['3JVX+JPV, Estelí, Nicaragua', 'way/335986617']],
+    ['ni-leon', ['C4JR+XWR, León, Nicaragua', 'way/161303101']],
+    ['ni-managua', ['5Q2J+553, Managua, Nicaragua', 'node/6185115304']],
+    ['ni-masaya', ['XWG7+WM4, Masaya, Nicaragua', 'way/77888922']],
+    ['ni-nandaime', ['QW4X+JR5, Nandaime, Nicaragua', 'way/537772302']],
+    ['ni-nandasmo', ['WV7F+4J2, Nandasmo, Nicaragua', 'way/202360443']],
+  ])
   for (const church of churches.values()) {
+    const [address, mapObject] = routes.get(church.slug) ?? []
     assert.ok(hasMapPoint(church))
-    assert.equal(church.precision, 'locality')
+    assert.equal(church.precision, address ? 'street' : 'locality')
     assert.equal(church.time_zone, 'America/Managua')
-    assert.equal(church.address, undefined)
+    assert.equal(church.address, address)
+    if (mapObject) {
+      assert.equal(church.position_attribution, 'osm')
+      assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/${mapObject}`))
+    }
   }
   const lasCarolinas = churches.get('ni-las-carolinas')
   assert.equal(lasCarolinas.region, 'Carazo, Nicaragua')
@@ -1169,6 +1185,27 @@ test('Nicaragua keeps island and mainland localities distinct and identifies the
   assert.equal(sanMarcos.locality, 'San Marcos')
   assert.ok(sanMarcos.sources.some(source => source.url === 'https://www.geonames.org/3616684/'))
   assert.deepEqual(churches.get('ni-leon').destinations, [])
+  assert.equal(churches.get('ni-managua').destinations[0].kind, 'channel')
+  assert.equal(churches.get('ni-managua').destinations[0].state, 'unknown')
+  for (const [slug, videoId] of [
+    ['ni-juigalpa', '2716418905374077'],
+    ['ni-nandasmo', '3113067282221511'],
+    ['ni-posoltega', '835165226314716'],
+    ['ni-ometepe-san-marcos', '1503240248108853'],
+    ['ni-ometepe-tichana', '948856641387416'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.destinations.length, 1)
+    const [destination] = church.destinations
+    assert.ok(destination.url.endsWith(`/${videoId}/`))
+    assert.ok(church.sources.some(source => source.url === destination.url))
+    assert.equal(destination.kind, 'watch')
+    assert.equal(destination.state, 'ended')
+  }
+  const elFortin = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-nicaragua-el-fortin-recording')
+  assert.equal(elFortin.state, 'ended')
+  assert.ok(elFortin.url.endsWith('/3011357105725796/'))
+  assert.equal(churches.has('ni-el-fortin'), false)
   const choir = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-nicaragua-choir-replay')
   assert.equal(choir.kind, 'watch')
   assert.equal(choir.state, 'ended')

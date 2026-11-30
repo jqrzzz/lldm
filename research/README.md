@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,305 mapped listings in 36 countries and territories, with 273 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 53 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,305 mapped listings in 36 countries and territories, with 280 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 54 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -90,7 +90,7 @@ The November 30 snapshot includes 1,305 mapped listings in 36 countries and terr
 | Chile | 25 | 25 | 7 | 5 |
 | Colombia | 53 | 53 | 7 | 18 |
 | Costa Rica | 23 | 23 | 3 | 7 |
-| Dominican Republic | 5 | 5 | 0 | 3 |
+| Dominican Republic | 5 | 5 | 1 | 3 |
 | Ecuador | 13 | 13 | 7 | 5 |
 | El Salvador | 37 | 37 | 2 | 13 |
 | Equatorial Guinea | 4 | 4 | 1 | 4 |
@@ -103,7 +103,7 @@ The November 30 snapshot includes 1,305 mapped listings in 36 countries and terr
 | Mexico | 756 | 756 | 121 | 18 |
 | Mozambique | 1 | 1 | 0 | 0 |
 | New Zealand | 1 | 1 | 0 | 0 |
-| Nicaragua | 14 | 14 | 0 | 1 |
+| Nicaragua | 14 | 14 | 6 | 6 |
 | Panama | 14 | 14 | 5 | 9 |
 | Paraguay | 3 | 3 | 0 | 3 |
 | Peru | 8 | 8 | 3 | 3 |
@@ -936,6 +936,12 @@ The Nicaragua review adds 13 congregations using the jurisdiction's own reports,
 
 The Nicaragua publisher's 5:10 choir clip advanced past 15 seconds on signed-out mobile. It covers Santa Cena in Guadalajara, Mexico. The publisher's August 15, 2026 post date is separate from the service date. The Rio publisher's 4:57 anniversary recording advanced past 11 seconds under the same conditions and shows a June 7, 2026 post date. Both clips started muted. The Madureira worship profile and ViaCEP agree on the street and postcode. The Rio pin remains at city level while the numbered entrance is checked. The Salvador, Bahia testimony names the interview location and remains a discovery lead for a congregation. The recurring broadcast checks for National City and San Antonio Delgado yielded no public player. [Nicaragua choir recording](https://www.facebook.com/laluzdelmundonicaragua/videos/el-coro-de-la-jurisdicci%C3%B3n-de-nicaragua-presente-en-la-santa-cena-2026hermosa-pr/1050251064387547/) · [Rio recording](https://www.facebook.com/aluzdomundobrasil/videos/rio-de-janeiro-brasil-comemora-100-anos-de-esperan%C3%A7a-e-salva%C3%A7%C3%A3o-rio-de-janeiro-b/1499340951736955/) · [ViaCEP](https://viacep.com.br/ws/21341332/json/)
 
+### Nicaragua directions and congregation recordings
+
+Six published location codes returned signed-out routes for Estelí, León, Managua, Masaya, Nandaime and Nandasmo. OpenStreetMap supplies their approximate pin positions. Managua's publisher and public worship profile give the same contact number. The profile links Berea and aligns with the named worship point in Barrio La Primavera. The León publisher names Barrio Rubén Darío, and its LLDM map result is close to the neighborhood point. The separately named Luz del Mundo Internacional result remains distinct. [Managua contact page](https://www.facebook.com/100064394270671/about_contact_and_basic_info/) · [Managua worship point](https://www.openstreetmap.org/node/6185115304) · [Barrio Rubén Darío](https://www.openstreetmap.org/node/12358214166) · [Worldwide queue](worldwide-queue.json)
+
+Five Nicaragua congregation recordings advanced in a signed-out mobile browser. They show greetings from Juigalpa, Posoltega, San Marcos on Ometepe and Tichaná, and the May 28, 2026 temple remodeling in Nandasmo. The El Fortín greeting also played and appears in **Ver** under the regional publisher while its municipality is verified. Matagalpa's map profile references a radio station and Juigalpa's references a bus terminal. Their existing city pins remain while the congregation entrances are corroborated. The national Live tab returned a service error. [Nicaragua video archive](https://www.facebook.com/laluzdelmundonicaragua/videos/) · [El Fortín recording](https://www.facebook.com/laluzdelmundonicaragua/videos/3011357105725796/) · [Worldwide queue](worldwide-queue.json)
+
 ### El Salvador directions, locality checks and recordings
 
 The El Salvador review adds 14 listings. Matching public worship profiles and OpenStreetMap objects support the street estimates in Colonia Hermosa Provincia in Lourdes, El Tránsito and La Pradera, Montreal in Mejicanos, Torola, Ciudad Barrios and Jiquilisco. The other additions use locality points. The San José Las Flores report and named worship profile support a Tonacatepeque area pin. La Arenera uses the adjacent mapped area of Caserío San Juan Buenavista in San Vicente. The El Tamarindo, Candelaria, Cinquera, Villa Lourdes and La Unión area leads remain in verification. [Lourdes Hermosa Provincia map](https://www.openstreetmap.org/way/398196631) · [El Tránsito map](https://www.openstreetmap.org/node/3982897918) · [Worldwide queue](worldwide-queue.json)
@@ -1032,6 +1038,6 @@ Five recordings played without signing in on mobile. The national publisher name
 
 The directory adds Santiago de los Caballeros · Los Ciruelitos and La Romana. The Santiago congregation page links Berea Internacional and identifies Los Ciruelitos on Carretera Jacagua. The map profile lists the same road and a different address description. GeoNames supplies the neighborhood point. The La Romana publisher identifies the congregation and its former linked worship profile is marked permanently closed. The listing uses the city point while the current venue is located. [Santiago congregation](https://www.facebook.com/291697681734550/about/) · [Ciruelitos locality](https://www.geonames.org/3509584/) · [La Romana congregation](https://www.facebook.com/100083143631729/about/)
 
-The Hato Mayor worship profile identifies Calle San Antonio and the La Milagrosa profile agrees with the congregation mirror on the vicinity of Carretera Mella. Their street pins use OpenStreetMap. The Hato Mayor number needs another source and the two La Milagrosa addresses need reconciliation. Villa Duarte's signed-out local information confirms its locality. Boca Chica · Andrés and El Tamarindo need affiliation evidence. The Baní listing and indexed Banilejo page need a locality match. The address 144 on Hermanas Mirabal remains open after a similarly named church appeared at 154. [Calle San Antonio](https://www.openstreetmap.org/way/178355056) · [Carretera Mella](https://www.openstreetmap.org/way/28089644) · [Villa Duarte information](https://www.facebook.com/lldmvilladuarte/about_contact_and_basic_info) · [Worldwide queue](worldwide-queue.json)
+The Hato Mayor worship profile identifies Calle San Antonio and the La Milagrosa profile agrees with the congregation mirror on the vicinity of Carretera Mella. Their street pins use OpenStreetMap. A later signed-out check verified a route to Hato Mayor’s published location code from Parque Mercedes de la Rocha, and the street pin now sits closer to that location. The numbered entrance and the two La Milagrosa addresses remain in verification. Villa Duarte's signed-out local information confirms its locality. Boca Chica · Andrés and El Tamarindo need affiliation evidence. The Baní listing and indexed Banilejo page need a locality match. The address 144 on Hermanas Mirabal remains open after a similarly named church appeared at 154. [Calle San Antonio](https://www.openstreetmap.org/way/178355056) · [Carretera Mella](https://www.openstreetmap.org/way/28089644) · [Villa Duarte information](https://www.facebook.com/lldmvilladuarte/about_contact_and_basic_info) · [Worldwide queue](worldwide-queue.json)
 
 The signed-out mobile check confirmed a 1:35 Hato Mayor recording, a 20-second baptism excerpt published by La Romana, and a 2:29 ministerial greeting from the same publisher. **Ver** opens the primary recordings and the La Romana detail also links the greeting. Villa Duarte's two clips remained paused. Hato Mayor, La Romana, Santiago, Villa Duarte and National City Live tabs showed no videos. The tax lookup shell opened and its related directory page returned HTTP 403. [Hato Mayor recording](https://www.facebook.com/reel/1532378538931544/) · [Baptism excerpt](https://www.facebook.com/reel/745384794073508/) · [Tax registry](https://dgii.gov.do/app/WebApps/ConsultasWeb/consultas/rnc.aspx)
