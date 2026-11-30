@@ -3,7 +3,7 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 104,
+  "published_locality_count": 102,
   "published_street_slugs": [
     "mx-hgo-zimapan",
     "mx-son-guaymas-san-vicente",
@@ -12,7 +12,9 @@
     "mx-mich-apatzingan-lazaro-cardenas",
     "mx-mor-jiutepec-san-lucas",
     "mx-bcs-la-paz",
-    "mx-son-ciudad-obregon"
+    "mx-son-ciudad-obregon",
+    "mx-chh-cuauhtemoc",
+    "mx-chh-ciudad-juarez"
   ],
   "held_localities": [
     {"state": "Baja California", "locality": "Tijuana", "denue_ids": ["108381", "148974", "152958"], "reason": "multiple_records_in_locality"},
@@ -47,12 +49,10 @@
     "scope": "Previously unreviewed fixed establishments with the full LLDM legal name, a worship term at the start of the display name, and no conflicting identity or administrative term.",
     "reviewed_registration_count": 97,
     "published_locality_count": 59,
-    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo"],
+    "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio"],
     "held_registrations": [
       {"denue_id": "204520", "state": "Campeche", "municipality": "Campeche", "locality": "San Francisco de Campeche", "locality_key": "040020001", "reason": "existing_directory_locality", "existing_slugs": ["mx-cam-campeche"]},
       {"denue_id": "475804", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
-      {"denue_id": "536585", "state": "Chihuahua", "municipality": "Juárez", "locality": "Juárez", "locality_key": "080370001", "reason": "existing_directory_locality", "existing_slugs": ["mx-chh-ciudad-juarez"]},
-      {"denue_id": "629816", "state": "Chihuahua", "municipality": "Juárez", "locality": "Juárez", "locality_key": "080370001", "reason": "existing_directory_locality", "existing_slugs": ["mx-chh-ciudad-juarez"]},
       {"denue_id": "824344", "state": "Ciudad de México", "municipality": "Iztapalapa", "locality": "Iztapalapa", "locality_key": "090070001", "reason": "existing_directory_locality", "existing_slugs": ["mx-cdmx-iztapalapa"]},
       {"denue_id": "224779", "state": "Coahuila de Zaragoza", "municipality": "Saltillo", "locality": "Saltillo", "locality_key": "050300001", "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-saltillo"]},
       {"denue_id": "286823", "state": "Coahuila de Zaragoza", "municipality": "Torreón", "locality": "Torreón", "locality_key": "050350001", "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-torreon-lazaro-cardenas", "mx-coa-torreon-tierra-y-libertad"]},
