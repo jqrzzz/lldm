@@ -98,6 +98,12 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const henderson = pilotDirectory.churches.find(church => church.slug === 'us-nv-henderson')
   assert.equal(henderson.precision, 'locality')
   assert.equal(henderson.address, undefined)
+  assert.equal(henderson.destinations[0].id, 'us-nv-henderson-may-2026-recording')
+  const reno = pilotDirectory.churches.find(church => church.slug === 'us-nv-reno')
+  assert.equal(reno.address, '516 Denslowe Dr, Reno, NV 89512')
+  assert.equal(reno.precision, 'street')
+  assert.ok(reno.sources.some(source => source.url === 'https://www.openstreetmap.org/node/12289518870'))
+  assert.deepEqual(reno.destinations, [])
   const eastChicago = pilotDirectory.churches.find(church => church.slug === 'us-in-east-chicago')
   assert.equal(eastChicago.precision, 'locality')
   assert.equal(eastChicago.address, undefined)
@@ -272,6 +278,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
     'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'de-berlin-may-2024-recording', 'it-naples-anniversary-recording',
     'ch-vernier-may-2024-recording', 'ch-lausanne-anniversary-recording',
+    'us-hi-hilo-anniversary-recording', 'us-id-nampa-anniversary-recording', 'us-az-phoenix-centennial-recording',
+    'us-az-tucson-anniversary-recording', 'us-nv-henderson-may-2026-recording', 'us-nv-north-las-vegas-anniversary-recording',
     'lldm-italy-naples-bari-recording',
     'pt-lisbon-praise-service-recording', 'pt-lisbon-greeting-recording', 'pt-elvas-greeting-recording',
     'us-ca-el-centro-december-2024-recording', 'us-ca-el-centro-santa-cena-recording', 'us-ca-perris-may-2025-recording',
@@ -356,7 +364,7 @@ test('regional reports distinguish corroborated directions, street estimates and
   assert.deepEqual(saoTome.destinations, [])
   assert.ok(saoTome.sources.some(source => source.url === 'https://www.openstreetmap.org/way/167105961'))
   assert.equal(centenarioRegionalCongregations.length, 26)
-  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 1)
+  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 3)
   const verifiedAddresses = new Map([
     ['us-ak-anchorage', '106 E Fireweed Ln, Anchorage, AK 99503'],
     ['us-or-canby', '311 N Juniper St, Canby, OR 97013'],
@@ -364,6 +372,9 @@ test('regional reports distinguish corroborated directions, street estimates and
     ['us-or-salem', '580 Highland Ave NE, Salem, OR 97301'],
     ['us-or-woodburn', '195 E Lincoln St, Woodburn, OR 97071'],
     ['us-wa-vancouver', '3214 N St, Vancouver, WA 98663'],
+    ['us-hi-hilo', '1967 Kinoole St, Hilo, HI 96720'],
+    ['us-id-nampa', '323 13th Ave S, Nampa, ID 83651'],
+    ['us-or-aurora', '13533 Ehlen Rd NE, Aurora, OR 97002'],
   ])
   const streetEstimates = new Set(['us-hi-hilo', 'us-id-nampa', 'us-or-aurora'])
   for (const church of centenarioRegionalCongregations) {
@@ -371,10 +382,13 @@ test('regional reports distinguish corroborated directions, street estimates and
     const estimate = streetEstimates.has(church.slug)
     assert.equal(church.precision, expectedAddress || estimate ? 'street' : 'locality')
     assert.equal(church.address, expectedAddress)
-    assert.equal(church.position_attribution, expectedAddress ? 'osm' : (estimate ? 'census' : 'geonames'))
+    assert.equal(church.position_attribution, estimate ? 'census' : (expectedAddress ? 'osm' : 'geonames'))
     assert.equal(new URL(church.sources[0].url).hostname, 'www.lldmcentenario.org')
   }
   const arizona = new Map(pilotDirectory.churches.filter(church => church.time_zone === 'America/Phoenix').map(church => [church.slug, church]))
+  const phoenix = arizona.get('us-az-phoenix')
+  assert.deepEqual(phoenix.schedules.map(rule => [rule.weekday, rule.time]), [[7, '10:00']])
+  assert.equal(phoenix.destinations[0].id, 'us-az-phoenix-centennial-recording')
   for (const [slug, address] of [
     ['us-az-avondale', '7 E Kinderman Dr, Avondale, AZ 85323'],
     ['us-az-tucson', '201 E 31st St, Tucson, AZ 85713'],

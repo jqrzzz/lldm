@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,312 mapped listings in 38 countries and territories, with 325 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,313 mapped listings in 38 countries and territories, with 329 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -115,7 +115,7 @@ The November 30 snapshot includes 1,312 mapped listings in 38 countries and terr
 | Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 4 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 137 | 137 | 81 | 41 |
+| United States | 138 | 138 | 85 | 47 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
@@ -672,9 +672,17 @@ The first two Israel listings use the GeoNames city points for Nazaret and Tel A
 The Sydney and Auckland Videos tabs opened in signed-out mobile Chromium. Three sampled Reels did not start playback. Both cities keep their approximate pins while worship addresses and public service players are checked. [Sydney Videos](https://www.facebook.com/lldmsydneyaus/videos/) · [Auckland Videos](https://www.facebook.com/tlotwnz/videos/)
 
 
+### Western U.S. directions and viewing
+
+Reno joins the directory at 516 Denslowe Drive. The named worship profile links Berea, and its storefront photograph shows the denomination's full name. The OpenStreetMap address point and the route from the university agree with the published address. The address leaves the unit suffix open. Henderson keeps a city pin because its named profile classifies the candidate venue as educational. Ogden's two published locations and the Spokane profile remain in the research queue pending current worship confirmation. [Reno civic point](https://www.openstreetmap.org/node/12289518870) · [Worldwide queue](worldwide-queue.json)
+
+Nampa and Hilo publish the same numbered addresses as their map profiles and Census matches. The current Aurora temple report corroborates the named worship profile on Ehlen Road. All three addresses returned routes and use approximate Census street points. [Nampa congregation](https://www.facebook.com/LldmNampaIdaho/about_contact_and_basic_info/) · [Hilo congregation](https://www.facebook.com/profile.php?id=61565371127632&sk=about_contact_and_basic_info) · [Aurora temple report](https://www.lldmcentenario.org/recinto-en-aurora-oregon-parte-de-la-historia-de-la-luz-del-mundo/)
+
+Six recordings advanced on signed-out mobile in Phoenix, Tucson, North Las Vegas, Henderson, Nampa and Hilo. Phoenix's church site publishes Sunday school at 10 a.m. The directory shows that in-person time and links the site for the full prayer schedule. The Phoenix, Avondale, Henderson and National City Facebook Live tabs showed no videos in the sampled check. [Phoenix schedule](https://lldmphoenix.org/) · [Phoenix recording](https://www.facebook.com/reel/1002565845892094/) · [Tucson recording](https://www.facebook.com/reel/1379640857165275/)
+
 ### Pacific Northwest, Alaska, Hawaii and Canada venues
 
-Four Oregon listings gained directions. The current worship profiles and OpenStreetMap addresses agree in Canby, Portland, Salem and Woodburn, and the Census confirms all four civic addresses. Portland's building and Canby's worship node name the congregation. The Aurora and Nampa profiles corroborate the Centenario reports. Those two pins use Census street estimates while the numbered venues are checked. The Vancouver, Washington LLDM profile and Census agree on 3214 N St. OpenStreetMap retains the Orthodox parish name from May 2023. That parish's current website gives 3814 Franklin St. The Vancouver LLDM listing gives directions to 3214 N St. [U.S. venue review](us-venue-review.json) · [Portland worship map](https://www.openstreetmap.org/way/1422326277) · [Canby worship map](https://www.openstreetmap.org/node/357363128) · [Vancouver building](https://www.openstreetmap.org/way/833145310) · [Holy Apostles current address](https://holy12.org/)
+Four Oregon listings gained directions. The current worship profiles and OpenStreetMap addresses agree in Canby, Portland, Salem and Woodburn, and the Census confirms all four civic addresses. Portland's building and Canby's worship node name the congregation. The Aurora and Nampa profiles corroborate the Centenario reports. Both pins use Census street estimates. The Vancouver, Washington LLDM profile and Census agree on 3214 N St. OpenStreetMap retains the Orthodox parish name from May 2023. That parish's current website gives 3814 Franklin St. The Vancouver LLDM listing gives directions to 3214 N St. [U.S. venue review](us-venue-review.json) · [Portland worship map](https://www.openstreetmap.org/way/1422326277) · [Canby worship map](https://www.openstreetmap.org/node/357363128) · [Vancouver building](https://www.openstreetmap.org/way/833145310) · [Holy Apostles current address](https://holy12.org/)
 
 Anchorage's current worship profile and Census match give 106 E Fireweed Ln. Alaska's News Source describes the public opening on Fireweed Lane, and OpenStreetMap identifies the building as LLDM. The IRS registration lists International Airport Road. The directory gives directions to Fireweed Lane. The Hilo report and public profile corroborate the locality, and the pin uses a Census street estimate on Kinoole Street. The Anchorage and Hilo Videos tabs requested sign-in, so both profiles are under **Fuentes**. Kīhei's affiliation remains under review. The Kauaʻi Videos tab opened with dated songs and anniversary clips. [Anchorage opening](https://www.alaskasnewssource.com/content/news/Wedding-cake-church-opens-doors-to-congregation-after-a-decade-of-building-511605912.html) · [Anchorage worship map](https://www.openstreetmap.org/way/827416508) · [Hilo report](https://www.lldmcentenario.org/templo-de-hilo-hawaii-epicentro-del-centenario/) · [Kauaʻi Videos](https://www.facebook.com/LLDMKauaiHawaii/videos/)
 
