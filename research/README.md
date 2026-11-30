@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,268 mapped listings in 36 countries and territories, with 221 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 43 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,276 mapped listings in 36 countries and territories, with 225 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 45 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -113,7 +113,7 @@ The November 30 snapshot includes 1,268 mapped listings in 36 countries and terr
 | Spain | 45 | 45 | 9 | 10 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
-| United States | 115 | 115 | 67 | 27 |
+| United States | 123 | 123 | 71 | 34 |
 | Uruguay | 3 | 3 | 1 | 4 |
 | Venezuela | 7 | 7 | 0 | 2 |
 
@@ -805,6 +805,16 @@ Nineteen additions bring Colombia to 53 mapped listings. Denomination-linked wor
 Fusagasugá's congregation and map profile publish Calle 5 #1-37 Este, Barrio Pekín. The app uses a city pin while the mapped entrance is checked. Tunja's congregation mirror gives Calle 18 #2-50 Este in Curubal, and its worship profile omits Este. The Yopal sources give Calle 40B and Calle 41. Villavicencio's sources disagree on Calle versus Carrera. Buenaventura has two full-name worship profiles whose separate venues still need confirmation. Santa Marta's similarly named evangelical and trinitarian results were excluded. The Pereira municipal file returned 56 entries and still corroborates Villa Navarra. The Palmira regional facilities data and the national registry were unavailable in this pass. [Fusagasugá congregation](https://www.facebook.com/share/1Air2N7zym/) · [Tunja publisher mirror](https://www.findglocal.com/CO/Tunja/104596334255647/Iglesia-la-luz-del-mundo-Tunja-Boyac%C3%A1) · [Yopal publisher mirror](https://www.findglocal.com/CO/Yopal/260886397106299/La-Luz-Del-Mundo-Yopal) · [Pereira municipal register](https://www.datos.gov.co/d/m7ny-e6v7) · [Worldwide queue](worldwide-queue.json)
 
 Eleven published recordings advanced in a signed-out mobile browser. The District 1 archive identifies five Antioquia congregations in its greetings. The publisher currently labeled Distrito 10 identifies Alfonso López and Marsella, and the Marsella caption uses its earlier Distrito 5 label. **Ver** includes the District 7 recording honoring seniors in Bucaramanga Norte while research checks its relationship to the existing Bucaramanga listing. Two replay samples from a similarly named Montería-area publisher played. Its affiliation remains open, along with the candidate venues in Montería, San Andrés, Pasto, Ipiales, Cazucá, Jamundí and Sogamoso. [District 1 archive](https://www.facebook.com/LldmDistrito1Col/reels/) · [Alfonso López recording](https://www.facebook.com/reel/2240803889739459/) · [Bucaramanga Norte recording](https://www.facebook.com/reel/1319544372913754/) · [Worldwide queue](worldwide-queue.json)
+
+### New York and New Jersey congregation and playback review
+
+Eight additions bring New York to eight mapped congregations and New Jersey to four. The Bay Shore and Rochester congregation pages publish the Candlewood Road and Dewey Avenue addresses. The Albany worship profile links the denomination and agrees with the public Chamber directory at 373 Central Ave. Jersey City's congregation report supports the current Paterson Street worship profile. OpenStreetMap supplies the four street estimates. The Albany match in Colonie uses a different ZIP. The Bay Shore publisher's address remains current, and the same site appears under other organization names in MapQuest. [Directory records](../lib/directory-data/new-york-new-jersey.mjs) · [Bay Shore congregation](https://www.facebook.com/lldmbayshore/) · [Rochester congregation](https://www.facebook.com/people/La-Luz-Del-Mundo-Rochester-NY/100088758297653/) · [Jersey City congregation report](https://lldmnews.com/4408-2/)
+
+The Uniondale publisher identifies its congregation, and its choir recording names the event venue. The map uses the Uniondale locality point while the worship venue is checked. Buffalo's Walden Avenue property has other reported uses, so Buffalo uses a locality point. Hamilton's newer profile names Nottingham Way, and OpenStreetMap still attributes that building to a different church. The Hamilton Square locality pin has no directions button while the planned or completed move is checked. Pleasantville has an approximate street pin based on the full-denomination worship profile and the open address estimate. [Uniondale archive](https://www.facebook.com/lldmuniondaleny/live/) · [Buffalo worship profile](https://www.mapquest.com/us/new-york/la-luz-del-mundo-818835209) · [Hamilton building](https://www.openstreetmap.org/way/1031998048) · [Pleasantville street](https://www.openstreetmap.org/way/11579948)
+
+The initial map searches covered 50 places across the two states. The IRS review screened 125,622 New York and 54,121 New Jersey registrations and found 24 similar names. The state OpenStreetMap worship extracts yielded seven named matches, including other denominations and existing listings. The Rochester Child Street result, Syracuse, North Brunswick and the older Rahway temple report remain in the research queue. Several targeted directory searches returned HTTP 503. [New York IRS file](https://www.irs.gov/pub/irs-soi/eo_ny.csv) · [New Jersey IRS file](https://www.irs.gov/pub/irs-soi/eo_nj.csv) · [Rahway temple report](https://lldmnews.com/4805-2/) · [Worldwide queue](worldwide-queue.json)
+
+Nine published recordings advanced in signed-out mobile Chromium. Queens, Brooklyn, Bay Shore and Uniondale carry their local recordings. The New York publisher's New Rochelle choir and Veterans Day parade recordings appear under the regional publisher in **Ver**. Their event locations have no new congregation pins. The checked local and regional Live pages showed archived videos, no videos or sign-in. National City's Live tab reported no previous live videos. [Queens choir](https://www.facebook.com/reel/1267214942190093/) · [Brooklyn Santa Cena](https://www.facebook.com/reel/1531440718184444/) · [New Rochelle choir](https://www.facebook.com/reel/2545813395908960/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
 
 ### Texas congregation and playback review
 

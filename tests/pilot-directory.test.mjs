@@ -6,6 +6,7 @@ import { hondurasCongregations } from '../lib/directory-data/honduras.mjs'
 import { centenarioRegionalCongregations } from '../lib/directory-data/centenario-regional.mjs'
 import { colombiaCongregations } from '../lib/directory-data/colombia.mjs'
 import { floridaCongregations } from '../lib/directory-data/florida.mjs'
+import { newYorkNewJerseyCongregations } from '../lib/directory-data/new-york-new-jersey.mjs'
 import { houstonCanalRecordings, texasExpansionCongregations } from '../lib/directory-data/texas-expansion.mjs'
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
@@ -252,6 +253,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'us-tx-irving-greeting-recording', 'us-tx-waco-district-greeting-recording',
     'us-tx-houston-canal-aprisco-recording', 'us-tx-houston-canal-centenario-recording',
     'lldm-dallas-december-greeting-recording',
+    'us-ny-queens-si-oscura-recording', 'us-ny-queens-cada-paso-recording',
+    'us-ny-brooklyn-santa-cena-recording', 'us-ny-brooklyn-greeting-recording',
+    'us-ny-bay-shore-gratitude-recording', 'us-ny-bay-shore-marina-recording',
+    'us-ny-uniondale-choir-recording', 'lldm-new-york-new-rochelle-choir-recording',
+    'lldm-new-york-veterans-parade-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -455,6 +461,41 @@ test('Texas credits its recordings and distinguishes separate venues and approxi
   const dallasGreeting = pilotDirectory.broadcasts.find(target => target.id === 'lldm-dallas-december-greeting-recording')
   assert.equal(dallasGreeting.publisher, 'La Luz del Mundo · Dallas')
   assert.equal(dallasGreeting.state, 'ended')
+})
+
+test('New York and New Jersey preserve address confidence and attribute regional recordings', () => {
+  const bySlug = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const confirmedAddresses = new Map([
+    ['us-ny-albany', '373 Central Ave, Albany, NY 12206'],
+    ['us-ny-bay-shore', '66 Candlewood Rd, Bay Shore, NY 11706'],
+    ['us-ny-rochester-dewey', '1446 Dewey Ave, Rochester, NY 14615'],
+    ['us-nj-jersey-city', '11 Paterson St, Jersey City, NJ 07307'],
+  ])
+  for (const church of newYorkNewJerseyCongregations) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.address, confirmedAddresses.get(church.slug))
+    assert.equal(church.time_zone, 'America/New_York')
+    assert.deepEqual(church.schedules, [])
+    assert.equal(church.position_attribution, church.precision === 'street' ? 'osm' : 'geonames')
+  }
+  const uniondale = bySlug.get('us-ny-uniondale')
+  assert.equal(uniondale.precision, 'locality')
+  assert.equal(bySlug.get('us-nj-hamilton').precision, 'locality')
+  assert.equal(bySlug.get('us-nj-pleasantville').precision, 'street')
+  assert.ok(!bySlug.has('us-ny-rochester-child'))
+  for (const [slug, count] of [
+    ['us-ny-queens', 2], ['us-ny-brooklyn-sunset-park', 2], ['us-ny-bay-shore', 2], [uniondale.slug, 1],
+  ]) {
+    const church = bySlug.get(slug)
+    assert.equal(church.destinations.length, count)
+    for (const target of church.destinations) {
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  const parade = pilotDirectory.broadcasts.find(target => target.id === 'lldm-new-york-new-rochelle-choir-recording')
+  assert.equal(parade.publisher, 'La Luz del Mundo · Nueva York')
+  assert.ok(!pilotDirectory.churches.some(church => church.slug === 'us-ny-new-rochelle'))
 })
 
 test('Colombia uses attributable locality estimates and separately credits the district recording', () => {
