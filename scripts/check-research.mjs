@@ -5,6 +5,7 @@ import {
   mexicoRegistryLegalNameCongregations,
   mexicoRegistryLocalityCongregations,
   mexicoRegistryNameVariantCongregations,
+  mexicoRegistryPairedLegalNameCongregations,
   mexicoRegistryStreetCongregations,
 } from '../lib/directory-data/mexico-registry-localities.mjs'
 
@@ -57,7 +58,16 @@ function checkPublishedVenue(review, precision, sourceUrl) {
   const church = publishedChurches.get(review.public_slug)
   assert.equal(church?.country_code, 'MX')
   assert.equal(church.precision, precision)
-  assert.equal(church.position_attribution, precision === 'street' ? 'inegi' : 'geonames')
+  const localityCode = review.inegi_locality_code
+  const positionAttribution = precision === 'street' || localityCode !== undefined ? 'inegi' : 'geonames'
+  assert.equal(church.position_attribution, positionAttribution)
+  if (localityCode !== undefined) {
+    assert.equal(precision, 'locality')
+    assert.match(localityCode, /^\d{9}$/)
+    const localityUrl = `https://gaia.inegi.org.mx/wscatgeo/v2/localidades/${localityCode}`
+    assert.ok(church.sources.some(source => source.url === localityUrl))
+    assert.equal(church.address, undefined)
+  }
   assert.ok(church.sources.some(source => source.name.endsWith(`Registro ${review.denue_id}`)))
   assert.ok(church.sources.some(source => source.url === sourceUrl))
   matchedSlugs.add(review.public_slug)
@@ -93,6 +103,7 @@ const registryLocalityReview = JSON.parse(await readFile(new URL('../research/me
 const supplementaryReviews = [
   [registryLocalityReview.legal_name_review, mexicoRegistryLegalNameCongregations],
   [registryLocalityReview.name_variant_review, mexicoRegistryNameVariantCongregations],
+  [registryLocalityReview.paired_legal_name_review, mexicoRegistryPairedLegalNameCongregations],
 ]
 const reviewedRegistrationIds = new Set()
 function trackRegistration(id) {
@@ -152,6 +163,28 @@ assert.equal(matchedSlugs.size, registryChurches.length)
 console.log(`Checked ${reviewedObjects.size} Mexico map comparisons and ${venueReview.venue_source_reviews.length} venue source reviews, including ${matchedSlugs.size} published matches.`)
 console.log(`Checked ${reviewedRegistrationIds.size} registrations in the Mexico locality review.`)
 
+const denueCandidatesPath = process.argv[2]
+if (denueCandidatesPath) {
+  const discovery = JSON.parse(await readFile(denueCandidatesPath))
+  assert.equal(discovery.release, venueReview.denue_release, 'DENUE discovery and review releases must match')
+  const reviewedIds = new Set([
+    ...reviewedRegistrationIds,
+    ...matchedDenueIds,
+    ...venueReview.reviews.map(review => review.denue_id),
+    ...venueReview.venue_source_reviews.map(review => review.denue_id),
+  ])
+  const byState = new Map()
+  for (const { denue_id, state } of discovery.candidates) {
+    const counts = byState.get(state) ?? { state, candidates: 0, published: 0, held: 0, pending: 0 }
+    counts.candidates++
+    if (matchedDenueIds.has(denue_id)) counts.published++
+    else if (reviewedIds.has(denue_id)) counts.held++
+    else counts.pending++
+    byState.set(state, counts)
+  }
+  console.table([...byState.values()].sort((a, b) => b.pending - a.pending || a.state.localeCompare(b.state, 'es')))
+}
+
 
 const usVenueReview = JSON.parse(await readFile(new URL('../research/us-venue-review.json', import.meta.url)))
 const usReviewedObjects = new Set()
@@ -202,4 +235,4 @@ for (const review of usVenueReview.venue_source_reviews) {
     assert.equal(church.position_attribution, 'geonames')
   }
 }
-console.log(`Checked ${usReviewedObjects.size} U.S. map reviews and ${usVenueReview.venue_source_reviews.length} venue source reviews, including ${usPublicSlugs.size} new listings.`)
+console.log(`Checked ${usReviewedObjects.size} U.S. map reviews and ${usVenueReview.venue_source_reviews.length} venue source reviews, including ${usPublicSlugs.size} published listings.`)
