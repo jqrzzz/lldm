@@ -242,6 +242,24 @@ test('Honduras keeps unmatched temples in the directory without guessed pins or 
 
 test('the denomination gallery supports locality pins and separately corroborated directions', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const walhalla = churches.get('us-sc-walhalla')
+  assert.equal(walhalla.address, '112 N Kenneth St, Walhalla, SC 29691')
+  assert.equal(walhalla.precision, 'street')
+  assert.equal(walhalla.position_attribution, 'osm')
+  assert.equal(walhalla.destinations[0].url, 'https://www.facebook.com/100067101715782/videos/')
+  assert.equal(walhalla.destinations[0].state, 'unknown')
+  for (const slug of ['us-nc-lumberton', 'us-sc-north-charleston', 'us-sc-greenville', 'us-sc-seneca', 'us-sc-spartanburg']) {
+    const church = churches.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.destinations, [])
+  }
+  for (const slug of ['us-sc-columbia', 'us-nm-albuquerque', 'us-mn-minneapolis', 'us-va-woodbridge', 'co-quindio-quimbaya']) {
+    const church = churches.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.ok(church.sources.some(source => source.url === 'https://www.lldmcentenario.org/iglesias-unidas-al-mensaje-apostolico/'))
+    assert.deepEqual(church.destinations, [])
+  }
   const naples = churches.get('it-napoles')
   assert.equal(naples.name, 'Nápoles')
   assert.equal(naples.locality, 'Napoli')
