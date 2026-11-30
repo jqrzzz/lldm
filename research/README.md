@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 336 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 340 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -88,10 +88,10 @@ The November 30 snapshot includes 1,320 mapped listings in 38 countries and terr
 | Brazil | 3 | 3 | 1 | 3 |
 | Canada | 6 | 6 | 4 | 4 |
 | Chile | 25 | 25 | 7 | 5 |
-| Colombia | 53 | 53 | 7 | 18 |
+| Colombia | 53 | 53 | 9 | 18 |
 | Costa Rica | 23 | 23 | 3 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 5 |
-| Ecuador | 13 | 13 | 7 | 5 |
+| Ecuador | 13 | 13 | 9 | 6 |
 | El Salvador | 38 | 38 | 6 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 5 |
 | France | 1 | 1 | 0 | 1 |
@@ -527,9 +527,11 @@ The Ecuador-wide search compared denomination archives, local publisher pages, p
 
 ### Ecuador route and venue follow-up
 
-Seven congregation details offer **Cómo llegar**. The Cuenca, La Maná, Loja, Babahoyo, Quevedo, Guamaní and Ambato location codes returned signed-out routes from public landmarks. OpenStreetMap supplies approximate street points. The Quevedo worship profile links directly to the local congregation page. The Guamaní congregation publishes MF45+W2P, near street E3H. The Leonidas Dubles search result gives a different code about 1.6 kilometers away. The app uses the congregation’s own code and keeps the street pin approximate. [Quevedo congregation](https://www.facebook.com/people/La-luz-del-Mundo-Quevedo-Ecuador/61589056033479/) · [Guamaní contact](https://www.facebook.com/lldmlaindependencia/about_contact_and_basic_info/) · [Guamaní street](https://www.openstreetmap.org/way/334811462)
+Daule and El Coca now have directions. The Daule location code returned a local route from the municipal building, and its publisher identifies Daule and links the denomination. El Coca's named map profile uses a Quito suffix. Its code, queried with Puerto Francisco de Orellana, returned a route from the El Coca central park. Nearby OpenStreetMap streets supply both approximate pins. Esmeraldas gained a congregation recording that played without signing in. [Daule street](https://www.openstreetmap.org/way/107496205) · [El Coca street](https://www.openstreetmap.org/way/87105545) · [Esmeraldas recording](https://www.facebook.com/reel/340691551857740/)
 
-The Babahoyo worship profile uses the full denomination name and links lldm.org. The two El Coca archive reports identify Puerto Francisco de Orellana, where the current profile point corresponds to the open map. The profile’s address text names Quito. The app uses the GeoNames point for Puerto Francisco de Orellana while the entrance is verified. Daule’s public map profile links an older publisher page, and the route check returned HTTP 503. Its city point remains in place. A Puyo search surfaced a similarly named site in Flores, Chimborazo, and a Machala profile gives an address different from the published 24 de Septiembre congregation. [Babahoyo worship profile](https://www.google.com/maps/search/?api=1&query=La+Luz+del+Mundo+Columna+y+Apoyo+de+la+Verdad+Babahoyo+Ecuador&query_place_id=ChIJJdlBU_kpLZARhAUQTU4GTuI) · [El Coca report](https://lldmnews.com/3794-2/) · [El Coca locality](https://www.geonames.org/3652743/) · [Worldwide queue](worldwide-queue.json)
+The first seven directions links cover Cuenca, La Maná, Loja, Babahoyo, Quevedo, Guamaní and Ambato. Their location codes returned signed-out routes from public landmarks. OpenStreetMap supplies approximate street points. The Quevedo worship profile links directly to the local congregation page. The Guamaní congregation publishes MF45+W2P, near street E3H. The Leonidas Dubles search result gives a different code about 1.6 kilometers away. The app uses the congregation’s own code and keeps the street pin approximate. [Quevedo congregation](https://www.facebook.com/people/La-luz-del-Mundo-Quevedo-Ecuador/61589056033479/) · [Guamaní contact](https://www.facebook.com/lldmlaindependencia/about_contact_and_basic_info/) · [Guamaní street](https://www.openstreetmap.org/way/334811462)
+
+The Babahoyo worship profile uses the full denomination name and links lldm.org. The two El Coca archive reports identify Puerto Francisco de Orellana, where the current profile point corresponds to the open map. The profile’s address text names Quito. The initial pin used the GeoNames town point. Daule’s public map profile links an older publisher page, and the route check returned HTTP 503. Its city point remains in place. A Puyo search surfaced a similarly named site in Flores, Chimborazo, and a Machala profile gives an address different from the published 24 de Septiembre congregation. [Babahoyo worship profile](https://www.google.com/maps/search/?api=1&query=La+Luz+del+Mundo+Columna+y+Apoyo+de+la+Verdad+Babahoyo+Ecuador&query_place_id=ChIJJdlBU_kpLZARhAUQTU4GTuI) · [El Coca report](https://lldmnews.com/3794-2/) · [El Coca locality](https://www.geonames.org/3652743/) · [Worldwide queue](worldwide-queue.json)
 
 A reading excerpt from the Durán congregation and the national publisher’s short reflection on benevolence played without signing in. Both appear as recordings. The National City recording also played in the signed-out mobile check. A recurring public worship stream remains unverified. [Durán recording](https://www.facebook.com/reel/1870751417278618/) · [Ecuador reflection](https://www.facebook.com/reel/1595684665927995/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
@@ -891,6 +893,10 @@ Fusagasugá's congregation and map profile publish Calle 5 #1-37 Este, Barrio Pe
 Eleven published recordings advanced in a signed-out mobile browser. The District 1 archive identifies five Antioquia congregations in its greetings. The publisher currently labeled Distrito 10 identifies Alfonso López and Marsella, and the Marsella caption uses its earlier Distrito 5 label. **Ver** includes the District 7 recording honoring seniors in Bucaramanga Norte while research checks its relationship to the existing Bucaramanga listing. Two replay samples from a similarly named Montería-area publisher played. Its affiliation remains open, along with the candidate venues in Montería, San Andrés, Pasto, Ipiales, Cazucá, Jamundí and Sogamoso. [District 1 archive](https://www.facebook.com/LldmDistrito1Col/reels/) · [Alfonso López recording](https://www.facebook.com/reel/2240803889739459/) · [Bucaramanga Norte recording](https://www.facebook.com/reel/1319544372913754/) · [Worldwide queue](worldwide-queue.json)
 
 ### Colombia address and routing follow-up
+
+Moravia and Popayán gained directions from published location codes. The Moravia profile represents the existing Medellín congregation. Popayán's current worship profile is in El Uvo on Calle 60 Norte, and the congregation's reopening post corroborates its worship use. The address sources give different numbers, so directions use the tested location code. Both pins use nearby OpenStreetMap street points. Piendamó and Manizales remain in the queue while their current worship use is corroborated. [Moravia street](https://www.openstreetmap.org/way/174389079) · [Popayán street](https://www.openstreetmap.org/way/65478745) · [Worldwide queue](worldwide-queue.json)
+
+The District 1 greeting names Medellín's 7 de Mayo congregation and played on mobile without signing in. **Ver** lists the recording under District 1 while the congregation's separate venue and relationship to other Medellín listings are checked. [District recording](https://www.facebook.com/reel/1074360033663152/)
 
 Fusagasugá and Tunja now have **Cómo llegar** links. Their published location codes returned routes from Plaza Mayor and Estadio La Independencia in signed-out Google Maps. The Fusagasugá congregation gives Calle 5 #1-37 Este in Barrio Pekín. Its public worship profile gives the same address. In Tunja, the congregation’s mirror gives Calle 18 #2-50 Este and the worship profile omits Este. OpenStreetMap confirms Calle 18E near the location code. Both pins are approximate street points. [Fusagasugá congregation](https://www.facebook.com/share/1Air2N7zym/) · [Fusagasugá street](https://www.openstreetmap.org/way/630040328) · [Tunja congregation](https://www.findglocal.com/CO/Tunja/104596334255647/Iglesia-la-luz-del-mundo-Tunja-Boyac%C3%A1) · [Tunja street](https://www.openstreetmap.org/way/1432325064)
 

@@ -295,6 +295,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'cl-villa-hurtado-recording', 'cl-valdivia-choir-recording',
     'do-hato-fiesta-recording', 'do-la-romana-baptism-excerpt', 'do-la-romana-ministerial-greeting',
     'ec-ambato-congregation-recording', 'ec-esmeraldas-public-clip', 'ec-guayaquil-sunday-school-excerpt',
+    'ec-esmeraldas-gathering-recording', 'lldm-colombia-medellin-7-de-mayo-recording',
     'ec-duran-reading-recording', 'lldm-ecuador-benevolence-reflection',
     'ec-machala-24-greeting-recording', 'lldm-ecuador-november-broadcast-replay',
     'lldm-ecuador-november-replay', 'lldm-ecuador-worship-excerpt',
@@ -692,6 +693,19 @@ test('Colombia attributes street and locality estimates and credits the district
   const districtRecording = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-colombia-bucaramanga-norte-recording')
   assert.equal(districtRecording.publisher, 'La Luz del Mundo · Distrito 7 Colombia')
   assert.equal(districtRecording.state, 'ended')
+  const medellinRecording = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-colombia-medellin-7-de-mayo-recording')
+  assert.equal(medellinRecording.publisher, 'La Luz del Mundo · Distrito 1 Colombia')
+  assert.equal(medellinRecording.state, 'ended')
+  for (const [slug, address, osmId] of [
+    ['co-medellin-moravia', '7CHM+C5, Medellín, Antioquia, Colombia', '174389079'],
+    ['co-popayan', 'FCQF+JF, Popayán, Cauca, Colombia', '65478745'],
+  ]) {
+    const church = pilotDirectory.churches.find(entry => entry.slug === slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/way/${osmId}`))
+  }
+  assert.equal(pilotDirectory.churches.some(church => church.slug === 'co-medellin-7-de-mayo'), false)
 })
 
 test('Maputo has a city estimate and both baptism recordings give their publishers', () => {
@@ -1022,9 +1036,11 @@ test('Ecuador uses approximate pins and separates known recordings from the nati
   const venueRoutes = new Map([
     ['ec-azuay-cuenca', '4X2F+7W5, Cuenca, Ecuador'],
     ['ec-cotopaxi-la-mana', '3Q7G+8Q, La Maná, Ecuador'],
+    ['ec-guayas-daule', '42VC+R6, Daule, Ecuador'],
     ['ec-loja', '2QHP+GJP, Loja, Ecuador'],
     ['ec-los-rios-babahoyo', '5FRQ+CP7, Babahoyo, Ecuador'],
     ['ec-los-rios-quevedo', '2G6H+PP2, Quevedo, Ecuador'],
+    ['ec-orellana-el-coca', 'H262+MW2, Puerto Francisco de Orellana, Ecuador'],
     ['ec-pichincha-quito-guamani', 'MF45+W2P, Quito, Ecuador'],
     ['ec-tungurahua-ambato', 'PCWC+3J, Ambato, Ecuador'],
   ])
@@ -1047,7 +1063,9 @@ test('Ecuador uses approximate pins and separates known recordings from the nati
   }
   const coca = churches.find(church => church.slug === 'ec-orellana-el-coca')
   assert.equal(coca.locality, 'Puerto Francisco de Orellana')
-  assert.equal(coca.sources[0].url, 'https://www.geonames.org/3652743/')
+  assert.equal(coca.sources[0].url, 'https://www.openstreetmap.org/way/87105545')
+  const esmeraldas = churches.find(church => church.slug === 'ec-esmeraldas')
+  assert.equal(esmeraldas.destinations[1].url, 'https://www.facebook.com/reel/340691551857740/')
   const archive = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Ecuador')
   assert.deepEqual(archive.map(({ kind, state }) => [kind, state]), [
     ['watch', 'ended'], ['watch', 'ended'], ['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown'],
