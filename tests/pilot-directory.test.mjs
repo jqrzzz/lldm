@@ -112,7 +112,20 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(escondido.address, '345 W 7th Ave, Escondido, CA 92025')
   const redlands = pilotDirectory.churches.find(church => church.slug === 'us-ca-redlands')
   assert.equal(redlands.precision, 'street')
-  assert.equal(redlands.address, undefined)
+  assert.equal(redlands.address, '302 S 4th St, Redlands, CA 92373')
+  assert.equal(redlands.position_attribution, 'osm')
+  const huntingtonPark = pilotDirectory.churches.find(church => church.slug === 'us-ca-huntington-park')
+  assert.equal(huntingtonPark.precision, 'street')
+  assert.equal(huntingtonPark.address, '6828 Rugby Ave, Huntington Park, CA 90255')
+  assert.ok(huntingtonPark.sources.some(source => source.name.endsWith('320346726')))
+  const elCentro = pilotDirectory.churches.find(church => church.slug === 'us-ca-el-centro')
+  assert.deepEqual(elCentro.destinations.map(link => link.kind), ['watch', 'watch', 'channel'])
+  assert.deepEqual(elCentro.destinations.slice(0, 2).map(link => link.url), [
+    'https://www.facebook.com/reel/8828008350616718/', 'https://www.facebook.com/reel/1890907818888744/',
+  ])
+  const perris = pilotDirectory.churches.find(church => church.slug === 'us-ca-perris')
+  assert.deepEqual(perris.destinations.map(link => link.kind), ['watch', 'channel'])
+  assert.equal(perris.destinations[0].url, 'https://www.facebook.com/reel/654297090807091/')
   const queens = pilotDirectory.churches.find(church => church.slug === 'us-ny-queens')
   assert.equal(queens.address, '37-38 92nd St, Jackson Heights, NY 11372')
   assert.equal(queens.time_zone, 'America/New_York')
@@ -249,6 +262,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'it-naples-anniversary-recording',
     'lldm-italy-naples-bari-recording',
     'pt-lisbon-praise-service-recording', 'pt-lisbon-greeting-recording', 'pt-elvas-greeting-recording',
+    'us-ca-el-centro-december-2024-recording', 'us-ca-el-centro-santa-cena-recording', 'us-ca-perris-may-2025-recording',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',

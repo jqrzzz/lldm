@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 296 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 59 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 298 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 59 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -115,7 +115,7 @@ The November 30 snapshot includes 1,310 mapped listings in 38 countries and terr
 | Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 137 | 137 | 79 | 38 |
+| United States | 137 | 137 | 81 | 41 |
 | Uruguay | 3 | 3 | 1 | 4 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
@@ -921,6 +921,14 @@ Five additions bring Florida to six mapped congregations. Miami's congregation p
 The full-name Pensacola profile gives East Johnson Avenue. The Census match supplies a street estimate, and the entrance is still in the queue. Pensacola uses Central Time. An OpenStreetMap result named Light of the World Holy Church of God is at a separate location. The Florida IRS file returned 28 similar names among 115,512 organizations. The Miami result on SW 6th Street identifies an Assemblies of God congregation. The MacDill Avenue registration and current worship profile share a name, and their affiliation with the Busch Boulevard congregation remains unresolved. Fort Myers and Sarasota also remain in the queue. [Pensacola worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Columna+y+Apoyo+Pensacola+Florida) · [Pensacola name match](https://www.openstreetmap.org/node/358720182) · [Florida IRS file](https://www.irs.gov/pub/irs-soi/eo_fl.csv) · [Worldwide queue](worldwide-queue.json)
 
 Seven recordings played in a signed-out mobile browser. Miami and Orlando each have two, including Orlando's 2019 outreach. Bradenton keeps its Manatee Avenue directions and adds two direct recordings from its current publisher. Tampa's 2019 greeting appears in **Ver** with citywide attribution while its venue is checked. The Orlando Live tab showed one older clip. Miami, Bradenton and National City showed no previous live videos. The MacDill publisher's past services played, and its denomination still needs corroboration. [Orlando recording](https://www.facebook.com/lldmorlandofl/videos/2062374013873028/) · [Bradenton Santa Cena](https://www.facebook.com/reel/630039624614158/) · [Tampa greeting](https://www.facebook.com/100068712634111/videos/428102994422631/) · [MacDill Live page](https://www.facebook.com/ldmtampa/live/)
+
+### Southern California directions and public recordings
+
+Huntington Park's named worship profile, the IRS filing and the Census geocoder agree on 6828 Rugby Avenue. A route resolved from Salt Lake Park. Redlands' named worship profile and Chamber listing agree on 302 South 4th Street, and the route resolved from Smiley Library. The named OpenStreetMap building supplies the Redlands pin. The IRS record gives 310 on that street. The app uses the two current worship listings for the Redlands directions. [Huntington Park IRS record](https://projects.propublica.org/nonprofits/organizations/320346726) · [Redlands Chamber listing](https://www.chamberofcommerce.com/united-states/california/redlands/church/7753193-iglesia-la-luz-del-mundo) · [Redlands worship map](https://www.openstreetmap.org/way/314440540)
+
+Three recordings advanced in signed-out mobile Chromium. The El Centro publisher identifies its December 14, 2024 anniversary and Santa Cena clips. The Perris publisher names the May 7, 2025 hymn. El Centro, Perris and National City showed no previous live videos on their Live tabs. National City's May 25 recording played after a connection error on the initial check. [El Centro anniversary](https://www.facebook.com/reel/8828008350616718/) · [El Centro Santa Cena](https://www.facebook.com/reel/1890907818888744/) · [Perris hymn](https://www.facebook.com/reel/654297090807091/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
+
+The Spring Valley map profile and county parcel layer give the same civic number. The map shows no publisher connection and the latest IRS file gives no affiliated name at the address. Its worship identity remains in verification. The file supplies separate full-name registrations in North Hills, Alhambra and Gilroy. The North Hollywood profile on Valerio Street and the Temecula short-name organization remain separate leads. Fontana's published map address and registration still give different locations. [County parcel layer](https://geo.sandag.org/server/rest/services/Hosted/Parcels/FeatureServer/0) · [California IRS file](https://www.irs.gov/pub/irs-soi/eo_ca.csv) · [Worldwide queue](worldwide-queue.json)
 
 ### U.S. venue and pilot playback follow-up
 
