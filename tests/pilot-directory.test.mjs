@@ -258,6 +258,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'br-rio-anniversary-recording', 'br-curitiba-greeting-recording',
     'lldm-brazil-centennial-choir', 'lldm-brazil-encontro-choir', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
+    'sv-melara-anniversary-recording', 'lldm-el-salvador-western-concert-recording',
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
@@ -1266,8 +1267,24 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 37)
+  assert.equal(churches.size, 38)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
+
+  const reviewedDirections = [
+    ['sv-candelaria-cuscatlan', '765HP448+G7F', 'node/6927810350'],
+    ['sv-jiquilisco', '8CHJ+5P7, Jiquilisco, El Salvador', 'node/3974076473'],
+    ['sv-san-salvador-san-marcos', 'Pasaje Ira 2, San Marcos, El Salvador', 'way/764018997'],
+    ['sv-sonsonate', 'P77C+VVV, Sonsonate, El Salvador', 'way/397528815'],
+  ]
+  for (const [slug, address, osmId] of reviewedDirections) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/${osmId}`))
+  }
+  assert.equal(churches.get('sv-torola').address, undefined)
+  assert.ok(churches.get('sv-la-libertad-melara').destinations.some(link =>
+    link.id === 'sv-melara-anniversary-recording' && link.state === 'ended'))
 
   const belen = churches.get('sv-san-salvador-belen')
   assert.equal(belen.address, '5a Avenida Norte, Calle San Carlos #509, San Salvador, El Salvador')
@@ -1970,9 +1987,7 @@ test('Guatemala uses documented localities and distinguishes congregation and pu
   assert.equal(guatemala.length, 28)
   assert.ok(guatemala.every(church => hasMapPoint(church) && church.time_zone === 'America/Guatemala'))
   for (const [slug, region, attribution, sourceUrl] of [
-    ['gt-alta-verapaz-coban', 'Alta Verapaz, Guatemala', 'geonames', 'https://www.geonames.org/3598119/'],
     ['gt-chimaltenango', 'Chimaltenango, Guatemala', 'geonames', 'https://www.geonames.org/3598572/'],
-    ['gt-guatemala-ciudad-peronia', 'Guatemala, Guatemala', 'osm', 'https://www.openstreetmap.org/node/4842066676'],
     ['gt-peten-san-benito', 'Petén, Guatemala', 'geonames', 'https://www.geonames.org/3590389/'],
   ]) {
     const church = churches.get(slug)
@@ -1983,6 +1998,19 @@ test('Guatemala uses documented localities and distinguishes congregation and pu
     assert.ok(church.sources.some(source => source.url === sourceUrl))
     assert.deepEqual(church.destinations, [])
   }
+  const reviewedDirections = [
+    ['gt-alta-verapaz-coban', 'FJ88+27F, Cobán, Guatemala', 'way/1102459510'],
+    ['gt-guatemala-ciudad-peronia', 'H9GQ+RFC, Villa Nueva, Guatemala', 'way/1315254032'],
+    ['gt-jutiapa', '74W3+9V2, Jutiapa, Guatemala', 'way/190633959'],
+  ]
+  for (const [slug, address, osmId] of reviewedDirections) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/${osmId}`))
+  }
+  assert.equal(churches.get('gt-jalapa').address, undefined)
   assert.equal(churches.has('gt-peten-santa-elena'), false)
   assert.equal(churches.has('gt-el-progreso-sanarate'), false)
   const laEsperanza = churches.get('gt-la-esperanza-quetzaltenango')

@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,311 mapped listings in 38 countries and territories, with 318 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,312 mapped listings in 38 countries and territories, with 325 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -92,11 +92,11 @@ The November 30 snapshot includes 1,311 mapped listings in 38 countries and terr
 | Costa Rica | 23 | 23 | 3 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 5 |
 | Ecuador | 13 | 13 | 7 | 5 |
-| El Salvador | 37 | 37 | 2 | 13 |
+| El Salvador | 38 | 38 | 6 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 5 |
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 1 |
-| Guatemala | 28 | 28 | 1 | 13 |
+| Guatemala | 28 | 28 | 4 | 13 |
 | Honduras | 72 | 72 | 2 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 1 | 1 |
@@ -1006,6 +1006,10 @@ Five Nicaragua congregation recordings advanced in a signed-out mobile browser. 
 
 ### El Salvador directions, locality checks and recordings
 
+Cantón Candelaria joins the directory. Its named public worship profile and OpenStreetMap worship point are within four metres of one another. The full location code returned a walking route from the canton's school. The app lists the canton and department while the district label is reconciled. Jiquilisco, San Marcos and Sonsonate also gained directions. Lourdes Centro and Torola retain their approximate pins while their entrances are corroborated. [Candelaria worship point](https://www.openstreetmap.org/node/6927810350) · [Route evidence and holds](worldwide-queue.json)
+
+The 87-second Melara anniversary recording and the 70-second western-region concert clip played on signed-out mobile. The concert appears under the national publisher in **Ver**. [Melara recording](https://www.facebook.com/reel/1928370037712128/) · [Western-region concert](https://www.facebook.com/reel/1148002367987460/)
+
 The El Salvador review adds 14 listings. Matching public worship profiles and OpenStreetMap objects support the street estimates in Colonia Hermosa Provincia in Lourdes, El Tránsito and La Pradera, Montreal in Mejicanos, Torola, Ciudad Barrios and Jiquilisco. The other additions use locality points. The San José Las Flores report and named worship profile support a Tonacatepeque area pin. La Arenera uses the adjacent mapped area of Caserío San Juan Buenavista in San Vicente. The El Tamarindo, Candelaria, Cinquera, Villa Lourdes and La Unión area leads remain in verification. [Lourdes Hermosa Provincia map](https://www.openstreetmap.org/way/398196631) · [El Tránsito map](https://www.openstreetmap.org/node/3982897918) · [Worldwide queue](worldwide-queue.json)
 
 Belén gives Calle San Carlos #509 on 5a Avenida Norte. The public temple profile shares the congregation's contact and OpenStreetMap identifies the denomination at the temple. Santa Tecla's publisher, mirror and worship profile agree on 1-3 B, 6a Calle Oriente, and the pin estimates its location on that street. Lourdes Centro uses a separate 2a Calle Poniente street point while the numbered entrance is corroborated. [Belén congregation](https://www.facebook.com/laluzdelmundobelen/about/) · [Santa Tecla congregation](https://www.facebook.com/LaLuzdelMundoSantaTecla/about/) · [Lourdes Centro map](https://www.openstreetmap.org/way/398200141)
@@ -1022,7 +1026,9 @@ Six congregation recordings played signed out on mobile. They include a Jutiapa 
 
 ### Guatemala department search and locality evidence
 
-A 27-locality search added four area pins. The Cobán worship profile shows a facade sign with the denomination's full name. The San Benito profile gives that name and shows a photograph of the signed church facade. The sign in the Chimaltenango profile points toward the church from 8vo Callejón. The Ciudad Peronia profile links the denomination and identifies El Mirador in Villa Nueva. GeoNames supplies three locality points and OpenStreetMap supplies the Ciudad Peronia neighborhood point. The four entries need verified venue addresses and public viewing destinations. [Cobán profile](https://www.google.com/maps/search/?api=1&query=Iglesia+la+luz+del+mundo+Cob%C3%A1n+Guatemala&query_place_id=ChIJx674EI9HioURgvok57wjjno) · [San Benito profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+Del+Mundo+Columna+y+Apoyo+de+la+Verdad+San+Benito+Pet%C3%A9n+Guatemala&query_place_id=ChIJw0L36maNX48R35ruQIJO4S4) · [Chimaltenango profile](https://www.google.com/maps/search/?api=1&query=Iglesia+la+Luz+del+Mundo+Chimaltenango+Guatemala&query_place_id=ChIJ61haARVriYUR-rsFpOf3vyM) · [Ciudad Peronia neighborhood](https://www.openstreetmap.org/node/4842066676)
+Cobán, Ciudad Peronia and Jutiapa gained directions using the location codes in their named worship profiles. The app uses nearby OpenStreetMap street points. Chimaltenango retains a city pin while its street address is corroborated. Jalapa's church page places it across from the Federal school, and the public map profile places it about 286 metres from that school point. Jalapa retains the city pin pending reconciliation. [Cobán street](https://www.openstreetmap.org/way/1102459510) · [Ciudad Peronia street](https://www.openstreetmap.org/way/1315254032) · [Jutiapa street](https://www.openstreetmap.org/way/190633959)
+
+A 27-locality search added four area pins. The Cobán worship profile shows a facade sign with the denomination's full name. The San Benito profile gives that name and shows a photograph of the signed church facade. The sign in the Chimaltenango profile points toward the church from 8vo Callejón. The Ciudad Peronia profile links the denomination and identifies El Mirador in Villa Nueva. The initial pins used three GeoNames city points and the OpenStreetMap Ciudad Peronia neighborhood point. Chimaltenango and San Benito keep city pins. All four congregations still need corroborated public viewing destinations. [Cobán profile](https://www.google.com/maps/search/?api=1&query=Iglesia+la+luz+del+mundo+Cob%C3%A1n+Guatemala&query_place_id=ChIJx674EI9HioURgvok57wjjno) · [San Benito profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+Del+Mundo+Columna+y+Apoyo+de+la+Verdad+San+Benito+Pet%C3%A9n+Guatemala&query_place_id=ChIJw0L36maNX48R35ruQIJO4S4) · [Chimaltenango profile](https://www.google.com/maps/search/?api=1&query=Iglesia+la+Luz+del+Mundo+Chimaltenango+Guatemala&query_place_id=ChIJ61haARVriYUR-rsFpOf3vyM) · [Ciudad Peronia neighborhood](https://www.openstreetmap.org/node/4842066676)
 
 The Sayaxché search returned San Benito, the Sanarate search returned El Progreso in Jutiapa, and the Puerto Barrios search returned Ciudad Barrios in El Salvador. Santa Elena in Petén has a separate candidate profile. Its affiliation and relationship to San Benito need corroboration. La Laguna's local page confirms worship in Huehuetenango, where several communities share the name. The municipality still needs confirmation. The news archive found a 2020 exhibition in Antigua Guatemala and a 2019 baptism service in San Juan de Arana. Current worship venues are still being checked. [La Laguna congregation mirror](https://www.findglocal.com/GT/Huehuetenango/605218452664702/iglesia-LLDM--La-laguna-Huehuetenango-Guatemala) · [Antigua report](https://lldmnews.com/5149-2/) · [San Juan de Arana report](https://lldmnews.com/3711-2/) · [Worldwide queue](worldwide-queue.json)
 
