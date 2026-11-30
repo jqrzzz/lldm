@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,110 listings in 35 countries and territories, with 1,107 map pins and 185 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,110 listings in 35 countries and territories, with 1,107 map pins and 188 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -109,7 +109,7 @@ The November 30 snapshot includes 1,110 listings in 35 countries and territories
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 2 | 2 | 0 | 1 |
 | Puerto Rico | 1 | 1 | 0 | 1 |
-| Spain | 45 | 45 | 6 | 9 |
+| Spain | 45 | 45 | 9 | 10 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
 | United States | 91 | 91 | 52 | 16 |
@@ -722,3 +722,11 @@ The November 30 pass adds six U.S. listings. The Queens congregation archive and
 Fontana's registration and the public worship listing use different addresses. The West Los Angeles congregation mirror gives only 901 W., and the public map gives Washington Boulevard. Madison's 2019 congregation report and a current named worship listing identify the same city. Frederick's IRS and named worship records give the same street address as the county's Saint Barnabas Episcopal Chapel listing. These four entries use GeoNames city pins while the entrances are reconciled. The Louisville Greenwood Road lead and the Waterbury result marked closed remain in the queue. [Fontana organization](https://projects.propublica.org/nonprofits/organizations/954762143) · [Madison report](https://lldmnews.com/3415-2/) · [Frederick worship layer](https://fcgis.frederickcountymd.gov/server_pub/rest/services/Basemap/PointsOfInterest/MapServer/4) · [Worldwide queue](worldwide-queue.json)
 
 National City's signed-out Live tab showed “No hay videos para mostrar.” San Antonio's Delgado site displayed its worship times, and the linked YouTube player was unreachable in this environment. The Centenario page headed “En Vivo” still linked the previously verified Guápiles recording. The Wisconsin opening post displayed a photo album. This pass yielded no new public service player. [National City Live](https://www.facebook.com/lldmnationalcity/live/) · [San Antonio congregation](https://www.lldmsat.org/) · [Centenario broadcast page](https://www.lldmcentenario.org/en-vivo/)
+
+### Spain numbered directions and Madrid Centro playback
+
+The Madrid public worship listing and Cylex agree on Paseo de Santa María de la Cabeza 75 in Arganzuela. CartoCiudad identifies portal 75, and the congregation's publisher uses the name Madrid Centro. In Getafe and Sant Andreu de la Barca, independent venue directories and public maps agree on Calle Cedra 35 and Carretera de Barcelona 56 respectively. OpenStreetMap supplies approximate road points for these two. **Cómo llegar** opens the corroborated numbered addresses. [Madrid directory](https://www.cylex.es/madrid/la-luz-del-mundo-12989554.html) · [Getafe directory](https://horariosrezo.es/iglesia/iglesia-la-luz-del-mundo/) · [Sant Andreu directory](https://www.qdq.com/iglesia-cristiana-la-luz-del-mundo-917446)
+
+Barcelona's sources give 70, 72 and 76 on the same Almogàvers block. Its approximate pin stays in use. Both Valencia searches returned the La Saïdia profile, and the inauguration article names the city without a street. Fuengirola's public map confirms Calle Núñez Balboa without a number. Mijas returned the Fuengirola result, and the Pamplona and Berriozar profiles need relocation confirmation. The Ministry search form opened once and returned HTTP 503 on retry. [Catalonia worship register](https://analisi.transparenciacatalunya.cat/d/fmpi-m3ni) · [Valencia inauguration](https://www.lldmcentenario.org/inauguracion-de-hermoso-templo-en-valencia-espana/) · [Spanish Ministry search](https://maper.mjusticia.gob.es/Maper/) · [Worldwide queue](worldwide-queue.json)
+
+The Madrid Centro publisher links a 59-second Sunday-school excerpt posted May 21, 2026. The direct player advanced past 12 seconds while signed out on mobile and started muted. The Madrid detail and **Ver** open the clip as **Grabación · Escuela dominical**. The post date is separate from the date of the service. A recurring Madrid or National City service link remains unverified. [Madrid Centro Videos](https://www.facebook.com/MadridLLDM/videos/) · [Worldwide queue](worldwide-queue.json)

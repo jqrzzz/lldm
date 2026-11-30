@@ -125,7 +125,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   }
   const spain = pilotDirectory.churches.filter(church => church.country_code === 'ES')
   assert.equal(spain.length, 45)
-  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 6)
+  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 9)
   assert.equal(spain.find(church => church.slug === 'es-fuengirola').precision, 'locality')
   const barcelona = spain.find(church => church.slug === 'es-barcelona')
   assert.equal(barcelona.precision, 'street')
@@ -133,6 +133,19 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const reus = spain.find(church => church.slug === 'es-reus')
   assert.equal(reus.address, 'Carrer del Camí Vell de Salou 43, 43205 Reus')
   assert.equal(reus.position_attribution, 'cartociudad')
+  const madrid = spain.find(church => church.slug === 'es-madrid')
+  assert.equal(madrid.address, 'Paseo de Santa María de la Cabeza 75, 28045 Madrid')
+  const [madridRecording, madridChannel] = madrid.destinations
+  assert.equal(madridRecording.kind, 'watch')
+  assert.equal(madridRecording.state, 'ended')
+  assert.equal(madridRecording.label, 'Grabación · Escuela dominical')
+  assert.match(madridRecording.url, /\/2819809195021096\/$/)
+  assert.equal(madridChannel.kind, 'channel')
+  const getafe = spain.find(church => church.slug === 'es-getafe')
+  const santAndreu = spain.find(church => church.slug === 'es-sant-andreu-de-la-barca')
+  assert.equal(getafe.address, 'Calle Cedra 35, 28903 Getafe')
+  assert.equal(santAndreu.address, 'Carretera de Barcelona 56, 08740 Sant Andreu de la Barca')
+  assert.ok([getafe, santAndreu].every(church => church.position_attribution === 'osm'))
   assert.equal(spain.find(church => church.slug === 'es-el-fraile-tenerife').time_zone, 'Atlantic/Canary')
   const lewisham = pilotDirectory.churches.find(church => church.slug === 'gb-london-lewisham')
   assert.equal(lewisham.address, 'Limes Hall, Limes Grove, London SE13 6DD')
@@ -185,7 +198,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     new Intl.DateTimeFormat('es', { timeZone: church.time_zone })
   }
 
-  const recordings = new Set([replay, baptismReplay, nationalCityRecording])
+  const recordings = new Set([replay, baptismReplay, nationalCityRecording, madridRecording])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
     assert.equal(target.state, recordings.has(target) ? 'ended' : 'unknown')
