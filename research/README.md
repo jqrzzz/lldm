@@ -76,12 +76,12 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,306 mapped listings in 37 countries and territories, with 286 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 58 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,306 mapped listings in 37 countries and territories, with 287 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 58 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 3 | 3 |
-| Australia | 3 | 3 | 1 | 0 |
+| Australia | 3 | 3 | 1 | 3 |
 | Belgium | 1 | 1 | 1 | 0 |
 | Belize | 10 | 10 | 0 | 3 |
 | Bolivia | 10 | 10 | 1 | 9 |
@@ -102,7 +102,7 @@ The November 30 snapshot includes 1,306 mapped listings in 37 countries and terr
 | Italy | 2 | 2 | 0 | 0 |
 | Mexico | 756 | 756 | 121 | 18 |
 | Mozambique | 1 | 1 | 0 | 0 |
-| New Zealand | 1 | 1 | 0 | 0 |
+| New Zealand | 1 | 1 | 0 | 1 |
 | Nicaragua | 14 | 14 | 6 | 6 |
 | Panama | 14 | 14 | 5 | 9 |
 | Paraguay | 3 | 3 | 0 | 3 |
@@ -113,7 +113,7 @@ The November 30 snapshot includes 1,306 mapped listings in 37 countries and terr
 | São Tomé and Príncipe | 1 | 1 | 0 | 0 |
 | Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 2 |
-| United Kingdom | 2 | 2 | 1 | 0 |
+| United Kingdom | 2 | 2 | 2 | 2 |
 | United States | 137 | 137 | 79 | 38 |
 | Uruguay | 3 | 3 | 1 | 4 |
 | Venezuela | 7 | 7 | 5 | 5 |
@@ -850,6 +850,14 @@ National City's public Events and Live tabs opened without visible service detai
 The denomination identifies a temple opening in Yayantique, El Salvador, on June 15, 2025. Its public worship profile names La Joya and OpenStreetMap supplies the village point. The location code returned a route from the municipal park. The app displays a village pin while the entrance is verified. [Yayantique temple report](https://tlotw.org/new-house-of-worship-opens-in-yayantique-la-union-el-salvador/) · [La Joya map point](https://www.openstreetmap.org/node/6024131275)
 
 The denomination's temple reports and the November INEGI records corroborate Guayabitos in Tlaquepaque and La Huizachera in El Salto. Guayabitos's public map code is near the Cuyucuata registration and returned a route. Its Facebook publisher requested sign-in. The La Huizachera worship profile and INEGI agree on Calle Violeta 12, which also returned directions. San Martín Azcatepec retains one entry, now with an approximate street pin and directions to the code on its public profile. Its map and registry agree on Estado de Tamaulipas. [Guayabitos](https://tlotw.org/a-day-of-joy-in-guayabitos-tlaquepaque-as-new-house-of-worship-is-inaugurated/) · [La Huizachera](https://tlotw.org/a-joyful-celebration-marks-the-opening-of-a-new-house-of-worship-in-el-salto-jalisco/) · [San Martín Tecámac](https://tlotw.org/new-house-of-worship-dedicated-in-san-martin-tecamac-state-of-mexico/) · [Worldwide queue](worldwide-queue.json)
+
+### Old Kent Road directions and English-language congregation recordings
+
+The South London charity’s current contact record and named worship profile agree on 155 Old Kent Road, London SE1 5UT. Centenario identifies the Old Kent Road temple, and the OpenStreetMap building footprint is named and tagged with the same street number. Signed-out mobile directions resolved from Burgess Park and the John Harvard Library. Lewisham remains a separate congregation at Limes Hall, with its own route from Lewisham Station. [Charity contact record](https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/5020629/contact-information) · [Old Kent Road footprint](https://www.openstreetmap.org/way/455961865) · [Lewisham hall](https://www.openstreetmap.org/way/339346905)
+
+Six congregation recordings advanced in signed-out mobile playback. Two are from Sydney and one each is from Melbourne, Auckland, Lewisham and Old Kent Road. Sydney and Auckland retain locality pins while their worship addresses are verified. The Albury-Wodonga mission retains its urban area pin while a current public venue is checked. The targeted Manila map and denomination archive queries yielded no attributable Philippine congregation. [Sydney greeting](https://www.facebook.com/reel/25054007307603401/) · [Sydney commemoration](https://www.facebook.com/reel/2126809777744689/) · [Melbourne anniversary](https://www.facebook.com/reel/548691784673149/) · [Auckland centenary](https://www.facebook.com/reel/1271028254983109/) · [Lewisham history](https://www.facebook.com/reel/975637974997892/) · [Old Kent Road centenary](https://www.facebook.com/reel/2330146904409238/)
+
+National City’s Events tab lists a 2021 New Year service and a 2018 baptism under past events. Its Live tab shows no past live videos. The May 25, 2026 recording played again while signed out on mobile. The current service schedule and recurring public livestream stay in the queue. [National City Events](https://www.facebook.com/lldmnationalcity/events/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/) · [National City recording](https://www.facebook.com/reel/1309414488028619/) · [Worldwide queue](worldwide-queue.json)
 
 ### Sumner and the denomination temple report index
 

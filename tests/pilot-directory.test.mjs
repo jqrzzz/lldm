@@ -57,7 +57,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(melbourne.precision, 'street')
   assert.ok(melbourne.sources.some(source => source.url === 'https://www.openstreetmap.org/node/12419396177'))
   assert.deepEqual(melbourne.schedules.map(rule => [rule.weekday, rule.time]), [[7, '10:00']])
-  assert.deepEqual(melbourne.destinations, [])
+  assert.deepEqual(melbourne.destinations.map(link => link.url), ['https://www.facebook.com/reel/548691784673149/'])
   const alburyWodonga = pilotDirectory.churches.find(church => church.slug === 'au-albury-wodonga')
   assert.equal(alburyWodonga.precision, 'locality')
   assert.equal(alburyWodonga.position_attribution, 'abs')
@@ -154,18 +154,20 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(spain.find(church => church.slug === 'es-el-fraile-tenerife').time_zone, 'Atlantic/Canary')
   const lewisham = pilotDirectory.churches.find(church => church.slug === 'gb-london-lewisham')
   assert.equal(lewisham.address, 'Limes Hall, Limes Grove, London SE13 6DD')
-  assert.deepEqual(lewisham.destinations, [])
+  assert.deepEqual(lewisham.destinations.map(link => link.url), ['https://www.facebook.com/reel/975637974997892/'])
   const oldKentRoad = pilotDirectory.churches.find(church => church.slug === 'gb-london-old-kent-road')
-  assert.equal(oldKentRoad.precision, 'locality')
+  assert.equal(oldKentRoad.precision, 'building')
   assert.equal(oldKentRoad.position_attribution, 'osm')
-  assert.equal(oldKentRoad.address, undefined)
-  assert.deepEqual(oldKentRoad.destinations, [])
+  assert.equal(oldKentRoad.address, '155 Old Kent Road, London SE1 5UT')
+  assert.ok(oldKentRoad.sources.some(source => source.url === 'https://www.openstreetmap.org/way/455961865'))
+  assert.deepEqual(oldKentRoad.schedules, [])
+  assert.deepEqual(oldKentRoad.destinations.map(link => link.url), ['https://www.facebook.com/reel/2330146904409238/'])
   const auckland = pilotDirectory.churches.find(church => church.slug === 'nz-auckland')
   assert.equal(auckland.time_zone, 'Pacific/Auckland')
   assert.equal(auckland.precision, 'locality')
   assert.equal(auckland.address, undefined)
   assert.ok(auckland.sources.some(source => source.name.includes('CC63554')))
-  assert.deepEqual(auckland.destinations, [])
+  assert.deepEqual(auckland.destinations.map(link => link.url), ['https://www.facebook.com/reel/1271028254983109/'])
   const paris = pilotDirectory.churches.find(church => church.slug === 'fr-val-de-marne-lhay-les-roses')
   assert.equal(paris.name, 'París · L’Haÿ-les-Roses')
   assert.equal(paris.locality, 'L’Haÿ-les-Roses')
@@ -192,7 +194,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     slugs.add(church.slug)
     if (church.precision) {
       assert.ok(hasMapPoint(church))
-      assert.ok(['locality', 'street'].includes(church.precision))
+      assert.ok(['locality', 'street', 'building'].includes(church.precision))
       assert.ok(church.sources.length >= 2)
     } else {
       assert.equal(church.latitude, null)
@@ -216,6 +218,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     've-caracas-greeting-recording', 've-la-victoria-testimony-recording', 've-san-fernando-welcome-recording',
     'lldm-venezuela-san-isidro-preparation-recording',
+    'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-melbourne-anniversary-recording',
+    'nz-auckland-centennial-recording', 'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
@@ -1447,7 +1451,11 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
   }
   const sydney = churches.get('au-nsw-sydney')
   assert.equal(sydney.precision, 'locality')
-  assert.deepEqual(sydney.destinations, [])
+  assert.equal(sydney.address, undefined)
+  assert.deepEqual(sydney.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/25054007307603401/',
+    'https://www.facebook.com/reel/2126809777744689/',
+  ])
 })
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
