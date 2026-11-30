@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,297 mapped listings in 36 countries and territories, with 252 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 51 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,299 mapped listings in 36 countries and territories, with 257 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 52 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -104,7 +104,7 @@ The November 30 snapshot includes 1,297 mapped listings in 36 countries and terr
 | Mozambique | 1 | 1 | 0 | 0 |
 | New Zealand | 1 | 1 | 0 | 0 |
 | Nicaragua | 14 | 14 | 0 | 1 |
-| Panama | 12 | 12 | 0 | 9 |
+| Panama | 14 | 14 | 5 | 9 |
 | Paraguay | 3 | 3 | 0 | 3 |
 | Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
@@ -515,6 +515,16 @@ Ten recordings advanced in a signed-out mobile browser, nine associated with ind
 
 The province surveys covered denomination archives, public map profiles, local publisher pages and the Central America OpenStreetMap extract. The government nonprofit route and open-data catalog returned HTTP 503. Corriente Grande has a first-party report and two same-name localities in Bocas del Toro. Its district and pin remain open. The queue also records San Pedrito, Colón, the remaining Bocas del Toro profiles and two Darién leads. [Corriente Grande report](https://www.facebook.com/reel/3108909949292947/) · [Registry route](https://www.mingob.gob.pa/asociaciones-sin-fines-de-lucro/) · [Worldwide queue](worldwide-queue.json)
 
+
+### Panama directions and Bocas del Toro follow-up
+
+Five congregations now have **Cómo llegar** links. The public location codes for La Chorrera, Guabito, Nueva Esperanza, San José in Nuevo Arraiján and Las Garzas returned routes from local public landmarks. The Guabito congregation describes a venue 300 meters from the gym, consistent with the walking route. The San José temple recording and worship profile identify the same congregation. OpenStreetMap supplies approximate street points. The Las Garzas profile gives Calle 78, and the nearby OpenStreetMap street segment is unnamed. [La Chorrera street](https://www.openstreetmap.org/way/737729613) · [Guabito congregation](https://www.facebook.com/LLDMGuabitoPanama/about_contact_and_basic_info/) · [San José temple](https://www.facebook.com/reel/1122343488953194/) · [Las Garzas street](https://www.openstreetmap.org/way/256068343)
+
+The Las Mañanitas map profile and the locally published listing place the venue near Calle Unamuno. Their address text also mentions Cermeño Campana. The app uses an approximate street point while the address is reconciled. The Tocumen and David codes returned routes, and their current entrances remain under review. The Tocumen profile gives Calle 491. OpenStreetMap shows the nearby streets as Calle Ardilla and Calle Setetule. [Las Mañanitas street](https://www.openstreetmap.org/way/176381684) · [Tocumen street](https://www.openstreetmap.org/way/180018225) · [Worldwide queue](worldwide-queue.json)
+
+The Almirante and San Juan worship profiles show the church names on their facades. San Juan’s profile identifies La Gloria, which matches the administrative area of the GeoNames San Juan point. Both entries use approximate locality points. The San Pedro and San Pedrito references still need reconciliation with the La Barriada record. The Cuango result is in Colón province, and the separately named Darién profiles need affiliation evidence. [Almirante locality](https://www.geonames.org/3714896/) · [San Juan locality](https://www.geonames.org/12202347/)
+
+The Panama publisher’s 71-second Corriente Grande recording played without signing in on mobile and appears in **Ver**. The caption identifies Bocas del Toro. GeoNames has two same-name localities in the province, so the location stays in the queue. The La Chorrera choir, San José temple and Las Garzas greeting also played in signed-out checks. The National City recording played again, and a recurring public service link remains unverified. [Corriente Grande recording](https://www.facebook.com/reel/3108909949292947/) · [La Chorrera choir](https://www.facebook.com/reel/970858667766407/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Paraguay congregation coverage and public recordings
 
