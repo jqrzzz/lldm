@@ -76,11 +76,11 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,210 mapped listings in 35 countries and territories, with 202 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 29 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,214 mapped listings in 35 countries and territories, with 204 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 33 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
-| Argentina | 2 | 2 | 0 | 0 |
+| Argentina | 6 | 6 | 2 | 3 |
 | Australia | 3 | 3 | 1 | 0 |
 | Belgium | 1 | 1 | 1 | 0 |
 | Belize | 4 | 4 | 0 | 3 |
@@ -527,6 +527,17 @@ The Las Brisas publisher links directly to the worship listing at Río Madera 16
 Ten recordings advanced in signed-out mobile tests. They include the Zona Oriente Sunday school excerpt, the El Alto publisher's concert in La Paz, the Oruro baptism report, and recordings from Cochabamba, Tarija, Warnes, Riberalta and Trinidad. The Bolivia archive opened signed out and its Live tab listed no prior videos. A recurring publicly watchable service remains unverified. [Sunday school excerpt](https://www.facebook.com/100071744772809/videos/226056975241648/) · [Oruro recording](https://www.facebook.com/noticiaslldmnews/videos/264471312522318/) · [Bolivia national archive](https://www.facebook.com/IglesiaLaLuzDelMundoBolivia/reels/)
 
 The public government page explains how legal registrations are published. The gazette and open-data searches did not yield a current national worship-site list. Sucre, Yacuiba and a separate La Paz city venue remain in the queue. Potosí and other provincial searches returned similarly named churches, including a Baptist listing in Potosí. [Government procedure](https://www.gob.bo/tramites/publicacion-de-personerias-juridicas-de-organizaciones-religiosas) · [Geofabrik Bolivia](https://download.geofabrik.de/south-america/bolivia.html) · [Worldwide queue](worldwide-queue.json)
+
+
+### Argentina congregation coverage and public recordings
+
+Villa Lugano in the capital is separate from Rafael Castillo in Buenos Aires Province. The Villa Lugano worship profile links the denomination and gives Avenida Castañares 5030. The city normalizer and OpenStreetMap corroborate that address. The Rafael Castillo worship profile gives Coronel Aguirre 2519, supported by the named OpenStreetMap building and adjacent house-number range. Georef 2.1 produced another Aguirre segment in La Matanza. The app uses the named worship building and provides directions to both congregations. [City address normalizer](https://servicios.usig.buenosaires.gob.ar/normalizar/?direccion=CASTA%C3%91ARES+5030) · [Rafael Castillo temple](https://www.openstreetmap.org/way/761321674) · [Coronel Aguirre numbering](https://www.openstreetmap.org/way/827924771)
+
+The other new listings are Corrientes, Mendoza and Posadas, with attributed city pins based on local publishers and available location sources. Salta uses an approximate street point on Calle de Chasteran María. The local map profile shows a range of numbers. The entrance still needs verification. [Corrientes publisher](https://www.facebook.com/100064802320174/about_contact_and_basic_info/) · [Mendoza congregation](https://www.facebook.com/100064868013290/about_contact_and_basic_info/) · [Posadas publisher](https://www.facebook.com/61557152223033/about_contact_and_basic_info/) · [Salta street](https://www.openstreetmap.org/way/196242250)
+
+Five recordings advanced in a signed-out mobile browser. The congregation clips cover Rafael Castillo, Corrientes and Mendoza. **Ver** also links the national choir excerpt, a December 2023 regional Buenos Aires baptism recording, and both publishers’ video archives. Checked Live tabs did not show a current service. A recurring public worship broadcast remains unverified. [Rafael Castillo baptism](https://www.facebook.com/reel/1518394299522218/) · [National archive](https://www.facebook.com/LaLuzDelMundoArgentina/reels/) · [Buenos Aires archive](https://www.facebook.com/lldm.buenosairesarg/reels/)
+
+The earlier national religious register result in Florencio Varela still needs separate denomination and public worship evidence. The current lookup did not reproduce the result. The Jujuy page confirms a regional batallón and leaves the current worship locality open. Córdoba, González Catán, Resistencia and Tucumán remain in the research queue while current locations are checked. [Registro Nacional de Cultos](https://www.cancilleria.gob.ar/es/ministerio-de-relaciones-exteriores-comercio-internacional-y-culto/secretaria-de-culto/registro) · [Worldwide queue](worldwide-queue.json)
 
 
 ### Veracruz venue and San Diego viewing follow-up

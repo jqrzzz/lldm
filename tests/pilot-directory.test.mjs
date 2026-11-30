@@ -228,6 +228,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'bo-el-alto-la-paz-choir-recording', 'bo-oruro-baptism-recording', 'bo-las-brisas-greeting-recording',
     'bo-las-brisas-sunday-school-excerpt', 'bo-warnes-greeting-recording', 'bo-tarija-greeting-recording',
     'lldm-bolivia-fifty-years-recording',
+    'ar-rafael-castillo-baptism-recording', 'ar-corrientes-greeting-recording', 'ar-mendoza-greeting-recording',
+    'lldm-argentina-choir-excerpt', 'lldm-buenos-aires-december-baptism-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -324,11 +326,6 @@ test('Latin American venue listings distinguish directions, area pins and public
     assert.equal(church.address, undefined)
     assert.deepEqual(church.destinations, [])
   }
-  const rafaelCastillo = churches.get('ar-buenos-aires')
-  assert.equal(rafaelCastillo.locality, 'Rafael Castillo')
-  assert.equal(rafaelCastillo.precision, 'street')
-  assert.equal(rafaelCastillo.address, undefined)
-  assert.deepEqual(rafaelCastillo.destinations, [])
   const granizal = churches.get('co-medellin-granizal')
   assert.equal(granizal.precision, 'street')
   assert.equal(granizal.position_attribution, 'osm')
@@ -367,6 +364,40 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
+})
+
+test('Argentina keeps the capital and provincial Buenos Aires congregations distinct', () => {
+  const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'AR')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 6)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.deepEqual(church.schedules, [])
+    for (const target of church.destinations) {
+      assert.equal(target.kind, 'watch')
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  const castillo = churches.get('ar-buenos-aires')
+  const lugano = churches.get('ar-caba-villa-lugano')
+  assert.equal(castillo.address, 'Coronel Aguirre 2519, Rafael Castillo, Buenos Aires, Argentina')
+  assert.equal(lugano.address, 'Avenida Castañares 5030, Ciudad Autónoma de Buenos Aires, Argentina')
+  assert.equal(castillo.locality, 'Rafael Castillo')
+  assert.equal(lugano.locality, 'Villa Lugano')
+  assert.notEqual(castillo.region, lugano.region)
+  assert.ok([castillo, lugano].every(church => church.precision === 'street' && church.position_attribution === 'osm'))
+  assert.ok(lugano.sources.some(source => new URL(source.url).hostname === 'servicios.usig.buenosaires.gob.ar'))
+  assert.equal([...churches.values()].filter(church => church.address).length, 2)
+  assert.equal(churches.get('ar-salta').precision, 'street')
+  assert.equal(churches.get('ar-misiones-posadas').precision, 'locality')
+  assert.equal(churches.get('ar-misiones-posadas').time_zone, 'America/Argentina/Cordoba')
+  assert.equal(churches.get('ar-mendoza').time_zone, 'America/Argentina/Mendoza')
+  const broadcasts = pilotDirectory.broadcasts.filter(destination => ['lldm-argentina-', 'lldm-buenos-aires-']
+    .some(prefix => destination.id.startsWith(prefix)))
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [
+    ['watch', 'ended'], ['channel', 'unknown'], ['watch', 'ended'], ['channel', 'unknown'],
+  ])
 })
 
 test('Bolivia separates verified directions, neighborhood pins and recorded events', () => {
