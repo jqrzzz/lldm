@@ -6,6 +6,7 @@ import { hondurasCongregations } from '../lib/directory-data/honduras.mjs'
 import { centenarioRegionalCongregations } from '../lib/directory-data/centenario-regional.mjs'
 import { colombiaCongregations } from '../lib/directory-data/colombia.mjs'
 import { floridaCongregations } from '../lib/directory-data/florida.mjs'
+import { georgiaNorthCarolinaCongregations } from '../lib/directory-data/georgia-carolinas.mjs'
 import { newYorkNewJerseyCongregations } from '../lib/directory-data/new-york-new-jersey.mjs'
 import { houstonCanalRecordings, texasExpansionCongregations } from '../lib/directory-data/texas-expansion.mjs'
 
@@ -258,6 +259,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'us-ny-bay-shore-gratitude-recording', 'us-ny-bay-shore-marina-recording',
     'us-ny-uniondale-choir-recording', 'lldm-new-york-new-rochelle-choir-recording',
     'lldm-new-york-veterans-parade-recording',
+    'us-ga-alma-temple-recording', 'us-ga-norcross-choir-recording',
+    'us-nc-lexington-new-year-recording', 'us-nc-lexington-century-invitation-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -496,6 +499,37 @@ test('New York and New Jersey preserve address confidence and attribute regional
   const parade = pilotDirectory.broadcasts.find(target => target.id === 'lldm-new-york-new-rochelle-choir-recording')
   assert.equal(parade.publisher, 'La Luz del Mundo · Nueva York')
   assert.ok(!pilotDirectory.churches.some(church => church.slug === 'us-ny-new-rochelle'))
+})
+
+test('Georgia and the Carolinas distinguish the Lexingtons, corroborated addresses and street estimates', () => {
+  const bySlug = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const lexingtonGeorgia = bySlug.get('us-ga-lexington')
+  const lexingtonNorthCarolina = bySlug.get('us-nc-lexington')
+  assert.notEqual(lexingtonGeorgia.name, lexingtonNorthCarolina.name)
+  assert.equal(lexingtonGeorgia.address, undefined)
+  assert.equal(lexingtonNorthCarolina.address, '330 N Church St, Lexington, NC 27292')
+  assert.equal(bySlug.get('us-ga-flowery-branch').address, '5977 Spout Springs Rd, Flowery Branch, GA 30542')
+  assert.equal(bySlug.get('us-ga-gainesville').address, '2137 Spring Rd, Gainesville, GA 30504')
+  assert.equal(bySlug.get('us-nc-charlotte').address, '9645 Parkton Rd, Charlotte, NC 28215')
+  assert.equal(bySlug.get('us-nc-winston-salem').address, undefined)
+  assert.ok(!bySlug.has('us-nc-garner'))
+  for (const church of georgiaNorthCarolinaCongregations) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/New_York')
+    assert.deepEqual(church.schedules, [])
+    for (const target of church.destinations) {
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  assert.equal(georgiaNorthCarolinaCongregations.flatMap(church => church.destinations).length, 4)
+  for (const slug of ['us-nc-lumberton', 'us-sc-greenville']) {
+    const church = bySlug.get(slug)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.destinations, [])
+  }
 })
 
 test('Colombia uses attributable locality estimates and separately credits the district recording', () => {
@@ -1082,7 +1116,7 @@ test('the denomination gallery supports locality pins and separately corroborate
   assert.equal(walhalla.position_attribution, 'osm')
   assert.ok(walhalla.sources.some(source => source.url === 'https://www.facebook.com/100067101715782/videos/'))
   assert.deepEqual(walhalla.destinations, [])
-  for (const slug of ['us-nc-lumberton', 'us-sc-north-charleston', 'us-sc-greenville', 'us-sc-seneca', 'us-sc-spartanburg']) {
+  for (const slug of ['us-sc-north-charleston', 'us-sc-seneca', 'us-sc-spartanburg']) {
     const church = churches.get(slug)
     assert.equal(church.precision, 'locality')
     assert.equal(church.address, undefined)
