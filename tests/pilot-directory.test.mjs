@@ -200,7 +200,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 
   const recordingIds = new Set([
     replay.id, baptismReplay.id, nationalCityRecording.id, madridRecording.id,
-    'br-rio-anniversary-recording', 'lldm-nicaragua-choir-replay',
+    'br-rio-anniversary-recording', 'br-curitiba-greeting-recording',
+    'lldm-brazil-centennial-choir', 'lldm-brazil-encontro-choir', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
@@ -409,14 +410,44 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(elAlto.address, undefined)
   assert.equal(elAlto.time_zone, 'America/La_Paz')
   assert.equal(elAlto.destinations[0].state, 'unknown')
+})
+
+test('Brazil displays corroborated directions and keeps locality pins and recordings distinct', () => {
+  const churches = new Map(pilotDirectory.churches
+    .filter(church => church.country_code === 'BR')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 3)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/Sao_Paulo')
+    assert.deepEqual(church.schedules, [])
+  }
+
   const rio = churches.get('br-rio')
-  assert.equal(rio.time_zone, 'America/Sao_Paulo')
-  assert.equal(rio.precision, 'locality')
-  assert.equal(rio.destinations[0].url, 'https://www.facebook.com/aluzdomundobrasil/')
-  const rioRecording = rio.destinations.find(destination => destination.kind === 'watch')
+  assert.equal(rio.precision, 'street')
+  assert.equal(rio.position_attribution, 'ibge')
+  assert.match(rio.address, /Intendente Magalhães 10, Madureira/)
+  assert.ok(rio.sources.some(source => source.name.endsWith('43649782')))
+  const [rioRecording] = rio.destinations
   assert.equal(rioRecording.state, 'ended')
   assert.match(rioRecording.url, /\/1499340951736955\/$/)
   assert.ok(rio.sources.some(source => source.url === rioRecording.url))
+
+  const curitiba = churches.get('br-curitiba')
+  const saude = churches.get('br-sao-paulo-saude')
+  for (const church of [curitiba, saude]) {
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+  }
+  const [curitibaRecording] = curitiba.destinations
+  assert.equal(curitibaRecording.kind, 'watch')
+  assert.equal(curitibaRecording.state, 'ended')
+  assert.match(curitibaRecording.url, /\/379884930547736\/$/)
+  assert.deepEqual(saude.destinations, [])
+
+  const countryRecordings = pilotDirectory.broadcasts.filter(link => link.id.startsWith('lldm-brazil-'))
+  assert.equal(countryRecordings.length, 2)
+  assert.ok(countryRecordings.every(link => link.kind === 'watch' && link.state === 'ended'))
 })
 
 test('Costa Rica distinguishes nearby area pins and identifies archived recordings', () => {

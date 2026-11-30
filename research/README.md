@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,164 mapped listings in 35 countries and territories, with 191 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes fourteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,165 mapped listings in 35 countries and territories, with 192 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes sixteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -85,7 +85,7 @@ The November 30 snapshot includes 1,164 mapped listings in 35 countries and terr
 | Belgium | 1 | 1 | 1 | 0 |
 | Belize | 4 | 4 | 0 | 3 |
 | Bolivia | 4 | 4 | 0 | 1 |
-| Brazil | 2 | 2 | 0 | 2 |
+| Brazil | 3 | 3 | 1 | 2 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 5 | 5 | 0 | 1 |
 | Colombia | 34 | 34 | 2 | 8 |
@@ -774,3 +774,13 @@ Twelve additions bring Costa Rica to 21 mapped congregations. Public worship pro
 The existing Quepos entry now uses the city point. The guide places its listing opposite the El Arenal football pitch, and the national report confirms activity in Quepos. The Savegre worship object remains a separate lead while its affiliation and relationship to the guide listing are checked. San Sebastián uses the Avenida 52 street estimate from OpenStreetMap, corroborated by the local publisher and public worship profile. The review found no corroborated numbered address in Costa Rica. Chacarita, Batán, El Cairo and Los Lagos remain in the queue. [Quepos guide](https://infoguia.co.cr/is.asp?emp=iglesia-la-luz-del-mundo-puntarenas&clte=10017452&e=7) · [Quepos report](https://www.facebook.com/reel/999718379375583/) · [San Sebastián map](https://www.openstreetmap.org/way/488018935) · [Worldwide queue](worldwide-queue.json)
 
 The Zona Caribe choir, Zona Sur choir and Heredia anniversary recordings advanced on signed-out mobile. The national Reels page shows public clips. The Costa Rica and San Sebastián Live tabs reported no videos, and the Berea Costa Rica YouTube Streams page was unreachable in the test environment. National City's Live tab also showed no videos. [Zona Caribe choir](https://www.facebook.com/reel/925587803271713/) · [Zona Sur choir](https://www.facebook.com/reel/2145079646323187/) · [Heredia anniversary](https://www.facebook.com/reel/460407959219069/) · [Costa Rica Reels](https://www.facebook.com/LaLuzdelMundoCR/reels/)
+
+### Brazil municipal address review and public recordings
+
+IBGE's CNEFE municipal file corroborates the Madureira worship profile at Estrada Intendente Magalhães 10. Record 43649782 names Igreja A Luz do Mundo, and its coordinates support the new street pin and directions under the existing Rio listing. The Rio recording remains available from the church detail. [Rio municipal archive](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/33_RJ/) · [Madureira worship profile](https://www.google.com/maps/search/?api=1&query=Igreja+a+Luz+do+Mundo+Rio+de+Janeiro&query_place_id=ChIJfxIvQcRimQARGk5E7XREKx8) · [Rio publisher](https://www.facebook.com/igrejaaluzdomundobrasil/reels/)
+
+The Curitiba baptism report, 2022 greeting and current local publisher establish the city's listing. The candidate map point on Rua Eurides Cândido Pinheiro lies near a church identified as Comunidade Cristã in the 2022 municipal file. The pin marks Curitiba's GeoNames point while the current worship address is verified. In São Paulo the current Saúde worship profile gives the denomination's full name. The 2022 municipal file classifies that street number as a dwelling, so the listing keeps the neighborhood pin. A Brasília choir credit and a Salvador interview remain research leads while congregation identities and venues are corroborated. [Curitiba report](https://lldmnews.com/4693-2/) · [Curitiba municipal archive](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/41_PR/) · [São Paulo municipal archive](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/35_SP/) · [Worldwide queue](worldwide-queue.json)
+
+The review searched the Rio, Curitiba and São Paulo CNEFE CSVs by `DSC_ESTABELECIMENTO` for Portuguese and Spanish name variants and by `NOM_SEGLOGR` and `NUM_ENDERECO` for candidate addresses. Latin American Pentecostal, evangelical and Catholic results with similar names require direct affiliation evidence. The Londrina evangelical network publishes its own directory and broadcasts. Federal District and Salvador archive requests failed during the review. [IBGE file index](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/) · [Londrina network](https://igrejaluzdomundo.com.br/sobre-nos/)
+
+The Curitiba greeting, June 15 Brazil centenary choir and August 24 Encontro Glorioso videos advanced past twelve seconds in signed-out mobile checks. The videos start muted. The national publisher landing page requested sign-in, and its direct public recordings appear in **Ver**. The Brazil national, Rio, Curitiba and National City Facebook Live tabs showed no videos. The Brazil YouTube Streams route was unreachable during the check. [Curitiba greeting](https://www.facebook.com/aluzdomundobrasil/videos/379884930547736/) · [Brazil choir](https://www.facebook.com/100064860991502/videos/2189118691861626/) · [Encontro Glorioso](https://www.facebook.com/100064860991502/videos/2550696195398356/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)

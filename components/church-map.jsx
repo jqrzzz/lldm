@@ -165,6 +165,7 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
           {points.some(church => church.position_attribution === 'geonames') && <> · <a href="https://www.geonames.org/">GeoNames</a></>}
           {points.some(church => church.position_attribution === 'osm') && <> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></>}
           {points.some(church => church.position_attribution === 'inegi') && <> · <a href="https://www.inegi.org.mx/app/mapa/denue/">INEGI · DENUE</a></>}
+          {points.some(church => church.position_attribution === 'ibge') && <> · <a href="https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/">IBGE · CNEFE 2022</a></>}
           {points.some(church => church.position_attribution === 'toronto') && <> · <a href="https://open.toronto.ca/open-data-licence/">City of Toronto</a></>}
           {points.some(church => church.position_attribution === 'cartociudad') && <> · <a href="https://www.cartociudad.es/">CartoCiudad 2026 · CC BY 4.0 · IGN y colaboradores</a></>}
           {points.some(church => church.position_attribution === 'abs') && <> · <a href="https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SUA/MapServer/2">ABS · ASGS 2021 · CC BY 4.0</a></>}
