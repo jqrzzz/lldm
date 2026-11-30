@@ -434,6 +434,13 @@ test('Florida names the corroborated addresses, marks Pensacola approximate and 
 })
 
 test('Texas credits its recordings and distinguishes separate venues and approximate pins', () => {
+  const sumner = pilotDirectory.churches.find(church => church.slug === 'us-tx-sumner')
+  assert.equal(sumner.address, '9959 FM 79, Sumner, TX 75486')
+  assert.equal(sumner.precision, 'street')
+  assert.equal(sumner.time_zone, 'America/Chicago')
+  assert.ok(sumner.sources.some(source => source.url === 'https://www.openstreetmap.org/way/207698526'))
+  assert.deepEqual(sumner.schedules, [])
+  assert.deepEqual(sumner.destinations, [])
   const bySlug = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
   const elPaso = bySlug.get('us-tx-el-paso-idalia')
   const canutillo = bySlug.get('us-tx-canutillo')

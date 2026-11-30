@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,304 mapped listings in 36 countries and territories, with 272 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 53 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,305 mapped listings in 36 countries and territories, with 273 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 53 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -113,7 +113,7 @@ The November 30 snapshot includes 1,304 mapped listings in 36 countries and terr
 | Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
-| United States | 136 | 136 | 78 | 38 |
+| United States | 137 | 137 | 79 | 38 |
 | Uruguay | 3 | 3 | 1 | 4 |
 | Venezuela | 7 | 7 | 0 | 2 |
 
@@ -842,7 +842,15 @@ National City's public Events and Live tabs opened without visible service detai
 
 The denomination identifies a temple opening in Yayantique, El Salvador, on June 15, 2025. Its public worship profile names La Joya and OpenStreetMap supplies the village point. The location code returned a route from the municipal park. The app displays a village pin while the entrance is verified. [Yayantique temple report](https://tlotw.org/new-house-of-worship-opens-in-yayantique-la-union-el-salvador/) · [La Joya map point](https://www.openstreetmap.org/node/6024131275)
 
-The denomination's temple reports and the November INEGI records corroborate Guayabitos in Tlaquepaque and La Huizachera in El Salto. Guayabitos's public map code is near the Cuyucuata registration and returned a route. Its Facebook publisher requested sign-in. The La Huizachera worship profile and INEGI agree on Calle Violeta 12, which also returned directions. San Martín Azcatepec retains one entry, now with an approximate street pin and directions to the code on its public profile. Its map and registry agree on Estado de Tamaulipas. The reports on Summer, Texas and El Seguro, Zinapécuaro remain locality and affiliation leads. [Guayabitos](https://tlotw.org/a-day-of-joy-in-guayabitos-tlaquepaque-as-new-house-of-worship-is-inaugurated/) · [La Huizachera](https://tlotw.org/a-joyful-celebration-marks-the-opening-of-a-new-house-of-worship-in-el-salto-jalisco/) · [San Martín Tecámac](https://tlotw.org/new-house-of-worship-dedicated-in-san-martin-tecamac-state-of-mexico/) · [Worldwide queue](worldwide-queue.json)
+The denomination's temple reports and the November INEGI records corroborate Guayabitos in Tlaquepaque and La Huizachera in El Salto. Guayabitos's public map code is near the Cuyucuata registration and returned a route. Its Facebook publisher requested sign-in. The La Huizachera worship profile and INEGI agree on Calle Violeta 12, which also returned directions. San Martín Azcatepec retains one entry, now with an approximate street pin and directions to the code on its public profile. Its map and registry agree on Estado de Tamaulipas. [Guayabitos](https://tlotw.org/a-day-of-joy-in-guayabitos-tlaquepaque-as-new-house-of-worship-is-inaugurated/) · [La Huizachera](https://tlotw.org/a-joyful-celebration-marks-the-opening-of-a-new-house-of-worship-in-el-salto-jalisco/) · [San Martín Tecámac](https://tlotw.org/new-house-of-worship-dedicated-in-san-martin-tecamac-state-of-mexico/) · [Worldwide queue](worldwide-queue.json)
+
+### Sumner and the denomination temple report index
+
+The English publisher's public search returned 12 temple-opening reports for “New House of Worship.” Nine correspond to directory congregations at their documented precision. The report titled Summer, Texas uses a façade photograph marked **9959**. The named public worship profile gives **9959 FM 79, Sumner, TX 75486** and links the denomination's site. The address returned signed-out routes from the Sumner post office and Paris Public Library. The Census geocoder returned no address range match. OpenStreetMap supplies an approximate roadside point. The report photo shows historic service hours, and a current schedule and public watch link remain in verification. [Report and façade photograph](https://tlotw.org/new-house-of-worship-opens-in-summer-texas/) · [Public worship profile](https://www.google.com/maps/search/?api=1&query=La%20Luz%20del%20Mundo%209959%20Sumner%20Texas) · [Farm to Market Road 79](https://www.openstreetmap.org/way/207698526)
+
+The other three reports still need venue or locality verification. The Zinapécuaro catalog lists 101 geographic records and none with the name El Seguro. The public worship profile on González Ureña shows a similar interior, and its numbered DENUE record identifies Fraternidad Levítica A.R. The Barrio Oaxaca report gives Nuevo León and the government locality search found no exact match. The Morelia report does not name a neighborhood, and the map search led to the already-listed Nazaret 15 congregation. [Temple report search](https://tlotw.org/wp-json/wp/v2/search?search=New+House+of+Worship&per_page=60) · [Zinapécuaro catalog](https://gaia.inegi.org.mx/wscatgeo/v2/localidades/16110) · [Worldwide queue](worldwide-queue.json)
+
+The Los Reyes de Salgado opening report corroborates the existing city listing. The published Plan de Ayala 10 route resolves, and the associated map profile uses a cover image of the Hermosa Provincia temple. The DENUE registration lists a different street, so the directory retains the city point. Richmond's opening report names 104 Cowardin Avenue, which agrees with the existing directions. [Los Reyes report](https://tlotw.org/new-house-of-worship-opens-in-los-reyes-de-salgado-michoacan-mexico/) · [Richmond report](https://tlotw.org/temple-grand-opening-in-richmond-virginia/)
 
 ### Georgia and the Carolinas congregation and playback review
 
