@@ -230,6 +230,9 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-bolivia-fifty-years-recording',
     'ar-rafael-castillo-baptism-recording', 'ar-corrientes-greeting-recording', 'ar-mendoza-greeting-recording',
     'lldm-argentina-choir-excerpt', 'lldm-buenos-aires-december-baptism-recording',
+    'uy-general-flores-santa-cena-recording', 'uy-general-flores-greeting-recording',
+    'uy-aparicio-saravia-outreach-recording', 'uy-paysandu-first-stone-recording',
+    'lldm-uruguay-montevideo-baptism-excerpt', 'lldm-uruguay-rivera-presentation-excerpt',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -364,6 +367,37 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
+})
+
+test('Uruguay keeps the Montevideo sites distinct and preserves the Paysandú locality estimate', () => {
+  const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'UY')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 3)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/Montevideo')
+    assert.deepEqual(church.schedules, [])
+    for (const target of church.destinations) {
+      assert.equal(target.kind, 'watch')
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  const flores = churches.get('uy-montevideo-general-flores')
+  const saravia = churches.get('uy-montevideo-aparicio-saravia')
+  const paysandu = churches.get('uy-paysandu')
+  assert.equal(flores.address, 'Avenida General Flores 2580, Montevideo, Uruguay')
+  assert.ok([flores, saravia].every(church => church.precision === 'street' && church.position_attribution === 'osm'))
+  assert.notEqual(flores.latitude, saravia.latitude)
+  assert.equal(saravia.address, undefined)
+  assert.equal(paysandu.precision, 'locality')
+  assert.equal(paysandu.position_attribution, 'geonames')
+  assert.equal(paysandu.address, undefined)
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 4)
+  const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.id.startsWith('lldm-uruguay-'))
+  assert.equal(broadcasts.length, 2)
+  assert.ok(broadcasts.every(destination => destination.kind === 'watch' && destination.state === 'ended'))
+  assert.match(broadcasts[1].label, /Departamento de Rivera/)
 })
 
 test('Argentina keeps the capital and provincial Buenos Aires congregations distinct', () => {

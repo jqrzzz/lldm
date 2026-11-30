@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,214 mapped listings in 35 countries and territories, with 204 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 33 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,216 mapped listings in 35 countries and territories, with 205 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 35 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -113,7 +113,7 @@ The November 30 snapshot includes 1,214 mapped listings in 35 countries and terr
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
 | United States | 91 | 91 | 52 | 16 |
-| Uruguay | 1 | 1 | 0 | 0 |
+| Uruguay | 3 | 3 | 1 | 4 |
 | Venezuela | 7 | 7 | 0 | 2 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
@@ -538,6 +538,15 @@ The other new listings are Corrientes, Mendoza and Posadas, with attributed city
 Five recordings advanced in a signed-out mobile browser. The congregation clips cover Rafael Castillo, Corrientes and Mendoza. **Ver** also links the national choir excerpt, a December 2023 regional Buenos Aires baptism recording, and both publishers’ video archives. Checked Live tabs did not show a current service. A recurring public worship broadcast remains unverified. [Rafael Castillo baptism](https://www.facebook.com/reel/1518394299522218/) · [National archive](https://www.facebook.com/LaLuzDelMundoArgentina/reels/) · [Buenos Aires archive](https://www.facebook.com/lldm.buenosairesarg/reels/)
 
 The earlier national religious register result in Florencio Varela still needs separate denomination and public worship evidence. The current lookup did not reproduce the result. The Jujuy page confirms a regional batallón and leaves the current worship locality open. Córdoba, González Catán, Resistencia and Tucumán remain in the research queue while current locations are checked. [Registro Nacional de Cultos](https://www.cancilleria.gob.ar/es/ministerio-de-relaciones-exteriores-comercio-internacional-y-culto/secretaria-de-culto/registro) · [Worldwide queue](worldwide-queue.json)
+
+
+### Uruguay congregation coverage and public recordings
+
+Montevideo · General Flores has directions to Avenida General Flores 2580. The congregation page, current worship profile and OpenStreetMap address agree. The older 2542 result points to a separately named institution. Montevideo · Aparicio Saravia has its own approximate OpenStreetMap building pin near Juan Acosta. A signed-out congregation profile and a current named worship profile identify the venue, and the national publisher documents outreach in Aparicio Saravia. The official address lookup corroborates the street while the entrance number and Bis suffix remain open. [General Flores contact](https://www.facebook.com/LldmGeneralFloresMvd/about/) · [General Flores address](https://www.openstreetmap.org/node/945411975) · [Aparicio Saravia contact](https://www.facebook.com/100075741804439/about/) · [Aparicio Saravia worship map](https://www.openstreetmap.org/way/457037126)
+
+The national publisher identifies Paysandú and documents a congregation's first-stone ceremony. The GeoNames city point is labeled approximate while the completed worship site is checked. Six recordings advanced in a signed-out mobile browser, including the General Flores Santa Cena and greeting, Aparicio Saravia outreach and the Paysandú ceremony. **Ver** also links national publisher recordings from Montevideo and Rivera department. Rivera's city and worship venue remain open. [Paysandú first stone](https://www.facebook.com/reel/2142041269945339/) · [General Flores Santa Cena](https://www.facebook.com/reel/963317051522378/) · [Montevideo baptism excerpt](https://www.facebook.com/reel/1622040812363455/) · [Rivera department excerpt](https://www.facebook.com/reel/955698627025244/)
+
+Place searches covered all 19 departments. The Maldonado listing on Roque Massetti is marked permanently closed. Florida and the similarly named venues returned in Rivera and Salto need denomination evidence. Government association-registration pages explain certificates and applications. A public national worship-site list and recurring publicly watchable services remain unverified. [Civil association registry](https://portal.dgr.gub.uy/servicios/usuarios/AsociacionesCivilesYFundaciones.html) · [IDE address service](https://www.gub.uy/infraestructura-datos-espaciales/tramites-y-servicios/servicios/servicio-direcciones-geograficas) · [Worldwide queue](worldwide-queue.json)
 
 
 ### Veracruz venue and San Diego viewing follow-up
