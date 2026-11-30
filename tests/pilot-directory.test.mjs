@@ -452,6 +452,19 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const roble = churches.get('mx-bc-ensenada-villa-del-roble')
+  assert.equal(roble.address, 'Avenida Isla Ángel de la Guarda 1211, Villa del Roble, 22842 Ensenada, Baja California')
+  assert.equal(roble.time_zone, 'America/Tijuana')
+  const meteoro = churches.get('mx-bc-mexicali-meteoro')
+  const laLuna = churches.get('mx-bc-mexicali-la-luna')
+  assert.notEqual(meteoro.longitude, laLuna.longitude)
+  assert.equal(meteoro.address, undefined)
+  assert.equal(laLuna.address, undefined)
+  const vicenteGuerrero = churches.get('mx-bc-san-quintin-vicente-guerrero')
+  assert.equal(vicenteGuerrero.name, 'Vicente Guerrero · San Quintín')
+  assert.notEqual(vicenteGuerrero.latitude, churches.get('mx-bc-vicente-guerrero-los-algodones').latitude)
+  assert.ok(vicenteGuerrero.sources.some(source => source.url === 'https://www.facebook.com/1785873821635166/videos/'))
+  assert.deepEqual(vicenteGuerrero.destinations, [])
   assert.equal(churches.get('mx-mich-morelia-hermosa-provincia').address, 'Calle Nazaret 15, Hermosa Provincia, Morelia, Michoacán')
   assert.equal(churches.get('mx-mich-zacapu-libertadores-de-america').address,
     'Calle Augusto César Sandino 83, Libertadores de América, 58685 Zacapu, Michoacán')
