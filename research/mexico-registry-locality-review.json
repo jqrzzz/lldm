@@ -121,5 +121,35 @@
       {"denue_id": "4586371", "state": "Yucatán", "municipality": "Mérida", "locality": "Mérida", "locality_key": "310500001", "identity": ["denomination_website_in_registry"], "reason": "existing_directory_locality", "existing_slugs": ["mx-yuc-merida"]},
       {"denue_id": "11121011", "state": "Zacatecas", "municipality": "Ojocaliente", "locality": "Ojocaliente", "locality_key": "320360001", "identity": ["denomination_display_variant"], "reason": "no_nearby_geonames_locality"}
     ]
+  },
+  "paired_legal_name_review": {
+    "reviewed_on": "2026-11-30",
+    "scope": "Previously unreviewed fixed establishments with a worship label and either a denomination jurisdiction legal name or a full legal name without the short name paired with an LLDM display name. Hold administrative and overlapping sites unless a separate current worship locality is supported.",
+    "reviewed_registration_count": 44,
+    "published_locality_count": 23,
+    "published_street_slugs": [],
+    "held_registrations": [
+      {"denue_id": "136248", "state": "Baja California", "municipality": "Mexicali", "locality": "Mexicali", "locality_key": "020020001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-bc-mexicali"]},
+      {"denue_id": "151985", "state": "Baja California", "municipality": "Tijuana", "locality": "Tijuana", "locality_key": "020040001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-bc-tijuana"]},
+      {"denue_id": "11310979", "state": "Baja California", "municipality": "Tijuana", "locality": "Tijuana", "locality_key": "020040001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "nearby_valle_dorado_records", "existing_slugs": ["mx-bc-tijuana"]},
+      {"denue_id": "9816109", "state": "Baja California", "municipality": "Tijuana", "locality": "Tijuana", "locality_key": "020040001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "nearby_valle_dorado_records", "existing_slugs": ["mx-bc-tijuana"]},
+      {"denue_id": "809755", "state": "Ciudad de México", "municipality": "Gustavo A. Madero", "locality": "Gustavo A. Madero", "locality_key": "090050001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "named_san_felipe_temple_needs_a_corroborated_locality_point"},
+      {"denue_id": "290370", "state": "Coahuila de Zaragoza", "municipality": "Matamoros", "locality": "Matamoros", "locality_key": "050170001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-matamoros"]},
+      {"denue_id": "292261", "state": "Coahuila de Zaragoza", "municipality": "Saltillo", "locality": "Saltillo", "locality_key": "050300001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "public_worship_use_of_jurisdiction_site_unconfirmed", "existing_slugs": ["mx-coa-saltillo"]},
+      {"denue_id": "7773158", "state": "Coahuila de Zaragoza", "municipality": "Torreón", "locality": "Torreón", "locality_key": "050350001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-torreon-tierra-y-libertad", "mx-coa-torreon-lazaro-cardenas"]},
+      {"denue_id": "7061890", "state": "Colima", "municipality": "Manzanillo", "locality": "Manzanillo", "locality_key": "060070001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-col-manzanillo"]},
+      {"denue_id": "7247887", "state": "Guanajuato", "municipality": "San Miguel de Allende", "locality": "San Miguel de Allende", "locality_key": "110030001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-gto-san-miguel-de-allende"]},
+      {"denue_id": "1525368", "state": "Hidalgo", "municipality": "Pachuca de Soto", "locality": "Pachuca de Soto", "locality_key": "130480001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-hgo-pachuca"]},
+      {"denue_id": "8163287", "state": "Morelos", "municipality": "Cuautla", "locality": "Cuautla", "locality_key": "170060001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-mor-cuautla"]},
+      {"denue_id": "3636584", "state": "Quintana Roo", "municipality": "Bacalar", "locality": "Bacalar", "locality_key": "230100001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "nearby_presbyterian_registration_needs_a_separate_site_check"},
+      {"denue_id": "3880666", "state": "Sonora", "municipality": "Puerto Peñasco", "locality": "Puerto Peñasco", "locality_key": "260480001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-son-puerto-penasco-ferrocarril"]},
+      {"denue_id": "4038264", "state": "Tamaulipas", "municipality": "Matamoros", "locality": "Heroica Matamoros", "locality_key": "280220001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "public_worship_use_of_jurisdiction_site_unconfirmed"},
+      {"denue_id": "4116657", "state": "Tamaulipas", "municipality": "Victoria", "locality": "Ciudad Victoria", "locality_key": "280410001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-tam-ciudad-victoria"]},
+      {"denue_id": "4337899", "state": "Veracruz de Ignacio de la Llave", "municipality": "Coatzacoalcos", "locality": "Coatzacoalcos", "locality_key": "300390001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
+      {"denue_id": "4443175", "state": "Veracruz de Ignacio de la Llave", "municipality": "Coatzacoalcos", "locality": "Coatzacoalcos", "locality_key": "300390001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
+      {"denue_id": "4234839", "state": "Veracruz de Ignacio de la Llave", "municipality": "Martínez de la Torre", "locality": "Martínez de la Torre", "locality_key": "301020001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
+      {"denue_id": "4354434", "state": "Veracruz de Ignacio de la Llave", "municipality": "Martínez de la Torre", "locality": "Martínez de la Torre", "locality_key": "301020001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "multiple_records_need_separate_site_checks"},
+      {"denue_id": "9591326", "state": "Zacatecas", "municipality": "Zacatecas", "locality": "Zacatecas", "locality_key": "320560001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "named_venue_and_similar_chapel_need_separate_site_checks"}
+    ]
   }
 }

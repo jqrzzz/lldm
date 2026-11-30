@@ -5,6 +5,7 @@ import {
   mexicoRegistryLegalNameCongregations,
   mexicoRegistryLocalityCongregations,
   mexicoRegistryNameVariantCongregations,
+  mexicoRegistryPairedLegalNameCongregations,
   mexicoRegistryStreetCongregations,
 } from '../lib/directory-data/mexico-registry-localities.mjs'
 
@@ -93,6 +94,7 @@ const registryLocalityReview = JSON.parse(await readFile(new URL('../research/me
 const supplementaryReviews = [
   [registryLocalityReview.legal_name_review, mexicoRegistryLegalNameCongregations],
   [registryLocalityReview.name_variant_review, mexicoRegistryNameVariantCongregations],
+  [registryLocalityReview.paired_legal_name_review, mexicoRegistryPairedLegalNameCongregations],
 ]
 const reviewedRegistrationIds = new Set()
 function trackRegistration(id) {

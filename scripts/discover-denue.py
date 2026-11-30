@@ -20,6 +20,9 @@ FULL_LLDM_LEGAL_NAME = re.compile(LLDM_NAME + r'(?: A ?R)?')
 LLDM_DISPLAY_VARIANT = re.compile(r'\bDIOS VIVO(?:COLUMNA)?\b')
 LLDM_NAME_DESCRIPTOR = re.compile(r'\b(?:COLUMNA|COLUMA|COLUMBA|APOYO|APOLLO|BALUARTE|VALUARTE|VALUARTES)\b')
 LLDM_ORGANIZATION_WEBSITE = re.compile(r'^(?:https?://)?(?:www\.)?lldm\.org(?::\d+)?(?:[/#?]|$)', re.IGNORECASE)
+LLDM_JURISDICTION = re.compile(r'\bJURISDICCION (?:CENTRO|NORTE|SUR)\b')
+JURISDICTION_LEGAL_NAME_START = re.compile(r'^(?:JURISDICCION (?:CENTRO|NORTE|SUR) |IGLESIA (?:DEL|DE) DIOS VIVO )')
+LLDM_LEGAL_NAME_WITHOUT_SHORT_NAME = re.compile(r'IGLESIA (?:DEL |DE )?DIOS VIVO COLUMNA Y APOYO DE LA VERDAD A ?R')
 
 
 def normalize_name(value):
@@ -71,6 +74,18 @@ def candidates(archive_path):
                         and bool(LLDM_NAME_DESCRIPTOR.search(legal_words))
                     ),
                     'references_lldm_organization_website': bool(LLDM_ORGANIZATION_WEBSITE.match(row.get('WWW', '').strip())),
+                    'has_lldm_jurisdiction_legal_name': (
+                        bool(LLDM_JURISDICTION.search(legal_words))
+                        and bool(JURISDICTION_LEGAL_NAME_START.match(legal_words))
+                        and bool(re.search(r'\bIGLESIA (?:DEL |DE )?DIOS VIVO\b', legal_words))
+                        and bool(re.search(r'\b(?:COLUMNA|COLUMA|COLONIA)\b', legal_words))
+                        and bool(re.search(r'\b(?:APOYO|APOLLO)\b', legal_words))
+                        and 'LUZ DEL MUNDO' in f'{display_words} {legal_words}'
+                    ),
+                    'has_lldm_complementary_legal_name': (
+                        'LUZ DEL MUNDO' in display_words
+                        and bool(LLDM_LEGAL_NAME_WITHOUT_SHORT_NAME.fullmatch(legal_words))
+                    ),
                     'has_worship_term': bool(WORSHIP_PATTERN.search(display_name)),
                     'has_conflicting_identity_term': bool(OTHER_ORGANIZATION_PATTERN.search(search_name)),
                 }
