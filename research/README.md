@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,190 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nineteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,194 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 23 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -91,7 +91,7 @@ The November 30 snapshot includes 1,190 mapped listings in 35 countries and terr
 | Colombia | 34 | 34 | 2 | 8 |
 | Costa Rica | 21 | 21 | 0 | 5 |
 | Dominican Republic | 5 | 5 | 0 | 3 |
-| Ecuador | 7 | 7 | 0 | 0 |
+| Ecuador | 11 | 11 | 0 | 4 |
 | El Salvador | 36 | 36 | 2 | 13 |
 | Equatorial Guinea | 3 | 3 | 0 | 0 |
 | France | 1 | 1 | 0 | 1 |
@@ -491,7 +491,11 @@ The Lima Videos tab opened while signed out and names its January 12, 2020 Sunda
 
 The November 30 pass adds **La Maná**, **Loja** and **Quevedo**, bringing Ecuador to seven congregation listings. The La Maná archive and a named public worship profile point to the same city. Loja's public map listing gives Avenida Pablo Palacio and links to the national LLDM publisher. The Quevedo profile links to the local congregation page and complements the 2020 report. The three pins use GeoNames city points. In Ambato the national report and map listing corroborate the city, and the point remains approximate. [La Maná report](https://lldmnews.com/4488-2/) · [Loja map listing](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Loja+Ecuador) · [Quevedo congregation](https://www.facebook.com/people/La-luz-del-Mundo-Quevedo-Ecuador/61589056033479/)
 
-The signed-out Esmeraldas, Durán, Guayaquil and national Facebook Videos checks redirected to sign-in. The three congregation profiles are under **Fuentes**. Ecuador's national 2022 baptism post opened without a player. The El Coca map result gives an address in Quito, and the Machala map listing lacks corroborating affiliation. Quito, El Coca, Machala and Santo Domingo remain in the research queue. [Ecuador baptism post](https://www.facebook.com/LldmEcuador/posts/1318411985305518/) · [Worldwide queue](worldwide-queue.json)
+The follow-up adds **Cuenca**, **Daule**, **Machala · 24 de Septiembre** and **Quito · Guamaní**, bringing Ecuador to 11 listings. Cuenca's congregation page links to the denomination, and its worship profile on Venezuela links Berea Internacional. Cuenca, Loja and Ambato use approximate OpenStreetMap street points. Daule, Machala and Guamaní use GeoNames locality points backed by congregation sources. Machala's publisher names a lane between Calle Macará and Calle Ecuador. The worship entrance still needs corroboration. [Cuenca congregation](https://www.facebook.com/102738781259144/about/) · [Daule congregation](https://www.facebook.com/p/Iglesia-La-Luz-del-Mundo-Daule-Ecuador-61553993949745/) · [Machala contact](https://www.facebook.com/lldm24/about_contact_and_basic_info/) · [Guamaní contact](https://www.facebook.com/lldmlaindependencia/about_contact_and_basic_info/)
+
+Seven Ecuador recordings advanced in signed-out mobile checks. The four local links cover Ambato, Esmeraldas, Guayaquil and Machala. The national archive includes two November 2 past broadcasts and an alabanza excerpt. Guayaquil Central is identified as the publisher of the Sunday school excerpt. The city has one pin while the relationship between the two public Guayaquil publishers is checked. A recurring public service and any regular local times remain unverified. [Guayaquil Sunday school](https://www.facebook.com/reel/1442604274595111/) · [Esmeraldas recording](https://www.facebook.com/reel/1111703003497901/) · [National broadcast recording](https://www.facebook.com/LldmEcuador/videos/2976848062707620/) · [Ecuador archive](https://www.facebook.com/LldmEcuador/reels/)
+
+The Ecuador-wide search compared denomination archives, local publisher pages, public worship listings and the Geofabrik extract. The government religious-registration route did not supply a worship-site list. El Coca's historic reports and current map profile have conflicting locality details. Machala Centro, Santo Domingo and Tulcán remain in the queue with their respective affiliation or venue gaps. The Ibarra and Portoviejo results identify similarly named churches. The Milagro result needs an affiliation check. [Government registration route](https://www.ministeriodegobierno.gob.ec/otorgamiento-de-personeria-juridica-a-las-organizaciones-religiosas-y-o-sociales-de-creencia-y-conciencia-sin-fines-de-lucro/) · [Geofabrik Ecuador](https://download.geofabrik.de/south-america/ecuador.html) · [Worldwide queue](worldwide-queue.json)
 
 
 ### Veracruz venue and San Diego viewing follow-up

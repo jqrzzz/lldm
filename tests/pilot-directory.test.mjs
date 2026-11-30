@@ -215,6 +215,9 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'cl-quinta-normal-recording', 'cl-colina-recording', 'cl-maule-recording',
     'cl-villa-hurtado-recording', 'cl-valdivia-choir-recording',
     'do-hato-fiesta-recording', 'do-la-romana-baptism-excerpt', 'do-la-romana-ministerial-greeting',
+    'ec-ambato-congregation-recording', 'ec-esmeraldas-public-clip', 'ec-guayaquil-sunday-school-excerpt',
+    'ec-machala-24-greeting-recording', 'lldm-ecuador-november-broadcast-replay',
+    'lldm-ecuador-november-replay', 'lldm-ecuador-worship-excerpt',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -376,20 +379,38 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(laBarriada.precision, 'locality')
   assert.equal(laBarriada.address, undefined)
   assert.deepEqual(laBarriada.destinations, [])
-  const ecuadorSlugs = [
-    'ec-cotopaxi-la-mana', 'ec-esmeraldas', 'ec-guayas-duran', 'ec-guayas-guayaquil', 'ec-loja', 'ec-los-rios-quevedo',
-  ]
-  for (const slug of ecuadorSlugs) {
-    const church = churches.get(slug)
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.address, undefined)
-    assert.deepEqual(church.destinations, [])
-  }
   const elAlto = churches.get('bo-el-alto')
   assert.equal(elAlto.precision, 'locality')
   assert.equal(elAlto.address, undefined)
   assert.equal(elAlto.time_zone, 'America/La_Paz')
   assert.equal(elAlto.destinations[0].state, 'unknown')
+})
+
+test('Ecuador uses approximate pins and separates known recordings from the national archive', () => {
+  const churches = pilotDirectory.churches.filter(church => church.country_code === 'EC')
+  const streetSlugs = ['ec-azuay-cuenca', 'ec-loja', 'ec-tungurahua-ambato']
+  const recordingSlugs = ['ec-el-oro-machala-24-de-septiembre', 'ec-esmeraldas', 'ec-guayas-guayaquil', 'ec-tungurahua-ambato']
+  assert.equal(churches.length, 11)
+  assert.deepEqual(churches.filter(church => church.precision === 'street').map(church => church.slug).sort(), streetSlugs)
+  assert.deepEqual(churches.filter(church => church.destinations.length).map(church => church.slug).sort(), recordingSlugs)
+  for (const church of churches) {
+    assert.equal(church.time_zone, 'America/Guayaquil')
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.position_attribution, streetSlugs.includes(church.slug) ? 'osm' : 'geonames')
+    assert.equal(church.precision, streetSlugs.includes(church.slug) ? 'street' : 'locality')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.schedules, [])
+    for (const destination of church.destinations) {
+      assert.equal(destination.kind, 'watch')
+      assert.equal(destination.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === destination.url))
+    }
+  }
+  const archive = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Ecuador')
+  assert.deepEqual(archive.map(({ kind, state }) => [kind, state]), [
+    ['watch', 'ended'], ['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown'],
+  ])
+  assert.equal(archive[3].url, 'https://www.facebook.com/LldmEcuador/reels/')
 })
 
 test('Brazil displays corroborated directions and keeps locality pins and recordings distinct', () => {
