@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,295 mapped listings in 36 countries and territories, with 249 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 51 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,297 mapped listings in 36 countries and territories, with 252 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 51 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -89,7 +89,7 @@ The November 30 snapshot includes 1,295 mapped listings in 36 countries and terr
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 25 | 25 | 7 | 5 |
 | Colombia | 53 | 53 | 2 | 18 |
-| Costa Rica | 21 | 21 | 0 | 5 |
+| Costa Rica | 23 | 23 | 3 | 7 |
 | Dominican Republic | 5 | 5 | 0 | 3 |
 | Ecuador | 11 | 11 | 0 | 4 |
 | El Salvador | 36 | 36 | 2 | 13 |
@@ -933,6 +933,16 @@ Twelve additions bring Costa Rica to 21 mapped congregations. Public worship pro
 The existing Quepos entry now uses the city point. The guide places its listing opposite the El Arenal football pitch, and the national report confirms activity in Quepos. The Savegre worship object remains a separate lead while its affiliation and relationship to the guide listing are checked. San Sebastián uses the Avenida 52 street estimate from OpenStreetMap, corroborated by the local publisher and public worship profile. The review found no corroborated numbered address in Costa Rica. Chacarita, Batán, El Cairo and Los Lagos remain in the queue. [Quepos guide](https://infoguia.co.cr/is.asp?emp=iglesia-la-luz-del-mundo-puntarenas&clte=10017452&e=7) · [Quepos report](https://www.facebook.com/reel/999718379375583/) · [San Sebastián map](https://www.openstreetmap.org/way/488018935) · [Worldwide queue](worldwide-queue.json)
 
 The Zona Caribe choir, Zona Sur choir and Heredia anniversary recordings advanced on signed-out mobile. The national Reels page shows public clips. The Costa Rica and San Sebastián Live tabs reported no videos, and the Berea Costa Rica YouTube Streams page was unreachable in the test environment. National City's Live tab also showed no videos. [Zona Caribe choir](https://www.facebook.com/reel/925587803271713/) · [Zona Sur choir](https://www.facebook.com/reel/2145079646323187/) · [Heredia anniversary](https://www.facebook.com/reel/460407959219069/) · [Costa Rica Reels](https://www.facebook.com/LaLuzdelMundoCR/reels/)
+
+### Costa Rica directions and congregation follow-up
+
+Costa Rica adds two area pins. The Alajuelita worship profile links the denomination and identifies the municipality. The 2018 church report identifies Turrialba, and the current worship profile lies near Calle Las Brisas in Pavones. The open map locates that road in Cartago, while the profile includes Palmar Norte and Puntarenas in its address. GeoNames supplies the Pavones locality point. The exact entrance remains under review. [Alajuelita profile](https://www.google.com/maps/search/?api=1&query=La+Luz+del+Mundo+Alajuelita+San+Jos%C3%A9+Costa+Rica&query_place_id=ChIJ_ySziCnjoI8R2rx-mT6ouVU) · [Turrialba report](https://lldmnews.com/1585-2/) · [Calle Las Brisas](https://www.openstreetmap.org/way/957665184) · [Pavones locality](https://www.geonames.org/3622489/)
+
+General Viejo, Heredia · San Rafael and San José · San Sebastián have **Cómo llegar** links. All three public location codes returned routes from local landmarks in signed-out Google Maps. The General Viejo profile names the EBAIS and Fernando Valverde Vega school, which the open map places near the worship profile. The San Sebastián worship profile, publisher and OpenStreetMap website field identify LLDM. The OpenStreetMap denomination field gives a different affiliation. The app uses its map geometry and the congregation sources for identity. The pins carry approximate street labels. [General Viejo clinic](https://www.openstreetmap.org/way/504641888) · [Heredia map](https://www.openstreetmap.org/way/389222270) · [San Sebastián congregation mirror](https://www.findglocal.com/CR/San-Sebasti%C3%A1n/103523281318517/La-Luz-Del-Mundo-Costa-Rica) · [San Sebastián map history](https://www.openstreetmap.org/way/488018935/history)
+
+Liberia uses a street estimate on Avenida 15. The worship profile names San Roque and the open map places the road in Curime. Cartago's current profile is about 56 meters from the open map building point. Matina's worship profile and open map building agree, and the public routing check was unavailable. The queue tracks these venue details and the El Molino lead. [Liberia street](https://www.openstreetmap.org/way/365435376) · [Cartago building](https://www.openstreetmap.org/way/217908823) · [Matina building](https://www.openstreetmap.org/way/1448073442) · [Worldwide queue](worldwide-queue.json)
+
+The Liberia centenary greeting and the Siquirres meeting excerpt advanced in signed-out mobile Chromium. Both are labeled as recordings. The National City recording also played in that check. A recurring public service link remains unverified for these congregations. [Liberia centenary greeting](https://www.facebook.com/reel/3269912939845497/) · [Siquirres recording](https://www.facebook.com/reel/646491614472094/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Brazil municipal address review and public recordings
 

@@ -215,6 +215,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'hn-francisco-morazan-ciudad-espana-recording', 'hn-olancho-barrio-ojo-de-agua-recording',
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
+    'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
     'cl-quinta-normal-recording', 'cl-colina-recording', 'cl-maule-recording',
     'cl-villa-hurtado-recording', 'cl-valdivia-choir-recording',
@@ -996,11 +997,43 @@ test('Costa Rica distinguishes nearby area pins and identifies archived recordin
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'CR')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 21)
+  assert.equal(churches.size, 23)
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/Costa_Rica')
-    assert.equal(church.address, undefined)
+  }
+  const directions = [...churches.values()].filter(church => church.address)
+  assert.deepEqual(directions.map(church => church.slug).sort(), [
+    'cr-heredia-san-rafael', 'cr-san-jose-general-viejo', 'cr-san-jose-san-sebastian',
+  ])
+  for (const [slug, address, source] of [
+    ['cr-heredia-san-rafael', '2V5M+R6Q, San Rafael, Heredia, Costa Rica', 'way/389222270'],
+    ['cr-san-jose-general-viejo', '98FQ+P4, General Viejo, Pérez Zeledón, Costa Rica', 'way/579004066'],
+    ['cr-san-jose-san-sebastian', 'WW65+994, San José, Costa Rica', 'way/488018935'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+    assert.ok(church.sources.some(item => item.url === `https://www.openstreetmap.org/${source}`))
+  }
+  for (const [slug, locality, source] of [
+    ['cr-san-jose-alajuelita', 'Alajuelita', '3624951'],
+    ['cr-cartago-turrialba-pavones', 'Pavones', '3622489'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.locality, locality)
+    assert.equal(church.precision, 'locality')
+    assert.ok(church.sources.some(item => item.url === `https://www.geonames.org/${source}/`))
+    assert.deepEqual(church.destinations, [])
+  }
+  for (const [slug, url] of [
+    ['cr-liberia', 'https://www.facebook.com/reel/3269912939845497/'],
+    ['cr-siquirres', 'https://www.facebook.com/reel/646491614472094/'],
+  ]) {
+    const church = churches.get(slug)
+    assert.ok(church.destinations.some(link => link.url === url && link.state === 'ended'))
+    assert.ok(church.destinations.some(link => link.kind === 'channel' && link.state === 'unknown'))
   }
 
   const quepos = churches.get('cr-quepos-savegre')
