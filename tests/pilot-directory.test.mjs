@@ -452,6 +452,18 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const teran = churches.get('mx-chis-tuxtla-teran')
+  assert.equal(teran.address, 'Calle Tercera Oriente Sur 625, Terán, 29050 Tuxtla Gutiérrez, Chiapas')
+  assert.equal(teran.precision, 'street')
+  assert.equal(churches.get('mx-chis-tonala').name, 'Tonalá · Chiapas')
+  assert.equal(churches.get('mx-jal-tonala').name, 'Tonalá · Jalisco')
+  assert.notEqual(churches.get('mx-chis-tonala').latitude, churches.get('mx-jal-tonala').latitude)
+  for (const slug of ['mx-chis-las-margaritas', 'mx-chis-chiapa-de-corzo']) {
+    const church = churches.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.ok(church.sources.some(source => source.name === 'Google Maps · Ficha pública del templo'))
+  }
   const casitas = churches.get('mx-ver-tecolutla-casitas')
   assert.equal(casitas.precision, 'locality')
   assert.equal(casitas.address, undefined)

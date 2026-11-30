@@ -120,7 +120,10 @@ Run the scanner with the two downloaded archives. The archives and generated rev
 ```sh
 python3 scripts/discover-denue.py --release MEX-INEGI.EEC2.11-DENUE-2026 \
   denue_00_81_1_csv.zip denue_00_81_2_csv.zip > denue-candidates.json
+npm run research:check -- denue-candidates.json
 ```
+
+The optional candidate file produces a per-state count of published, held and pending registry IDs from the same release. The counts reconcile the venue and locality ledgers and group duplicate reviews of an ID together.
 
 Review by federal entity and municipality. Match existing directory entries before adding a record, confirm LLDM affiliation and public worship use, and distinguish congregations that share an address. Record the release and DENUE ID in the research evidence. Confirm position precision separately before adding a pin. The app does not load the discovery file.
 
@@ -525,3 +528,12 @@ The November 30 follow-up records outcomes for the remaining 43 Veracruz DENUE c
 Two Casitas records use different street names and return the same temple profile on Costera del Golfo. They support one approximate town pin. The Papantla · Pozo 4 lead returned the separately verified Poza Rica · Cazones venue, and the Reserva Tarimoya IV lead returned the Tarimoya III venue. The 20 held records include disputed affiliations, an event hall and a funeral hall. Coverage here refers to the identified DENUE candidates. Additional venues can still surface from other sources. [Mexico venue review](mexico-venue-review.json) · [Casitas locality](https://www.geonames.org/3531438/)
 
 Sumidero's congregation profile and Videos tab opened while signed out. Its sampled recording did not advance, so the profile appears under **Fuentes**. The linked El Carrizal share did not identify its publisher, the Río Blanco playback routes returned HTTP 503, and the Centenario Xalapa concert post had no player. The queue keeps the four viewing leads. [Sumidero Videos](https://www.facebook.com/61551726275433/videos/) · [Xalapa concert report](https://www.lldmcentenario.org/xalapa-celebra-el-centenario-con-un-concierto-de-voces/) · [Worldwide queue](worldwide-queue.json)
+
+
+### Chiapas registry and worship profile review
+
+The November 30 pass records outcomes for the remaining 41 Chiapas candidates in this DENUE release. Twelve registrations support new congregation pins, bringing Chiapas to 30 listings. Terán's worship profile matches Tercera Oriente Sur 625 and the registry postal code. The San José Terán search returned that same temple. Other new pins show approximate street, neighborhood or town positions. The two Tonalá city labels include their states, Chiapas and Jalisco. [Chiapas venue review](mexico-venue-review.json) · [INEGI DENUE](https://www.inegi.org.mx/app/descarga/?ti=6)
+
+Two public temple profiles add sources to the existing Las Margaritas and Chiapa de Corzo listings. Las Margaritas's profile corroborates Sacsalum, and Chiapa de Corzo's profile points to Hidalgo in Morelos. The Guadalupe and Sol Azteca records still need evidence of separate worship venues. The 29 holds from this batch also include a Tuxtla warehouse and records identifying other denominations. All 63 discovered registry IDs in Chiapas have a recorded outcome. [Mexico registry locality review](mexico-registry-locality-review.json) · [Mexico venue review](mexico-venue-review.json)
+
+The Siltepec temple profile links a local Facebook publisher. The profile, Videos and Reels paths returned HTTP 503 in signed-out checks, and the recurring service link remains a research lead. [Siltepec Videos lead](https://www.facebook.com/Batallon.Siltepec.chiapas.lldm/videos/) · [Worldwide queue](worldwide-queue.json)

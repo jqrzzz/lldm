@@ -1,6 +1,7 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-chis-siltepec-videos": {"url": "https://www.facebook.com/Batallon.Siltepec.chiapas.lldm/videos/", "outcome": "The public temple profile links a Facebook publisher using the Siltepec and LLDM names. The profile, Videos and Reels routes returned HTTP 503 in the verification environment. Publisher identity and public playback remain unverified."},
     "mx-ver-sumidero-videos": {"url": "https://www.facebook.com/61551726275433/videos/", "outcome": "The signed-out congregation profile and Videos tab name Sumidero in Ixtaczoquitlán. A sampled recording page opened and its player did not advance. A fresh playback attempt also failed to verify public access. The profile appears under Fuentes."},
     "mx-ver-el-carrizal-publisher-lead": {"url": "https://www.facebook.com/share/19W8p3si26/", "outcome": "The public temple profile links this Facebook share. It opened without an identifiable local publisher or working player."},
     "mx-ver-rio-blanco-playback-recheck": {"url": "https://www.facebook.com/LaLuzDelMundoRioBlanco/videos/", "outcome": "The existing congregation link and its Reels route returned HTTP 503 in the November 30 signed-out check. Playback remains unverified."},
@@ -388,6 +389,7 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-chis-siltepec", "locality": "Siltepec", "country_code": "MX", "source_ids": ["inegi-denue", "mx-chis-siltepec-videos"], "needs": ["venue", "public_destination"], "public_slug": "mx-chis-siltepec"},
     {"id": "mx-ver-ixtaczoquitlan-sumidero", "locality": "Sumidero · Ixtaczoquitlán", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-sumidero-videos"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-ixtaczoquitlan-sumidero"},
     {"id": "mx-ver-el-carrizal", "locality": "El Carrizal · Emiliano Zapata", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-el-carrizal-publisher-lead"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-el-carrizal"},
     {"id": "mx-ver-rio-blanco-modelo", "locality": "Río Blanco · Modelo", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-rio-blanco-playback-recheck"], "needs": ["venue", "public_playback"], "public_slug": "mx-ver-rio-blanco-modelo"},
