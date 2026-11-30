@@ -201,6 +201,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const recordingIds = new Set([
     replay.id, baptismReplay.id, nationalCityRecording.id, madridRecording.id,
     'br-rio-anniversary-recording', 'lldm-nicaragua-choir-replay',
+    'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
+    'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -325,7 +327,7 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.notEqual(sanNicolas.latitude, sanCarlos.latitude)
   assert.notEqual(sanNicolas.destinations[0].url, sanCarlos.destinations[0].url)
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
-  assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/')
+  assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
   const puntaArenas = churches.get('cl-punta-arenas')
   assert.equal(puntaArenas.precision, 'locality')
@@ -393,6 +395,43 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(rioRecording.state, 'ended')
   assert.match(rioRecording.url, /\/1499340951736955\/$/)
   assert.ok(rio.sources.some(source => source.url === rioRecording.url))
+})
+
+test('El Salvador distinguishes nearby congregations and publishes corroborated directions and recordings', () => {
+  const churches = new Map(pilotDirectory.churches
+    .filter(church => church.country_code === 'SV')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 36)
+  assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
+
+  const belen = churches.get('sv-san-salvador-belen')
+  assert.equal(belen.address, '5a Avenida Norte, Calle San Carlos #509, San Salvador, El Salvador')
+  assert.equal(belen.precision, 'street')
+  assert.ok(belen.sources.some(source => source.url === 'https://www.openstreetmap.org/way/1209898775'))
+  assert.equal(belen.destinations[0].url, 'https://www.facebook.com/reel/1074602314094910/')
+  assert.equal(belen.destinations[0].state, 'ended')
+
+  const santaTecla = churches.get('sv-santa-tecla')
+  assert.equal(santaTecla.address, '1-3 B, 6a Calle Oriente, Santa Tecla, El Salvador')
+  assert.equal(santaTecla.precision, 'street')
+  assert.equal(santaTecla.destinations[0].url, 'https://www.facebook.com/LaLuzdelMundoSantaTecla/reels/')
+  const lourdes = churches.get('sv-colon-lourdes-centro')
+  const hermosaProvincia = churches.get('sv-colon-hermosa-provincia')
+  assert.notEqual(lourdes.latitude, hermosaProvincia.latitude)
+  assert.equal(lourdes.address, undefined)
+  assert.ok(lourdes.sources.some(source => source.url === 'https://www.openstreetmap.org/way/398200141'))
+  assert.ok(hermosaProvincia.sources.some(source => source.url === 'https://www.openstreetmap.org/way/398196631'))
+
+  const laPradera = churches.get('sv-el-transito-la-pradera')
+  assert.notEqual(laPradera.latitude, churches.get('sv-el-transito').latitude)
+  assert.equal(laPradera.address, undefined)
+  const lasFlores = churches.get('sv-tonacatepeque-san-jose-las-flores')
+  assert.equal(lasFlores.precision, 'locality')
+  assert.equal(lasFlores.locality, 'Tonacatepeque')
+  assert.equal(lasFlores.destinations[0].state, 'ended')
+  const baptisms = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-national-baptism-replay')
+  assert.equal(baptisms.url, 'https://www.facebook.com/reel/741216672386546/')
+  assert.equal(baptisms.state, 'ended')
 })
 
 test('Nicaragua keeps island and mainland localities distinct and identifies the national recording', () => {
