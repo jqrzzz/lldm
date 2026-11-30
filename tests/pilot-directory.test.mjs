@@ -14,7 +14,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.ok(pilotDirectory.churches.length > 1)
   assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set([
     'AR', 'AU', 'BE', 'BO', 'BR', 'BZ', 'CA', 'CH', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB',
-    'GQ', 'GT', 'HN', 'IL', 'IT', 'MX', 'MZ', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'PY', 'SV', 'US', 'UY', 'VE',
+    'GQ', 'GT', 'HN', 'IL', 'IT', 'MX', 'MZ', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'PY', 'ST', 'SV', 'US', 'UY', 'VE',
   ]))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
@@ -268,6 +268,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'us-nc-lexington-new-year-recording', 'us-nc-lexington-century-invitation-recording',
     'ni-juigalpa-recording', 'ni-nandasmo-recording', 'ni-posoltega-recording',
     'ni-ometepe-san-marcos-recording', 'ni-ometepe-tichana-recording', 'lldm-nicaragua-el-fortin-recording',
+    'lldm-brazil-aflicao-recording', 'lldm-brazil-centennial-testimony-recording',
     'es-gijon-meeting-place-recording', 'lldm-spain-tenerife-september-recording',
     'lldm-spain-tenerife-santa-cena-recording', 'lldm-spain-tenerife-outreach-recording',
   ])
@@ -279,6 +280,14 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional reports distinguish corroborated directions, street estimates and locality pins', () => {
+  const saoTome = pilotDirectory.churches.find(church => church.slug === 'st-sao-tome')
+  assert.equal(saoTome.country_code, 'ST')
+  assert.equal(saoTome.time_zone, 'Africa/Sao_Tome')
+  assert.equal(saoTome.precision, 'locality')
+  assert.equal(saoTome.address, undefined)
+  assert.deepEqual(saoTome.schedules, [])
+  assert.deepEqual(saoTome.destinations, [])
+  assert.ok(saoTome.sources.some(source => source.url === 'https://www.geonames.org/2410763/'))
   assert.equal(centenarioRegionalCongregations.length, 26)
   assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 1)
   const verifiedAddresses = new Map([
@@ -939,7 +948,10 @@ test('Brazil displays corroborated directions and keeps locality pins and record
 
   const brazilLinks = pilotDirectory.broadcasts.filter(link => link.id.startsWith('lldm-brazil-'))
   const countryRecordings = brazilLinks.filter(link => link.kind === 'watch')
-  assert.equal(countryRecordings.length, 2)
+  assert.deepEqual(countryRecordings.map(link => link.id).sort(), [
+    'lldm-brazil-aflicao-recording', 'lldm-brazil-centennial-choir',
+    'lldm-brazil-centennial-testimony-recording', 'lldm-brazil-encontro-choir',
+  ])
   assert.ok(countryRecordings.every(link => link.state === 'ended'))
   const nationalArchive = brazilLinks.find(link => link.kind === 'channel')
   assert.equal(nationalArchive.url, 'https://www.facebook.com/100064860991502/videos/')
