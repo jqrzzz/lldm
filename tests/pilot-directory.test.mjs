@@ -111,6 +111,9 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(eastChicago.time_zone, 'America/Chicago')
   const indianapolis = pilotDirectory.churches.find(church => church.slug === 'us-in-indianapolis')
   assert.equal(indianapolis.time_zone, 'America/Indiana/Indianapolis')
+  assert.equal(indianapolis.address, '2842 Shelby St, Indianapolis, IN 46203')
+  assert.equal(indianapolis.precision, 'street')
+  assert.ok(indianapolis.sources.some(source => source.url === 'https://www.openstreetmap.org/way/958945369'))
   const missionStreet = pilotDirectory.churches.find(church => church.slug === 'us-ca-san-francisco')
   assert.equal(missionStreet.address, '3199 Mission St, San Francisco, CA 94110')
   assert.deepEqual(missionStreet.destinations.map(link => link.url), ['https://www.facebook.com/lldmsfo/'])
@@ -1542,18 +1545,30 @@ test('the denomination gallery supports locality pins and separately corroborate
     assert.equal(church.address, undefined)
     assert.deepEqual(church.destinations, [])
   }
-  for (const slug of ['us-sc-columbia', 'us-nm-albuquerque', 'us-mn-minneapolis', 'us-va-woodbridge', 'co-quindio-quimbaya']) {
+  for (const slug of ['us-sc-columbia', 'us-nm-albuquerque', 'us-va-woodbridge', 'co-quindio-quimbaya']) {
     const church = churches.get(slug)
     assert.equal(church.precision, 'locality')
     assert.ok(church.sources.some(source => source.url === 'https://www.lldmcentenario.org/iglesias-unidas-al-mensaje-apostolico/'))
     assert.deepEqual(church.destinations, [])
   }
-  for (const slug of ['us-mn-saint-paul', 'mx-jal-guadalajara-bethel']) {
+  const bethel = churches.get('mx-jal-guadalajara-bethel')
+  assert.equal(bethel.precision, 'locality')
+  assert.equal(bethel.address, undefined)
+  assert.ok(bethel.sources.some(source => new URL(source.url).hostname === 'www.lldmcentenario.org'))
+  assert.deepEqual(bethel.destinations, [])
+  for (const [slug, address, corroboration] of [
+    ['us-wi-milwaukee', '1316 S Cesar E Chavez Dr, Milwaukee, WI 53204', 'projects.propublica.org'],
+    ['us-mn-minneapolis', '3100 Columbus Ave S, Minneapolis, MN 55407', 'www.lldmcentenario.org'],
+    ['us-mn-saint-paul', '284 Bates Ave, Saint Paul, MN 55106', 'www.lldmcentenario.org'],
+    ['us-ne-omaha', '565 S 24th St, Omaha, NE 68102', 'www.openstreetmap.org'],
+  ]) {
     const church = churches.get(slug)
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.address, undefined)
-    assert.ok(church.sources.some(source => new URL(source.url).hostname === 'www.lldmcentenario.org'))
+    assert.equal(church.precision, 'street')
+    assert.equal(church.address, address)
+    assert.equal(church.time_zone, 'America/Chicago')
     assert.deepEqual(church.destinations, [])
+    assert.ok(church.sources.some(source => new URL(source.url).hostname === corroboration))
+    assert.ok(church.sources.some(source => new URL(source.url).searchParams.get('address') === address))
   }
   const madero = churches.get('mx-tam-ciudad-madero')
   assert.equal(madero.precision, 'street')

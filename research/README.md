@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,321 mapped listings in 38 countries and territories, with 378 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,323 mapped listings in 38 countries and territories, with 383 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -115,7 +115,7 @@ The November 30 snapshot includes 1,321 mapped listings in 38 countries and terr
 | Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 4 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 138 | 138 | 85 | 47 |
+| United States | 140 | 140 | 90 | 47 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
@@ -987,6 +987,16 @@ The November 30 pass adds six U.S. listings. The Queens congregation archive and
 Fontana's registration and the public worship listing use different addresses. The West Los Angeles congregation mirror gives only 901 W., and the public map gives Washington Boulevard. Madison's 2019 congregation report and a current named worship listing identify the same city. Frederick's IRS and named worship records give the same street address as the county's Saint Barnabas Episcopal Chapel listing. These four entries use GeoNames city pins while the entrances are reconciled. The Louisville Greenwood Road lead and the Waterbury result marked closed remain in the queue. [Fontana organization](https://projects.propublica.org/nonprofits/organizations/954762143) · [Madison report](https://lldmnews.com/3415-2/) · [Frederick worship layer](https://fcgis.frederickcountymd.gov/server_pub/rest/services/Basemap/PointsOfInterest/MapServer/4) · [Worldwide queue](worldwide-queue.json)
 
 National City's signed-out Live tab showed “No hay videos para mostrar.” San Antonio's Delgado site displayed its worship times, and the linked YouTube player was unreachable in this environment. The Centenario page headed “En Vivo” still linked the previously verified Guápiles recording. The Wisconsin opening post displayed a photo album. This pass yielded no new public service player. [National City Live](https://www.facebook.com/lldmnationalcity/live/) · [San Antonio congregation](https://www.lldmsat.org/) · [Centenario broadcast page](https://www.lldmcentenario.org/en-vivo/)
+
+### Midwest worship profiles and directions
+
+Milwaukee and Omaha join the map. Milwaukee's current worship profile gives 1316 S Cesar E Chavez Dr. The IRS record uses the denomination's extended name and lists 1310 S 16th St. The route to the worship-profile address returned from the Mitchell Street library, and the Census matched that street number. Omaha's named worship profile links the denomination and gives 565 S 24th St, which the Census matches. On retry, the address returned a route from the civic center and the named church returned a five-minute walk from the children's museum. Both pins represent approximate streets. [Milwaukee registry](https://projects.propublica.org/nonprofits/organizations/391708464) · [Omaha worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+Del+Mundo+Berea+Omaha+Nebraska)
+
+Minneapolis and Saint Paul gained distinct directions to Columbus Avenue and Bates Avenue. The denomination reports establish the two congregations. Their named worship profiles give the street numbers, and both routes returned from public libraries. In Indianapolis, the worship profile, legal registration, named OpenStreetMap building and Census match agree on Shelby Street, and the route returned from the Garfield Park library. The three pins use approximate Census street points. [Saint Paul congregation report](https://www.lldmcentenario.org/saint-paul-minnesota-un-nuevo-capitulo-en-el-ano-del-centenario/) · [Indianapolis building](https://www.openstreetmap.org/way/958945369)
+
+Delavan has two routable worship profiles and still needs confirmation of current use. Its signed-out Live tab showed no videos. East Chicago's map number differs from the records for the church parcels. Pontiac's short-name registry and map match still need a source establishing denomination affiliation. Beloit's Harrison Avenue profile remains a lead while its affiliation and current use are verified. [Delavan Live](https://www.facebook.com/LaLuzDelMundoDelavanWisconsinUSA/live/) · [Lake County parcels](https://www.arcgis.com/home/item.html?id=56508803647f4fc6bd1690325a795d56) · [Worldwide queue](worldwide-queue.json)
+
+The Ohio, Iowa, Nebraska, Kansas, North Dakota, South Dakota, Kentucky and West Virginia IRS files yielded ten broad name matches among 190,995 records. The Spanish matches correspond to the existing Miller and Louisville leads. The other matches need affiliation checks. Omaha came from its named worship profile. The National City recording played again without signing in. Its Live tab showed no videos. [IRS organization files](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Spain numbered directions and Madrid Centro playback
 
