@@ -14,7 +14,13 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.sources.some(source => source.url === 'https://www.facebook.com/lldmnationalcity/'))
-  assert.deepEqual(nationalCity.destinations, [])
+  assert.equal(nationalCity.destinations.length, 1)
+  const [nationalCityRecording] = nationalCity.destinations
+  assert.equal(nationalCityRecording.kind, 'watch')
+  assert.equal(nationalCityRecording.state, 'ended')
+  assert.equal(nationalCityRecording.url, 'https://www.facebook.com/reel/1309414488028619/')
+  assert.equal(nationalCityRecording.label, 'Ver grabación · 25 may. 2026')
+  assert.ok(nationalCity.sources.some(source => source.url === nationalCityRecording.url))
   const malabo = pilotDirectory.churches.find(church => church.slug === 'gq-malabo')
   const timbabe = pilotDirectory.churches.find(church => church.slug === 'gq-malabo-timbabe')
   assert.equal(malabo.locality, 'Ela Nguema')
@@ -164,9 +170,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     new Intl.DateTimeFormat('es', { timeZone: church.time_zone })
   }
 
+  const recordings = new Set([replay, baptismReplay, nationalCityRecording])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
-    if (target !== replay && target !== baptismReplay) assert.equal(target.state, 'unknown')
+    assert.equal(target.state, recordings.has(target) ? 'ended' : 'unknown')
     assert.equal(target.live_until, undefined)
   }
 })
@@ -445,6 +452,19 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const irapuato = churches.get('mx-gto-irapuato')
+  assert.equal(irapuato.address, 'Calle Río Balsas 506, Niños Héroes, 36668 Irapuato, Guanajuato')
+  assert.ok(irapuato.sources.some(source => source.name.endsWith('Registro 1332348')))
+  assert.deepEqual(irapuato.destinations, [])
+  const romita = churches.get('mx-gto-romita-cuauhtemoc')
+  assert.equal(romita.precision, 'street')
+  assert.equal(romita.address, undefined)
+  assert.ok(romita.sources.some(source => source.url === 'https://www.facebook.com/profile.php?id=100064347056092'))
+  assert.deepEqual(romita.destinations, [])
+  const benitoJuarez = churches.get('mx-sin-benito-juarez-campo-gobierno')
+  assert.equal(benitoJuarez.precision, 'locality')
+  assert.equal(benitoJuarez.time_zone, 'America/Mazatlan')
+  assert.equal(benitoJuarez.address, undefined)
   const acatic = churches.get('mx-jal-acatic-agua-blanca')
   assert.equal(acatic.address, 'Calle Ignacio Altamirano 62, Agua Blanca, 45470 Acatic, Jalisco')
   const tequilaJalisco = churches.get('mx-jal-tequila')

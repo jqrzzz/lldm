@@ -1,6 +1,10 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "national-city-may-2026-recording": {"url": "https://www.facebook.com/reel/1309414488028619/", "outcome": "The public congregation Reels page links this dated May 25 youth retreat clip. The 36-second player advanced past five seconds in fresh signed-out mobile and desktop sessions. A recurring public service player remains unverified."},
+    "houston-2018-video-archive": {"url": "https://lldmhoustoncentral.org/videos/", "outcome": "The archived congregation page links six dated Facebook videos. The signed-out check displayed an unavailable-video screen for one recording, and four links returned HTTP 503. The remaining sampled path did not expose a working player. The linked YouTube Streams page was unreachable."},
+    "mx-gto-romita-videos": {"url": "https://www.facebook.com/100064347056092/videos/", "outcome": "The congregation profile identifies Romita, Guanajuato and opened signed out. The Videos checks yielded no player and one redirected to sign-in. The verified profile remains under Fuentes."},
+    "mx-gto-leon-candelaria-profile": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+LA+CANDELARIA+Le%C3%B3n+de+los+Aldama+Guanajuato", "outcome": "The public temple profile identifies Nueva Candelaria and links the LLDM León publisher. The registry names nearby La Candelaria. The publisher profile requested sign-in and its Videos tab returned HTTP 503."},
     "mx-jal-lazaro-cardenas-baptism-replay": {"url": "https://www.facebook.com/LldmLCardenas/videos/1898690304009413/", "outcome": "The named Lázaro Cárdenas, Jalisco publisher identifies a baptism ceremony from September 7, 2025. The 73-second recording played in signed-out mobile Chromium. The regional publisher's relationship to the specific Cocula worship site remains under review."},
     "mx-jal-hermosa-provincia-temple": {"url": "https://www.openstreetmap.org/way/695998100", "outcome": "Geofabrik maps the international worship building. The nearby DENUE jurisdiction entries do not resolve the numbered entrance. The Guadalajara congregation profile opened in mobile Chromium and its Videos tab requested Facebook sign-in."},
     "mx-mor-cuautla-pablo-publisher": {"url": "https://www.facebook.com/lldm.fmadero/", "outcome": "The public temple map for Pablo Torres Burgos links this page. Its title names Francisco I. Madero in Cuautla. Verify the relationship before assigning this publisher to Pablo Torres Burgos."},
@@ -35,7 +39,7 @@
     },
     "national-city-congregation": {
       "url": "https://www.facebook.com/lldmnationalcity/",
-      "outcome": "The congregation page and an independent directory identify the same venue. U.S. Census address-range coordinates corroborate 605 E 8th St. The page, profile and video routes redirected to sign-in in signed-out mobile browser checks, so the page remains a congregation source."
+      "outcome": "The congregation page and an independent directory identify the same venue. U.S. Census address-range coordinates corroborate 605 E 8th St. The profile opened in the latest signed-out mobile check. The dated recording and Videos tab were checked separately."
     },
     "national-city-videos": {"url": "https://www.facebook.com/lldmnationalcity/videos/", "outcome": "The November 30 signed-out mobile retry redirected to Facebook sign-in. Public search did not produce a direct local service player."},
     "mx-ver-tequila-map": {"url": "https://www.openstreetmap.org/way/1543303228", "outcome": "The mapped church and DENUE record 4359784 both identify Tequila in Veracruz. Their points differ by 137 meters. GeoNames 3515799 supplies the municipal seat point. Verify the public entrance and congregation broadcast link."},
@@ -389,12 +393,14 @@
     {"id": "us-wa-vancouver", "locality": "Vancouver, Washington", "country_code": "US", "source_ids": ["us-pacific-northwest-venue-checks", "us-wa-vancouver-orthodox-building"], "public_slug": "us-wa-vancouver", "needs": ["public_destination"]},
     {"id": "us-hi-hilo", "locality": "Hilo", "country_code": "US", "source_ids": ["us-pacific-northwest-venue-checks"], "public_slug": "us-hi-hilo", "needs": ["street_number", "public_destination"]},
     {"id": "us-hi-kihei", "locality": "Kīhei", "country_code": "US", "source_ids": ["us-hi-kihei-map"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
-    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation", "national-city-videos"], "needs": ["public_destination"], "public_slug": "national-city"},
+    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation", "national-city-videos", "national-city-may-2026-recording"], "needs": ["public_destination"], "public_slug": "national-city"},
     {"id": "mx-ver-tequila", "locality": "Tequila, Veracruz", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-tequila-map"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-tequila"},
     { "id": "us-queens", "locality": "Queens", "country_code": "US", "source_ids": ["queens-archive"], "needs": ["venue", "public_destination"] },
     {"id": "us-phoenix", "locality": "Phoenix", "country_code": "US", "source_ids": ["world-prototype", "phoenix-congregation"], "needs": ["public_playback"], "public_slug": "us-az-phoenix"},
     { "id": "us-los-angeles", "locality": "Los Ángeles", "country_code": "US", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
-    {"id": "us-houston", "locality": "Houston", "country_code": "US", "source_ids": ["world-prototype", "houston-congregation"], "needs": ["public_destination"], "public_slug": "us-tx-houston-central"},
+    {"id": "us-houston", "locality": "Houston", "country_code": "US", "source_ids": ["world-prototype", "houston-congregation", "houston-2018-video-archive"], "needs": ["public_destination"], "public_slug": "us-tx-houston-central"},
+    {"id": "mx-gto-romita-cuauhtemoc", "locality": "Romita · Cuauhtémoc", "country_code": "MX", "source_ids": ["inegi-denue", "mx-gto-romita-videos"], "needs": ["venue", "public_destination"], "public_slug": "mx-gto-romita-cuauhtemoc"},
+    {"id": "mx-gto-leon-candelaria", "locality": "León · Candelaria", "country_code": "MX", "source_ids": ["inegi-denue", "mx-gto-leon-candelaria-profile"], "needs": ["venue", "public_destination"], "public_slug": "mx-gto-leon-candelaria"},
     {"id": "us-san-antonio-delgado", "locality": "San Antonio · Delgado", "country_code": "US", "source_ids": ["san-antonio"], "needs": ["public_destination"], "public_slug": "san-antonio"},
     {"id": "us-az-avondale", "locality": "Avondale", "country_code": "US", "source_ids": ["arizona-congregations", "centenario-regional-news"], "needs": ["public_destination"], "public_slug": "us-az-avondale"},
     {"id": "us-az-tucson", "locality": "Tucson", "country_code": "US", "source_ids": ["arizona-congregations", "az-tucson-venue"], "needs": ["public_destination"], "public_slug": "us-az-tucson"},

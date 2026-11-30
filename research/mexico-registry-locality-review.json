@@ -95,9 +95,10 @@
   "name_variant_review": {
     "scope": "Previously unreviewed fixed worship sites with distinctive LLDM display-name variants, the official denomination domain and an LLDM worship label, or a specific worship label and distinctive legal-name variant. Reviews exclude administrative and conflicting denominational names.",
     "reviewed_registration_count": 102,
-    "published_locality_count": 65,
+    "published_locality_count": 64,
     "published_street_slugs": ["mx-bc-mexicali-lucerna", "mx-gto-celaya-lagos", "mx-mich-uruapan-28-de-octubre", "mx-nay-bucerias-javier-ovando", "mx-qro-san-juan-del-rio-vista-hermosa", "mx-roo-playa-del-carmen-colosio", "mx-son-navojoa-tierra-blanca", "mx-dgo-gomez-palacio-ruben-jaramillo", "mx-nl-linares", "mx-tam-ciudad-victoria"],
     "held_registrations": [
+      {"denue_id": "1330499", "state": "Guanajuato", "municipality": "Irapuato", "locality": "Irapuato", "locality_key": "110170001", "identity": ["denomination_display_variant"], "reason": "The legal owner is Congregación Independiente A.R. and the Colonia Juárez venue is uncorroborated. The Irapuato listing uses the corroborated Río Balsas temple instead.", "existing_slugs": ["mx-gto-irapuato"]},
       {"denue_id": "469911", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "identity": ["denomination_display_variant", "denomination_website_in_registry"], "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
       {"denue_id": "476949", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
       {"denue_id": "9598190", "state": "Ciudad de México", "municipality": "Azcapotzalco", "locality": "Azcapotzalco", "locality_key": "090020001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-cdmx-azcapotzalco"]},
