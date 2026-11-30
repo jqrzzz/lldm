@@ -315,6 +315,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'bo-las-brisas-sunday-school-excerpt', 'bo-warnes-greeting-recording', 'bo-warnes-choir-recording', 'bo-tarija-greeting-recording',
     'lldm-bolivia-fifty-years-recording', 'lldm-bolivia-centennial-preparations',
     'ar-rafael-castillo-baptism-recording', 'ar-corrientes-greeting-recording', 'ar-mendoza-greeting-recording',
+    'ar-mendoza-sign-language-recording',
     'lldm-argentina-choir-excerpt', 'lldm-buenos-aires-december-baptism-recording',
     'uy-general-flores-santa-cena-recording', 'uy-general-flores-greeting-recording',
     'uy-aparicio-saravia-outreach-recording', 'uy-paysandu-first-stone-recording',
@@ -892,11 +893,27 @@ test('Argentina keeps the capital and provincial Buenos Aires congregations dist
     .every(church => church.precision === 'street' && church.position_attribution === 'osm'))
   assert.ok(lugano.sources.some(source => new URL(source.url).hostname === 'servicios.usig.buenosaires.gob.ar'))
   assert.ok(virreyDelPino.sources.some(source => new URL(source.url).hostname === 'apis.datos.gob.ar'))
-  assert.equal([...churches.values()].filter(church => church.address).length, 4)
-  assert.equal(churches.get('ar-salta').precision, 'street')
+  assert.equal([...churches.values()].filter(church => church.address).length, 7)
+  for (const [slug, address, osmWay] of [
+    ['ar-corrientes', 'F5GC+F3, Corrientes, Argentina', 1070300007],
+    ['ar-mendoza', 'José Hernández 1857, Guaymallén, Mendoza, Argentina', 163088698],
+    ['ar-salta', '6H54+67, Salta, Argentina', 196242250],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/way/${osmWay}`))
+  }
   assert.equal(churches.get('ar-misiones-posadas').precision, 'locality')
   assert.equal(churches.get('ar-misiones-posadas').time_zone, 'America/Argentina/Cordoba')
-  assert.equal(churches.get('ar-mendoza').time_zone, 'America/Argentina/Mendoza')
+  const mendoza = churches.get('ar-mendoza')
+  assert.equal(mendoza.time_zone, 'America/Argentina/Mendoza')
+  assert.equal(mendoza.locality, 'Guaymallén')
+  assert.ok(mendoza.sources.some(source => new URL(source.url).hostname === 'apis.datos.gob.ar'))
+  assert.deepEqual(mendoza.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/1378273113417294/', 'https://www.facebook.com/reel/293820939717933/',
+  ])
   const broadcasts = pilotDirectory.broadcasts.filter(destination => ['lldm-argentina-', 'lldm-buenos-aires-']
     .some(prefix => destination.id.startsWith(prefix)))
   assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [

@@ -76,11 +76,11 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 389 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 392 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
-| Argentina | 8 | 8 | 4 | 3 |
+| Argentina | 8 | 8 | 7 | 4 |
 | Australia | 4 | 4 | 2 | 4 |
 | Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 4 | 3 |
@@ -604,6 +604,14 @@ Five recordings advanced in a signed-out mobile browser. The congregation clips 
 
 The earlier national religious register result in Florencio Varela still needs separate denomination and public worship evidence. The current lookup did not reproduce the result. The Jujuy page confirms a regional batallón and leaves the current worship locality open. Córdoba, González Catán, Resistencia and Tucumán remain in the research queue while current locations are checked. [Registro Nacional de Cultos](https://www.cancilleria.gob.ar/es/ministerio-de-relaciones-exteriores-comercio-internacional-y-culto/secretaria-de-culto/registro) · [Worldwide queue](worldwide-queue.json)
 
+
+### Argentina civic addresses and register follow-up
+
+Corrientes, Salta and Mendoza gained directions. The published Corrientes code returned a route from Plaza Cabral. Salta uses the code on its worship profile since the street address lists a range. The Mendoza profile gives José Hernández 1857, and Georef places the street number in Guaymallén. A 120-metre walking route returned from Escuela Profesor Luis Quesada. OpenStreetMap supplies the three approximate street points. The local Mendoza sign-language recording played without signing in and appears alongside the existing greeting. [Corrientes street](https://www.openstreetmap.org/way/1070300007) · [Mendoza street](https://www.openstreetmap.org/way/163088698) · [Mendoza recording](https://www.facebook.com/reel/293820939717933/)
+
+The open-data catalog links a 2018 register export that returned HTTP 404. The current public register filter returned record 5312 in Florencio Varela under Iglesia del Dios Vivo Columna y Baluarte de la Verdad. The registry and civic map establish the registered address. A separate source linking the organization to LLDM and confirming public worship use remains open. Georef confirms Chile 150 in General Rodríguez and Carbajal 779 in Libertad, Merlo. Their map profiles returned routes before the denomination affiliations could be corroborated. [Public register](https://www.cancilleria.gob.ar/es/ministerio-de-relaciones-exteriores-comercio-internacional-y-culto/secretaria-de-culto/registro) · [Open-data catalog record](https://datos.gob.ar/dataset/exterior-registro-nacional-cultos) · [Worldwide queue](worldwide-queue.json)
+
+The Córdoba worship profile has a Georef-confirmed street number, and its relation to the 2019 baptism report remains open. The Garupá map result needs a source linking it to the existing Posadas congregation. A route from González Catán station to the published Virrey del Pino address was about 19 kilometres by road. The sign-language recording confirms the event locality and remains available in **Ver** while a separate worship venue is checked. The Tucumán greeting also played again, and the San Miguel worship profile still needs corroboration. The National City recording played signed out and its Live tab showed no videos. [Córdoba report](https://lldmnews.com/2923-2/) · [González Catán recording](https://www.facebook.com/reel/2367683880435878/) · [Tucumán greeting](https://www.facebook.com/reel/812105476395578/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Uruguay congregation coverage and public recordings
 
