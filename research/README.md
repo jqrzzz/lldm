@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,204 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 27 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,210 mapped listings in 35 countries and territories, with 202 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 29 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -84,7 +84,7 @@ The November 30 snapshot includes 1,204 mapped listings in 35 countries and terr
 | Australia | 3 | 3 | 1 | 0 |
 | Belgium | 1 | 1 | 1 | 0 |
 | Belize | 4 | 4 | 0 | 3 |
-| Bolivia | 4 | 4 | 0 | 1 |
+| Bolivia | 10 | 10 | 1 | 9 |
 | Brazil | 3 | 3 | 1 | 2 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 25 | 25 | 7 | 5 |
@@ -516,6 +516,17 @@ The national publisher names Lambaré, where a current worship profile links the
 Four recordings advanced in a signed-out mobile browser. The three congregation greetings are linked in **Ver** and on their detail pages. The national May 7, 2024 greeting and Reels archive also appear in **Ver**. The checked Live tabs showed no previous videos. Recurring services and schedules remain unverified. [Luque recording](https://www.facebook.com/reel/937895410484059/) · [National greeting](https://www.facebook.com/reel/819720960085371/) · [Paraguay archive](https://www.facebook.com/LldmParaguayOficial/reels/)
 
 Asunción event coverage still needs reconciliation with a separate regular worship venue. The Limpio and Ciudad del Este map profiles need matching denomination evidence. The Alto Paraná and Pedro Juan Caballero greetings establish regional activity. The Villarrica map profile is marked permanently closed. The public-data portal remained under maintenance, and the 2019 information response referred to a register attachment that did not load on the public request page. [Asunción report](https://lldmnews.com/3214-2/) · [Public data portal](https://www.datos.gov.py/) · [Worldwide queue](worldwide-queue.json)
+
+
+### Bolivia congregation coverage and public recordings
+
+Six additions bring Bolivia to ten congregations. Cochabamba · Central, Riberalta and Warnes · La Noria use OpenStreetMap street estimates supported by congregation pages and named worship profiles. Cochabamba · Central and Capinota are distinct. The 2019 Satélite Norte report and named local publisher support a separate approximate neighborhood pin. Tarija and Trinidad use city points while their worship entrances are checked. [Cochabamba congregation](https://www.facebook.com/100064672726581/about_contact_and_basic_info/) · [Warnes congregation](https://www.facebook.com/LLDMWarnes/about_contact_and_basic_info/) · [Satélite Norte report](https://lldmnews.com/2571-2/) · [Riberalta publisher](https://www.facebook.com/lldmriberalta.bolivia/reels/)
+
+The Las Brisas publisher links directly to the worship listing at Río Madera 160, and the listing links back to the congregation. **Cómo llegar** uses this published address. The pin uses the approximate OpenStreetMap street segment. The invitations reviewed refer to specific dated services. [Congregation invitation](https://www.facebook.com/laluzdelmundobo/videos/1845978109563502/) · [Published location](https://maps.app.goo.gl/mnYb1wr9hwSdR5ReA) · [Calle Río Madera](https://www.openstreetmap.org/way/85185124)
+
+Ten recordings advanced in signed-out mobile tests. They include the Zona Oriente Sunday school excerpt, the El Alto publisher's concert in La Paz, the Oruro baptism report, and recordings from Cochabamba, Tarija, Warnes, Riberalta and Trinidad. The Bolivia archive opened signed out and its Live tab listed no prior videos. A recurring publicly watchable service remains unverified. [Sunday school excerpt](https://www.facebook.com/100071744772809/videos/226056975241648/) · [Oruro recording](https://www.facebook.com/noticiaslldmnews/videos/264471312522318/) · [Bolivia national archive](https://www.facebook.com/IglesiaLaLuzDelMundoBolivia/reels/)
+
+The public government page explains how legal registrations are published. The gazette and open-data searches did not yield a current national worship-site list. Sucre, Yacuiba and a separate La Paz city venue remain in the queue. Potosí and other provincial searches returned similarly named churches, including a Baptist listing in Potosí. [Government procedure](https://www.gob.bo/tramites/publicacion-de-personerias-juridicas-de-organizaciones-religiosas) · [Geofabrik Bolivia](https://download.geofabrik.de/south-america/bolivia.html) · [Worldwide queue](worldwide-queue.json)
 
 
 ### Veracruz venue and San Diego viewing follow-up

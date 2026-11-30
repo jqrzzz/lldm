@@ -224,6 +224,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-panama-centennial-changuinola',
     'py-lambare-greeting-recording', 'py-la-lomita-greeting-recording', 'py-luque-greeting-recording',
     'lldm-paraguay-greeting-recording',
+    'bo-riberalta-greeting-recording', 'bo-trinidad-outreach-recording', 'bo-cochabamba-greeting-recording',
+    'bo-el-alto-la-paz-choir-recording', 'bo-oruro-baptism-recording', 'bo-las-brisas-greeting-recording',
+    'bo-las-brisas-sunday-school-excerpt', 'bo-warnes-greeting-recording', 'bo-tarija-greeting-recording',
+    'lldm-bolivia-fifty-years-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -363,11 +367,40 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
-  const elAlto = churches.get('bo-el-alto')
-  assert.equal(elAlto.precision, 'locality')
-  assert.equal(elAlto.address, undefined)
-  assert.equal(elAlto.time_zone, 'America/La_Paz')
-  assert.equal(elAlto.destinations[0].state, 'unknown')
+})
+
+test('Bolivia separates verified directions, neighborhood pins and recorded events', () => {
+  const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'BO')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 10)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/La_Paz')
+    assert.deepEqual(church.schedules, [])
+    for (const target of church.destinations) {
+      assert.equal(target.kind, 'watch')
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  const lasBrisas = churches.get('bo-santa-cruz-las-brisas')
+  assert.equal(lasBrisas.address, 'Calle Río Madera 160, Santa Cruz de la Sierra, Bolivia')
+  assert.equal(lasBrisas.precision, 'street')
+  assert.equal(lasBrisas.position_attribution, 'osm')
+  assert.equal(lasBrisas.destinations[0].id, 'bo-las-brisas-sunday-school-excerpt')
+  assert.equal([...churches.values()].filter(church => church.address).length, 1)
+  const laNoria = churches.get('bo-santa-cruz-warnes')
+  const satelite = churches.get('bo-santa-cruz-satelite-norte')
+  assert.equal(laNoria.precision, 'street')
+  assert.equal(satelite.precision, 'locality')
+  assert.equal(satelite.locality, 'Satélite Norte')
+  assert.notEqual(laNoria.latitude, satelite.latitude)
+  assert.deepEqual(satelite.destinations, [])
+  assert.notEqual(churches.get('bo-cochabamba-centro').latitude, churches.get('bo-cochabamba-capinota').latitude)
+  assert.equal(churches.get('bo-el-alto').precision, 'locality')
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 9)
+  const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Bolivia')
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['channel', 'unknown']])
 })
 
 test('Panama distinguishes local congregations, an event recording and the national archive', () => {
