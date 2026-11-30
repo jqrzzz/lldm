@@ -1,6 +1,11 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-oax-lomas-de-santa-rosa-videos": {"url": "https://www.facebook.com/61552145603034/videos/", "outcome": "The Cerro del Oro worship profile links this publisher. Its profile, Videos and Reels returned HTTP 503 during the signed-out checks."},
+    "mx-oax-pinotepa-don-luis-map": {"url": "https://www.google.com/maps?q=Iglesia+La+Luz+del+Mundo+Pinotepa+de+Don+Luis+Ju%C3%A1rez+Oaxaca", "outcome": "The Don Luis registry uses Benito Juárez. The search returned a differently named municipality, Santiago Pinotepa Nacional. Verify the separate congregation and location."},
+    "mx-oax-ixtepec-map": {"url": "https://www.google.com/maps?q=La+Luz+del+Mundo+Ciudad+Ixtepec+colonia+Doctores+Oaxaca", "outcome": "The Ciudad Ixtepec query returned the Oaxaca de Juárez · José Vasconcelos profile. A separate result from another query was in Juchitán. Confirm Libertad in Ciudad Ixtepec independently."},
+    "mx-oax-salina-cruz-santa-rosa-map": {"url": "https://www.google.com/maps?q=Iglesia+Evang%C3%A9lica+La+Luz+del+Mundo+Mazatl%C3%A1n+Santa+Rosa+Salina+Cruz", "outcome": "The public profile names Santa Rosa in Salina Cruz. The registry lists Iglesia Evangélica Luz del Mundo A.R. on Mazatlán. Verify the denomination and exact venue."},
+    "mx-oax-juchitan-martires-worship": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+MARTIRES+31+DE+JULIO+Juchit%C3%A1n+de+Zaragoza+Oaxaca", "outcome": "The Mártires 31 de Julio registry and named temple agree on the neighborhood. The profile gives 21 de Marzo 121 and the registry gives Heliodoro Charis Castro. The public pin represents Juchitán."},
     "mx-nay-sauces-videos": {"url": "https://www.facebook.com/lldmsauces/videos/", "outcome": "The Los Sauces worship profile links this publisher. The profile requested sign-in, Videos returned HTTP 503 and Reels yielded a generic Facebook page with no player."},
     "mx-nay-guamuchil-facebook": {"url": "https://www.facebook.com/p/La-Luz-Del-Mundo-El-Guamuchil-Nayarit-61579872102858/", "outcome": "Public search associates this publisher with El Guamúchil. The profile and Videos returned HTTP 503 while signed out."},
     "mx-nay-bahia-youtube": {"url": "https://www.youtube.com/channel/UC-oyPAzTY8QcEBqjxNB7VPA/streams", "outcome": "The indexed channel identifies Bahía de Banderas. The Streams URL could not connect in the signed-out test. The publisher may serve multiple congregations."},
@@ -432,6 +437,11 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-oax-santa-rosa-media", "locality": "Oaxaca de Juárez · Lomas de Santa Rosa", "country_code": "MX", "source_ids": ["mx-oax-lomas-de-santa-rosa-videos"], "needs": ["public_destination", "signed_out_playback"], "public_slug": "mx-oax-oaxaca-lomas-de-santa-rosa"},
+    {"id": "mx-oax-pinotepa-de-don-luis", "locality": "Pinotepa de Don Luis", "country_code": "MX", "source_ids": ["mx-oax-pinotepa-don-luis-map"], "needs": ["separate_site_check", "current_public_worship_venue"]},
+    {"id": "mx-oax-ciudad-ixtepec", "locality": "Ciudad Ixtepec", "country_code": "MX", "source_ids": ["mx-oax-ixtepec-map"], "needs": ["separate_site_check", "current_public_worship_venue"]},
+    {"id": "mx-oax-salina-cruz-santa-rosa", "locality": "Salina Cruz · Santa Rosa", "country_code": "MX", "source_ids": ["mx-oax-salina-cruz-santa-rosa-map"], "needs": ["denomination_affiliation", "current_public_worship_venue"]},
+    {"id": "mx-oax-juchitan-martires-street", "locality": "Juchitán · Mártires 31 de Julio", "country_code": "MX", "source_ids": ["mx-oax-juchitan-martires-worship"], "needs": ["street_confirmation"], "public_slug": "mx-oax-juchitan-martires-31-de-julio"},
     {"id": "mx-nay-los-sauces-media", "locality": "Tepic · Los Sauces", "country_code": "MX", "source_ids": ["mx-nay-sauces-videos"], "needs": ["public_destination", "signed_out_playback"], "public_slug": "mx-nay-tepic-los-sauces"},
     {"id": "mx-nay-el-guamuchil-media", "locality": "El Guamúchil · Bahía de Banderas", "country_code": "MX", "source_ids": ["mx-nay-guamuchil-facebook"], "needs": ["public_destination", "signed_out_playback"], "public_slug": "mx-nay-el-guamuchil"},
     {"id": "mx-nay-bahia-media", "locality": "Bahía de Banderas", "country_code": "MX", "source_ids": ["mx-nay-bahia-youtube"], "needs": ["publisher_coverage", "signed_out_playback"]},
