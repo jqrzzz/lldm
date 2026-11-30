@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,194 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 23 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,202 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 25 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -103,7 +103,7 @@ The November 30 snapshot includes 1,194 mapped listings in 35 countries and terr
 | Mexico | 754 | 754 | 118 | 16 |
 | New Zealand | 1 | 1 | 0 | 0 |
 | Nicaragua | 14 | 14 | 0 | 1 |
-| Panama | 4 | 4 | 0 | 1 |
+| Panama | 12 | 12 | 0 | 9 |
 | Paraguay | 1 | 1 | 0 | 0 |
 | Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
@@ -496,6 +496,17 @@ The follow-up adds **Cuenca**, **Daule**, **Machala · 24 de Septiembre** and **
 Seven Ecuador recordings advanced in signed-out mobile checks. The four local links cover Ambato, Esmeraldas, Guayaquil and Machala. The national archive includes two November 2 past broadcasts and an alabanza excerpt. Guayaquil Central is identified as the publisher of the Sunday school excerpt. The city has one pin while the relationship between the two public Guayaquil publishers is checked. A recurring public service and any regular local times remain unverified. [Guayaquil Sunday school](https://www.facebook.com/reel/1442604274595111/) · [Esmeraldas recording](https://www.facebook.com/reel/1111703003497901/) · [National broadcast recording](https://www.facebook.com/LldmEcuador/videos/2976848062707620/) · [Ecuador archive](https://www.facebook.com/LldmEcuador/reels/)
 
 The Ecuador-wide search compared denomination archives, local publisher pages, public worship listings and the Geofabrik extract. The government religious-registration route did not supply a worship-site list. El Coca's historic reports and current map profile have conflicting locality details. Machala Centro, Santo Domingo and Tulcán remain in the queue with their respective affiliation or venue gaps. The Ibarra and Portoviejo results identify similarly named churches. The Milagro result needs an affiliation check. [Government registration route](https://www.ministeriodegobierno.gob.ec/otorgamiento-de-personeria-juridica-a-las-organizaciones-religiosas-y-o-sociales-de-creencia-y-conciencia-sin-fines-de-lucro/) · [Geofabrik Ecuador](https://download.geofabrik.de/south-america/ecuador.html) · [Worldwide queue](worldwide-queue.json)
+
+
+### Panama congregation coverage and public recordings
+
+The follow-up adds Arraiján · San José, Cochigró · La Mina, David, Guabito, Las Garzas, Las Mañanitas, Las Tablas and Santiago de Veraguas. The first-party San José recording and current worship profile place the temple in Nuevo Arraiján. The national publisher identifies La Mina in Cochigró. The Las Tablas publisher names Changuinola and Bocas del Toro. All eight new pins show approximate localities. [San José temple](https://www.facebook.com/reel/1122343488953194/) · [La Mina congregation](https://www.facebook.com/reel/816372587896898/) · [Las Tablas congregation](https://www.facebook.com/reel/1327935239070856/)
+
+Local pages and listings identify David, Guabito, Las Garzas and Santiago. The Las Mañanitas map profile links the denomination and shares a public phone with a listing whose coordinates fall in the same Panama City area. The locality point avoids the conflicting Cermeño Campana address text. La Chorrera listings use the variants Luis and Tuis Martins. OpenStreetMap's nearby Calle Luis Martínez supplies a street estimate while the entrance is checked. [David congregation](https://www.facebook.com/100071068244204/about_contact_and_basic_info/) · [Guabito congregation](https://www.facebook.com/LLDMGuabitoPanama/about_contact_and_basic_info/) · [Santiago congregation](https://www.facebook.com/61574078276945/about_contact_and_basic_info/) · [Calle Luis Martínez](https://www.openstreetmap.org/way/737729613)
+
+Ten recordings advanced in a signed-out mobile browser, nine associated with individual churches and the national Centenario excerpt in Changuinola. A direct greeting replaces the Nueva Esperanza profile as its viewing link. The national Reels archive opened. The Live tab lists prior sports broadcasts, and the national and Guabito YouTube Streams pages were unavailable from the verification environment. A recurring public worship service remains unverified. [La Chorrera choir](https://www.facebook.com/reel/970858667766407/) · [Nueva Esperanza greeting](https://www.facebook.com/reel/1169967618207517/) · [Panama archive](https://www.facebook.com/laluzdelmundopanama/reels/)
+
+The province surveys covered denomination archives, public map profiles, local publisher pages and the Central America OpenStreetMap extract. The government nonprofit route and open-data catalog returned HTTP 503. Corriente Grande has a first-party report and two same-name localities in Bocas del Toro. Its district and pin remain open. The queue also records San Pedrito, Colón, the remaining Bocas del Toro profiles and two Darién leads. [Corriente Grande report](https://www.facebook.com/reel/3108909949292947/) · [Registry route](https://www.mingob.gob.pa/asociaciones-sin-fines-de-lucro/) · [Worldwide queue](worldwide-queue.json)
 
 
 ### Veracruz venue and San Diego viewing follow-up

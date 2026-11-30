@@ -218,6 +218,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'ec-ambato-congregation-recording', 'ec-esmeraldas-public-clip', 'ec-guayaquil-sunday-school-excerpt',
     'ec-machala-24-greeting-recording', 'lldm-ecuador-november-broadcast-replay',
     'lldm-ecuador-november-replay', 'lldm-ecuador-worship-excerpt',
+    'pa-la-chorrera-choir-recording', 'pa-david-anniversary-recording', 'pa-las-garzas-greeting-recording',
+    'pa-guabito-anniversary-recording', 'pa-la-mina-congregation-recording', 'pa-nueva-esperanza-greeting-recording',
+    'pa-arraijan-san-jose-temple-recording', 'pa-las-tablas-anniversary-recording', 'pa-tocumen-greeting-recording',
+    'lldm-panama-centennial-changuinola',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -362,28 +366,45 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
-  const laChorrera = churches.get('pa-la-chorrera')
-  assert.equal(laChorrera.precision, 'locality')
-  assert.equal(laChorrera.address, undefined)
-  assert.deepEqual(laChorrera.destinations, [])
-  assert.ok(laChorrera.sources.some(source => source.url === 'https://www.facebook.com/LLDMLaChorreraPanama/'))
-  const tocumen = churches.get('pa-panama-tocumen')
-  const nuevaEsperanza = churches.get('pa-panama-nueva-esperanza')
-  assert.equal(tocumen.precision, 'locality')
-  assert.equal(tocumen.address, undefined)
-  assert.equal(nuevaEsperanza.locality, 'Nueva Esperanza')
-  assert.notEqual(tocumen.longitude, nuevaEsperanza.longitude)
-  assert.equal(nuevaEsperanza.destinations[0].state, 'unknown')
-  const laBarriada = churches.get('pa-bocas-la-barriada')
-  assert.equal(laBarriada.locality, 'Changuinola')
-  assert.equal(laBarriada.precision, 'locality')
-  assert.equal(laBarriada.address, undefined)
-  assert.deepEqual(laBarriada.destinations, [])
   const elAlto = churches.get('bo-el-alto')
   assert.equal(elAlto.precision, 'locality')
   assert.equal(elAlto.address, undefined)
   assert.equal(elAlto.time_zone, 'America/La_Paz')
   assert.equal(elAlto.destinations[0].state, 'unknown')
+})
+
+test('Panama distinguishes local congregations, an event recording and the national archive', () => {
+  const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'PA')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 12)
+  assert.equal(new Set([...churches.values()].map(church => `${church.latitude},${church.longitude}`)).size, 12)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/Panama')
+    const street = church.slug === 'pa-la-chorrera'
+    assert.equal(church.precision, street ? 'street' : 'locality')
+    assert.equal(church.position_attribution, street ? 'osm' : 'geonames')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.schedules, [])
+    for (const destination of church.destinations) {
+      assert.equal(destination.kind, 'watch')
+      assert.equal(destination.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === destination.url))
+    }
+  }
+  const laChorrera = churches.get('pa-la-chorrera')
+  assert.equal(laChorrera.sources[0].url, 'https://www.openstreetmap.org/way/737729613')
+  assert.ok(laChorrera.sources.some(source => source.url === 'https://www.facebook.com/LLDMLaChorreraPanama/'))
+  assert.equal(churches.get('pa-panama-nueva-esperanza').locality, 'Nueva Esperanza')
+  assert.equal(churches.get('pa-bocas-la-barriada').locality, 'Changuinola')
+  assert.deepEqual(churches.get('pa-bocas-la-barriada').destinations, [])
+  assert.equal(churches.get('pa-bocas-las-tablas').region, 'Bocas del Toro, Panamá')
+  assert.equal(churches.get('pa-bocas-las-tablas').sources[0].url, 'https://www.geonames.org/3703895/')
+  assert.equal(churches.get('pa-bocas-la-mina').sources[0].url, 'https://www.geonames.org/12199305/')
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 9)
+  const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Panamá')
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['channel', 'unknown']])
+  assert.equal(broadcasts[1].url, 'https://www.facebook.com/laluzdelmundopanama/reels/')
 })
 
 test('Ecuador uses approximate pins and separates known recordings from the national archive', () => {
