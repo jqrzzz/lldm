@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,289 mapped listings in 36 countries and territories, with 232 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 45 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,289 mapped listings in 36 countries and territories, with 232 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 46 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -85,7 +85,7 @@ The November 30 snapshot includes 1,289 mapped listings in 36 countries and terr
 | Belgium | 1 | 1 | 1 | 0 |
 | Belize | 10 | 10 | 0 | 3 |
 | Bolivia | 10 | 10 | 1 | 9 |
-| Brazil | 3 | 3 | 1 | 2 |
+| Brazil | 3 | 3 | 1 | 3 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 25 | 25 | 7 | 5 |
 | Colombia | 53 | 53 | 2 | 18 |
@@ -905,6 +905,16 @@ The existing Quepos entry now uses the city point. The guide places its listing 
 The Zona Caribe choir, Zona Sur choir and Heredia anniversary recordings advanced on signed-out mobile. The national Reels page shows public clips. The Costa Rica and San Sebastián Live tabs reported no videos, and the Berea Costa Rica YouTube Streams page was unreachable in the test environment. National City's Live tab also showed no videos. [Zona Caribe choir](https://www.facebook.com/reel/925587803271713/) · [Zona Sur choir](https://www.facebook.com/reel/2145079646323187/) · [Heredia anniversary](https://www.facebook.com/reel/460407959219069/) · [Costa Rica Reels](https://www.facebook.com/LaLuzdelMundoCR/reels/)
 
 ### Brazil municipal address review and public recordings
+
+The follow-up verified the active CNPJ 68.772.300/0001-22 for A Luz do Mundo at Estrada Intendente Magalhães 10. The CNPJá company view shows one establishment under that registration root. The Rio detail now links the registration alongside the IBGE and venue sources. The Curitiba and national Facebook video catalogs opened with public clips in signed-out mobile Chromium. **Ver** includes the national archive and Curitiba's detail includes its local archive. Individual clips sampled for this follow-up did not pass the playback check. Existing confirmed recordings remain available, and the archives carry no live status. [Rio registration](https://cnpja.com/office/68772300000122) · [Company establishment view](https://cnpja.com/company/68772300) · [Brazil archive](https://www.facebook.com/100064860991502/videos/) · [Curitiba archive](https://www.facebook.com/100068493614724/videos/)
+
+The 32-city map scan returned several similarly named churches, including the Baptist church in Salvador and an Assembly of God church in Campinas. Two queries returned HTTP 503. The two recovered IBGE municipal archives yielded 11 name matches among 1,318,887 Brasília addresses and seven among 1,390,897 Salvador addresses. The Brasília QNR 1 label “AO LUZ DO MUNDO” and the QNM 6 Pentecostal label need affiliation review. The Salvador rows identify Baptist and Pentecostal churches and a senior residence. The national publisher's Brasília choir credit and Salvador testimony give city context while congregation identities and venues remain open. A public business directory indexed the denomination's full name in São Tomé and Príncipe, and the detailed listing could not be loaded. [Brasília municipal archive](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/53_DF/) · [Salvador municipal archive](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/29_BA/) · [Worldwide queue](worldwide-queue.json)
+
+The offline scanner accepts downloaded IBGE municipal ZIP files and outputs address counts and candidate rows with their official address IDs. Use the IBGE file index to choose municipalities. Review returned names against a congregation source before publishing. [IBGE municipal file index](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/) · [Scanner](../scripts/discover-cnefe.py)
+
+```bash
+python3 scripts/discover-cnefe.py 5300108_BRASILIA.zip 2927408_SALVADOR.zip > cnefe-candidates.json
+```
 
 IBGE's CNEFE municipal file corroborates the Madureira worship profile at Estrada Intendente Magalhães 10. Record 43649782 names Igreja A Luz do Mundo, and its coordinates support the new street pin and directions under the existing Rio listing. The Rio recording remains available from the church detail. [Rio municipal archive](https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/33_RJ/) · [Madureira worship profile](https://www.google.com/maps/search/?api=1&query=Igreja+a+Luz+do+Mundo+Rio+de+Janeiro&query_place_id=ChIJfxIvQcRimQARGk5E7XREKx8) · [Rio publisher](https://www.facebook.com/igrejaaluzdomundobrasil/reels/)
 

@@ -856,6 +856,7 @@ test('Brazil displays corroborated directions and keeps locality pins and record
   assert.equal(rio.position_attribution, 'ibge')
   assert.match(rio.address, /Intendente Magalhães 10, Madureira/)
   assert.ok(rio.sources.some(source => source.name.endsWith('43649782')))
+  assert.ok(rio.sources.some(source => source.url === 'https://cnpja.com/office/68772300000122'))
   const [rioRecording] = rio.destinations
   assert.equal(rioRecording.state, 'ended')
   assert.match(rioRecording.url, /\/1499340951736955\/$/)
@@ -867,15 +868,23 @@ test('Brazil displays corroborated directions and keeps locality pins and record
     assert.equal(church.precision, 'locality')
     assert.equal(church.address, undefined)
   }
-  const [curitibaRecording] = curitiba.destinations
+  const [curitibaRecording, curitibaArchive] = curitiba.destinations
   assert.equal(curitibaRecording.kind, 'watch')
   assert.equal(curitibaRecording.state, 'ended')
   assert.match(curitibaRecording.url, /\/379884930547736\/$/)
+  assert.equal(curitibaArchive.kind, 'channel')
+  assert.equal(curitibaArchive.state, 'unknown')
+  assert.equal(curitibaArchive.url, 'https://www.facebook.com/100068493614724/videos/')
+  assert.ok(curitiba.sources.some(source => source.url === curitibaArchive.url))
   assert.deepEqual(saude.destinations, [])
 
-  const countryRecordings = pilotDirectory.broadcasts.filter(link => link.id.startsWith('lldm-brazil-'))
+  const brazilLinks = pilotDirectory.broadcasts.filter(link => link.id.startsWith('lldm-brazil-'))
+  const countryRecordings = brazilLinks.filter(link => link.kind === 'watch')
   assert.equal(countryRecordings.length, 2)
-  assert.ok(countryRecordings.every(link => link.kind === 'watch' && link.state === 'ended'))
+  assert.ok(countryRecordings.every(link => link.state === 'ended'))
+  const nationalArchive = brazilLinks.find(link => link.kind === 'channel')
+  assert.equal(nationalArchive.url, 'https://www.facebook.com/100064860991502/videos/')
+  assert.equal(nationalArchive.state, 'unknown')
 })
 
 test('Peru has corroborated directions, approximate pins and signed-out recordings', () => {
