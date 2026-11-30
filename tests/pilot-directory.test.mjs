@@ -247,10 +247,15 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(laBarriada.precision, 'locality')
   assert.equal(laBarriada.address, undefined)
   assert.deepEqual(laBarriada.destinations, [])
-  const duran = churches.get('ec-guayas-duran')
-  assert.equal(duran.precision, 'locality')
-  assert.equal(duran.address, undefined)
-  assert.equal(duran.destinations[0].state, 'unknown')
+  const ecuadorSlugs = [
+    'ec-cotopaxi-la-mana', 'ec-esmeraldas', 'ec-guayas-duran', 'ec-guayas-guayaquil', 'ec-loja', 'ec-los-rios-quevedo',
+  ]
+  for (const slug of ecuadorSlugs) {
+    const church = churches.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.destinations, [])
+  }
   const arequipa = churches.get('pe-arequipa-paucarpata')
   assert.equal(arequipa.precision, 'locality')
   assert.equal(arequipa.locality, 'Paucarpata')
