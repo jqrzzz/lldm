@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,326 mapped listings in 38 countries and territories, with 409 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 67 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,328 mapped listings in 38 countries and territories, with 409 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 68 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -84,7 +84,7 @@ The November 30 snapshot includes 1,326 mapped listings in 38 countries and terr
 | Australia | 4 | 4 | 2 | 5 |
 | Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 4 | 3 |
-| Bolivia | 10 | 10 | 7 | 11 |
+| Bolivia | 12 | 12 | 7 | 13 |
 | Brazil | 3 | 3 | 1 | 3 |
 | Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
@@ -1235,6 +1235,14 @@ The Tacna congregation links lldm.org and places its venue in Los Pedregales nea
 The review screened public map results across Peru and searched the denomination's three publishing sites. The national government registry records legal entities. Pativilca, Villa El Salvador and Chiclayo need affiliation evidence. Similar results in Piura and San Juan de Lurigancho were marked permanently closed. [Religious entity register](https://www.gob.pe/institucion/minjus/colecciones/2367-registro-de-entidades-religiosas) · [Worldwide queue](worldwide-queue.json)
 
 The 20-second Lima Sunday-school excerpt, 1:09 Lima greeting, 54-second Trujillo greeting and 2:21 national welcome video played while signed out on mobile. The Lima and Trujillo detail pages link their recordings. **Ver** includes the national archive and its welcome video. The Arequipa, Huaral and Tumbes congregation pages appear in **Fuentes**. Live tabs for those congregations, Cajamarca, Trujillo, Lima, the national publisher and National City reported no videos. The Lima and Huaral YouTube Streams routes were unreachable. [Lima excerpt](https://www.facebook.com/LaLuzdelMundoLima/videos/459993521361627/) · [Peru Reels](https://www.facebook.com/LaLuzDelMundoPeru/reels/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Sucre and Yacuiba locality and playback review
+
+The Sucre congregation's About page gives a description near Avenida Marcelo Quiroga. The targeted map searches did not identify the worship entrance. Its 2024 greeting played for more than seven seconds while signed out on mobile. The Yacuiba publisher's December 2024 public announcement uses the denomination's full name and identifies the local publisher. Its earlier greeting explicitly names Yacuiba and also played for more than seven seconds. GeoNames supplies both city points. The app uses approximate pins while the worship entrances and schedules are checked. [Sucre congregation](https://www.facebook.com/profile.php?id=61553105589241&sk=about_contact_and_basic_info) · [Sucre recording](https://www.facebook.com/reel/4515370358689141/) · [Yacuiba publication](https://www.facebook.com/820397101642256/videos/1387298272679649/) · [Yacuiba recording](https://www.facebook.com/reel/5644584468904756/)
+
+Montero has two similarly named profiles about 2.5 km apart. One gives Calle Ángel Sandoval 289 and the other a location code. Neither profile links the denomination, and the photo checks returned HTTP 503. Tarija's congregation publishes Avenida San Bernardo 2351. A directions service returned walking routes for the address text, and an independent entrance match remains open. The Potosí search returned a Baptist church. [Montero map results](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Columna+y+Apoyo+de+la+Verdad+Montero+Santa+Cruz+Bolivia) · [Tarija congregation](https://www.facebook.com/61577821014865/about_contact_and_basic_info/) · [Worldwide queue](worldwide-queue.json)
+
+The Peru national publisher identifies Lima in its centenary recording, which advanced more than seven seconds on signed-out mobile. The app credits the national publisher. The Tumbes congregation's temple report names the city while the worship address remains open. The Piura profile shows a permanent closure. The sampled local Arequipa, Tacna and Trujillo clips did not sustain playback in the signed-out checks. [Centenary recording from Lima](https://www.facebook.com/reel/1966286484252228/) · [Tumbes temple report](https://www.facebook.com/lldmtumbes/posts/1641366203619672/) · [Worldwide queue](worldwide-queue.json)
 
 ### Chile congregation coverage, directions and recordings
 

@@ -317,6 +317,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
+    'lldm-peru-lima-centennial-recording',
     'cl-quinta-normal-recording', 'cl-colina-recording', 'cl-maule-recording',
     'cl-villa-hurtado-recording', 'cl-valdivia-choir-recording',
     'cl-nueva-imperial-praise-recording', 'cl-osorno-santa-cena-recording', 'cl-puerto-montt-recording',
@@ -336,6 +337,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'bo-riberalta-greeting-recording', 'bo-trinidad-outreach-recording', 'bo-trinidad-greeting-recording', 'bo-cochabamba-greeting-recording',
     'bo-el-alto-la-paz-choir-recording', 'bo-oruro-baptism-recording', 'bo-las-brisas-greeting-recording',
     'bo-las-brisas-sunday-school-excerpt', 'bo-warnes-greeting-recording', 'bo-warnes-choir-recording', 'bo-tarija-greeting-recording',
+    'bo-sucre-greeting-recording', 'bo-yacuiba-greeting-recording',
     'lldm-bolivia-fifty-years-recording', 'lldm-bolivia-centennial-preparations',
     'ar-rafael-castillo-baptism-recording', 'ar-corrientes-greeting-recording', 'ar-mendoza-greeting-recording',
     'ar-mendoza-sign-language-recording',
@@ -971,7 +973,7 @@ test('Argentina keeps the capital and provincial Buenos Aires congregations dist
 test('Bolivia separates verified directions, neighborhood pins and recorded events', () => {
   const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'BO')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 10)
+  assert.equal(churches.size, 12)
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/La_Paz')
@@ -1013,7 +1015,18 @@ test('Bolivia separates verified directions, neighborhood pins and recorded even
   assert.notEqual(churches.get('bo-cochabamba-centro').latitude, churches.get('bo-cochabamba-capinota').latitude)
   assert.equal(churches.get('bo-beni-trinidad').destinations[1].id, 'bo-trinidad-greeting-recording')
   assert.equal(laNoria.destinations[1].id, 'bo-warnes-choir-recording')
-  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 11)
+  for (const [slug, gazetteerId, url] of [
+    ['bo-sucre', 3903987, 'https://www.facebook.com/reel/4515370358689141/'],
+    ['bo-yacuiba', 3901178, 'https://www.facebook.com/reel/5644584468904756/'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.ok(church.sources.some(source => source.url === `https://www.geonames.org/${gazetteerId}/`))
+    assert.deepEqual(church.destinations.map(destination => destination.url), [url])
+  }
+  assert.equal(churches.has('bo-montero'), false)
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 13)
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Bolivia')
   assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [
     ['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown'],
@@ -1255,6 +1268,10 @@ test('Peru has corroborated directions, approximate pins and signed-out recordin
   const welcome = pilotDirectory.broadcasts.find(link => link.id === 'lldm-peru-santa-cena-welcome')
   assert.equal(welcome.url, 'https://www.facebook.com/reel/4051024655109925/')
   assert.equal(welcome.state, 'ended')
+  const centennial = pilotDirectory.broadcasts.find(link => link.id === 'lldm-peru-lima-centennial-recording')
+  assert.equal(centennial.publisher, 'La Luz del Mundo · Perú')
+  assert.equal(centennial.url, 'https://www.facebook.com/reel/1966286484252228/')
+  assert.equal(centennial.state, 'ended')
 })
 
 test('Dominican listings distinguish the Santo Domingo areas and label recordings separately from live services', () => {
