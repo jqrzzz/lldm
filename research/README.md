@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,339 mapped listings in 38 countries and territories, with 451 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 79 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,346 mapped listings in 38 countries and territories, with 463 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 80 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -91,7 +91,7 @@ The current snapshot includes 1,339 mapped listings in 38 countries and territor
 | Colombia | 57 | 57 | 14 | 26 |
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
-| Ecuador | 13 | 13 | 9 | 6 |
+| Ecuador | 13 | 13 | 10 | 8 |
 | El Salvador | 41 | 41 | 19 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 7 |
 | France | 1 | 1 | 1 | 2 |
@@ -100,8 +100,8 @@ The current snapshot includes 1,339 mapped listings in 38 countries and territor
 | Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
 | Italy | 3 | 3 | 2 | 2 |
-| Mexico | 766 | 766 | 140 | 19 |
-| Mozambique | 2 | 2 | 1 | 2 |
+| Mexico | 770 | 770 | 145 | 19 |
+| Mozambique | 2 | 2 | 1 | 4 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 5 |
 | Nicaragua | 14 | 14 | 10 | 6 |
@@ -112,14 +112,22 @@ The current snapshot includes 1,339 mapped listings in 38 countries and territor
 | Portugal | 3 | 3 | 2 | 5 |
 | Puerto Rico | 2 | 2 | 1 | 5 |
 | São Tomé and Príncipe | 1 | 1 | 1 | 0 |
-| Spain | 45 | 45 | 36 | 12 |
+| Spain | 45 | 45 | 38 | 13 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 143 | 143 | 95 | 54 |
+| United States | 146 | 146 | 99 | 54 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's temple directory have approximate pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+
+### Cancún, Veracruz, and international verification
+
+Cancún · Región 63 and Región 210 have distinct denomination-linked worship profiles and INEGI registrations. Tested public location codes supply directions for both and for Región 97, Región 231, and Cozumel · San Gervasio. The Región 231 pin uses the registry coordinates near the current named worship profile and the archived facade. Xalapa · Álvaro Obregón and Veracruz · Francisco Canal each have a mapped worship point near the public registry pin and a licensed photo. Xalapa's directions returned a service error. The Veracruz records give three different street numbers. Both use approximate pins while directions are checked. [Región 231 profile](https://www.google.com/maps/search/?api=1&query=La+Luz+Del+Mundo+Reg+231+Canc%C3%BAn+Quintana+Roo&query_place_id=ChIJWfCImGssTI8R0BhfSUyce_g) · [Xalapa worship point](https://www.openstreetmap.org/node/2961908243) · [Veracruz worship point](https://www.openstreetmap.org/node/6421442960)
+
+East Boston, Silver Spring and Quincy gained new listings with tested directions. Washington, D.C. now uses the verified Rhode Island Avenue NE venue on its existing listing. Silver Spring, Quincy and Washington have dated exterior photos. The available East Boston photo shows a cross-like brick detail, so the venue remains in the photo queue for another angle. [U.S. map review](us-venue-review.json) · [Quincy photo](https://commons.wikimedia.org/wiki/File:La_Luz_del_Mundo,_Quincy,_Florida.jpg) · [Washington photo](https://commons.wikimedia.org/wiki/File:LLDM_Washington_DC.jpg)
+
+Guayaquil, Córdoba and Valencia Centro have tested directions. Six recordings played in signed-out mobile Chromium. They include two each from Durán and Dondo, a Barcelona greeting, and a Sofala outreach recording credited to the Africa jurisdiction. Dondo retains the city pin because the proposed worship point and its named clinic differ by about 1 km. The recurring public stream for National City remains open in the queue. [Durán hymn](https://www.facebook.com/100083037106921/videos/412159284519004/) · [Dondo anniversary](https://www.facebook.com/100080351985310/videos/301303362268246/) · [Sofala outreach](https://www.facebook.com/100094155125118/videos/1654636065202901/) · [Worldwide queue](worldwide-queue.json)
 
 ### Congregation, playback and photo review
 

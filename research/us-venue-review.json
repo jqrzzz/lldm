@@ -1,8 +1,11 @@
 {
   "checked_on": "2026-11-30",
   "source": "https://download.geofabrik.de/north-america/us.html",
-  "map_states": ["AZ", "CA", "CO", "FL", "GA", "IL", "NC", "NJ", "NV", "NY", "TX", "WA"],
+  "map_states": ["AZ", "CA", "CO", "DC", "FL", "GA", "IL", "MA", "MD", "NC", "NJ", "NV", "NY", "TX", "WA"],
   "reviews": [
+    {"state": "DC", "osm_object": "way/296507504", "public_slug": "us-dc-washington", "precision": "street", "detail": "The named current worship profile, exempt organization record and mapped venue agree on 1222 Rhode Island Ave NE. Two signed-out routes returned. The 14th Street NW registered address remains a separate lead."},
+    {"state": "MA", "osm_object": "way/831873431", "public_slug": "us-ma-east-boston", "precision": "street", "detail": "Named worship profile links Berea Internacional and agrees with the mapped church at 130 London St. Two signed-out routes returned."},
+    {"state": "MD", "osm_object": "way/643499505", "public_slug": "us-md-silver-spring-georgia-avenue", "precision": "street", "detail": "The public worship profiles and denomination tag agree on 9300 Georgia Ave. The licensed archival photograph is an exact match. Two signed-out routes returned."},
     {"state": "AZ", "osm_object": "way/696010317", "existing_slug": "us-az-phoenix"},
     {"state": "CO", "osm_object": "way/489709519", "public_slug": "us-co-grand-junction", "precision": "street", "census_distance_m": 23},
     {"state": "CO", "osm_object": "way/749663709", "hold_reason": "The mapped congregation is Roman Catholic."},
@@ -90,7 +93,6 @@
     {"public_slug": "us-ca-pasadena", "precision": "locality", "corroboration_url": "https://churcheslist.com/iglesia-del-dios-vivo-la-luz-del-mundo-22", "detail": "The venue listings give different numbers on Orange Grove Boulevard."},
     {"public_slug": "us-ca-la-puente", "precision": "locality", "corroboration_url": "https://www.manta.com/c/mkd36r0/iglesia-la-luz-del-mundo-valinda", "detail": "The local listings identify Valinda but give different street numbers."},
     {"public_slug": "us-ca-huntington-park", "precision": "street", "corroboration_url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+Del+Mundo+6828+Rugby+Avenue+Huntington+Park+California", "detail": "The worship profile, active IRS record 320346726 and Census street geocoder agree on 6828 Rugby Ave. A signed-out route opened from Salt Lake Park. Huntington Park remains separate from the East Los Angeles listing."},
-    {"public_slug": "us-dc-washington", "precision": "locality", "corroboration_url": "https://www.lldmcentenario.org/ceremonia-de-bautismos-en-washington-d-c/", "detail": "The active District IRS entry and recent denomination reports identify Washington, D.C. The municipal worship layer returned two differently named churches and no match for the IRS street address."},
     {"public_slug": "us-in-east-chicago", "precision": "locality", "corroboration_url": "https://www.arcgis.com/home/item.html?id=56508803647f4fc6bd1690325a795d56", "detail": "The Indiana IRS filing, the denomination report and Lake County exempt church parcels 107286 and 152552 identify the congregation. The records give multiple street numbers. The public worship entrance is under review."},
     {"public_slug": "us-in-indianapolis", "precision": "street", "corroboration_url": "https://www.openstreetmap.org/way/958945369", "detail": "The IRS granted exemption in January 2026 under the full congregation name. The named OpenStreetMap building, public worship profile and Census all give 2842 Shelby St. A signed-out route returned from the Garfield Park library."},
     {"public_slug": "us-mn-shakopee", "precision": "locality", "corroboration_url": "https://lldmnews.com/4597-2/", "detail": "The active Minnesota IRS entry and separate denomination reports identify Shakopee. Confirm the public worship street address."},
