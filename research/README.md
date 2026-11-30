@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,202 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 25 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,204 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 27 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -104,7 +104,7 @@ The November 30 snapshot includes 1,202 mapped listings in 35 countries and terr
 | New Zealand | 1 | 1 | 0 | 0 |
 | Nicaragua | 14 | 14 | 0 | 1 |
 | Panama | 12 | 12 | 0 | 9 |
-| Paraguay | 1 | 1 | 0 | 0 |
+| Paraguay | 3 | 3 | 0 | 3 |
 | Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 2 | 2 | 0 | 1 |
@@ -507,6 +507,15 @@ Local pages and listings identify David, Guabito, Las Garzas and Santiago. The L
 Ten recordings advanced in a signed-out mobile browser, nine associated with individual churches and the national Centenario excerpt in Changuinola. A direct greeting replaces the Nueva Esperanza profile as its viewing link. The national Reels archive opened. The Live tab lists prior sports broadcasts, and the national and Guabito YouTube Streams pages were unavailable from the verification environment. A recurring public worship service remains unverified. [La Chorrera choir](https://www.facebook.com/reel/970858667766407/) · [Nueva Esperanza greeting](https://www.facebook.com/reel/1169967618207517/) · [Panama archive](https://www.facebook.com/laluzdelmundopanama/reels/)
 
 The province surveys covered denomination archives, public map profiles, local publisher pages and the Central America OpenStreetMap extract. The government nonprofit route and open-data catalog returned HTTP 503. Corriente Grande has a first-party report and two same-name localities in Bocas del Toro. Its district and pin remain open. The queue also records San Pedrito, Colón, the remaining Bocas del Toro profiles and two Darién leads. [Corriente Grande report](https://www.facebook.com/reel/3108909949292947/) · [Registry route](https://www.mingob.gob.pa/asociaciones-sin-fines-de-lucro/) · [Worldwide queue](worldwide-queue.json)
+
+
+### Paraguay congregation coverage and public recordings
+
+The national publisher names Lambaré, where a current worship profile links the denomination. Local directories agree on Avenida Defensores del Chaco. The pin uses the corroborated OpenStreetMap street segment, and the entrance still needs verification. The Luque greeting and 2018 first-stone report identify Luque. The app uses an approximate GeoNames city pin while the current worship entrance is checked. Ñemby · La Lomita keeps its city pin, with a newly verified publisher and recording. [Lambaré congregation](https://www.facebook.com/reel/2506430273031632/) · [Lambaré street](https://www.openstreetmap.org/way/300731508) · [Luque report](https://lldmnews.com/2291-2/) · [La Lomita recording](https://www.facebook.com/reel/680522781531116/)
+
+Four recordings advanced in a signed-out mobile browser. The three congregation greetings are linked in **Ver** and on their detail pages. The national May 7, 2024 greeting and Reels archive also appear in **Ver**. The checked Live tabs showed no previous videos. Recurring services and schedules remain unverified. [Luque recording](https://www.facebook.com/reel/937895410484059/) · [National greeting](https://www.facebook.com/reel/819720960085371/) · [Paraguay archive](https://www.facebook.com/LldmParaguayOficial/reels/)
+
+Asunción event coverage still needs reconciliation with a separate regular worship venue. The Limpio and Ciudad del Este map profiles need matching denomination evidence. The Alto Paraná and Pedro Juan Caballero greetings establish regional activity. The Villarrica map profile is marked permanently closed. The public-data portal remained under maintenance, and the 2019 information response referred to a register attachment that did not load on the public request page. [Asunción report](https://lldmnews.com/3214-2/) · [Public data portal](https://www.datos.gov.py/) · [Worldwide queue](worldwide-queue.json)
 
 
 ### Veracruz venue and San Diego viewing follow-up
