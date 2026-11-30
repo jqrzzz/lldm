@@ -1,11 +1,13 @@
 'use client'
 
 import dynamic from 'next/dynamic'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './icons'
 import { BrandMark } from './brand-mark'
 import { demoChurches } from '../lib/demo.mjs'
+import { churchPhotoFor } from '../lib/directory-data/church-photos.mjs'
 import { hasMapPoint, liveNow, rankedWatchLinks, searchKey, watchLinks } from '../lib/viewer.mjs'
 
 const ChurchMap = dynamic(() => import('./church-map'), {
@@ -98,6 +100,7 @@ export function MiIglesia({ directory }) {
   const links = rankedWatchLinks(church?.destinations, now)
   const primary = links[0]
   const website = church?.destinations?.find(link => link.kind === 'official_site')
+  const photo = view === 'detail' && church && !demo ? churchPhotoFor(church) : null
   const directions = !demo && church?.address && ['street', 'parcel', 'building'].includes(church.precision)
     ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(church.address)}`
     : null
@@ -302,6 +305,14 @@ export function MiIglesia({ directory }) {
             <h2>Horarios habituales</h2>
             <ul>{church.schedules.map(rule => <li key={rule.id}><Icon name="clock" /><span>{dayNames[rule.weekday - 1]} · {rule.time} · {rule.name}</span></li>)}</ul>
           </section>}
+          {photo && <figure className="venue-photo">
+            <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt}
+              sizes="(max-width: 680px) calc(100vw - 84px), 526px" />
+            <figcaption className="fine-print">
+              <a href={photo.source} referrerPolicy="no-referrer">Foto de {photo.author}{photo.year && ` (${photo.year})`}</a>
+              <a href={photo.licenseUrl} referrerPolicy="no-referrer">{photo.license}</a>
+            </figcaption>
+          </figure>}
           {!!church.sources?.length && <details className="source-link">
             <summary>Fuentes</summary>
             <ul>{church.sources.map(source => <li key={source.url}><a href={source.url} referrerPolicy="no-referrer">{source.name}</a></li>)}</ul>

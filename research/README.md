@@ -76,34 +76,34 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,331 mapped listings in 38 countries and territories, with 431 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 72 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,334 mapped listings in 38 countries and territories, with 435 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 77 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 7 | 4 |
-| Australia | 4 | 4 | 2 | 5 |
+| Australia | 4 | 4 | 2 | 8 |
 | Belgium | 1 | 1 | 1 | 3 |
 | Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 12 | 12 | 7 | 13 |
 | Brazil | 3 | 3 | 1 | 5 |
 | Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
-| Colombia | 53 | 53 | 9 | 18 |
+| Colombia | 55 | 55 | 9 | 20 |
 | Costa Rica | 23 | 23 | 11 | 7 |
-| Dominican Republic | 5 | 5 | 3 | 5 |
+| Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 9 | 6 |
 | El Salvador | 41 | 41 | 19 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 7 |
 | France | 1 | 1 | 1 | 2 |
 | Germany | 1 | 1 | 0 | 2 |
-| Guatemala | 29 | 29 | 9 | 14 |
+| Guatemala | 29 | 29 | 9 | 16 |
 | Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
 | Italy | 3 | 3 | 2 | 2 |
 | Mexico | 765 | 765 | 131 | 19 |
-| Mozambique | 2 | 2 | 1 | 1 |
+| Mozambique | 2 | 2 | 1 | 2 |
 | Netherlands | 1 | 1 | 1 | 0 |
-| New Zealand | 1 | 1 | 0 | 3 |
+| New Zealand | 1 | 1 | 0 | 4 |
 | Nicaragua | 14 | 14 | 10 | 6 |
 | Panama | 15 | 15 | 11 | 10 |
 | Paraguay | 3 | 3 | 2 | 4 |
@@ -112,14 +112,22 @@ The November 30 snapshot includes 1,331 mapped listings in 38 countries and terr
 | Portugal | 3 | 3 | 2 | 5 |
 | Puerto Rico | 2 | 2 | 1 | 5 |
 | São Tomé and Príncipe | 1 | 1 | 1 | 0 |
-| Spain | 45 | 45 | 35 | 12 |
+| Spain | 45 | 45 | 36 | 12 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 140 | 140 | 90 | 48 |
+| United States | 141 | 141 | 93 | 50 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's temple directory have approximate pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+
+### Congregation, playback and photo review
+
+The Gilroy worship profile and IRS filing agree on 7299 Eigleberry St. Palmdale's congregation archive and public profiles agree on 37707 Palm Vista Ave. Buffalo's worship and MapQuest profiles agree on 1092 Walden Ave, a shared building address. Signed-out directions resolved for all three, and the app uses approximate OpenStreetMap street points. El Ejido's named worship profile gives Calle Semillero 9, which CartoCiudad corroborates. That address returned a walk from the El Ejido bus station. [Gilroy registration](https://projects.propublica.org/nonprofits/organizations/384099182) · [Palmdale congregation archive](https://www.findglocal.com/US/Palmdale/839690789235336/Lldm-Palmdale-Official) · [Buffalo listing](https://www.mapquest.com/us/new-york/la-luz-del-mundo-818835209) · [El Ejido civic record](https://www.cartociudad.es/geocoder/api/geocoder/candidates?q=Calle%20Semillero%209%2C%20El%20Ejido)
+
+Colombia's District 1 publisher explicitly names Santa Fe de Antioquia and San Carlos in signed-out playable greetings. Both use GeoNames town points while public entrances are verified. Additional recordings played for Fallbrook, Villa Duarte, Hato Mayor, Chipacá Primero, La Esperanza, Melbourne, Auckland and Dondo. The Tenerife, Bari, Malabo and Libreville recordings appear under their publishers. The Guinea-Bisáu archive has one published recording, with a second report in research as evidence for the city. Recurring public service links remain open. [Santa Fe de Antioquia](https://www.facebook.com/reel/1205481866858242/) · [San Carlos](https://www.facebook.com/reel/762194685190576/) · [Fallbrook](https://www.facebook.com/reel/532449608321502/) · [Bari hymnal](https://www.facebook.com/reel/1462816797834853/) · [Worldwide queue](worldwide-queue.json)
+
+Church photos match five existing venue records. The National City facade photograph comes from Roman Eugeniusz's 2015 street view, and the Phoenix aerial view comes from Carol M. Highsmith's Library of Congress collection. The three remaining pictures show the Anchorage, Guadalajara · Hermosa Provincia and Guadalajara · Bethel exteriors. Each displays its creator and license. Mi Iglesia uses the verified original or a Wikimedia size variant. Each photo is linked to the matching venue source in the directory. [Photo records](../lib/directory-data/church-photos.mjs) · [More photo leads](worldwide-queue.json)
 
 ### Initial expansion
 
