@@ -229,7 +229,11 @@ for (const review of usVenueReview.venue_source_reviews) {
   assert.equal(new URL(review.corroboration_url).protocol, 'https:')
   const church = checkUsVenue(review)
   assert.ok(church.sources.some(source => source.url === review.corroboration_url))
-  if (review.precision === 'street') {
+  if (review.census_source_url) {
+    assert.equal(church.precision, 'street')
+    assert.match(review.census_source_url, /^https:\/\/www2\.census\.gov\/geo\/tiger\/TIGER2025\/EDGES\/tl_2025_\d{5}_edges\.zip$/)
+    assert.ok(church.sources.some(source => source.url === review.census_source_url))
+  } else if (review.precision === 'street') {
     assert.ok(church.sources.some(source => new URL(source.url).hostname === 'geocoding.geo.census.gov'))
   } else {
     assert.equal(church.position_attribution, 'geonames')
