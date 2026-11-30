@@ -26,7 +26,12 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(vallejo.address, 'Avenida Insurgentes Norte 1113, Vallejo, 07870 Gustavo A. Madero, Ciudad de México')
   assert.equal(vallejo.precision, 'street')
   assert.equal(vallejo.position_attribution, 'inegi')
-  assert.ok(vallejo.destinations.some(link => link.url === 'https://lldmvallejo.org/'))
+  assert.deepEqual(vallejo.destinations.map(link => link.url), ['https://lldmvallejo.org/'])
+  assert.ok(vallejo.sources.some(source => source.url === 'https://www.facebook.com/VallejoLLDM'))
+  const replay = pilotDirectory.broadcasts.find(link => link.id === 'centenario-guapiles-replay')
+  assert.equal(replay.state, 'ended')
+  assert.equal(replay.label, 'Grabación · 8 nov. 2026')
+  assert.equal(replay.url, 'https://www.facebook.com/122129853470955253/videos/1617458167061062/')
   const tala = pilotDirectory.churches.find(church => church.slug === 'mx-jal-tala-jacarandas')
   assert.equal(tala.precision, 'street')
   assert.match(tala.address, /Emiliano Zapata 47/)
@@ -124,7 +129,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
-    assert.equal(target.state, 'unknown')
+    if (target !== replay) assert.equal(target.state, 'unknown')
     assert.equal(target.live_until, undefined)
   }
 })
@@ -271,6 +276,11 @@ test('the denomination gallery supports locality pins and separately corroborate
     assert.ok(church.sources.some(source => new URL(source.url).hostname === 'www.lldmcentenario.org'))
     assert.deepEqual(church.destinations, [])
   }
+  const providence = churches.get('us-ri-providence')
+  assert.equal(providence.precision, 'locality')
+  assert.equal(providence.address, undefined)
+  assert.ok(providence.sources.some(source => source.url.endsWith('/933581661')))
+  assert.deepEqual(providence.destinations, [])
   const naples = churches.get('it-napoles')
   assert.equal(naples.name, 'Nápoles')
   assert.equal(naples.locality, 'Napoli')

@@ -19,6 +19,7 @@ const countryNames = new Intl.DisplayNames(['es'], { type: 'region' })
 const watchLabels = { join: 'Entrar a Zoom', watch: 'Ver transmisión', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
 
 function viewingLabel(link) {
+  if (link.label) return link.label
   return link.kind === 'channel' && link.provider === 'facebook' ? 'Página de Facebook' : watchLabels[link.kind]
 }
 
@@ -252,10 +253,10 @@ export function MiIglesia({ directory }) {
         <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
         <p className="subtitle">{demo ? 'Ejemplo de una transmisión.' : 'Toca un enlace para abrirlo.'}</p>
         <div className="church-list">
+          {publicBroadcasts.map(link => <Destination key={link.id} link={link} now={now} name={link.publisher} />)}
           {watchable.map(item => demo
             ? <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo favorite={favorite} />
             : <Destination key={item.slug} link={rankedWatchLinks(item.destinations, now)[0]} now={now} name={item.name} region={item.region} />)}
-          {publicBroadcasts.map(link => <Destination key={link.id} link={link} now={now} name={link.publisher} />)}
           {!watchable.length && !publicBroadcasts.length && <div className="glass empty">
             <div className="row-icon"><Icon name="video" /></div>
             <p>{directory.unavailable ? 'Las transmisiones no están disponibles por ahora.' : 'Aún no hay enlaces confirmados.'}</p>
