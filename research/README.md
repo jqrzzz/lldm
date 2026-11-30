@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,301 mapped listings in 36 countries and territories, with 266 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 53 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,304 mapped listings in 36 countries and territories, with 272 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 53 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -88,11 +88,11 @@ The November 30 snapshot includes 1,301 mapped listings in 36 countries and terr
 | Brazil | 3 | 3 | 1 | 3 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 25 | 25 | 7 | 5 |
-| Colombia | 53 | 53 | 4 | 18 |
+| Colombia | 53 | 53 | 7 | 18 |
 | Costa Rica | 23 | 23 | 3 | 7 |
 | Dominican Republic | 5 | 5 | 0 | 3 |
 | Ecuador | 13 | 13 | 7 | 5 |
-| El Salvador | 36 | 36 | 2 | 13 |
+| El Salvador | 37 | 37 | 2 | 13 |
 | Equatorial Guinea | 4 | 4 | 1 | 4 |
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 0 |
@@ -100,7 +100,7 @@ The November 30 snapshot includes 1,301 mapped listings in 36 countries and terr
 | Honduras | 72 | 72 | 2 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
-| Mexico | 754 | 754 | 118 | 18 |
+| Mexico | 756 | 756 | 121 | 18 |
 | Mozambique | 1 | 1 | 0 | 0 |
 | New Zealand | 1 | 1 | 0 | 0 |
 | Nicaragua | 14 | 14 | 0 | 1 |
@@ -834,7 +834,15 @@ Eleven published recordings advanced in a signed-out mobile browser. The Distric
 
 Fusagasugá and Tunja now have **Cómo llegar** links. Their published location codes returned routes from Plaza Mayor and Estadio La Independencia in signed-out Google Maps. The Fusagasugá congregation gives Calle 5 #1-37 Este in Barrio Pekín. Its public worship profile gives the same address. In Tunja, the congregation’s mirror gives Calle 18 #2-50 Este and the worship profile omits Este. OpenStreetMap confirms Calle 18E near the location code. Both pins are approximate street points. [Fusagasugá congregation](https://www.facebook.com/share/1Air2N7zym/) · [Fusagasugá street](https://www.openstreetmap.org/way/630040328) · [Tunja congregation](https://www.findglocal.com/CO/Tunja/104596334255647/Iglesia-la-luz-del-mundo-Tunja-Boyac%C3%A1) · [Tunja street](https://www.openstreetmap.org/way/1432325064)
 
-Girardot, Palmira and Tuluá now use approximate points on Calle 31, Calle 42 and Carrera 22. Each way aligns with a denomination-linked public worship profile. Route requests for these three destinations returned service errors or an incomplete route view, and directions remain in verification. A Jamundí route resolved from the municipal building. The worship profile still needs affiliation corroboration before publication. The Palmira municipal dataset was unavailable during the review. [Girardot street](https://www.openstreetmap.org/way/727424922) · [Palmira street](https://www.openstreetmap.org/way/414284212) · [Tuluá street](https://www.openstreetmap.org/way/577838368) · [Worldwide queue](worldwide-queue.json)
+Girardot, Palmira and Tuluá now use approximate points on Calle 31, Calle 42 and Carrera 22. Each way aligns with a denomination-linked public worship profile. A later signed-out retry verified routes to the published codes for Girardot and Tuluá and the numbered address in Palmira. The street pins remain approximate. A Jamundí route resolved from the municipal building. The worship profile still needs affiliation corroboration before publication. The Palmira municipal dataset was unavailable during the review. [Girardot street](https://www.openstreetmap.org/way/727424922) · [Palmira street](https://www.openstreetmap.org/way/414284212) · [Tuluá street](https://www.openstreetmap.org/way/577838368) · [Worldwide queue](worldwide-queue.json)
+
+### National City and English-language denomination follow-up
+
+National City's public Events and Live tabs opened without visible service details. The About tab requested sign-in. The congregation's May 25 recording played while signed out, and the mapped address returned a route from Kimball Park. The website linked by South Bay's worship profile opened as the denomination's general English-language site. Its front page gives no local service schedule. Berea Internacional displayed a maintenance notice. The official YouTube Streams page was unreachable from this environment. A recurring public National City service remains in verification. [National City Events](https://www.facebook.com/lldmnationalcity/events/) · [National City recording](https://www.facebook.com/reel/1309414488028619/) · [Denomination site](https://tlotw.org/) · [Berea Internacional](https://bereainternacional.com/)
+
+The denomination identifies a temple opening in Yayantique, El Salvador, on June 15, 2025. Its public worship profile names La Joya and OpenStreetMap supplies the village point. The location code returned a route from the municipal park. The app displays a village pin while the entrance is verified. [Yayantique temple report](https://tlotw.org/new-house-of-worship-opens-in-yayantique-la-union-el-salvador/) · [La Joya map point](https://www.openstreetmap.org/node/6024131275)
+
+The denomination's temple reports and the November INEGI records corroborate Guayabitos in Tlaquepaque and La Huizachera in El Salto. Guayabitos's public map code is near the Cuyucuata registration and returned a route. Its Facebook publisher requested sign-in. The La Huizachera worship profile and INEGI agree on Calle Violeta 12, which also returned directions. San Martín Azcatepec retains one entry, now with an approximate street pin and directions to the code on its public profile. Its map and registry agree on Estado de Tamaulipas. The reports on Summer, Texas and El Seguro, Zinapécuaro remain locality and affiliation leads. [Guayabitos](https://tlotw.org/a-day-of-joy-in-guayabitos-tlaquepaque-as-new-house-of-worship-is-inaugurated/) · [La Huizachera](https://tlotw.org/a-joyful-celebration-marks-the-opening-of-a-new-house-of-worship-in-el-salto-jalisco/) · [San Martín Tecámac](https://tlotw.org/new-house-of-worship-dedicated-in-san-martin-tecamac-state-of-mexico/) · [Worldwide queue](worldwide-queue.json)
 
 ### Georgia and the Carolinas congregation and playback review
 

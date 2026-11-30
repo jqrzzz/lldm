@@ -543,9 +543,9 @@ test('Colombia attributes street and locality estimates and credits the district
   assert.equal(colombiaCongregations.length, 19)
   const reviewedStreets = new Map([
     ['co-fusagasuga', [630040328, '8JWV+24, Fusagasugá, Colombia']],
-    ['co-girardot', [727424922]],
-    ['co-palmira', [414284212]],
-    ['co-tulua', [577838368]],
+    ['co-girardot', [727424922, '855X+33, Girardot, Cundinamarca, Colombia']],
+    ['co-palmira', [414284212, 'Calle 42 #13-71, Palmira, Valle del Cauca, Colombia']],
+    ['co-tulua', [577838368, '3QXW+QP, Tuluá, Colombia']],
     ['co-tunja', [1432325064, 'GMH2+VH, Tunja, Boyacá, Colombia']],
   ])
   for (const church of colombiaCongregations) {
@@ -1104,7 +1104,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 36)
+  assert.equal(churches.size, 37)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
 
   const belen = churches.get('sv-san-salvador-belen')
@@ -1132,6 +1132,11 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   assert.equal(lasFlores.precision, 'locality')
   assert.equal(lasFlores.locality, 'Tonacatepeque')
   assert.equal(lasFlores.destinations[0].state, 'ended')
+  const laJoya = churches.get('sv-yayantique-la-joya')
+  assert.equal(laJoya.precision, 'locality')
+  assert.equal(laJoya.address, undefined)
+  assert.deepEqual(laJoya.destinations, [])
+  assert.ok(laJoya.sources.some(source => source.url === 'https://www.openstreetmap.org/node/6024131275'))
   const baptisms = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-national-baptism-replay')
   assert.equal(baptisms.url, 'https://www.facebook.com/reel/741216672386546/')
   assert.equal(baptisms.state, 'ended')
@@ -1363,6 +1368,18 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  for (const [slug, address, denueId] of [
+    ['mx-jal-tlaquepaque-guayabitos', 'HJX8+G7, San Pedro Tlaquepaque, Jalisco, México', '1738716'],
+    ['mx-jal-el-salto-la-huizachera', 'Calle Violeta 12, La Huizachera, Las Pintas, El Salto, Jalisco, México', '1741503'],
+    ['mx-mex-san-martin-azcatepec', 'M2MM+CW, San Martín Azcatepec, Estado de México, México', '2093444'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'inegi')
+    assert.ok(church.sources.some(source => source.name.endsWith(`Registro ${denueId}`)))
+    assert.deepEqual(church.destinations, [])
+  }
   assert.equal(churches.get('mx-tab-jalpa-de-mendez-santa-ana').address, 'Calle 18 de Marzo 46, Santa Ana, 86200 Jalpa de Méndez, Tabasco')
   assert.equal(churches.get('mx-tab-macuspana-antiguo-campo-de-aviacion').address, 'Calle Antiguo Campo de Aviación 62, Macuspana, Tabasco')
   const villahermosa = churches.get('mx-tab-villahermosa')
