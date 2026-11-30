@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,291 mapped listings in 36 countries and territories, with 233 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 46 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,291 mapped listings in 36 countries and territories, with 247 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 49 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -110,7 +110,7 @@ The November 30 snapshot includes 1,291 mapped listings in 36 countries and terr
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 2 | 2 | 0 | 1 |
 | Puerto Rico | 2 | 2 | 0 | 3 |
-| Spain | 45 | 45 | 9 | 10 |
+| Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
 | United States | 136 | 136 | 78 | 38 |
@@ -859,6 +859,14 @@ Fontana's registration and the public worship listing use different addresses. T
 National City's signed-out Live tab showed “No hay videos para mostrar.” San Antonio's Delgado site displayed its worship times, and the linked YouTube player was unreachable in this environment. The Centenario page headed “En Vivo” still linked the previously verified Guápiles recording. The Wisconsin opening post displayed a photo album. This pass yielded no new public service player. [National City Live](https://www.facebook.com/lldmnationalcity/live/) · [San Antonio congregation](https://www.lldmsat.org/) · [Centenario broadcast page](https://www.lldmcentenario.org/en-vivo/)
 
 ### Spain numbered directions and Madrid Centro playback
+
+The follow-up adds 14 directions links in Spain, bringing the country to 23. The reviewed worship profiles and open address sources support Almería, Alicante, Castellón, Dénia, Gijón, Palma, Parla, Salamanca, Torrejón de Ardoz, Valdemoro, Valladolid, Zaragoza, La Saïdia and Berriozar. Almería uses the Los Molinos portal in postcode 04006. Alicante uses the published base number 17 while the letter suffix is checked. CartoCiudad supplies the approximate street points, and OpenStreetMap supplies Zaragoza after the CartoCiudad results returned a same-named road in Granada. [Spain records](../lib/directory-data/spain-venues.mjs) · [IGN data license](https://www.ign.es/resources/licencia/Condiciones_licenciaUso_IGN.pdf) · [Zaragoza street](https://www.openstreetmap.org/way/477124404)
+
+The Pamplona entry points to Lekoartea 11 in Berriozar. The former site displays a relocation notice, and the current profile retains the Pamplona congregation name and contact number. Gijón's congregation mirror and linked worship profile both give Calle de Álava 13. The Gijón recording calls the meeting place provisional. The Valdemoro mirror gives Federico Marín 19 and Bajo 3, and the directions use the corroborated base address. La Saïdia receives the Montcada 37 address. The separate Valencia city entry remains approximate. [Berriozar worship profile](https://www.google.com/maps/search/?api=1&query=La+Luz+del+Mundo+Berriozar&query_place_id=ChIJY_QIqliNUA0RKmsBtWQsM7A) · [Gijón congregation](https://www.findglocal.com/ES/Gij%C3%B3n/119307754817063/Iglesia-La-Luz-del-Mundo-Gij%C3%B3n) · [Valdemoro congregation](https://www.findglocal.com/ES/Valdemoro/810681135937487/La-Luz-del-mundo-en-Valdemoro)
+
+Guarnizo's industrial-estate listing gives the Santander congregation name and a site in El Astillero. It now has a street estimate while the unit is checked. Lorca uses the Pérez Casas street estimate because the open lookup identified nearby portals. Vigo's named worship profile is marked temporarily closed and the map retains its city pin. The San Isidro, Tenerife publisher mirror gives Francisco Bonnin 8. CartoCiudad corroborates the portal, and the relationship to El Fraile remains open. [Guarnizo street](https://www.openstreetmap.org/way/32080933) · [Vigo worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Vigo+Espa%C3%B1a) · [Tenerife congregation mirror](https://www.findglocal.com/ES/San-Isidro/950462788378737/La-Luz-del-Mundo-Tenerife) · [Worldwide queue](worldwide-queue.json)
+
+Four additions played while signed out on mobile. Gijón opens its September arrival recording from the congregation detail. Tenerife's September clip, Santa Cena excerpt and outreach recording are attributed to the island publisher in **Ver**. The initial 33-city map pass had 30 HTTP 503 responses. Several focused profiles loaded on follow-up, and the Catalonia dataset listed 2024 as its latest year. The Gijón YouTube Streams route was unreachable. The National City recording also played in the follow-up. [Gijón recording](https://www.facebook.com/lldmgijon/videos/gij%C3%B3n/954343086995175/) · [Tenerife archive](https://www.facebook.com/100065016453471/videos/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 The Madrid public worship listing and Cylex agree on Paseo de Santa María de la Cabeza 75 in Arganzuela. CartoCiudad identifies portal 75, and the congregation's publisher uses the name Madrid Centro. In Getafe and Sant Andreu de la Barca, independent venue directories and public maps agree on Calle Cedra 35 and Carretera de Barcelona 56 respectively. OpenStreetMap supplies approximate road points for these two. **Cómo llegar** opens the corroborated numbered addresses. [Madrid directory](https://www.cylex.es/madrid/la-luz-del-mundo-12989554.html) · [Getafe directory](https://horariosrezo.es/iglesia/iglesia-la-luz-del-mundo/) · [Sant Andreu directory](https://www.qdq.com/iglesia-cristiana-la-luz-del-mundo-917446)
 

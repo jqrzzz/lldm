@@ -130,7 +130,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   }
   const spain = pilotDirectory.churches.filter(church => church.country_code === 'ES')
   assert.equal(spain.length, 45)
-  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 9)
+  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 23)
   assert.equal(spain.find(church => church.slug === 'es-fuengirola').precision, 'locality')
   const barcelona = spain.find(church => church.slug === 'es-barcelona')
   assert.equal(barcelona.precision, 'street')
@@ -261,6 +261,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-new-york-veterans-parade-recording',
     'us-ga-alma-temple-recording', 'us-ga-norcross-choir-recording',
     'us-nc-lexington-new-year-recording', 'us-nc-lexington-century-invitation-recording',
+    'es-gijon-meeting-place-recording', 'lldm-spain-tenerife-september-recording',
+    'lldm-spain-tenerife-santa-cena-recording', 'lldm-spain-tenerife-outreach-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -1124,6 +1126,39 @@ test('Honduras attributes locality pins and records the reported La Jimerita con
   assert.equal(jimerita.locality, 'Catacamas')
   assert.equal(jimerita.precision, 'locality')
   assert.ok(jimerita.sources.some(source => source.name === 'La Luz del Mundo Honduras · Inauguración'))
+})
+
+test('Spain publishes corroborated directions and keeps uncertain venues and island media separate', () => {
+  const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'ES')
+    .map(church => [church.slug, church]))
+  const gijon = churches.get('es-gijon')
+  const berriozar = churches.get('es-pamplona')
+  const valencia = churches.get('es-valencia-la-zaidia')
+  assert.equal(gijon.address, 'Calle de Álava 13, 33210 Gijón')
+  assert.equal(berriozar.locality, 'Berriozar')
+  assert.equal(berriozar.address, 'Calle Lekoartea 11, 31013 Berriozar')
+  assert.equal(valencia.address, 'Camí de Montcada 37, 46009 València')
+  assert.equal(churches.get('es-valencia').address, undefined)
+  assert.equal(churches.get('es-almeria').address, 'Carretera de Níjar 36, Los Molinos, 04006 Almería')
+  for (const slug of ['es-lorca', 'es-santander']) {
+    assert.equal(churches.get(slug).precision, 'street')
+    assert.equal(churches.get(slug).address, undefined)
+  }
+  assert.equal(churches.get('es-vigo').precision, 'locality')
+  assert.equal(churches.get('es-vigo').address, undefined)
+  for (const church of [gijon, berriozar, valencia]) {
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'cartociudad')
+    assert.ok(church.sources.some(source => new URL(source.url).hostname === 'www.cartociudad.es'))
+  }
+  const [arrival] = gijon.destinations
+  assert.equal(arrival.state, 'ended')
+  assert.ok(gijon.sources.some(source => source.url === arrival.url))
+  const tenerife = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Tenerife')
+  assert.equal(tenerife.length, 3)
+  assert.ok(tenerife.every(destination => destination.kind === 'watch' && destination.state === 'ended'))
+  assert.equal(churches.get('es-el-fraile-tenerife').time_zone, 'Atlantic/Canary')
+  assert.ok(churches.get('es-el-fraile-tenerife').destinations.every(destination => destination.state !== 'ended'))
 })
 
 test('the denomination gallery supports locality pins and separately corroborated directions', () => {
