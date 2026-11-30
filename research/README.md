@@ -76,13 +76,13 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,308 mapped listings in 37 countries and territories, with 291 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 58 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,309 mapped listings in 38 countries and territories, with 293 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 59 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 3 | 3 |
 | Australia | 3 | 3 | 1 | 3 |
-| Belgium | 1 | 1 | 1 | 0 |
+| Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 0 | 3 |
 | Bolivia | 10 | 10 | 1 | 9 |
 | Brazil | 3 | 3 | 1 | 3 |
@@ -95,13 +95,14 @@ The November 30 snapshot includes 1,308 mapped listings in 37 countries and terr
 | El Salvador | 37 | 37 | 2 | 13 |
 | Equatorial Guinea | 4 | 4 | 2 | 5 |
 | France | 1 | 1 | 0 | 1 |
-| Germany | 1 | 1 | 0 | 0 |
+| Germany | 1 | 1 | 0 | 1 |
 | Guatemala | 28 | 28 | 1 | 13 |
 | Honduras | 72 | 72 | 2 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
-| Italy | 2 | 2 | 0 | 0 |
+| Italy | 2 | 2 | 1 | 1 |
 | Mexico | 758 | 758 | 124 | 18 |
 | Mozambique | 1 | 1 | 0 | 0 |
+| Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 1 |
 | Nicaragua | 14 | 14 | 6 | 6 |
 | Panama | 14 | 14 | 5 | 9 |
@@ -118,7 +119,7 @@ The November 30 snapshot includes 1,308 mapped listings in 37 countries and terr
 | Uruguay | 3 | 3 | 1 | 4 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
-Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
 
 ### Initial expansion
 
@@ -322,6 +323,14 @@ The Official Journal's May 2000 notice names Bagnols-sur-Cèze as the original r
 The Brussels church listing gives 29 Boulevard d’Anvers, also called Antwerpselaan. Belgium’s enterprise register confirms the same association name and registered address. OpenStreetMap identifies the address point. The register’s separate business unit at number 9 is classified as a restaurant. The map now uses the number 29 church listing for directions. The Facebook video tab returned matching publisher metadata in an HTTP check. A fresh signed-out Chromium session redirected to sign-in, so the viewing destination remains under review. [Belgian registry](https://kbopub.economie.fgov.be/kbopub/toonondernemingps.html?ondernemingsnummer=664616779&lang=fr) · [Church listing](https://fr.mappy.com/poi/69a413710fc4bb5efb134137) · [OpenStreetMap address](https://www.openstreetmap.org/way/242855642) · [Brussels videos](https://www.facebook.com/lldmbruselasbelgica/videos/)
 
 Belgian name searches surfaced five additional similar-name associations. The Bruges and Laeken entities are marked as struck off for administrative filing issues. All five need denomination and venue checks. The Belgian Gazette links returned a request-rejection page. Ten targeted searches of the Dutch ANBI register returned seven similarly named charities. The Amsterdam evangelization archive and a 2018 report describing a temple in the Netherlands supply leads. The temple’s locality and any current Amsterdam congregation remain unverified. [Belgian name search](https://kbopub.economie.fgov.be/kbopub/zoeknaamfonetischform.html?lang=fr) · [Dutch ANBI register](https://www.belastingdienst.nl/wps/wcm/connect/nl/aftrek-en-kortingen/content/anbi-status-controleren) · [Netherlands temple report](https://lldmnews.com/928-2/) · [Worldwide queue](worldwide-queue.json)
+
+### Amsterdam and Rome directions and European recordings
+
+A bilingual worship profile identifies LLDM at Haarlemmerweg 527, 1055 PL Amsterdam. The Dutch BAG civic address and OpenStreetMap node agree at the number, and signed-out mobile directions resolved from Amsterdam Sloterdijk station. The profile links the Netherlands publisher. Its main page requested sign-in, and its Reels, Live and Events routes showed unavailable content. The 2018 temple report still needs a locality or address before it can be linked to the current venue. [Worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Columna+y+Apoyo+de+la+Verdad+Amsterdam+Nederland) · [BAG address record](https://api.pdok.nl/bzk/locatieserver/search/v3_1/lookup?id=adr-be4957513ad92be1d198d950bbe95fbf) · [OpenStreetMap address](https://www.openstreetmap.org/node/2808544515)
+
+The bilingual Rome profile names Via Capitan Ottobono 9. Its published code falls about five meters from the existing OpenStreetMap worship node. The numbered route resolved from Pigneto Metro. The app keeps the Pigneto listing and uses the named worship node for the approximate pin. [Rome worship profile](https://www.google.com/maps/search/?api=1&query=La+Luce+del+Mondo+via+Pigneto+Roma+Iglesia+LLDM) · [Rome worship point](https://www.openstreetmap.org/node/7236635261)
+
+Four recordings played in signed-out mobile Chromium. The Brussels outreach, Berlin greeting and Naples anniversary open from the local listings. The Naples and Bari greeting appears under its regional publisher. The Bari map search returned the Rome venue and the archive search found no current Bari worship address. Charleroi and Forest searches returned similar names and the existing Brussels profile. Their affiliation or separate venue checks stay in the queue. [Brussels recording](https://www.facebook.com/reel/1895684321599759/) · [Berlin recording](https://www.facebook.com/reel/1265126835690023/) · [Naples recording](https://www.facebook.com/reel/699613202472670/) · [Naples and Bari recording](https://www.facebook.com/reel/337716808432446/) · [Worldwide queue](worldwide-queue.json)
 
 ### Poland and Germany venue review
 
