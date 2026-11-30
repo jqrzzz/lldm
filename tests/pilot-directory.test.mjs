@@ -12,6 +12,13 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.sources.some(source => source.url === 'https://www.facebook.com/lldmnationalcity/'))
   assert.deepEqual(nationalCity.destinations, [])
+  const sanAntonio = pilotDirectory.churches.find(church => church.slug === 'san-antonio')
+  assert.deepEqual(sanAntonio.destinations.map(link => link.url), ['https://www.lldmsat.org/'])
+  const houston = pilotDirectory.churches.find(church => church.slug === 'us-tx-houston-central')
+  assert.deepEqual(houston.destinations.map(link => link.url), ['https://lldmhoustoncentral.org/'])
+  const guayama = pilotDirectory.churches.find(church => church.slug === 'pr-guayama')
+  assert.equal(guayama.precision, 'locality')
+  assert.equal(guayama.destinations[0].url, 'https://www.facebook.com/LldmPuertoRico/videos/')
   const northAustin = pilotDirectory.churches.find(church => church.slug === 'us-tx-austin-north')
   assert.equal(northAustin.precision, 'street')
   assert.equal(northAustin.address, '507 E Wonsley Dr, Austin, TX 78753')
@@ -123,14 +130,30 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional congregation reports supply locality pins without inferring venue or live status', () => {
-  assert.equal(centenarioRegionalCongregations.length, 34)
-  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 6)
+  assert.equal(centenarioRegionalCongregations.length, 32)
+  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 4)
   for (const church of centenarioRegionalCongregations) {
     assert.equal(church.precision, 'locality')
     assert.equal(church.address, undefined)
     assert.equal(church.position_attribution, 'geonames')
     assert.equal(new URL(church.sources[0].url).hostname, 'www.lldmcentenario.org')
     assert.equal(new URL(church.sources[1].url).hostname, 'www.geonames.org')
+  }
+  const arizona = new Map(pilotDirectory.churches.filter(church => church.time_zone === 'America/Phoenix').map(church => [church.slug, church]))
+  for (const [slug, address] of [
+    ['us-az-avondale', '7 E Kinderman Dr, Avondale, AZ 85323'],
+    ['us-az-tucson', '201 E 31st St, Tucson, AZ 85713'],
+  ]) {
+    const church = arizona.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.destinations[0].kind, 'official_site')
+  }
+  for (const slug of ['us-az-lake-havasu-city', 'us-az-mesa', 'us-az-phoenix-sunnyslope', 'us-az-show-low', 'us-az-yuma']) {
+    const church = arizona.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.destinations.map(link => link.kind), ['official_site'])
   }
 })
 

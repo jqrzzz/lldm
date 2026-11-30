@@ -14,7 +14,7 @@
     },
     "san-antonio": {
       "url": "https://www.lldmsat.org/",
-      "outcome": "The regional church website identifies four venues. Census address-range matches provide street-level coordinates. YouTube playback was blocked from this environment."
+      "outcome": "The official site identifies four venues and lists services. The Delgado Facebook page and video tab required sign-in. The legacy Livestream address redirected to Vimeo's product page and YouTube access was blocked during review."
     },
     "waze-national-city": {
       "url": "https://www.waze.com/live-map/directions/us/ca/national-city/the-light-of-the-world-church%2C-iglesia-la-luz-del-mundo?to=place.ChIJqUFCmDdS2YARNeEHTzjAh88",
@@ -28,9 +28,12 @@
       "url": "https://lldmphoenix.org/",
       "outcome": "The site gives 1206 N Laurel Ave and the Census geocoder matched it; the congregation Facebook page is public."
     },
+    "arizona-congregations": {"url": "https://lldmphoenix.org/phoenix-metropolitan-locations/", "outcome": "The regional church directory names eight public congregation localities. The U.S. Census geocoder matched all eight stated street addresses. The public listings use corroborated directions in Avondale and Tucson and locality or neighborhood points for five additional congregations."},
+    "az-yuma-parcels": {"url": "https://gis.ci.yuma.az.us/server/rest/services/pan/Parcels/MapServer/0", "outcome": "The city parcel record associates the regional directory's street address with another business. Confirm a current public Yuma worship venue before publishing directions."},
+    "az-tucson-venue": {"url": "https://www.openstreetmap.org/way/1013236301", "outcome": "The building is mapped as a church near the Census point. Pima County parcel 118250720 matches the address. The congregation Facebook page displayed an unavailable message during signed-out review."},
     "houston-congregation": {
       "url": "https://lldmhoustoncentral.org/contact-us/",
-      "outcome": "The congregation reports 8312 Eastex Fwy and the Census geocoder matched it. The site links Facebook and a YouTube channel; Facebook was reachable and YouTube playback remains unverified."
+      "outcome": "The congregation reports 8312 Eastex Fwy and the Census geocoder matched it. The official website opened. Facebook redirected to sign-in and YouTube access was blocked during signed-out checks. The official video gallery lists 2018 Facebook recordings."
     },
     "belen-congregation": {
       "url": "https://www.facebook.com/laluzdelmundobelen/",
@@ -147,6 +150,10 @@
     "py-asuncion-page": {"url": "https://www.facebook.com/LldmParaguayOficial/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
     "ve-caracas-page": {"url": "https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
     "pr-ponce-page": {"url": "https://www.facebook.com/lldmponcePR/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
+    "pr-guayama-videos": {"url": "https://www.facebook.com/LldmPuertoRico/videos/", "outcome": "The signed-out video tab opened with the matching Guayama publisher and older posts. Confirm current broadcast destinations and playback separately."},
+    "pr-guayama-report": {"url": "https://lldmnews.com/2660-2/", "outcome": "The denomination's February 2019 archive identifies Guayama. A current numbered worship address remains unverified."},
+    "pr-san-juan-report": {"url": "https://lldmnews.com/2653-2/", "outcome": "A February 2019 article identifies outreach in San Juan. Verify a current local congregation and public worship venue."},
+    "pr-irs-register": {"url": "https://www.irs.gov/pub/irs-soi/eo_pr.csv", "outcome": "The review found three similar names among 2607 records, including Baptist, Pentecostal and restoration churches. No record independently confirmed an LLDM venue. Puerto Rico's corporate register returned HTTP 503."},
     "central_america_review": {
       "outcome": "Congregation pages for three locations in Guatemala, two in Belize and Hato Mayor del Rey in the Dominican Republic returned public metadata. Several Dominican Republic, Colombia and New Zealand leads redirected to sign-in, and similarly named Brazilian churches still need affiliation confirmation."
     },
@@ -290,7 +297,15 @@
     { "id": "us-queens", "locality": "Queens", "country_code": "US", "source_ids": ["queens-archive"], "needs": ["venue", "public_destination"] },
     {"id": "us-phoenix", "locality": "Phoenix", "country_code": "US", "source_ids": ["world-prototype", "phoenix-congregation"], "needs": ["public_playback"], "public_slug": "us-az-phoenix"},
     { "id": "us-los-angeles", "locality": "Los Ángeles", "country_code": "US", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
-    {"id": "us-houston", "locality": "Houston", "country_code": "US", "source_ids": ["world-prototype", "houston-congregation"], "needs": ["public_playback"], "public_slug": "us-tx-houston-central"},
+    {"id": "us-houston", "locality": "Houston", "country_code": "US", "source_ids": ["world-prototype", "houston-congregation"], "needs": ["public_destination"], "public_slug": "us-tx-houston-central"},
+    {"id": "us-san-antonio-delgado", "locality": "San Antonio · Delgado", "country_code": "US", "source_ids": ["san-antonio"], "needs": ["public_destination"], "public_slug": "san-antonio"},
+    {"id": "us-az-avondale", "locality": "Avondale", "country_code": "US", "source_ids": ["arizona-congregations", "centenario-regional-news"], "needs": ["public_destination"], "public_slug": "us-az-avondale"},
+    {"id": "us-az-tucson", "locality": "Tucson", "country_code": "US", "source_ids": ["arizona-congregations", "az-tucson-venue"], "needs": ["public_destination"], "public_slug": "us-az-tucson"},
+    {"id": "us-az-lake-havasu-city", "locality": "Lake Havasu City", "country_code": "US", "source_ids": ["arizona-congregations"], "needs": ["current_public_worship_venue", "public_destination"], "public_slug": "us-az-lake-havasu-city"},
+    {"id": "us-az-mesa", "locality": "Mesa", "country_code": "US", "source_ids": ["arizona-congregations"], "needs": ["current_public_worship_venue", "public_destination"], "public_slug": "us-az-mesa"},
+    {"id": "us-az-phoenix-sunnyslope", "locality": "Phoenix · Sunnyslope", "country_code": "US", "source_ids": ["arizona-congregations"], "needs": ["current_public_worship_venue", "public_destination"], "public_slug": "us-az-phoenix-sunnyslope", "detail": "The named street address has a map feature classified as a house. Confirm the public venue separately."},
+    {"id": "us-az-show-low", "locality": "Show Low", "country_code": "US", "source_ids": ["arizona-congregations"], "needs": ["current_public_worship_venue", "public_destination"], "public_slug": "us-az-show-low"},
+    {"id": "us-az-yuma", "locality": "Yuma", "country_code": "US", "source_ids": ["arizona-congregations", "az-yuma-parcels"], "needs": ["current_public_worship_venue", "public_destination"], "public_slug": "us-az-yuma"},
     { "id": "mx-ensenada", "locality": "Ensenada · Revolución", "country_code": "MX", "source_ids": ["lldm-directory", "inegi-denue"], "public_slug": "mx-ensenada", "needs": ["public_broadcast_destination"] },
     {"id": "mx-nl-el-porvenir", "locality": "El Porvenir", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-el-porvenir"},
     {"id": "mx-nl-fomerrey-24", "locality": "Fomerrey 24", "country_code": "MX", "source_ids": ["centenario-nuevo-leon"], "needs": ["venue", "public_destination"], "public_slug": "mx-nl-fomerrey-24"},
@@ -338,7 +353,9 @@
     {"id": "bo-el-alto", "locality": "El Alto", "country_code": "BO", "source_ids": ["bo-el-alto-page"], "public_slug": "bo-el-alto", "needs": ["venue", "public_playback"]},
     {"id": "py-asuncion", "locality": "Asunción", "country_code": "PY", "source_ids": ["py-asuncion-page", "py-asuncion-report", "py-map-name-review"], "needs": ["venue_or_locality_coordinates", "current_public_worship_venue", "public_destination"]},
     {"id": "ve-caracas", "locality": "Caracas", "country_code": "VE", "source_ids": ["regional-congregation-pages", "ve-caracas-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
-    {"id": "pr-ponce", "locality": "Ponce", "country_code": "PR", "source_ids": ["regional-congregation-pages", "pr-ponce-page"], "needs": ["venue_or_locality_coordinates", "public_destination"]},
+    {"id": "pr-ponce", "locality": "Ponce", "country_code": "PR", "source_ids": ["regional-congregation-pages", "pr-ponce-page", "pr-irs-register"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
+    {"id": "pr-guayama", "locality": "Guayama", "country_code": "PR", "source_ids": ["pr-guayama-report", "pr-guayama-videos"], "needs": ["current_public_worship_venue", "public_playback"], "public_slug": "pr-guayama"},
+    {"id": "pr-san-juan", "locality": "San Juan", "country_code": "PR", "source_ids": ["pr-san-juan-report", "pr-irs-register"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
     {"id": "us-il-chicago", "locality": "Chicago · Calle 26", "country_code": "US", "source_ids": ["centenario-regional-api", "us-osm-state-review"], "public_slug": "us-il-chicago-calle-26", "needs": ["public_destination"]}
 ,
     {"id": "co-santa-rosa-de-cabal", "locality": "Santa Rosa de Cabal", "country_code": "CO", "source_ids": ["lldm-news-santa-rosa-de-cabal", "co-santa-rosa-local-listing"], "public_slug": "co-santa-rosa-de-cabal", "needs": ["venue", "public_destination"]},
