@@ -76,14 +76,14 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,216 mapped listings in 35 countries and territories, with 205 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 35 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,222 mapped listings in 35 countries and territories, with 205 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 37 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 6 | 6 | 2 | 3 |
 | Australia | 3 | 3 | 1 | 0 |
 | Belgium | 1 | 1 | 1 | 0 |
-| Belize | 4 | 4 | 0 | 3 |
+| Belize | 10 | 10 | 0 | 3 |
 | Bolivia | 10 | 10 | 1 | 9 |
 | Brazil | 3 | 3 | 1 | 2 |
 | Canada | 6 | 6 | 3 | 1 |
@@ -547,6 +547,15 @@ Montevideo · General Flores has directions to Avenida General Flores 2580. The 
 The national publisher identifies Paysandú and documents a congregation's first-stone ceremony. The GeoNames city point is labeled approximate while the completed worship site is checked. Six recordings advanced in a signed-out mobile browser, including the General Flores Santa Cena and greeting, Aparicio Saravia outreach and the Paysandú ceremony. **Ver** also links national publisher recordings from Montevideo and Rivera department. Rivera's city and worship venue remain open. [Paysandú first stone](https://www.facebook.com/reel/2142041269945339/) · [General Flores Santa Cena](https://www.facebook.com/reel/963317051522378/) · [Montevideo baptism excerpt](https://www.facebook.com/reel/1622040812363455/) · [Rivera department excerpt](https://www.facebook.com/reel/955698627025244/)
 
 Place searches covered all 19 departments. The Maldonado listing on Roque Massetti is marked permanently closed. Florida and the similarly named venues returned in Rivera and Salto need denomination evidence. Government association-registration pages explain certificates and applications. A public national worship-site list and recurring publicly watchable services remain unverified. [Civil association registry](https://portal.dgr.gub.uy/servicios/usuarios/AsociacionesCivilesYFundaciones.html) · [IDE address service](https://www.gub.uy/infraestructura-datos-espaciales/tramites-y-servicios/servicios/servicio-direcciones-geograficas) · [Worldwide queue](worldwide-queue.json)
+
+
+### Belize congregation coverage and public recordings
+
+Six additions bring Belize to ten mapped congregations. Public worship listings and OpenStreetMap support street estimates on Mahogany Street in Belize City and Marlin Villafranco Street in Pomona. Pomona is distinct from Dangriga. Belmopán's inauguration report supports the town pin. Duck Run 1 and Benque Viejo del Carmen have congregation pages and named worship profiles. Their published information needs independent entrance confirmation. [Belize City map](https://www.openstreetmap.org/way/375468402) · [Pomona map](https://www.openstreetmap.org/node/5595543621) · [Belmopán inauguration](https://www.lldmcentenario.org/legado-historico-en-belmopan-city-belice-se-abren-las-puertas-de-un-templo-mas/) · [Duck Run 1 congregation](https://www.facebook.com/lldmduckrun/live/) · [Benque congregation](https://www.facebook.com/100065051641382/about/)
+
+The San Pedro congregation uses the town point because the current worship profile and older mapped building are about a kilometer apart. Corozal's former 33 5th Street South listing is marked permanently closed. The national congregation report and separate worship profile support a Corozal town pin. The Orange Walk publisher mentions Guadalupe Street, and the national publisher names Santa Elena in Cayo. Both use their town points while the worship sites are checked. [San Pedro historic map](https://www.openstreetmap.org/way/377176408) · [Corozal congregation report](https://www.facebook.com/lldmbelice/posts/764223805890666/) · [Orange Walk report](https://lldmnews.com/1633-2/) · [Santa Elena locality](https://www.geonames.org/3581143/)
+
+Four recordings advanced in a signed-out mobile browser. The Pomona and Santa Elena listings link English-language songs, and Orange Walk links its dated 2024 invitation. The national archive and its commemoration appear in **Ver**. Checked congregation Live tabs showed no past videos. English and Spanish searches covered all six districts. The national nonprofit register confirms the denomination's legal name. A complete national roster, numbered entrances, and a recurring public service remain open in the queue. [Pomona recording](https://www.facebook.com/reel/907914096966869/) · [Santa Elena recording](https://www.facebook.com/reel/1705481306528960/) · [Orange Walk invitation](https://www.facebook.com/100064281595808/videos/861395809289631/) · [Belize national archive](https://www.facebook.com/lldmbelice/reels/) · [Nonprofit register](https://bccar.bz/non-profit-organizations/) · [Worldwide queue](worldwide-queue.json)
 
 
 ### Veracruz venue and San Diego viewing follow-up

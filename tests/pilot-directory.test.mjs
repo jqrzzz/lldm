@@ -233,6 +233,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'uy-general-flores-santa-cena-recording', 'uy-general-flores-greeting-recording',
     'uy-aparicio-saravia-outreach-recording', 'uy-paysandu-first-stone-recording',
     'lldm-uruguay-montevideo-baptism-excerpt', 'lldm-uruguay-rivera-presentation-excerpt',
+    'bz-pomona-english-song-recording', 'bz-santa-elena-english-song-recording',
+    'bz-orange-walk-invitation-recording', 'lldm-belize-anniversary-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -242,8 +244,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional reports distinguish corroborated directions, street estimates and locality pins', () => {
-  assert.equal(centenarioRegionalCongregations.length, 27)
-  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 2)
+  assert.equal(centenarioRegionalCongregations.length, 26)
+  assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 1)
   const verifiedAddresses = new Map([
     ['us-ak-anchorage', '106 E Fireweed Ln, Anchorage, AK 99503'],
     ['us-or-canby', '311 N Juniper St, Canby, OR 97013'],
@@ -367,6 +369,31 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
+})
+
+test('Belize separates approximate church locations from national videos and local recordings', () => {
+  const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'BZ')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 10)
+  const streetEstimates = new Set(['bz-belize-city', 'bz-pomona'])
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/Belize')
+    assert.equal(church.address, undefined)
+    assert.equal(church.precision, streetEstimates.has(church.slug) ? 'street' : 'locality')
+    assert.equal(church.position_attribution, streetEstimates.has(church.slug) ? 'osm' : 'geonames')
+    assert.deepEqual(church.schedules, [])
+    for (const target of church.destinations) {
+      assert.equal(target.kind, 'watch')
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  assert.notEqual(churches.get('bz-pomona').longitude, churches.get('bz-dangriga').longitude)
+  assert.equal(churches.get('bz-san-pedro').latitude, 17.91598)
+  assert.equal(churches.get('bz-belize-city').destinations.length, 0)
+  const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.id.startsWith('lldm-belize-'))
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['channel', 'unknown']])
 })
 
 test('Uruguay keeps the Montevideo sites distinct and preserves the Paysandú locality estimate', () => {
