@@ -9,12 +9,25 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.ok(pilotDirectory.churches.length > 1)
   assert.deepEqual(new Set(pilotDirectory.churches.map(church => church.country_code)), new Set([
     'AR', 'AU', 'BE', 'BO', 'BR', 'BZ', 'CA', 'CH', 'CL', 'CO', 'CR', 'DE', 'DO', 'EC', 'ES', 'FR', 'GB',
-    'GQ', 'GT', 'HN', 'IT', 'MX', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'PY', 'SV', 'US', 'UY',
+    'GQ', 'GT', 'HN', 'IL', 'IT', 'MX', 'NI', 'NZ', 'PA', 'PE', 'PL', 'PR', 'PT', 'PY', 'SV', 'US', 'UY',
   ]))
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.sources.some(source => source.url === 'https://www.facebook.com/lldmnationalcity/'))
   assert.deepEqual(nationalCity.destinations, [])
+  const malabo = pilotDirectory.churches.find(church => church.slug === 'gq-malabo')
+  const timbabe = pilotDirectory.churches.find(church => church.slug === 'gq-malabo-timbabe')
+  assert.equal(malabo.locality, 'Ela Nguema')
+  assert.ok(malabo.sources.some(source => source.url === 'https://www.geonames.org/2309529/'))
+  assert.ok(timbabe.sources.some(source => source.url === 'https://www.geonames.org/2309527/'))
+  assert.deepEqual(malabo.destinations, [])
+  const israel = pilotDirectory.churches.filter(church => church.country_code === 'IL')
+  assert.deepEqual(israel.map(church => church.slug).sort(), ['il-nazareth', 'il-tel-aviv'])
+  for (const church of israel) {
+    assert.equal(church.time_zone, 'Asia/Jerusalem')
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+  }
   const sanAntonio = pilotDirectory.churches.find(church => church.slug === 'san-antonio')
   assert.deepEqual(sanAntonio.destinations.map(link => link.url), ['https://www.lldmsat.org/'])
   const houston = pilotDirectory.churches.find(church => church.slug === 'us-tx-houston-central')
