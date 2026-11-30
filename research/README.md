@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 373 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,321 mapped listings in 38 countries and territories, with 378 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -96,7 +96,7 @@ The November 30 snapshot includes 1,320 mapped listings in 38 countries and terr
 | Equatorial Guinea | 4 | 4 | 2 | 5 |
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 2 |
-| Guatemala | 28 | 28 | 4 | 13 |
+| Guatemala | 29 | 29 | 9 | 14 |
 | Honduras | 72 | 72 | 10 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 1 | 1 |
@@ -1064,7 +1064,15 @@ A 27-locality search added four area pins. The Cobán worship profile shows a fa
 
 The Sayaxché search returned San Benito, the Sanarate search returned El Progreso in Jutiapa, and the Puerto Barrios search returned Ciudad Barrios in El Salvador. Santa Elena in Petén has a separate candidate profile. Its affiliation and relationship to San Benito need corroboration. La Laguna's local page confirms worship in Huehuetenango, where several communities share the name. The municipality still needs confirmation. The news archive found a 2020 exhibition in Antigua Guatemala and a 2019 baptism service in San Juan de Arana. Current worship venues are still being checked. [La Laguna congregation mirror](https://www.findglocal.com/GT/Huehuetenango/605218452664702/iglesia-LLDM--La-laguna-Huehuetenango-Guatemala) · [Antigua report](https://lldmnews.com/5149-2/) · [San Juan de Arana report](https://lldmnews.com/3711-2/) · [Worldwide queue](worldwide-queue.json)
 
-The Las Pozas anniversary clip and La Laguna's greeting advanced in signed-out mobile Chromium and appear in **Ver**. The captions identify their publishers and communities. Their separate map locations remain under review. The May 25, 2026 National City recording also played in the signed-out recheck. [Las Pozas recording](https://www.facebook.com/reel/694467377077337/) · [La Laguna recording](https://www.facebook.com/122141103146779066/videos/651195481229037/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
+The Las Pozas anniversary clip and La Laguna's greeting advanced in signed-out mobile Chromium and appear in **Ver**. The captions identify their publishers and communities. The May 25, 2026 National City recording also played in this check. [Las Pozas recording](https://www.facebook.com/reel/694467377077337/) · [La Laguna recording](https://www.facebook.com/122141103146779066/videos/651195481229037/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
+
+### Guatemala village and route follow-up
+
+Las Pozas joins the map with an approximate locality pin. The national publisher names the church in Las Pozas, Barberena. The public Caserío and Aldea Las Pozas profiles are within roughly half a kilometre of the GeoNames locality point. OpenStreetMap independently places the village west of the main Barberena church. The anniversary recording played in the signed-out recheck and opens from **Ver** and the new congregation detail. Its worship entrance remains open. [Las Pozas locality](https://www.geonames.org/12069384/) · [Las Pozas village map](https://www.openstreetmap.org/node/11992100891) · [National publisher archive](https://www.findglocal.com/GT/Guatemala-City/114034992130605/La-Luz-del-Mundo-en-Guatemala) · [Las Pozas recording](https://www.facebook.com/reel/694467377077337/)
+
+Five existing congregations gained directions from their public worship profiles. Barberena and Chichicastenango returned routes from their central landmarks. San Benito uses the code from the signed 5a Calle profile. A separate Pentecostal result has a similar name. Godínez returned a walking route from the village. The El Carmen code returned a 300-metre walk within the Escuintla neighborhood. All five pins are approximate OpenStreetMap street points. [San Benito street](https://www.openstreetmap.org/way/407164965) · [El Carmen street](https://www.openstreetmap.org/way/1102468205) · [Route sources](worldwide-queue.json)
+
+Santa Elena and Mixco returned routes, and their affiliation with the denomination still needs corroboration. The Xabiyaguach building is separate from the RN-15 site, and a current local publisher or equivalent source is still needed. The Teculután code did not resolve in Teculután. La Laguna's municipality, the San Juan de Arana worship venue and the Caserío El Volcán profile stay in the verification queue. [Xabiyaguach map object](https://www.openstreetmap.org/way/986473856) · [Worldwide queue](worldwide-queue.json)
 
 ### Venezuela locality and public playback recheck
 

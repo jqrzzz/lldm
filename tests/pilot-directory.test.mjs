@@ -2058,24 +2058,24 @@ test('the Mexico registry keeps locality points, numbered venues and border time
 test('Guatemala uses documented localities and distinguishes congregation and publisher pages', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
   const guatemala = pilotDirectory.churches.filter(church => church.country_code === 'GT')
-  assert.equal(guatemala.length, 28)
+  assert.equal(guatemala.length, 29)
+  assert.equal(guatemala.filter(church => church.address).length, 9)
   assert.ok(guatemala.every(church => hasMapPoint(church) && church.time_zone === 'America/Guatemala'))
-  for (const [slug, region, attribution, sourceUrl] of [
-    ['gt-chimaltenango', 'Chimaltenango, Guatemala', 'geonames', 'https://www.geonames.org/3598572/'],
-    ['gt-peten-san-benito', 'Petén, Guatemala', 'geonames', 'https://www.geonames.org/3590389/'],
-  ]) {
-    const church = churches.get(slug)
-    assert.equal(church.region, region)
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.position_attribution, attribution)
-    assert.equal(church.address, undefined)
-    assert.ok(church.sources.some(source => source.url === sourceUrl))
-    assert.deepEqual(church.destinations, [])
-  }
+  const chimaltenango = churches.get('gt-chimaltenango')
+  assert.equal(chimaltenango.precision, 'locality')
+  assert.equal(chimaltenango.position_attribution, 'geonames')
+  assert.equal(chimaltenango.address, undefined)
+  assert.ok(chimaltenango.sources.some(source => source.url === 'https://www.geonames.org/3598572/'))
+  assert.deepEqual(chimaltenango.destinations, [])
   const reviewedDirections = [
+    ['gt-barberena', '8J6J+7V, Barberena, Santa Rosa, Guatemala', 'way/163875131'],
     ['gt-alta-verapaz-coban', 'FJ88+27F, Cobán, Guatemala', 'way/1102459510'],
     ['gt-guatemala-ciudad-peronia', 'H9GQ+RFC, Villa Nueva, Guatemala', 'way/1315254032'],
     ['gt-jutiapa', '74W3+9V2, Jutiapa, Guatemala', 'way/190633959'],
+    ['gt-quiche-chichicastenango', 'WVPR+7FR, Chichicastenango, Guatemala', 'way/404284013'],
+    ['gt-peten-san-benito', 'W37V+JWR, San Benito, Petén, Guatemala', 'way/407164965'],
+    ['gt-solola-godinez', 'PW43+6C9, Godínez, Guatemala', 'way/390919785'],
+    ['gt-escuintla-el-carmen', '86FP+46J, El Carmen, Escuintla, Guatemala', 'way/1102468205'],
   ]
   for (const [slug, address, osmId] of reviewedDirections) {
     const church = churches.get(slug)
@@ -2100,11 +2100,15 @@ test('Guatemala uses documented localities and distinguishes congregation and pu
   const publisher = pilotDirectory.broadcasts.find(link => link.id === 'lldm-guatemala-reels')
   assert.equal(publisher.url, 'https://www.facebook.com/lldmgt/reels/')
   assert.equal(publisher.state, 'unknown')
-  const lasPozas = pilotDirectory.broadcasts.find(link => link.id === 'lldm-guatemala-las-pozas-anniversary')
-  assert.equal(lasPozas.publisher, publisher.publisher)
-  assert.equal(lasPozas.url, 'https://www.facebook.com/reel/694467377077337/')
-  assert.equal(lasPozas.state, 'ended')
-  assert.equal(churches.has('gt-barberena-las-pozas'), false)
+  const lasPozas = churches.get('gt-barberena-las-pozas')
+  assert.notEqual(lasPozas.longitude, churches.get('gt-barberena').longitude)
+  assert.equal(lasPozas.precision, 'locality')
+  assert.equal(lasPozas.address, undefined)
+  assert.ok(lasPozas.sources.some(source => source.url === 'https://www.geonames.org/12069384/'))
+  assert.equal(lasPozas.destinations[0].id, 'lldm-guatemala-las-pozas-anniversary')
+  assert.equal(lasPozas.destinations[0].url, 'https://www.facebook.com/reel/694467377077337/')
+  assert.equal(lasPozas.destinations[0].state, 'ended')
+  assert.ok(!pilotDirectory.broadcasts.some(link => link.url === lasPozas.destinations[0].url))
   const laLaguna = pilotDirectory.broadcasts.find(link => link.id === 'gt-huehuetenango-la-laguna-greeting')
   assert.equal(laLaguna.url, 'https://www.facebook.com/122141103146779066/videos/651195481229037/')
   assert.equal(laLaguna.state, 'ended')
