@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,334 mapped listings in 38 countries and territories, with 435 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 77 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,337 mapped listings in 38 countries and territories, with 448 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 77 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -88,7 +88,7 @@ The current snapshot includes 1,334 mapped listings in 38 countries and territor
 | Brazil | 3 | 3 | 1 | 5 |
 | Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
-| Colombia | 55 | 55 | 9 | 20 |
+| Colombia | 57 | 57 | 13 | 25 |
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 9 | 6 |
@@ -100,7 +100,7 @@ The current snapshot includes 1,334 mapped listings in 38 countries and territor
 | Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
 | Italy | 3 | 3 | 2 | 2 |
-| Mexico | 765 | 765 | 131 | 19 |
+| Mexico | 765 | 765 | 139 | 19 |
 | Mozambique | 2 | 2 | 1 | 2 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 4 |
@@ -115,7 +115,7 @@ The current snapshot includes 1,334 mapped listings in 38 countries and territor
 | Spain | 45 | 45 | 36 | 12 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 141 | 141 | 93 | 50 |
+| United States | 142 | 142 | 94 | 52 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
@@ -128,6 +128,14 @@ The Gilroy worship profile and IRS filing agree on 7299 Eigleberry St. Palmdale'
 Colombia's District 1 publisher explicitly names Santa Fe de Antioquia and San Carlos in signed-out playable greetings. Both use GeoNames town points while public entrances are verified. Additional recordings played for Fallbrook, Villa Duarte, Hato Mayor, Chipacá Primero, La Esperanza, Melbourne, Auckland and Dondo. The Tenerife, Bari, Malabo and Libreville recordings appear under their publishers. The Guinea-Bisáu archive has one published recording, with a second report in research as evidence for the city. Recurring public service links remain open. [Santa Fe de Antioquia](https://www.facebook.com/reel/1205481866858242/) · [San Carlos](https://www.facebook.com/reel/762194685190576/) · [Fallbrook](https://www.facebook.com/reel/532449608321502/) · [Bari hymnal](https://www.facebook.com/reel/1462816797834853/) · [Worldwide queue](worldwide-queue.json)
 
 Church photos match five existing venue records. The National City facade photograph comes from Roman Eugeniusz's 2015 street view, and the Phoenix aerial view comes from Carol M. Highsmith's Library of Congress collection. The three remaining pictures show the Anchorage, Guadalajara · Hermosa Provincia and Guadalajara · Bethel exteriors. Each displays its creator and license. Mi Iglesia uses the verified original or a Wikimedia size variant. Each photo is linked to the matching venue source in the directory. [Photo records](../lib/directory-data/church-photos.mjs) · [More photo leads](worldwide-queue.json)
+
+### Pereira, Orange and Mexico venue follow-up
+
+Pereira's district archive names El Remanso and Guayacanes. Their named current worship profiles and OpenStreetMap approach streets support two new listings. El Remanso is about 1.28 km from the separate Villa Santana profile. Guayacanes uses its tested location code while the Calle 82 and Calle 84 references are reconciled. Signed-out walking directions also resolved for Villa Santana and Bello · Hermosa Provincia. Five direct recordings from these four listings and two recordings from El Centro and San Francisco advanced on signed-out mobile. [El Remanso greeting](https://www.facebook.com/reel/408872137447867/) · [Guayacanes greeting](https://www.facebook.com/reel/552597942928558/) · [Villa Santana recording](https://www.facebook.com/reel/799466813728504/) · [Worldwide queue](worldwide-queue.json)
+
+The named Orange worship profile and civic footprint agree on 305 W Almond Ave. Two local walking routes resolved. In Mexico, the named worship profiles and DENUE agree on Amado Nervo 85 in Coatepec and Monte Sinaí 47 in Silao. The same revision adds tested location-code directions to El Llano, El Crucero, Mártires 31 de Julio, Chocano, La Cureña and Acatlán de Pérez Figueroa. The reviewed Oaxaca codes are within 22 meters of the corresponding DENUE points. The Donají worship profile uses a different road from the registry, so the app retains its area pin. [Orange civic footprint](https://www.openstreetmap.org/way/982887727) · [Coatepec street](https://www.openstreetmap.org/way/98509607) · [Silao worship building](https://www.openstreetmap.org/way/1120241681) · [Mexico registry review](mexico-venue-review.json)
+
+Eight additional photos match Coatepec, Silao, Vallejo, Queens · Jackson Heights, Brooklyn · Sunset Park, Alameda, Portland and Orange. Orange's 2011 photo carries its year. Silao's distinctive dome and spire match the denomination's gallery, and Vallejo's recent exterior matches its congregation website. Each detail links to the creator's original and license. [Photo records](../lib/directory-data/church-photos.mjs) · [Silao gallery image](https://lldm.org/wp-content/uploads/2021/01/silao-Guanajuato.png) · [Vallejo congregation](https://lldmvallejo.org/)
 
 ### Initial expansion
 

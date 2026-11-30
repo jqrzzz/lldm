@@ -51,6 +51,7 @@
     {"state": "CA", "osm_object": "node/13925380428", "extract": "socal", "public_slug": "us-ca-santa-barbara", "precision": "street", "detail": "The active IRS organization record also matches the existing 225 E Haley Street worship address."},
     {"state": "CA", "osm_object": "way/1465010119", "public_slug": "us-ca-gilroy", "precision": "street", "detail": "The public worship profile and IRS record 384099182 agree on 7299 Eigleberry St. A route returned from Gilroy Library. The app uses a nearby street point while the building entrance is corroborated."},
     {"state": "CA", "osm_object": "way/13434221", "public_slug": "us-ca-palmdale", "precision": "street", "detail": "The named worship profile, congregation archive and Chamber listing agree on 37707 Palm Vista Ave. The route resolved and the app uses a street point."},
+    {"state": "CA", "osm_object": "way/982887727", "public_slug": "us-ca-orange", "precision": "street", "detail": "The named worship profile and separate building profile identify 305 W Almond Ave. The open civic footprint confirms the number and signed-out routes returned from Orange Plaza Square Park and the public library. The matched 2011 photo is marked with its year."},
     {"state": "NY", "osm_object": "node/8457901802", "public_slug": "us-ny-buffalo", "precision": "street", "detail": "The Berea-linked worship profile and MapQuest agree on 1092 Walden Ave. The state-derived civic point is shared. Directions resolved from Walden Park."}
   ],
   "venue_source_reviews": [

@@ -143,7 +143,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.ok(indianapolis.sources.some(source => source.url === 'https://www.openstreetmap.org/way/958945369'))
   const missionStreet = pilotDirectory.churches.find(church => church.slug === 'us-ca-san-francisco')
   assert.equal(missionStreet.address, '3199 Mission St, San Francisco, CA 94110')
-  assert.deepEqual(missionStreet.destinations.map(link => link.url), ['https://www.facebook.com/lldmsfo/'])
+  assert.deepEqual(missionStreet.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/3004298593247825/',
+    'https://www.facebook.com/lldmsfo/',
+  ])
   const fallbrook = pilotDirectory.churches.find(church => church.slug === 'us-ca-fallbrook')
   assert.equal(fallbrook.precision, 'street')
   assert.equal(fallbrook.address, '290 N Main Ave, Fallbrook, CA 92028')
@@ -165,9 +168,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(huntingtonPark.address, '6828 Rugby Ave, Huntington Park, CA 90255')
   assert.ok(huntingtonPark.sources.some(source => source.name.endsWith('320346726')))
   const elCentro = pilotDirectory.churches.find(church => church.slug === 'us-ca-el-centro')
-  assert.deepEqual(elCentro.destinations.map(link => link.kind), ['watch', 'watch', 'channel'])
-  assert.deepEqual(elCentro.destinations.slice(0, 2).map(link => link.url), [
+  assert.deepEqual(elCentro.destinations.map(link => link.kind), ['watch', 'watch', 'watch', 'channel'])
+  assert.deepEqual(elCentro.destinations.filter(link => link.kind === 'watch').map(link => link.url), [
     'https://www.facebook.com/reel/8828008350616718/', 'https://www.facebook.com/reel/1890907818888744/',
+    'https://www.facebook.com/reel/447192674798310/',
   ])
   const perris = pilotDirectory.churches.find(church => church.slug === 'us-ca-perris')
   assert.deepEqual(perris.destinations.map(link => link.kind), ['watch', 'channel'])
@@ -179,6 +183,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     ['us-ca-gilroy', '7299 Eigleberry St, Gilroy, CA 95020', 'way/1465010119'],
     ['us-ca-palmdale', '37707 Palm Vista Ave, Palmdale, CA 93550', 'way/13434221'],
     ['us-ny-buffalo', '1092 Walden Ave, Buffalo, NY 14211', 'node/8457901802'],
+    ['us-ca-orange', '305 W Almond Ave, Orange, CA 92866', 'way/982887727'],
   ]) {
     const church = pilotDirectory.churches.find(church => church.slug === slug)
     assert.equal(church.address, address)
@@ -337,6 +342,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'au-melbourne-tenth-anniversary-recording', 'au-melbourne-seventh-anniversary-recording',
     'au-melbourne-greeting-recording', 'nz-auckland-seventh-anniversary-recording',
     'us-ca-fallbrook-anniversary-greeting-recording', 'us-ca-fallbrook-jubilee-recording',
+    'us-ca-el-centro-july-2024-recording', 'us-ca-san-francisco-en-su-corazon-recording',
+    'co-pereira-el-remanso-greeting-recording', 'co-pereira-guayacanes-greeting-recording',
+    'co-pereira-villa-santana-worship-recording', 'co-pereira-villa-santana-anniversary-recording',
+    'co-bello-metropolitan-choir-rehearsal-recording',
     'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'nz-auckland-11th-anniversary-recording',
     'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
@@ -569,10 +578,27 @@ test('Latin American venue listings distinguish directions, area pins and public
   const quiroga = churches.get('co-bogota-quiroga-sur')
   assert.equal(quiroga.precision, 'locality')
   assert.equal(quiroga.address, undefined)
-  const pereiraSlugs = ['co-pereira-alfonso-lopez', 'co-pereira-villa-navarra', 'co-pereira-villa-santana']
+  const pereiraSlugs = [
+    'co-pereira-alfonso-lopez', 'co-pereira-villa-navarra', 'co-pereira-villa-santana',
+    'co-pereira-el-remanso', 'co-pereira-guayacanes',
+  ]
   const pereira = pereiraSlugs.map(slug => churches.get(slug))
-  assert.equal(new Set(pereira.map(church => church.latitude)).size, 3)
-  assert.ok(pereira.every(church => church.precision === 'locality' && !church.address))
+  assert.equal(new Set(pereira.map(church => church.latitude)).size, 5)
+  assert.ok(pereira.slice(0, 2).every(church => church.precision === 'locality' && !church.address))
+  for (const [slug, code, locality, osmId] of [
+    ['co-pereira-villa-santana', 'Q8XM+C5', 'Pereira, Risaralda', '75566717'],
+    ['co-pereira-el-remanso', 'Q8QH+3J', 'Pereira, Risaralda', '817584879'],
+    ['co-pereira-guayacanes', 'Q7V7+RJ', 'Pereira, Risaralda', '697003415'],
+    ['co-bello-hermosa-provincia', '8FW4+54', 'Bello, Antioquia', '273116743'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, `${code}, ${locality}, Colombia`)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/way/${osmId}`))
+    assert.ok(church.destinations.some(link => link.kind === 'watch'))
+    assert.ok(church.destinations.filter(link => link.kind === 'watch').every(link => link.state === 'ended'))
+  }
   const caracoli = churches.get('co-bogota-caracoli')
   assert.equal(caracoli.precision, 'street')
   assert.equal(caracoli.address, undefined)
@@ -2096,7 +2122,11 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.equal(headquartersPhoto.author, 'Axel mora')
   assert.equal(headquartersPhoto.license, 'CC BY-SA 4.0')
   assert.equal(churchPhotoFor({ ...headquarters, sources: [] }), null)
-  for (const slug of ['us-az-phoenix', 'us-ak-anchorage', 'mx-jal-guadalajara-bethel']) {
+  for (const slug of [
+    'us-az-phoenix', 'us-ak-anchorage', 'mx-jal-guadalajara-bethel',
+    'mx-ver-coatepec', 'mx-gto-silao', 'vallejo', 'us-ny-queens', 'us-ny-brooklyn-sunset-park',
+    'us-ca-alameda', 'us-or-portland', 'us-ca-orange',
+  ]) {
     const photo = churchPhotoFor(churches.get(slug))
     assert.ok(photo.src.startsWith('/church-photos/'))
     assert.ok(photo.alt)
@@ -2282,6 +2312,23 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.equal(lomaBonita.locality, 'Loma Bonita')
   assert.notEqual(oaxacaLomaBonita.latitude, lomaBonita.latitude)
   assert.equal(churches.get('mx-oax-san-antonio-de-la-cal-cipres').address, 'Calle Ciprés 7, San Antonio de la Cal, Oaxaca')
+  for (const [slug, address, osmId] of [
+    ['mx-oax-cuicatlan-el-llano', 'Q2WQ+FR, San Juan Bautista Cuicatlán, Oaxaca, México', '479210017'],
+    ['mx-oax-huatulco-el-crucero', 'QP5C+WW, Fraccionamiento El Crucero, Oaxaca, México', '532327514'],
+    ['mx-oax-juchitan-martires-31-de-julio', 'CXXR+MW, Juchitán de Zaragoza, Oaxaca, México', '357838419'],
+    ['mx-oax-nochixtlan-chocano', 'FQ9F+R3, Asunción Nochixtlán, Oaxaca, México', '912649511'],
+    ['mx-oax-putla-la-curena', '23JF+W2, Putla Villa de Guerrero, Oaxaca, México', '29544654'],
+    ['mx-oax-acatlan-de-perez-figueroa', 'G9QQ+QP, Acatlán de Pérez Figueroa, Oaxaca, México', '678670402'],
+    ['mx-ver-coatepec', 'Calle Amado Nervo 85, Coatepec, Veracruz, México', '98509607'],
+    ['mx-gto-silao', 'Monte Sinaí 47, El Olivar, Silao, Guanajuato, México', '1120241681'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'inegi')
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/way/${osmId}`))
+  }
+  assert.equal(churches.get('mx-oax-oaxaca-donaji').address, undefined)
   const tuxtepec = churches.get('mx-oax-tuxtepec')
   assert.equal(tuxtepec.name, 'San Juan Bautista Tuxtepec · La Esperanza')
   assert.equal(tuxtepec.address, undefined)
