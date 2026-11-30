@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,224 mapped listings in 35 countries and territories, with 206 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 38 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,225 mapped listings in 36 countries and territories, with 206 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 40 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -101,6 +101,7 @@ The November 30 snapshot includes 1,224 mapped listings in 35 countries and terr
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
 | Mexico | 754 | 754 | 118 | 18 |
+| Mozambique | 1 | 1 | 0 | 0 |
 | New Zealand | 1 | 1 | 0 | 0 |
 | Nicaragua | 14 | 14 | 0 | 1 |
 | Panama | 12 | 12 | 0 | 9 |
@@ -590,9 +591,15 @@ The Bata publisher shows Sunday school and Bible study in Mongó, Niefang. Two G
 
 The government notice describes registration requirements. The review found no public congregation roster. The OpenStreetMap extract yielded the Ela Nguema street and no named LLDM worship point. Regional map searches returned out-of-area or other-denomination results, and several routes returned HTTP 503. Sampaka has a named 2021 youth greeting. The Bata publisher posted a report on Luanda, Angola baptisms in May 2026. Both remain in the queue while current congregations and venues are checked. [Government notice](https://www.guineaecuatorialpress.com/noticias/el_gobierno_analiza_un_comunicado_con_medidas_estrictas_para_regular_el_ejercicio_de_culto) · [Sampaka greeting](https://www.facebook.com/100064780990674/videos/146838330797993/) · [Luanda report](https://www.facebook.com/100064986181868/videos/2509306846199633/) · [Worldwide queue](worldwide-queue.json)
 
+### Mozambique and Angola congregation and recording review
+
+The Africa jurisdiction's outreach report names Maputo and describes local church members. The LLDM News archive reports activity in Mozambique in 2018 and 2019, and the Santa Convocación publisher identifies a Mozambique choir. The Maputo listing uses the GeoNames city point while the worship address is checked. Dondo has a similarly named publisher whose affiliation needs corroboration. Map searches in Maputo, Matola and Chimoio produced unavailable or unrelated results, and the Mozambique OpenStreetMap extract had no denomination-named worship point. A public Maputo-labelled video shows travel footage and supplies no address. [Maputo outreach](https://www.facebook.com/100094155125118/posts/644848968663602/) · [Maputo locality](https://www.geonames.org/1040652/) · [Mozambique choir](https://www.facebook.com/SantaConvocacionLLDM/posts/907811845738300/) · [Dondo lead](https://www.facebook.com/100080351985310/live/) · [Mozambique map extract](https://download.geofabrik.de/africa/mozambique.html)
+
+The Bata publisher's 3:29 Luanda baptism recording and Lectura Semanal Biblia's 55-second Mozambique baptism recording played in signed-out mobile Chrome. Their cards in **Ver** name their publishers and the places given in the captions. The Mozambique recording identifies the country. The worship site and current congregation in Luanda remain in the queue. The Angola OpenStreetMap extract and reviewed AngoLEX decree index yielded no attributable LLDM venue, and public results in Luanda included the separate IERA parish. Initial searches in Cameroon, Gabon and both Congos established no additional sites. [Luanda recording](https://www.facebook.com/100064986181868/videos/2509306846199633/) · [Mozambique recording](https://www.facebook.com/61554408388503/videos/899844652818844/) · [AngoLEX decree index](https://angolex.com/paginas/tabelas-legislacoes/decretos-que-reconhece-confissoes-religiosas-em-angola.html) · [Worldwide queue](worldwide-queue.json)
+
 ### Israel and Pacific viewing follow-up
 
-The first two Israel listings use the GeoNames city points for Nazaret and Tel Aviv. The Nazaret map profile displays the denomination's full name and links tlotw.org. The Tel Aviv profile names Levinski Street and links the denomination's Berea publisher. The archived local reports corroborate both cities. The Haifa search returned a venue in Nazaret, and two more targeted searches did not find a current Haifa site. The Maputo and Manila searches yielded no attributable local worship venue. [Nazaret report](https://lldmnews.com/1661-2/) · [Tel Aviv report](https://lldmnews.com/932-2/) · [Worldwide queue](worldwide-queue.json)
+The first two Israel listings use the GeoNames city points for Nazaret and Tel Aviv. The Nazaret map profile displays the denomination's full name and links tlotw.org. The Tel Aviv profile names Levinski Street and links the denomination's Berea publisher. The archived local reports corroborate both cities. The Haifa search returned a venue in Nazaret, and two more targeted searches did not find a current Haifa site. The Manila searches yielded no attributable local worship venue. [Nazaret report](https://lldmnews.com/1661-2/) · [Tel Aviv report](https://lldmnews.com/932-2/) · [Worldwide queue](worldwide-queue.json)
 
 The Sydney and Auckland Videos tabs opened in signed-out mobile Chromium. Three sampled Reels did not start playback. Both cities keep their approximate pins while worship addresses and public service players are checked. [Sydney Videos](https://www.facebook.com/lldmsydneyaus/videos/) · [Auckland Videos](https://www.facebook.com/tlotwnz/videos/)
 
