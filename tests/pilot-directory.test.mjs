@@ -452,6 +452,14 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  assert.equal(churches.get('mx-tab-jalpa-de-mendez-santa-ana').address, 'Calle 18 de Marzo 46, Santa Ana, 86200 Jalpa de Méndez, Tabasco')
+  assert.equal(churches.get('mx-tab-macuspana-antiguo-campo-de-aviacion').address, 'Calle Antiguo Campo de Aviación 62, Macuspana, Tabasco')
+  const villahermosa = churches.get('mx-tab-villahermosa')
+  assert.equal(villahermosa.precision, 'locality')
+  assert.equal(villahermosa.address, undefined)
+  assert.ok(villahermosa.sources.some(source => source.url === 'https://lldm.org/casas-de-oracion/'))
+  assert.ok(villahermosa.sources.every(source => !source.name.startsWith('INEGI · DENUE')))
+  assert.notEqual(churches.get('mx-tab-tamulte-de-las-sabanas').latitude, churches.get('mx-tab-tocoal').latitude)
   const roble = churches.get('mx-bc-ensenada-villa-del-roble')
   assert.equal(roble.address, 'Avenida Isla Ángel de la Guarda 1211, Villa del Roble, 22842 Ensenada, Baja California')
   assert.equal(roble.time_zone, 'America/Tijuana')
