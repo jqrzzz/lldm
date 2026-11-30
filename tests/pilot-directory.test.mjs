@@ -179,7 +179,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional reports distinguish corroborated directions, street estimates and locality pins', () => {
-  assert.equal(centenarioRegionalCongregations.length, 30)
+  assert.equal(centenarioRegionalCongregations.length, 29)
   assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 2)
   const verifiedAddresses = new Map([
     ['us-ak-anchorage', '106 E Fireweed Ln, Anchorage, AK 99503'],
@@ -452,6 +452,22 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
+  const elSol = churches.get('mx-mex-nezahualcoyotl')
+  assert.equal(elSol.name, 'Nezahualcóyotl · El Sol')
+  assert.equal(elSol.address, 'Calle 32 120, El Sol, 57200 Ciudad Nezahualcóyotl, Estado de México')
+  assert.equal(churches.get('mx-mex-nezahualcoyotl-avenida-chimalhuacan').address,
+    'Avenida Chimalhuacán 12, 57210 Ciudad Nezahualcóyotl, Estado de México')
+  const ciudadAlegre = churches.get('mx-mex-chimalhuacan-ciudad-alegre')
+  assert.equal(ciudadAlegre.locality, 'Acuitlapilco')
+  assert.equal(ciudadAlegre.precision, 'locality')
+  assert.ok(ciudadAlegre.sources.some(source => source.url.includes('esplendoroso-brillo-en-ciudad-alegre-chimalhuacan')))
+  const sanMiguelXico = churches.get('mx-mex-valle-de-chalco-xico')
+  assert.equal(sanMiguelXico.precision, 'street')
+  assert.equal(sanMiguelXico.address, undefined)
+  assert.ok(sanMiguelXico.sources.some(source => source.name.endsWith('Registro 2004265')))
+  const zaragoza = churches.get('mx-mex-nicolas-romero-zaragoza')
+  assert.ok(zaragoza.sources.some(source => source.url === 'https://www.facebook.com/lldmnredomex/'))
+  assert.deepEqual(zaragoza.destinations, [])
   const irapuato = churches.get('mx-gto-irapuato')
   assert.equal(irapuato.address, 'Calle Río Balsas 506, Niños Héroes, 36668 Irapuato, Guanajuato')
   assert.ok(irapuato.sources.some(source => source.name.endsWith('Registro 1332348')))
