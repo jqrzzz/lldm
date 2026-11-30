@@ -199,6 +199,10 @@ h1:focus { outline: none; }
 .back { margin-top: -3px; }
 .detail { margin-top: 7px; }
 .address { margin-top: 8px; }
+.venue-photo { margin: 19px 0 0; }
+.venue-photo img { display: block; width: 100%; height: auto; border-radius: 19px; }
+.venue-photo figcaption { display: flex; flex-wrap: wrap; column-gap: 12px; }
+.venue-photo a { display: inline-flex; align-items: center; min-height: 44px; }
 .source-link, .schedule { margin-top: 15px; }
 .source-link summary { cursor: pointer; min-height: 44px; padding-block: 8px; font-weight: 730; }
 .source-link ul { margin: 0; padding-inline-start: 24px; }
