@@ -179,7 +179,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
 })
 
 test('regional reports distinguish corroborated directions, street estimates and locality pins', () => {
-  assert.equal(centenarioRegionalCongregations.length, 28)
+  assert.equal(centenarioRegionalCongregations.length, 27)
   assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 2)
   const verifiedAddresses = new Map([
     ['us-ak-anchorage', '106 E Fireweed Ln, Anchorage, AK 99503'],
@@ -759,6 +759,16 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.equal(tuxtepec.name, 'San Juan Bautista Tuxtepec · La Esperanza')
   assert.equal(tuxtepec.address, undefined)
   assert.ok(tuxtepec.sources.some(source => source.url === 'https://www.geonames.org/9100664/'))
+  const tecali = churches.get('mx-pue-tecali')
+  const tzocuilac = churches.get('mx-pue-tecali-tzocuilac')
+  assert.equal(tecali.name, 'Tecali de Herrera · 2 Oriente')
+  assert.equal(tecali.precision, 'street')
+  assert.ok(tecali.sources.some(source => source.url === 'https://www.lldmcentenario.org/un-obrero-silencioso-se-levanta-en-tecali-puebla-mexico/'))
+  assert.equal(tzocuilac.precision, 'locality')
+  assert.notEqual(tecali.longitude, tzocuilac.longitude)
+  const losPirules = churches.get('mx-slp-san-luis-potosi')
+  assert.equal(losPirules.address, 'Calle Fidel Briano 300, Los Pirules, 78189 San Luis Potosí, San Luis Potosí')
+  assert.equal(churches.get('mx-slp-san-luis-potosi-simon-diaz').address, 'Calle Centinelas 124, Simón Díaz, 78385 San Luis Potosí, San Luis Potosí')
   const celaya = churches.get('mx-gto-celaya-lagos')
   assert.equal(celaya.precision, 'street')
   assert.equal(celaya.address, undefined)

@@ -98,8 +98,8 @@
   "name_variant_review": {
     "scope": "Previously unreviewed fixed worship sites with distinctive LLDM display-name variants, the official denomination domain and an LLDM worship label, or a specific worship label and distinctive legal-name variant. Reviews exclude administrative and conflicting denominational names.",
     "reviewed_registration_count": 102,
-    "published_locality_count": 63,
-    "published_street_slugs": ["mx-bc-mexicali-lucerna", "mx-gto-celaya-lagos", "mx-mich-uruapan-28-de-octubre", "mx-nay-bucerias-javier-ovando", "mx-qro-san-juan-del-rio-vista-hermosa", "mx-roo-playa-del-carmen-colosio", "mx-son-navojoa-tierra-blanca", "mx-dgo-gomez-palacio-ruben-jaramillo", "mx-nl-linares", "mx-tam-ciudad-victoria"],
+    "published_locality_count": 62,
+    "published_street_slugs": ["mx-bc-mexicali-lucerna", "mx-gto-celaya-lagos", "mx-mich-uruapan-28-de-octubre", "mx-nay-bucerias-javier-ovando", "mx-qro-san-juan-del-rio-vista-hermosa", "mx-roo-playa-del-carmen-colosio", "mx-son-navojoa-tierra-blanca", "mx-dgo-gomez-palacio-ruben-jaramillo", "mx-nl-linares", "mx-tam-ciudad-victoria", "mx-slp-san-luis-potosi"],
     "held_registrations": [
       {"denue_id": "7344263", "state": "México", "municipality": "Atlacomulco", "locality": "Atlacomulco de Fabela", "locality_key": "150140001", "identity": ["denomination_display_variant"], "reason": "The former city-level result identifies a registry entry in El Jazmín. The cross-check did not establish an independent worship venue on Rosas. The retained listing is the corroborated temple in Bongoni.", "existing_slugs": ["mx-mex-atlacomulco-de-fabela"]},
       {"denue_id": "1330499", "state": "Guanajuato", "municipality": "Irapuato", "locality": "Irapuato", "locality_key": "110170001", "identity": ["denomination_display_variant"], "reason": "The legal owner is Congregación Independiente A.R. and the Colonia Juárez venue is uncorroborated. The Irapuato listing uses the corroborated Río Balsas temple instead.", "existing_slugs": ["mx-gto-irapuato"]},
