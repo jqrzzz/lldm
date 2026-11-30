@@ -76,11 +76,11 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,289 mapped listings in 36 countries and territories, with 232 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 46 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,291 mapped listings in 36 countries and territories, with 233 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 46 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
-| Argentina | 6 | 6 | 2 | 3 |
+| Argentina | 8 | 8 | 3 | 3 |
 | Australia | 3 | 3 | 1 | 0 |
 | Belgium | 1 | 1 | 1 | 0 |
 | Belize | 10 | 10 | 0 | 3 |
@@ -537,6 +537,12 @@ The public government page explains how legal registrations are published. The g
 
 
 ### Argentina congregation coverage and public recordings
+
+Two additions bring Argentina to eight mapped congregations. The La Matanza search showed a separate denomination-linked site at José María Cortina 12188. Georef places the street number in Virrey del Pino, and the OpenStreetMap address lookup supplies the street estimate. Virrey del Pino has directions and a pin separate from Rafael Castillo. [Virrey del Pino worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Virrey+del+Pino&query_place_id=ChIJ3fcO7fjdvJURuhHi3IAJ7_I) · [Georef address](https://apis.datos.gob.ar/georef/api/v2.1/direcciones?direccion=Jos%C3%A9+Mar%C3%ADa+Cortina+12188&provincia=06&departamento=06427&max=5) · [OpenStreetMap address reference](https://www.openstreetmap.org/way/924470351)
+
+The denomination-linked Mansilla 902 listing resolves to Alejandro Korn in San Vicente. Georef includes that numbered address among several provincial matches. OpenStreetMap confirms the Mansilla street in Alejandro Korn, and the map uses an approximate street pin while the entrance is corroborated. The Chile 150 result points toward the Güemes area of General Rodríguez and links a publisher whose affiliation needs confirmation. The E. Carbajal 779 result still needs both affiliation and locality evidence. [Alejandro Korn worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Alejandro+Korn&query_place_id=ChIJWXTz5GYtvZURdHnCHueQRVc) · [Mansilla street](https://www.openstreetmap.org/way/52378476) · [Worldwide queue](worldwide-queue.json)
+
+Ten of 28 initial locality searches loaded. Eighteen returned HTTP 503, along with the subsequent map detail and public register requests. The sampled playback routes were also unavailable. González Catán, Córdoba, Resistencia, Tucumán, Jujuy and the Florencio Varela registration remain in the queue. The existing published recording links were retained. [Registro Nacional de Cultos](https://www.cancilleria.gob.ar/es/ministerio-de-relaciones-exteriores-comercio-internacional-y-culto/secretaria-de-culto/registro) · [Worldwide queue](worldwide-queue.json)
 
 Villa Lugano in the capital is separate from Rafael Castillo in Buenos Aires Province. The Villa Lugano worship profile links the denomination and gives Avenida Castañares 5030. The city normalizer and OpenStreetMap corroborate that address. The Rafael Castillo worship profile gives Coronel Aguirre 2519, supported by the named OpenStreetMap building and adjacent house-number range. Georef 2.1 produced another Aguirre segment in La Matanza. The app uses the named worship building and provides directions to both congregations. [City address normalizer](https://servicios.usig.buenosaires.gob.ar/normalizar/?direccion=CASTA%C3%91ARES+5030) · [Rafael Castillo temple](https://www.openstreetmap.org/way/761321674) · [Coronel Aguirre numbering](https://www.openstreetmap.org/way/827924771)
 
