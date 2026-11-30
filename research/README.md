@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,309 mapped listings in 38 countries and territories, with 293 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 59 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 296 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 59 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -109,9 +109,9 @@ The November 30 snapshot includes 1,309 mapped listings in 38 countries and terr
 | Paraguay | 3 | 3 | 0 | 3 |
 | Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
-| Portugal | 2 | 2 | 0 | 1 |
+| Portugal | 3 | 3 | 2 | 3 |
 | Puerto Rico | 2 | 2 | 0 | 3 |
-| São Tomé and Príncipe | 1 | 1 | 0 | 0 |
+| São Tomé and Príncipe | 1 | 1 | 1 | 0 |
 | Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 2 | 2 |
@@ -1029,6 +1029,16 @@ General Viejo, Heredia · San Rafael and San José · San Sebastián have **Cóm
 Liberia uses a street estimate on Avenida 15. The worship profile names San Roque and the open map places the road in Curime. Cartago's current profile is about 56 meters from the open map building point. Matina's worship profile and open map building agree, and the public routing check was unavailable. The queue tracks these venue details and the El Molino lead. [Liberia street](https://www.openstreetmap.org/way/365435376) · [Cartago building](https://www.openstreetmap.org/way/217908823) · [Matina building](https://www.openstreetmap.org/way/1448073442) · [Worldwide queue](worldwide-queue.json)
 
 The Liberia centenary greeting and the Siquirres meeting excerpt advanced in signed-out mobile Chromium. Both are labeled as recordings. The National City recording also played in that check. A recurring public service link remains unverified for these congregations. [Liberia centenary greeting](https://www.facebook.com/reel/3269912939845497/) · [Siquirres recording](https://www.facebook.com/reel/646491614472094/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
+
+### Portugal and São Tomé routes and recordings
+
+Lisboa · Odivelas now gives directions to Rua António Maria Bravo 14. The named worship profile links the congregation's publisher, and the route resolved from Estação de Odivelas. Elvas is a new listing. Its linked congregation page gives Rua do Emigrante 11, and both the numbered address and the worship profile's location code returned routes from Praça da República. OpenStreetMap supplies approximate street points for both congregations. [Odivelas street](https://www.openstreetmap.org/way/47235632) · [Elvas congregation](https://www.facebook.com/profile.php?id=61564984922102) · [Elvas street](https://www.openstreetmap.org/way/146920853)
+
+The Lisbon congregation publishes in-person services on Sunday at 10:00 and Monday through Saturday at 19:00, Lisbon time. The app shows these under **Horarios habituales**. Two Lisbon recordings and the Portugal publisher's Elvas greeting passed signed-out mobile playback. The Lisbon Facebook video index asked for sign-in on recheck, and the linked YouTube channel and its Live and Streams routes could not connect. The current service livestreams remain unverified. [Lisbon schedule](https://www.instagram.com/lldm_lisboa/) · [Lisbon praise recording](https://www.facebook.com/reel/1518764896546621/) · [Lisbon greeting](https://www.facebook.com/reel/1651731586317522/) · [Elvas greeting](https://www.facebook.com/reel/1235403588450479/)
+
+São Tomé's two public profiles agree on the location code **8PJG+778**. The route from Praça da Independência uses Rua 3 de Fevereiro, where the open street point is about four meters from the code center. The app uses the code for directions and marks the street point as approximate. The entrance and public service schedule remain in verification. [São Tomé street](https://www.openstreetmap.org/way/167105961) · [São Tomé directory](https://paginasamarelas.cybo.com/ST-biz/igreja-do-deus-vivo-coluna-e-apoio-da)
+
+The November Portugal publisher caption names Coimbra and Sobreira in a regional visit. Separate venue searches need more evidence, and the municipality for Sobreira remains open. The domain linked by Oporto's public profile shows a coming-soon page titled LaluzdelmundoElvas, and a targeted map search returned Odivelas. The Luanda and Dondo searches also leave worship affiliation and venues in the queue. [Portugal visit](https://www.facebook.com/aluzdomundoportugal/posts/pfbid0WYqhB5cGc9akmUJgusUMbaQk4iGxqLDLhU6RmBUEyiDJJKdrWkrxcan7bfDymCaul) · [Oporto profile](https://www.instagram.com/lldm.oporto/) · [Worldwide queue](worldwide-queue.json)
 
 ### São Tomé locality and Brazil venue and playback follow-up
 

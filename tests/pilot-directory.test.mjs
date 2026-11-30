@@ -197,7 +197,22 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(amsterdam.schedules, [])
   const odivelas = pilotDirectory.churches.find(church => church.slug === 'pt-lisbon-odivelas')
   assert.equal(odivelas.time_zone, 'Europe/Lisbon')
-  assert.equal(odivelas.precision, 'locality')
+  assert.equal(odivelas.precision, 'street')
+  assert.equal(odivelas.address, 'Rua António Maria Bravo 14, 2675-549 Odivelas, Portugal')
+  assert.ok(odivelas.sources.some(source => source.url === 'https://www.instagram.com/lldm_lisboa/'))
+  assert.deepEqual(odivelas.schedules.map(rule => [rule.weekday, rule.time]), [
+    [7, '10:00'], [1, '19:00'], [2, '19:00'], [3, '19:00'], [4, '19:00'], [5, '19:00'], [6, '19:00'],
+  ])
+  assert.deepEqual(odivelas.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/1518764896546621/', 'https://www.facebook.com/reel/1651731586317522/',
+  ])
+  const elvas = pilotDirectory.churches.find(church => church.slug === 'pt-elvas')
+  assert.equal(elvas.time_zone, 'Europe/Lisbon')
+  assert.equal(elvas.precision, 'street')
+  assert.equal(elvas.address, 'Rua do Emigrante 11, 7350-165 Elvas, Portugal')
+  assert.ok(elvas.sources.some(source => source.url === 'https://www.facebook.com/profile.php?id=61564984922102'))
+  assert.deepEqual(elvas.destinations.map(link => link.url), ['https://www.facebook.com/reel/1235403588450479/'])
+  assert.deepEqual(elvas.schedules, [])
   const slugs = new Set()
   for (const church of pilotDirectory.churches) {
     assert.ok(!slugs.has(church.slug))
@@ -233,6 +248,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
     'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'it-naples-anniversary-recording',
     'lldm-italy-naples-bari-recording',
+    'pt-lisbon-praise-service-recording', 'pt-lisbon-greeting-recording', 'pt-elvas-greeting-recording',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
@@ -303,11 +319,12 @@ test('regional reports distinguish corroborated directions, street estimates and
   const saoTome = pilotDirectory.churches.find(church => church.slug === 'st-sao-tome')
   assert.equal(saoTome.country_code, 'ST')
   assert.equal(saoTome.time_zone, 'Africa/Sao_Tome')
-  assert.equal(saoTome.precision, 'locality')
-  assert.equal(saoTome.address, undefined)
+  assert.equal(saoTome.precision, 'street')
+  assert.equal(saoTome.position_attribution, 'osm')
+  assert.equal(saoTome.address, '8PJG+778, São Tomé, São Tomé e Príncipe')
   assert.deepEqual(saoTome.schedules, [])
   assert.deepEqual(saoTome.destinations, [])
-  assert.ok(saoTome.sources.some(source => source.url === 'https://www.geonames.org/2410763/'))
+  assert.ok(saoTome.sources.some(source => source.url === 'https://www.openstreetmap.org/way/167105961'))
   assert.equal(centenarioRegionalCongregations.length, 26)
   assert.equal(centenarioRegionalCongregations.filter(church => church.destinations.length).length, 1)
   const verifiedAddresses = new Map([
