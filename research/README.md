@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,110 listings in 35 countries and territories, with 1,107 map pins and 188 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,111 mapped listings in 35 countries and territories, with 188 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -97,7 +97,7 @@ The November 30 snapshot includes 1,110 listings in 35 countries and territories
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 0 |
 | Guatemala | 14 | 14 | 0 | 7 |
-| Honduras | 71 | 68 | 0 | 22 |
+| Honduras | 72 | 72 | 0 | 20 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
 | Mexico | 754 | 754 | 118 | 16 |
@@ -116,7 +116,7 @@ The November 30 snapshot includes 1,110 listings in 35 countries and territories
 | Uruguay | 1 | 1 | 0 | 0 |
 | Venezuela | 3 | 3 | 0 | 0 |
 
-Mexico has a reconciled government registry release across all 32 federal entities. Honduras has a first-party national temple list with three unmatched localities. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
 
 ### Initial expansion
 
@@ -730,3 +730,11 @@ The Madrid public worship listing and Cylex agree on Paseo de Santa María de la
 Barcelona's sources give 70, 72 and 76 on the same Almogàvers block. Its approximate pin stays in use. Both Valencia searches returned the La Saïdia profile, and the inauguration article names the city without a street. Fuengirola's public map confirms Calle Núñez Balboa without a number. Mijas returned the Fuengirola result, and the Pamplona and Berriozar profiles need relocation confirmation. The Ministry search form opened once and returned HTTP 503 on retry. [Catalonia worship register](https://analisi.transparenciacatalunya.cat/d/fmpi-m3ni) · [Valencia inauguration](https://www.lldmcentenario.org/inauguracion-de-hermoso-templo-en-valencia-espana/) · [Spanish Ministry search](https://maper.mjusticia.gob.es/Maper/) · [Worldwide queue](worldwide-queue.json)
 
 The Madrid Centro publisher links a 59-second Sunday-school excerpt posted May 21, 2026. The direct player advanced past 12 seconds while signed out on mobile and started muted. The Madrid detail and **Ver** open the clip as **Grabación · Escuela dominical**. The post date is separate from the date of the service. A recurring Madrid or National City service link remains unverified. [Madrid Centro Videos](https://www.facebook.com/MadridLLDM/videos/) · [Worldwide queue](worldwide-queue.json)
+
+### Honduras temple-list map coverage
+
+All 71 names from the national temple directory have approximate locality pins. Nuevos Horizontes uses the town point for Protección. The Peña Blanca congregation page and worship listing use the same public contact and identify Peña Blanca in Cortés. Vida Nueva's worship profile and the separate mapped neighborhood support the OpenStreetMap area point. These pins indicate towns or neighborhoods while the worship entrances are checked. [Honduras temple directory](https://lldmhonduras.org/directorio-templos/) · [Peña Blanca locality](https://www.geonames.org/3603860/) · [Vida Nueva neighborhood](https://www.openstreetmap.org/node/11069654347)
+
+The first-party June 28, 2026 inauguration and service articles identify a separate house of prayer in La Jimerita, Catacamas municipality. Its pin uses the Catacamas city point. The similar Jimerito map result in El Paraíso is a separate locality. Honduras now has 72 names with attributed approximate pins. [La Jimerita inauguration](https://lldmhonduras.org/una-nueva-casa-de-oracion-en-la-comunidad-de-la-jimerita-fruto-de-la-fe-amor-y-unidad/) · [Worldwide queue](worldwide-queue.json)
+
+The Vida Nueva and Santa Cruz de Yojoa Videos tabs reported no videos while signed out, and their congregation pages are listed under **Fuentes**. The Peña Blanca Videos tab requested sign-in. The national archive's sampled articles did not expose a playable service recording. National City's Live tab again showed no videos. [Honduras video archive](https://lldmhonduras.org/category/videos/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
