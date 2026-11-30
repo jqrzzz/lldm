@@ -3,7 +3,7 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 91,
+  "published_locality_count": 90,
   "published_street_slugs": [
     "mx-mex-san-martin-azcatepec",
     "mx-hgo-zimapan",
@@ -25,7 +25,8 @@
     "mx-nl-monterrey-san-bernabe",
     "mx-tam-ciudad-madero",
     "mx-cdmx-iztapalapa",
-    "mx-cdmx-venustiano-carranza"
+    "mx-cdmx-venustiano-carranza",
+    "mx-ver-coatepec"
   ],
   "held_localities": [
     {"state": "Colima", "locality": "Tecomán", "denue_ids": ["7083479"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-col-tecoman"]},
