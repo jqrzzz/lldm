@@ -226,12 +226,16 @@ test('Latin American venue listings distinguish directions, area pins and public
 
 test('Honduras keeps unmatched temples in the directory without guessed pins or contact details', () => {
   assert.equal(hondurasCongregations.length, 71)
-  assert.equal(hondurasCongregations.filter(hasMapPoint).length, 67)
+  assert.equal(hondurasCongregations.filter(hasMapPoint).length, 68)
   assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 22)
   assert.ok(hondurasCongregations.every(item => !item.address && !item.phone))
   const unresolved = hondurasCongregations.find(item => item.slug === 'hn-cortes-pena-blanca')
   assert.equal(unresolved.precision, null)
   assert.equal(unresolved.sources[0].url, 'https://lldmhonduras.org/directorio-templos/')
+  const arenales = hondurasCongregations.find(item => item.slug === 'hn-el-paraiso-arenales')
+  assert.equal(arenales.locality, 'Trojes')
+  assert.equal(arenales.precision, 'locality')
+  assert.ok(arenales.sources.some(source => source.url === 'https://www.geonames.org/3606292/'))
   const pasoHondo = hondurasCongregations.find(item => item.slug === 'hn-valle-paso-hondo')
   assert.equal(pasoHondo.locality, 'Goascorán')
   assert.equal(pasoHondo.precision, 'locality')
@@ -258,6 +262,13 @@ test('the denomination gallery supports locality pins and separately corroborate
     const church = churches.get(slug)
     assert.equal(church.precision, 'locality')
     assert.ok(church.sources.some(source => source.url === 'https://www.lldmcentenario.org/iglesias-unidas-al-mensaje-apostolico/'))
+    assert.deepEqual(church.destinations, [])
+  }
+  for (const slug of ['us-mn-saint-paul', 'mx-jal-guadalajara-bethel', 'mx-tam-ciudad-madero']) {
+    const church = churches.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.ok(church.sources.some(source => new URL(source.url).hostname === 'www.lldmcentenario.org'))
     assert.deepEqual(church.destinations, [])
   }
   const naples = churches.get('it-napoles')
