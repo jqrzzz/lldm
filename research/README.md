@@ -76,12 +76,12 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,325 mapped listings in 38 countries and territories, with 406 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,325 mapped listings in 38 countries and territories, with 408 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 7 | 4 |
-| Australia | 4 | 4 | 2 | 4 |
+| Australia | 4 | 4 | 2 | 5 |
 | Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 10 | 10 | 7 | 11 |
@@ -98,12 +98,12 @@ The November 30 snapshot includes 1,325 mapped listings in 38 countries and terr
 | Germany | 1 | 1 | 0 | 2 |
 | Guatemala | 29 | 29 | 9 | 14 |
 | Honduras | 72 | 72 | 10 | 22 |
-| Israel | 2 | 2 | 0 | 0 |
+| Israel | 2 | 2 | 2 | 0 |
 | Italy | 2 | 2 | 1 | 1 |
 | Mexico | 765 | 765 | 131 | 19 |
 | Mozambique | 2 | 2 | 1 | 1 |
 | Netherlands | 1 | 1 | 1 | 0 |
-| New Zealand | 1 | 1 | 0 | 2 |
+| New Zealand | 1 | 1 | 0 | 3 |
 | Nicaragua | 14 | 14 | 10 | 6 |
 | Panama | 15 | 15 | 11 | 10 |
 | Paraguay | 3 | 3 | 2 | 4 |
@@ -707,10 +707,20 @@ The denomination's English centenary report names houses of prayer in South Afri
 
 ### Israel and Pacific viewing follow-up
 
-The first two Israel listings use the GeoNames city points for Nazaret and Tel Aviv. The Nazaret map profile displays the denomination's full name and links tlotw.org. The Tel Aviv profile names Levinski Street and links the denomination's Berea publisher. The archived local reports corroborate both cities. The Haifa search returned a venue in Nazaret, and two more targeted searches did not find a current Haifa site. The Manila searches yielded no attributable local worship venue. [Nazaret report](https://lldmnews.com/1661-2/) · [Tel Aviv report](https://lldmnews.com/932-2/) · [Worldwide queue](worldwide-queue.json)
+The first two Israel listings used the GeoNames city points for Nazaret and Tel Aviv. The Nazaret map profile displays the denomination's full name and links tlotw.org. The Tel Aviv profile names Levinski Street and links the denomination's Berea publisher. The archived local reports corroborate both cities. The Haifa search returned a venue in Nazaret, and two more targeted searches did not find a current Haifa site. The Manila searches yielded no attributable local worship venue. [Nazaret report](https://lldmnews.com/1661-2/) · [Tel Aviv report](https://lldmnews.com/932-2/) · [Worldwide queue](worldwide-queue.json)
 
-The Sydney and Auckland Videos tabs opened in signed-out mobile Chromium. Three sampled Reels did not start playback. Both cities keep their approximate pins while worship addresses and public service players are checked. [Sydney Videos](https://www.facebook.com/lldmsydneyaus/videos/) · [Auckland Videos](https://www.facebook.com/tlotwnz/videos/)
+The Sydney and Auckland Videos tabs opened in signed-out mobile Chromium. Three sampled Reels did not start playback. Both cities kept their approximate pins while worship addresses and public service players were checked. [Sydney Videos](https://www.facebook.com/lldmsydneyaus/videos/) · [Auckland Videos](https://www.facebook.com/tlotwnz/videos/)
 
+
+### Tel Aviv and Nazaret directions and Pacific recordings
+
+Tel Aviv's worship profile links Berea Internacional and gives 87 Levinski Street. OpenStreetMap confirms the civic number, and the address returned a 900-metre walking route from HaHagana railway station. The profile's location code also returned a route from Levinsky Garden. The Jaffa report describes a service in 2019, and the current Jaffa map search returns the same Tel Aviv worship profile. A separate Jaffa venue remains in verification. [Tel Aviv worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+Del+Mundo+Columna+y+Apoyo+Tel+Aviv+Levinski+Israel) · [OpenStreetMap civic point](https://www.openstreetmap.org/node/2079222167) · [Jaffa report](https://lldmnews.com/3499-2/)
+
+Nazaret's named worship profile gives 8 on Street 6037 and the public location code **P852+CR**. The number, name and code each returned the same 400-metre walking route options from Mary's Well. The code also returned a route from the Basilica of the Annunciation. The app uses the location code and an approximate OpenStreetMap lane point while the entrance number is independently corroborated. A Haifa search returned an area match, and the historical house of prayer still needs a current venue source. [Nazaret worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Columna+y+Apoyo+Nazareth+Israel) · [OpenStreetMap lane](https://www.openstreetmap.org/way/1084413917) · [Haifa house of prayer report](https://lldmnews.com/1582-2/)
+
+The Sydney congregation's Centenary Square choir recording and the Auckland publisher's 11th anniversary recording each played for more than six seconds on mobile without signing in. Both Live tabs showed no videos. Sydney and Auckland keep city pins while their worship venues are checked. Brisbane's Videos tab reported no videos, and the Albury–Wodonga search returned an area match. [Sydney choir](https://www.facebook.com/reel/862754814801962/) · [Auckland anniversary](https://www.facebook.com/reel/1481968856221181/) · [Worldwide queue](worldwide-queue.json)
+
+The eleven reports in the LLDM News Asia archive include Israel services and a report about a graduation in Nagaoka, Japan. The Tokyo, Manila and Singapore map searches returned worship listings in the United States. The additional India and China article matches referred to Indiana, Nuevo León and a trade story. These searches yielded no corroborated additional venue in Asia. The English publisher's search endpoint returned non-JSON pages for this batch. [Asia archive](https://lldmnews.com/category/asia/) · [Nagaoka report](https://lldmnews.com/2896-2/) · [Worldwide queue](worldwide-queue.json)
 
 ### Western U.S. directions and viewing
 

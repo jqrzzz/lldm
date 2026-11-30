@@ -39,9 +39,17 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(israel.map(church => church.slug).sort(), ['il-nazareth', 'il-tel-aviv'])
   for (const church of israel) {
     assert.equal(church.time_zone, 'Asia/Jerusalem')
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.address, undefined)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+    assert.deepEqual(church.schedules, [])
+    assert.deepEqual(church.destinations, [])
   }
+  const nazareth = israel.find(church => church.slug === 'il-nazareth')
+  assert.equal(nazareth.address, 'P852+CR, Nazareth, Israel')
+  assert.ok(nazareth.sources.some(source => source.url === 'https://www.openstreetmap.org/way/1084413917'))
+  const telAviv = israel.find(church => church.slug === 'il-tel-aviv')
+  assert.equal(telAviv.address, '87 Levinski St, Tel Aviv-Yafo, Israel')
+  assert.ok(telAviv.sources.some(source => source.url === 'https://www.openstreetmap.org/node/2079222167'))
   const sanAntonio = pilotDirectory.churches.find(church => church.slug === 'san-antonio')
   assert.deepEqual(sanAntonio.destinations.map(link => link.url), ['https://www.lldmsat.org/'])
   const houston = pilotDirectory.churches.find(church => church.slug === 'us-tx-houston-central')
@@ -202,6 +210,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(auckland.destinations.map(link => link.url), [
     'https://www.facebook.com/reel/1271028254983109/',
     'https://www.facebook.com/reel/1203420757890642/',
+    'https://www.facebook.com/reel/1481968856221181/',
   ])
   const paris = pilotDirectory.churches.find(church => church.slug === 'fr-val-de-marne-lhay-les-roses')
   assert.equal(paris.name, 'París · L’Haÿ-les-Roses')
@@ -285,8 +294,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     've-caracas-greeting-recording', 've-la-victoria-testimony-recording', 've-san-fernando-welcome-recording',
     'lldm-venezuela-san-isidro-preparation-recording',
-    'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-sydney-hymn-recording', 'au-melbourne-anniversary-recording',
-    'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
+    'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-sydney-hymn-recording',
+    'au-sydney-centenary-square-recording', 'au-melbourne-anniversary-recording',
+    'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'nz-auckland-11th-anniversary-recording',
+    'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
     'ca-edmonton-alberta-hymn-recording', 'ca-toronto-anniversary-recording', 'ca-toronto-choir-recording',
     'fr-lhay-paris-choir-recording', 'fr-lhay-paris-centennial-recording',
@@ -1765,6 +1776,7 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
     'https://www.facebook.com/reel/25054007307603401/',
     'https://www.facebook.com/reel/2126809777744689/',
     'https://www.facebook.com/reel/398195056107182/',
+    'https://www.facebook.com/reel/862754814801962/',
   ])
 })
 
