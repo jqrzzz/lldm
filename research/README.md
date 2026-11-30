@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,313 mapped listings in 38 countries and territories, with 329 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 336 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -100,7 +100,7 @@ The November 30 snapshot includes 1,313 mapped listings in 38 countries and terr
 | Honduras | 72 | 72 | 2 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 1 | 1 |
-| Mexico | 758 | 758 | 124 | 18 |
+| Mexico | 765 | 765 | 131 | 19 |
 | Mozambique | 1 | 1 | 0 | 0 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 2 |
@@ -847,6 +847,14 @@ The Isla Mujeres, Cozumel, Cuauhtémoc and Armería publisher pages returned HTT
 
 The Hidalgo Centenario article links a direct Facebook video. The signed-out mobile page displayed a sign-in prompt and no public player. The linked San Cayetano Orfeón post identified the report without verified playback. Both remain in the research queue. [Hidalgo Centenario](https://www.lldmcentenario.org/centenario-estado-de-hidalgo/) · [Worldwide queue](worldwide-queue.json)
 
+
+### Mexico registry follow-up in Jalisco, Puebla and Estado de México
+
+Seven previously held registrations matched named worship profiles. Lomas del Gallo and Oblatos La Calera are separate Guadalajara venues. El Pitillal and Las Palmas de Arriba are distinct listings in Puerto Vallarta municipality. Their numbered routes resolved. El Pitillal's sources give different neighborhood names and agree on 24 de Febrero 1202. [Venue reviews](mexico-venue-review.json)
+
+The Soltepec profiles match two INEGI points roughly three kilometres apart. Cuauhtémoc uses Calle 10 de Mayo 27 and El Progreso uses the public location code because its registry number did not resolve. La Aurora in Nezahualcóyotl also uses its public location code while the two reported street numbers are reconciled. The pins use the approximate DENUE points. [Soltepec · El Progreso](https://www.google.com/maps/search/?api=1&query=La+Luz+del+Mundo+El+Progreso+Soltepec&query_place_id=ChIJHRfNdDBZxYURuQMhY27vR68) · [Worldwide queue](worldwide-queue.json)
+
+Santa Rosa in Oaxaca gained a signed-out-tested anniversary recording. The congregation lists Cerro de Oro 60 and the map says Cerro del Oro 7. The directory retains the approximate street pin while the entrance is verified. [Santa Rosa recording](https://www.facebook.com/reel/2038801983606822/)
 
 ### Completion of the November Mexico registry review
 

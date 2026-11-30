@@ -280,6 +280,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'ch-vernier-may-2024-recording', 'ch-lausanne-anniversary-recording',
     'us-hi-hilo-anniversary-recording', 'us-id-nampa-anniversary-recording', 'us-az-phoenix-centennial-recording',
     'us-az-tucson-anniversary-recording', 'us-nv-henderson-may-2026-recording', 'us-nv-north-las-vegas-anniversary-recording',
+    'mx-oax-santa-rosa-anniversary-recording',
     'lldm-italy-naples-bari-recording',
     'pt-lisbon-praise-service-recording', 'pt-lisbon-greeting-recording', 'pt-elvas-greeting-recording',
     'us-ca-el-centro-december-2024-recording', 'us-ca-el-centro-santa-cena-recording', 'us-ca-perris-may-2025-recording',
@@ -1632,6 +1633,13 @@ test('the Mexico registry keeps locality points, numbered venues and border time
     ['mx-jal-tlaquepaque-guayabitos', 'HJX8+G7, San Pedro Tlaquepaque, Jalisco, México', '1738716'],
     ['mx-jal-el-salto-la-huizachera', 'Calle Violeta 12, La Huizachera, Las Pintas, El Salto, Jalisco, México', '1741503'],
     ['mx-mex-san-martin-azcatepec', 'M2MM+CW, San Martín Azcatepec, Estado de México, México', '2093444'],
+    ['mx-jal-guadalajara-lomas-del-gallo', 'Calle Fabián Carrillo 4138A, Lomas del Gallo, 44760 Guadalajara, Jalisco, México', '1941434'],
+    ['mx-jal-guadalajara-oblatos-la-calera', 'Calle Hacienda La Calera 2788, Oblatos, 44700 Guadalajara, Jalisco, México', '1955172'],
+    ['mx-jal-puerto-vallarta-el-pitillal', 'Calle 24 de Febrero 1202, El Mangal, 48290 Puerto Vallarta, Jalisco, México', '1929084'],
+    ['mx-jal-las-palmas-de-arriba', 'Calle Francisco Villa 12, 48260 Las Palmas de Arriba, Jalisco, México', '1920986'],
+    ['mx-pue-soltepec-el-progreso', '47JC+W6, Soltepec, Puebla, México', '3469359'],
+    ['mx-pue-soltepec-cuauhtemoc', 'Calle 10 de Mayo 27, Soltepec, Puebla, México', '3472847'],
+    ['mx-mex-nezahualcoyotl-la-aurora', 'C263+2C, Ciudad Nezahualcóyotl, Estado de México, México', '2256116'],
   ]) {
     const church = churches.get(slug)
     assert.equal(church.address, address)
@@ -1640,6 +1648,10 @@ test('the Mexico registry keeps locality points, numbered venues and border time
     assert.ok(church.sources.some(source => source.name.endsWith(`Registro ${denueId}`)))
     assert.deepEqual(church.destinations, [])
   }
+  const santaRosa = churches.get('mx-oax-oaxaca-lomas-de-santa-rosa')
+  assert.equal(santaRosa.address, undefined)
+  assert.equal(santaRosa.destinations[0].url, 'https://www.facebook.com/reel/2038801983606822/')
+  assert.equal(santaRosa.destinations[0].state, 'ended')
   const granjas = churches.get('mx-bc-tijuana-granjas-la-esperanza')
   assert.equal(granjas.time_zone, 'America/Tijuana')
   assert.equal(granjas.precision, 'street')
