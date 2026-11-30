@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,100 listings in 35 countries and territories, with 1,097 map pins and 183 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,102 listings in 35 countries and territories, with 1,099 map pins and 183 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -114,7 +114,7 @@ The November 30 snapshot includes 1,100 listings in 35 countries and territories
 | United Kingdom | 2 | 2 | 1 | 0 |
 | United States | 85 | 85 | 50 | 16 |
 | Uruguay | 1 | 1 | 0 | 0 |
-| Venezuela | 1 | 1 | 0 | 0 |
+| Venezuela | 3 | 3 | 0 | 0 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. Honduras has a first-party national temple list with three unmatched localities. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
 
@@ -700,3 +700,11 @@ National City's Videos page loaded without visible clips. Its Live route and thr
 ### Venezuela congregation and publisher follow-up
 
 The first Venezuela listing is Caracas · Agua Salud. The congregation's signed-out Facebook page identifies the denomination and gives Calle Nueva Agua Salud in Caracas. A public map search showed a named Caracas worship profile and a separate evangelical congregation. The listing uses the attributed GeoNames city point and cites both congregation and map sources. The local Videos and Reels tabs and the national Videos page returned HTTP 503. The entrance and public playback remain in the queue. [Caracas congregation](https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/) · [Caracas locality](https://www.geonames.org/3646738/) · [Worldwide queue](worldwide-queue.json)
+
+The follow-up adds Ureña and San Fernando de Apure. The national publisher names both cities in its 2025 Santa Cena coverage, and local worship profiles support the city identifications. Two profiles in Ureña give different locations. The San Fernando search also finds several similarly named worship sites. Both published pins use labeled GeoNames city points while entrances and additional locations are checked. [Ureña locality](https://www.geonames.org/3625655/) · [San Fernando locality](https://www.geonames.org/3805673/) · [Venezuela Videos](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/)
+
+The Maracaibo profile names the denomination and places it behind Materno Che Guevara on Vía al Soler. Its municipality and current public worship use need separate confirmation. The national publisher's La Victoria and Zulia reports identify community activity and leave the worship venues open. Similar map names in Barquisimeto and Táchira remain in the queue. The ministry site did not return a searchable congregation register. [Venezuela worship extract](https://download.geofabrik.de/south-america/venezuela.html) · [Worldwide queue](worldwide-queue.json)
+
+The national Videos tab and Caracas Reels tab opened signed out on retry. The local Videos tab requested sign-in. The direct Venezuelan players sampled did not establish compatible public playback. The case remains open for a confirmed service provider and schedule. [Caracas Reels](https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/reels/) · [Venezuela Videos](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/)
+
+National City's Videos page also opened signed out on retry. It showed the established May 25 recording and older clips. Two older clips opened as Reels, where the playback controls did not respond. The Live page showed no visible content or schedule. [National City Videos](https://www.facebook.com/lldmnationalcity/videos/) · [Worldwide queue](worldwide-queue.json)

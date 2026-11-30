@@ -225,6 +225,18 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(caracas.address, undefined)
   assert.deepEqual(caracas.destinations, [])
   assert.ok(caracas.sources.some(source => source.url === 'https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/'))
+  const urena = churches.get('ve-urena')
+  const sanFernando = churches.get('ve-san-fernando-de-apure')
+  for (const church of [urena, sanFernando]) {
+    assert.equal(church.country_code, 'VE')
+    assert.equal(church.time_zone, 'America/Caracas')
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.position_attribution, 'geonames')
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.destinations, [])
+  }
+  assert.equal(urena.sources.filter(source => source.url.includes('query_place_id=')).length, 2)
+  assert.notEqual(urena.latitude, sanFernando.latitude)
   const rafaelCastillo = churches.get('ar-buenos-aires')
   assert.equal(rafaelCastillo.locality, 'Rafael Castillo')
   assert.equal(rafaelCastillo.precision, 'street')
