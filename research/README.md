@@ -631,4 +631,13 @@ The November 30 review adds nine Hidalgo congregations. The public venue and reg
 
 Eight new Zacatecas congregations include the Víctor Rosales temple with directions to Ignacio Allende 61. The two Fresnillo registrations returned the same Samuel Quiñones temple and support one approximate street pin. The H. Ayuntamiento search returned the Estrella de Oro profile. José Inés Medina remains a separate lead. Zacatecas has 14 listings and outcomes for all 20 registry candidates. Across Mexico, 1,181 of 1,232 identified candidates have a recorded outcome. [Víctor Rosales locality](https://gaia.inegi.org.mx/wscatgeo/v2/localidades/320050001) · [Venue review](mexico-venue-review.json)
 
+
+### Aguascalientes, Quintana Roo and Colima venues
+
+The November 30 pass records outcomes for the remaining 23 candidates in the three states. It adds 11 congregations and refines four existing locations under their original URLs. Aguascalientes has five listings and outcomes for 13 registry candidates, Quintana Roo has 11 and outcomes for 17, and Colima has eight and outcomes for nine. Across Mexico, 1,204 of 1,232 candidates in this DENUE release have a recorded outcome. [Venue review](mexico-venue-review.json) · [INEGI DENUE](https://www.inegi.org.mx/app/descarga/?ti=6)
+
+The sources agree on numbered directions in Ojocaliente III, San Pedro, Nuevo Paraíso and Armería. The prior citywide Manzanillo listing now points to the independently corroborated Francisco Villa temple. Campos and Jalipa have separate listings. Cancún · Región 97, Cozumel and Tecomán use approximate street pins while the entrance details are reconciled. Cancún · Región 231 uses a city point because the sources give different streets. The Bacalar map omitted the street and appeared for two distinct registry entries, one of which names a Presbyterian congregation. Both leads retain their separate evidence. [Manzanillo gallery](https://lldm.org/casas-de-oracion/) · [Venue review](mexico-venue-review.json)
+
+The Isla Mujeres, Cozumel, Cuauhtémoc and Armería publisher pages returned HTTP 503 in signed-out mobile checks. Their linked profiles stay in the verification queue. The existing Cancún · Región 97 publisher also returned HTTP 503 during the retry. The latest pass found no verified new recording or recurring broadcast. [Worldwide queue](worldwide-queue.json)
+
 The Hidalgo Centenario article links a direct Facebook video. The signed-out mobile page displayed a sign-in prompt and no public player. The linked San Cayetano Orfeón post identified the report without verified playback. Both remain in the research queue. [Hidalgo Centenario](https://www.lldmcentenario.org/centenario-estado-de-hidalgo/) · [Worldwide queue](worldwide-queue.json)

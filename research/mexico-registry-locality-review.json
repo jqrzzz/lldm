@@ -3,7 +3,7 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 94,
+  "published_locality_count": 93,
   "published_street_slugs": [
     "mx-hgo-zimapan",
     "mx-son-guaymas-san-vicente",
@@ -27,6 +27,7 @@
     "mx-cdmx-venustiano-carranza"
   ],
   "held_localities": [
+    {"state": "Colima", "locality": "Tecomán", "denue_ids": ["7083479"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-col-tecoman"]},
     {"state": "Baja California", "locality": "Tijuana", "denue_ids": ["108381", "148974", "152958"], "reason": "multiple_records_in_locality"},
     {"state": "Campeche", "locality": "San Francisco de Campeche", "denue_ids": ["187165"], "reason": "existing_locality", "existing_slugs": ["mx-cam-campeche"]},
     {"state": "Campeche", "locality": "Sihochac", "denue_ids": ["197909"], "reason": "existing_registry_record", "existing_slugs": ["mx-cam-sihochac"]},
@@ -58,9 +59,10 @@
   "legal_name_review": {
     "scope": "Previously unreviewed fixed establishments with the full LLDM legal name, a worship term at the start of the display name, and no conflicting identity or administrative term.",
     "reviewed_registration_count": 97,
-    "published_locality_count": 56,
+    "published_locality_count": 55,
     "published_street_slugs": ["mx-bc-mexicali", "mx-tlax-san-pablo-del-monte-santiago", "mx-ver-rio-blanco-modelo", "mx-chh-juarez-mariano-escobedo", "mx-chh-juarez-san-antonio", "mx-coa-saltillo-santa-teresa", "mx-nl-pesqueria", "mx-tam-tampico", "mx-tam-valle-hermoso"],
     "held_registrations": [
+      {"denue_id": "3623644", "state": "Quintana Roo", "municipality": "Cozumel", "locality": "Cozumel", "locality_key": "230010001", "reason": "resolved_in_venue_review", "existing_slugs": ["mx-roo-cozumel"]},
       {"denue_id": "204520", "state": "Campeche", "municipality": "Campeche", "locality": "San Francisco de Campeche", "locality_key": "040020001", "reason": "existing_directory_locality", "existing_slugs": ["mx-cam-campeche"]},
       {"denue_id": "475804", "state": "Chiapas", "municipality": "Tuxtla Gutiérrez", "locality": "Tuxtla Gutiérrez", "locality_key": "071010001", "reason": "existing_directory_locality", "existing_slugs": ["mx-chis-tuxtla-gutierrez"]},
       {"denue_id": "824344", "state": "Ciudad de México", "municipality": "Iztapalapa", "locality": "Iztapalapa", "locality_key": "090070001", "reason": "resolved_in_venue_review", "existing_slugs": ["mx-cdmx-iztapalapa-valle-de-luces"]},
@@ -123,7 +125,7 @@
       {"denue_id": "8466319", "state": "Oaxaca", "municipality": "Matías Romero Avendaño", "locality": "Palomares", "locality_key": "200570018", "identity": ["denomination_display_variant", "denomination_website_in_registry"], "reason": "existing_directory_locality", "existing_slugs": ["mx-oax-palomares"]},
       {"denue_id": "3253691", "state": "Puebla", "municipality": "Puebla", "locality": "Heroica Puebla de Zaragoza", "locality_key": "211140001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-pue-puebla-san-pablo-xochimehuacan"]},
       {"denue_id": "3507777", "state": "Puebla", "municipality": "Huauchinango", "locality": "Huauchinango", "locality_key": "210710001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-pue-huauchinango"]},
-      {"denue_id": "8705239", "state": "Quintana Roo", "municipality": "Benito Juárez", "locality": "Cancún", "locality_key": "230050001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-roo-cancun-region-97"]},
+      {"denue_id": "8705239", "state": "Quintana Roo", "municipality": "Benito Juárez", "locality": "Cancún", "locality_key": "230050001", "identity": ["denomination_display_variant"], "reason": "different_neighborhood_requires_separate_venue_check"},
       {"denue_id": "3867640", "state": "Sonora", "municipality": "Hermosillo", "locality": "Hermosillo", "locality_key": "260300001", "identity": ["denomination_website_in_registry"], "reason": "existing_directory_locality", "existing_slugs": ["mx-son-hermosillo-pedregal"]},
       {"denue_id": "10600793", "state": "Tabasco", "municipality": "Cárdenas", "locality": "Cárdenas", "locality_key": "270020001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-tab-cardenas-centro"]},
       {"denue_id": "6935139", "state": "Veracruz de Ignacio de la Llave", "municipality": "Pánuco", "locality": "Pánuco", "locality_key": "301230001", "identity": ["denomination_display_variant"], "reason": "existing_directory_locality", "existing_slugs": ["mx-ver-panuco"]},
@@ -147,7 +149,7 @@
       {"denue_id": "290370", "state": "Coahuila de Zaragoza", "municipality": "Matamoros", "locality": "Matamoros", "locality_key": "050170001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-matamoros"]},
       {"denue_id": "292261", "state": "Coahuila de Zaragoza", "municipality": "Saltillo", "locality": "Saltillo", "locality_key": "050300001", "identity": ["denomination_jurisdiction_legal_name"], "reason": "public_worship_use_of_jurisdiction_site_unconfirmed", "existing_slugs": ["mx-coa-saltillo"]},
       {"denue_id": "7773158", "state": "Coahuila de Zaragoza", "municipality": "Torreón", "locality": "Torreón", "locality_key": "050350001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-coa-torreon-tierra-y-libertad", "mx-coa-torreon-lazaro-cardenas"]},
-      {"denue_id": "7061890", "state": "Colima", "municipality": "Manzanillo", "locality": "Manzanillo", "locality_key": "060070001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-col-manzanillo"]},
+      {"denue_id": "7061890", "state": "Colima", "municipality": "Manzanillo", "locality": "Manzanillo", "locality_key": "060070001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-col-manzanillo"]},
       {"denue_id": "7247887", "state": "Guanajuato", "municipality": "San Miguel de Allende", "locality": "San Miguel de Allende", "locality_key": "110030001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-gto-san-miguel-de-allende"]},
       {"denue_id": "1525368", "state": "Hidalgo", "municipality": "Pachuca de Soto", "locality": "Pachuca de Soto", "locality_key": "130480001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-hgo-pachuca-can-menor"]},
       {"denue_id": "8163287", "state": "Morelos", "municipality": "Cuautla", "locality": "Cuautla", "locality_key": "170060001", "identity": ["paired_denomination_display_and_legal_names"], "reason": "existing_directory_locality", "existing_slugs": ["mx-mor-cuautla"]},
