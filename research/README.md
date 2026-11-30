@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,168 mapped listings in 35 countries and territories, with 194 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nineteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,188 mapped listings in 35 countries and territories, with 201 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nineteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -87,7 +87,7 @@ The November 30 snapshot includes 1,168 mapped listings in 35 countries and terr
 | Bolivia | 4 | 4 | 0 | 1 |
 | Brazil | 3 | 3 | 1 | 2 |
 | Canada | 6 | 6 | 3 | 1 |
-| Chile | 5 | 5 | 0 | 1 |
+| Chile | 25 | 25 | 7 | 5 |
 | Colombia | 34 | 34 | 2 | 8 |
 | Costa Rica | 21 | 21 | 0 | 5 |
 | Dominican Republic | 3 | 3 | 0 | 0 |
@@ -798,3 +798,13 @@ The Tacna congregation links lldm.org and places its venue in Los Pedregales nea
 The review screened public map results across Peru and searched the denomination's three publishing sites. The national government registry records legal entities. Pativilca, Villa El Salvador and Chiclayo need affiliation evidence. Similar results in Piura and San Juan de Lurigancho were marked permanently closed. [Religious entity register](https://www.gob.pe/institucion/minjus/colecciones/2367-registro-de-entidades-religiosas) · [Worldwide queue](worldwide-queue.json)
 
 The 20-second Lima Sunday-school excerpt, 1:09 Lima greeting, 54-second Trujillo greeting and 2:21 national welcome video played while signed out on mobile. The Lima and Trujillo detail pages link their recordings. **Ver** includes the national archive and its welcome video. The Arequipa, Huaral and Tumbes congregation pages appear in **Fuentes**. Live tabs for those congregations, Cajamarca, Trujillo, Lima, the national publisher and National City reported no videos. The Lima and Huaral YouTube Streams routes were unreachable. [Lima excerpt](https://www.facebook.com/LaLuzdelMundoLima/videos/459993521361627/) · [Peru Reels](https://www.facebook.com/LaLuzDelMundoPeru/reels/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Chile congregation coverage, directions and recordings
+
+Twenty additions bring Chile to 25 listings. Local congregation pages and named worship profiles support Arica, Alto Hospicio, Antofagasta, Copiapó, La Serena, Colina, Renca, El Porvenir in Paine, Curicó, Linares, Talca, Los Ángeles, Temuco, Nueva Imperial, Valdivia, Osorno and Puerto Montt. The Iquique congregation uses the Alto Hospicio city point. Northern and southern searches returned other denominations and venues from neighboring towns. ChileAtiende's public registration instructions describe the entity registration process. The Ministry register page returned HTTP 503. [Chile records](../lib/directory-data/chile.mjs) · [ChileAtiende](https://www.chileatiende.gob.cl/fichas/2299-inscripcion-de-una-entidad-religiosa-con-personalidad-juridica-de-derecho-publico) · [Worldwide queue](worldwide-queue.json)
+
+The directory gives directions to seven corroborated street addresses. Antofagasta, Copiapó and Quinta Normal have numbered addresses from their congregation pages and public worship profiles. Curicó and Talca · 3½ Sur agree across local listings and map sources. Pudahuel uses the confirmed base number 1184 while the unit suffix is checked. Punta Arenas's congregation and the OpenStreetMap address node agree on Avenida Independencia 21, and the nearby public profile uses the Salvador Allende Gossens road name. The street pins use OpenStreetMap. [Antofagasta congregation](https://www.facebook.com/lldmantofagasta/about/) · [Meza Bell](https://www.openstreetmap.org/way/25403477) · [Punta Arenas address](https://www.openstreetmap.org/node/8406031243)
+
+Talca · 3½ Sur, Villa Hurtado and Los Paltos have separate map points. The town of Maule has its own congregation recording and worship profile on Los Tulipanes. The Renca worship profile and congregation page are separate sources from the concert in the public square. Linares has the 131 and 0131 variants, and Temuco's house numbers differ. Those pins stay approximate while the addresses are corroborated. Puipuyén keeps the locality point while its reported entrance is checked. [Villa Hurtado publisher](https://www.facebook.com/LldmVillaHurtado/reels/) · [Maule recording](https://www.facebook.com/reel/1259113379216447/) · [Renca concert](https://www.lldmcentenario.org/la-luz-del-mundo-celebro-su-concierto-de-centenario-en-renca-chile/) · [Puipuyén report](https://www.lldmcentenario.org/inauguran-casa-de-oracion-en-puipuyen-chile-un-refugio-para-el-alma/)
+
+Five recordings played without signing in on mobile. The national publisher names Colina, Quinta Normal, Villa Hurtado and Maule in the dated May 7, 2025 clips. Valdivia's local publisher shows the visiting Talca choir before Sunday school. The country's Reels page opened with public clips. Chile's national Live tab, the sampled congregation Live tabs and National City's Live tab showed no videos. [Chile video archive](https://www.facebook.com/LaLuzdelMundoChile/reels/) · [Valdivia choir](https://www.facebook.com/reel/1239774644320229/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)

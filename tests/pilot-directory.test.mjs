@@ -212,6 +212,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
+    'cl-quinta-normal-recording', 'cl-colina-recording', 'cl-maule-recording',
+    'cl-villa-hurtado-recording', 'cl-valdivia-choir-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -356,10 +358,6 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
-  const puntaArenas = churches.get('cl-punta-arenas')
-  assert.equal(puntaArenas.precision, 'locality')
-  assert.equal(puntaArenas.time_zone, 'America/Punta_Arenas')
-  assert.deepEqual(puntaArenas.destinations, [])
   const laChorrera = churches.get('pa-la-chorrera')
   assert.equal(laChorrera.precision, 'locality')
   assert.equal(laChorrera.address, undefined)
@@ -1090,7 +1088,7 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.equal(celaya.address, undefined)
 })
 
-test('Guatemala and Chile use documented localities and distinguish congregation and publisher pages', () => {
+test('Guatemala uses documented localities and distinguishes congregation and publisher pages', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
   const guatemala = pilotDirectory.churches.filter(church => church.country_code === 'GT')
   assert.equal(guatemala.length, 24)
@@ -1124,12 +1122,49 @@ test('Guatemala and Chile use documented localities and distinguish congregation
   assert.equal(chipaca.locality, 'Chipacá')
   assert.equal(chipaca.precision, 'locality')
   assert.equal(churches.has('gt-solola-panajachel'), false)
+})
+
+test('Chile publishes numbered directions and distinguishes the three Talca-area congregations', () => {
+  const churches = new Map(pilotDirectory.churches
+    .filter(church => church.country_code === 'CL')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 25)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.deepEqual(church.schedules, [])
+  }
+
+  const puntaArenas = churches.get('cl-punta-arenas')
+  assert.equal(puntaArenas.time_zone, 'America/Punta_Arenas')
+  assert.equal(puntaArenas.precision, 'street')
+  assert.equal(puntaArenas.address, 'Avenida Independencia 21, Punta Arenas, Chile')
+  assert.ok(puntaArenas.sources.some(source => source.url === 'https://www.openstreetmap.org/node/8406031243'))
+  assert.deepEqual(puntaArenas.destinations, [])
+
+  const quinta = churches.get('cl-santiago-quinta-normal')
+  const pudahuel = churches.get('cl-santiago-pudahuel')
+  const renca = churches.get('cl-santiago-renca')
+  assert.match(quinta.address, /Meza Bell 2757/)
+  assert.match(pudahuel.address, /Santa Victoria 1184/)
+  assert.equal(renca.address, undefined)
+  assert.equal(new Set([quinta.latitude, pudahuel.latitude, renca.latitude]).size, 3)
+  assert.equal(quinta.destinations[0].url, 'https://www.facebook.com/reel/1916671942441870/')
+
+  const talca = churches.get('cl-talca-centro')
+  const hurtado = churches.get('cl-talca-villa-hurtado')
+  const paltos = churches.get('cl-talca-los-paltos')
+  assert.match(talca.address, /3½ Sur 2485/)
+  assert.equal(hurtado.address, undefined)
+  assert.equal(paltos.precision, 'locality')
+  assert.equal(new Set([talca.latitude, hurtado.latitude, paltos.latitude]).size, 3)
+  assert.equal(hurtado.destinations[0].url, 'https://www.facebook.com/reel/2252996078469134/')
+
   const coronel = churches.get('cl-biobio-coronel')
   assert.equal(coronel.locality, 'Coronel')
-  assert.equal(coronel.destinations[0].state, 'unknown')
-  assert.deepEqual(churches.get('cl-santiago-quinta-normal').destinations, [])
+  assert.deepEqual(coronel.destinations, [])
+  assert.equal(churches.get('cl-valdivia').destinations[0].url, 'https://www.facebook.com/reel/1239774644320229/')
   const chile = pilotDirectory.broadcasts.find(link => link.id === 'lldm-chile')
   assert.equal(chile.kind, 'channel')
-  assert.equal(chile.url, 'https://www.facebook.com/LaLuzdelMundoChile/')
+  assert.equal(chile.url, 'https://www.facebook.com/LaLuzdelMundoChile/reels/')
   assert.equal(chile.state, 'unknown')
 })

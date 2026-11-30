@@ -71,6 +71,7 @@ export function MiIglesia({ directory }) {
   const [favorite, setFavorite] = useState('national-city')
   const [search, setSearch] = useState('')
   const [country, setCountry] = useState('')
+  const [mapChurchSlug, setMapChurchSlug] = useState(null)
   const [mapVisible, setMapVisible] = useState(true)
   const [demo, setDemo] = useState(false)
   const [now, setNow] = useState(null)
@@ -85,11 +86,12 @@ export function MiIglesia({ directory }) {
   const homeChurch = churches.find(church => church.slug === (demo ? 'national-city' : favorite)) ?? (demo ? demoChurches[0] : churches[0])
   const church = view === 'detail' ? churches.find(item => item.slug === selected) : homeChurch
   const filtered = useMemo(() => {
+    if (mapChurchSlug) return churches.filter(item => item.slug === mapChurchSlug)
     const query = searchKey(search.trim())
     return churches.filter(item => (!selectedCountry || item.country_code === selectedCountry) &&
       searchKey([item.name, item.locality, item.region, item.address, item.country_code && countryNames.of(item.country_code)].filter(Boolean).join(' ')).includes(query))
       .sort((a, b) => a.name.localeCompare(b.name, 'es'))
-  }, [churches, search, selectedCountry])
+  }, [churches, search, selectedCountry, mapChurchSlug])
   const mappedCount = filtered.filter(hasMapPoint).length
   const publicBroadcasts = demo ? [] : directory.broadcasts
   const watchable = churches.filter(item => demo ? item.demoLive : watchLinks(item.destinations).length)
@@ -158,14 +160,20 @@ export function MiIglesia({ directory }) {
     setDemo(!demo)
     setView('home')
     setSelected(null)
+    clearMapFilters()
+    setMapVisible(true)
+  }
+
+  function clearMapFilters() {
     setSearch('')
     setCountry('')
-    setMapVisible(true)
+    setMapChurchSlug(null)
   }
 
   function showChurchOnMap() {
     setSearch(church.name)
     setCountry(church.country_code ?? '')
+    setMapChurchSlug(church.slug)
     setMapVisible(true)
     go('map')
   }
@@ -216,10 +224,16 @@ export function MiIglesia({ directory }) {
       {view === 'map' && <>
         <h1 tabIndex={-1} ref={heading}>Iglesias del mundo</h1>
         <p className="subtitle">Encuentra una iglesia por ciudad o país.</p>
-        <label className="search glass"><Icon name="search" /><span className="sr-only">Buscar ciudad o iglesia</span><input type="search" placeholder="Buscar ciudad o iglesia" value={search} onChange={event => setSearch(event.target.value)} /></label>
+        <label className="search glass"><Icon name="search" /><span className="sr-only">Buscar ciudad o iglesia</span><input type="search" placeholder="Buscar ciudad o iglesia" value={search} onChange={event => {
+          setSearch(event.target.value)
+          setMapChurchSlug(null)
+        }} /></label>
         {countries.length > 1 && <label className="country-control glass">
           <Icon name="globe" /><span className="sr-only">Filtrar por país</span>
-          <select value={selectedCountry} onChange={event => setCountry(event.target.value)}>
+          <select value={selectedCountry} onChange={event => {
+            setCountry(event.target.value)
+            setMapChurchSlug(null)
+          }}>
             <option value="">Todos los países</option>
             {countries.map(code => <option key={code} value={code}>{countryNames.of(code)}</option>)}
           </select>
@@ -233,10 +247,7 @@ export function MiIglesia({ directory }) {
             <p role="status">{filtered.length} {filtered.length === 1 ? 'iglesia' : 'iglesias'}
               {mapVisible && mappedCount !== filtered.length && ` · ${mappedCount} en el mapa`}
             </p>
-            {(search || selectedCountry) && <button type="button" className="text-action" onClick={() => {
-              setSearch('')
-              setCountry('')
-            }}>Quitar filtros</button>}
+            {(search || selectedCountry) && <button type="button" className="text-action" onClick={clearMapFilters}>Quitar filtros</button>}
           </div>
         </div>
         {mapVisible && mappedCount > 0 && <>
