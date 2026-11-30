@@ -205,6 +205,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
+    've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -262,14 +263,32 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.ok(caracas.sources.some(source => source.url === 'https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/'))
   const urena = churches.get('ve-urena')
   const sanFernando = churches.get('ve-san-fernando-de-apure')
-  for (const church of [urena, sanFernando]) {
-    assert.equal(church.country_code, 'VE')
+  const venezuela = [...churches.values()].filter(church => church.country_code === 'VE')
+  assert.equal(venezuela.length, 7)
+  for (const church of venezuela) {
+    assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/Caracas')
     assert.equal(church.precision, 'locality')
     assert.equal(church.position_attribution, 'geonames')
     assert.equal(church.address, undefined)
-    assert.deepEqual(church.destinations, [])
   }
+  for (const [church, videoId] of [[urena, '1018485750400237'], [sanFernando, '1213710680508067']]) {
+    assert.equal(church.destinations.length, 1)
+    const [recording] = church.destinations
+    assert.equal(recording.kind, 'watch')
+    assert.equal(recording.state, 'ended')
+    assert.ok(recording.url.endsWith(`/${videoId}/`))
+    assert.ok(church.sources.some(source => source.url === recording.url))
+  }
+  for (const slug of ['ve-apure-la-victoria', 've-barinas', 've-carabobo-valencia', 've-falcon-coro']) {
+    assert.deepEqual(churches.get(slug).destinations, [])
+  }
+  const venezuelaPublisher = pilotDirectory.broadcasts.find(link => link.id === 'lldm-venezuela-reels')
+  assert.equal(venezuelaPublisher.kind, 'channel')
+  assert.equal(venezuelaPublisher.state, 'unknown')
+  const venezuelaChoir = pilotDirectory.broadcasts.find(link => link.id === 'lldm-venezuela-choir-rehearsal')
+  assert.equal(venezuelaChoir.kind, 'watch')
+  assert.equal(venezuelaChoir.state, 'ended')
   assert.equal(urena.sources.filter(source => source.url.includes('query_place_id=')).length, 2)
   assert.notEqual(urena.latitude, sanFernando.latitude)
   const marroquin = churches.get('co-cali-marroquin')

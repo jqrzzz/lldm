@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,148 mapped listings in 35 countries and territories, with 191 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nine regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,152 mapped listings in 35 countries and territories, with 191 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes eleven regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -114,7 +114,7 @@ The November 30 snapshot includes 1,148 mapped listings in 35 countries and terr
 | United Kingdom | 2 | 2 | 1 | 0 |
 | United States | 91 | 91 | 52 | 16 |
 | Uruguay | 1 | 1 | 0 | 0 |
-| Venezuela | 3 | 3 | 0 | 0 |
+| Venezuela | 7 | 7 | 0 | 2 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
 
@@ -760,3 +760,9 @@ Ten additions bring Guatemala to 24 mapped congregations. The national church pu
 The La Esperanza congregation lists 4a Calle 6-48, Zona 1. Its About page and the named Xela worship profile identify the same vicinity, and OpenStreetMap supplies the street estimate. The current Chichicastenango worship profile agrees with the RN-15 map object, so the existing record now uses a street estimate. The Xabiyaguach object and Las Pozas in Barberena remain in the queue while separate worship use is checked. The Zona 5 profile confirms 30 Calle, and independent confirmation of the street number is still pending. [La Esperanza address](https://www.facebook.com/reel/289209123986989/) · [La Esperanza map](https://www.openstreetmap.org/way/173385881) · [Chichicastenango map](https://www.openstreetmap.org/way/404284013)
 
 Six congregation recordings played signed out on mobile. They include a Jutiapa doctrinal discussion, the Escuintla choir service from October 23, 2025, the Barberena choir and anniversary clips from Amatitlán, El Carmen and Jumaytepeque. The national Reels page appears in **Ver** as a country publisher. The Teculután, Brasilia and Chipacá Primero clips support congregation identity and did not advance during playback checks. The National City Live tab reported no videos. [Jutiapa discussion](https://www.facebook.com/reel/410066938212316/) · [Escuintla choir](https://www.facebook.com/reel/1145043187754678/) · [Barberena choir](https://www.facebook.com/reel/673976547501355/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Venezuela locality and public playback recheck
+
+Four additions bring Venezuela to seven mapped congregations. A named worship profile and a national church report support La Victoria in Páez, Apure. The Barinas profile uses the denomination's full name on Avenida La Ribereña. The Valencia profile uses a variant of the long name and links Berea Internacional, and the Coro profile links lldm.org. All four use approximate GeoNames locality pins. The El Soler municipality, the El Corozo affiliation, and the relationship of the San Isidro congregation to other Ureña profiles remain under review. [La Victoria locality](https://www.geonames.org/3634939/) · [Barinas locality](https://www.geonames.org/3648546/) · [Valencia locality](https://www.geonames.org/3625549/) · [Coro locality](https://www.geonames.org/3645213/) · [Worldwide queue](worldwide-queue.json)
+
+The signed-out mobile recheck confirmed playback of the 5:22 Ureña choir video from the May 7, 2025 Santa Cena, the 1:46 San Fernando Santa Convocación clip, and the 5:44 Venezuela choir rehearsal. The recordings began muted. The national Reels index also opened while signed out. Caracas's Reels page remains a source while direct playback and public meeting authorization are checked. National City's Live tab again reported no videos. [Ureña choir](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/santa-cena-7-de-mayo-de-2025-ure%C3%B1a-venezuela-coro-de-venezuela-la-fiesta-m%C3%A1s-gra/1018485750400237/) · [San Fernando recording](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/en-la-santa-convocaci%C3%B3n-2025-sede-san-fernando-venezuela-se-impartieron-consejos/1213710680508067/) · [Venezuela Reels](https://www.facebook.com/LaLuzDelMundoenVenezuela/reels/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
