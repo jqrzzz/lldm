@@ -1236,22 +1236,29 @@ test('Costa Rica distinguishes nearby area pins and identifies archived recordin
     assert.equal(church.time_zone, 'America/Costa_Rica')
   }
   const directions = [...churches.values()].filter(church => church.address)
-  assert.deepEqual(directions.map(church => church.slug).sort(), [
-    'cr-heredia-san-rafael', 'cr-san-jose-general-viejo', 'cr-san-jose-san-sebastian',
-  ])
-  for (const [slug, address, source] of [
+  const reviewedDirections = [
     ['cr-heredia-san-rafael', '2V5M+R6Q, San Rafael, Heredia, Costa Rica', 'way/389222270'],
     ['cr-san-jose-general-viejo', '98FQ+P4, General Viejo, Pérez Zeledón, Costa Rica', 'way/579004066'],
     ['cr-san-jose-san-sebastian', 'WW65+994, San José, Costa Rica', 'way/488018935'],
-  ]) {
+    ['cr-cartago', 'V398+6RR, Cartago, Costa Rica', 'way/1185621034'],
+    ['cr-liberia', 'JHR8+C4P, Liberia, Guanacaste, Costa Rica', 'way/365435376'],
+    ['cr-matina', '3PG4+GP3, Matina, Limón, Costa Rica', 'way/1448073442'],
+    ['cr-limon', 'XXH2+JVP, Limón, Costa Rica', 'way/64571158'],
+    ['cr-limon-guapiles', '657V+46X, Guápiles, Limón, Costa Rica', 'way/172665664'],
+    ['cr-puntarenas-parrita-sitradique', 'GMGF+553, Parrita, Puntarenas, Costa Rica', 'way/368546585'],
+    ['cr-san-jose-barrio-cuba', 'WWF4+JC, San José, Costa Rica', 'way/263157517'],
+    ['cr-san-jose-alajuelita', 'VWW3+PPC, Alajuelita, San José, Costa Rica', 'way/61321721'],
+  ]
+  assert.deepEqual(directions.map(church => church.slug).sort(), reviewedDirections.map(([slug]) => slug).sort())
+  for (const [slug, address, source] of reviewedDirections) {
     const church = churches.get(slug)
     assert.equal(church.address, address)
     assert.equal(church.precision, 'street')
     assert.equal(church.position_attribution, 'osm')
     assert.ok(church.sources.some(item => item.url === `https://www.openstreetmap.org/${source}`))
   }
+  assert.equal(churches.get('cr-cartago-tres-rios').address, undefined)
   for (const [slug, locality, source] of [
-    ['cr-san-jose-alajuelita', 'Alajuelita', '3624951'],
     ['cr-cartago-turrialba-pavones', 'Pavones', '3622489'],
   ]) {
     const church = churches.get(slug)
@@ -1277,7 +1284,7 @@ test('Costa Rica distinguishes nearby area pins and identifies archived recordin
   const sanSebastian = churches.get('cr-san-jose-san-sebastian')
   const barrioCuba = churches.get('cr-san-jose-barrio-cuba')
   assert.equal(sanSebastian.precision, 'street')
-  assert.equal(barrioCuba.precision, 'locality')
+  assert.notEqual(sanSebastian.address, barrioCuba.address)
   assert.notEqual(sanSebastian.latitude, barrioCuba.latitude)
 
   const guapiles = churches.get('cr-limon-guapiles')
@@ -1362,11 +1369,15 @@ test('Nicaragua distinguishes approximate pins, verified directions and congrega
   assert.equal(churches.size, 14)
   const routes = new Map([
     ['ni-esteli', ['3JVX+JPV, Estelí, Nicaragua', 'way/335986617']],
+    ['ni-juigalpa', ['3JVM+39, Juigalpa, Nicaragua', 'way/252840660']],
     ['ni-leon', ['C4JR+XWR, León, Nicaragua', 'way/161303101']],
     ['ni-managua', ['5Q2J+553, Managua, Nicaragua', 'node/6185115304']],
     ['ni-masaya', ['XWG7+WM4, Masaya, Nicaragua', 'way/77888922']],
+    ['ni-matagalpa', ['W3MM+2PJ, Matagalpa, Nicaragua', 'way/109653422']],
     ['ni-nandaime', ['QW4X+JR5, Nandaime, Nicaragua', 'way/537772302']],
     ['ni-nandasmo', ['WV7F+4J2, Nandasmo, Nicaragua', 'way/202360443']],
+    ['ni-posintepe', ['W344+74F, Granada, Nicaragua', 'way/284848725']],
+    ['ni-puerto-cabezas', ['2HXM+7JW, Bilwi, Nicaragua', 'way/869946800']],
   ])
   for (const church of churches.values()) {
     const [address, mapObject] = routes.get(church.slug) ?? []

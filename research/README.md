@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 340 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,320 mapped listings in 38 countries and territories, with 352 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 66 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -89,7 +89,7 @@ The November 30 snapshot includes 1,320 mapped listings in 38 countries and terr
 | Canada | 6 | 6 | 4 | 4 |
 | Chile | 25 | 25 | 7 | 5 |
 | Colombia | 53 | 53 | 9 | 18 |
-| Costa Rica | 23 | 23 | 3 | 7 |
+| Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 5 |
 | Ecuador | 13 | 13 | 9 | 6 |
 | El Salvador | 38 | 38 | 6 | 14 |
@@ -104,7 +104,7 @@ The November 30 snapshot includes 1,320 mapped listings in 38 countries and terr
 | Mozambique | 1 | 1 | 0 | 0 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 2 |
-| Nicaragua | 14 | 14 | 6 | 6 |
+| Nicaragua | 14 | 14 | 10 | 6 |
 | Panama | 14 | 14 | 5 | 9 |
 | Paraguay | 3 | 3 | 2 | 4 |
 | Peru | 8 | 8 | 5 | 3 |
@@ -1028,6 +1028,8 @@ The Nicaragua publisher's 5:10 choir clip advanced past 15 seconds on signed-out
 
 ### Nicaragua directions and congregation recordings
 
+Juigalpa, Matagalpa, Posintepe and Puerto Cabezas gained directions from their published location codes. The public profile uses Bilwi for the Puerto Cabezas venue. The route to Juigalpa's worship code ends near the Ruta 9 terminal. OpenStreetMap supplies the four approximate street points. The San Marcos code on Ometepe still needs a working route. Chinandega's similar worship profile needs independent affiliation evidence. [Juigalpa street](https://www.openstreetmap.org/way/252840660) · [Bilwi street](https://www.openstreetmap.org/way/869946800) · [Worldwide queue](worldwide-queue.json)
+
 Six published location codes returned signed-out routes for Estelí, León, Managua, Masaya, Nandaime and Nandasmo. OpenStreetMap supplies their approximate pin positions. Managua's publisher and public worship profile give the same contact number. The profile links Berea and aligns with the named worship point in Barrio La Primavera. The León publisher names Barrio Rubén Darío, and its LLDM map result is close to the neighborhood point. The separately named Luz del Mundo Internacional result remains distinct. [Managua contact page](https://www.facebook.com/100064394270671/about_contact_and_basic_info/) · [Managua worship point](https://www.openstreetmap.org/node/6185115304) · [Barrio Rubén Darío](https://www.openstreetmap.org/node/12358214166) · [Worldwide queue](worldwide-queue.json)
 
 Five Nicaragua congregation recordings advanced in a signed-out mobile browser. They show greetings from Juigalpa, Posoltega, San Marcos on Ometepe and Tichaná, and the May 28, 2026 temple remodeling in Nandasmo. The El Fortín greeting also played and appears in **Ver** under the regional publisher while its municipality is verified. Matagalpa's map profile references a radio station and Juigalpa's references a bus terminal. Their existing city pins remain while the congregation entrances are corroborated. The national Live tab returned a service error. [Nicaragua video archive](https://www.facebook.com/laluzdelmundonicaragua/videos/) · [El Fortín recording](https://www.facebook.com/laluzdelmundonicaragua/videos/3011357105725796/) · [Worldwide queue](worldwide-queue.json)
@@ -1086,11 +1088,13 @@ The Zona Caribe choir, Zona Sur choir and Heredia anniversary recordings advance
 
 ### Costa Rica directions and congregation follow-up
 
+Cartago · Occidental, Liberia, Matina, Limón, Guápiles, Parrita · Sitradique, Barrio Cuba and Alajuelita gained directions. Their published location codes returned routes. The pins use approximate OpenStreetMap positions. Tres Ríos retains an area pin because its code resolved to a restaurant. Chacarita's named profile still needs a corroborating congregation source. [Guápiles street](https://www.openstreetmap.org/way/172665664) · [Parrita street](https://www.openstreetmap.org/way/368546585) · [Worldwide queue](worldwide-queue.json)
+
 Costa Rica adds two area pins. The Alajuelita worship profile links the denomination and identifies the municipality. The 2018 church report identifies Turrialba, and the current worship profile lies near Calle Las Brisas in Pavones. The open map locates that road in Cartago, while the profile includes Palmar Norte and Puntarenas in its address. GeoNames supplies the Pavones locality point. The exact entrance remains under review. [Alajuelita profile](https://www.google.com/maps/search/?api=1&query=La+Luz+del+Mundo+Alajuelita+San+Jos%C3%A9+Costa+Rica&query_place_id=ChIJ_ySziCnjoI8R2rx-mT6ouVU) · [Turrialba report](https://lldmnews.com/1585-2/) · [Calle Las Brisas](https://www.openstreetmap.org/way/957665184) · [Pavones locality](https://www.geonames.org/3622489/)
 
 General Viejo, Heredia · San Rafael and San José · San Sebastián have **Cómo llegar** links. All three public location codes returned routes from local landmarks in signed-out Google Maps. The General Viejo profile names the EBAIS and Fernando Valverde Vega school, which the open map places near the worship profile. The San Sebastián worship profile, publisher and OpenStreetMap website field identify LLDM. The OpenStreetMap denomination field gives a different affiliation. The app uses its map geometry and the congregation sources for identity. The pins carry approximate street labels. [General Viejo clinic](https://www.openstreetmap.org/way/504641888) · [Heredia map](https://www.openstreetmap.org/way/389222270) · [San Sebastián congregation mirror](https://www.findglocal.com/CR/San-Sebasti%C3%A1n/103523281318517/La-Luz-Del-Mundo-Costa-Rica) · [San Sebastián map history](https://www.openstreetmap.org/way/488018935/history)
 
-Liberia uses a street estimate on Avenida 15. The worship profile names San Roque and the open map places the road in Curime. Cartago's current profile is about 56 meters from the open map building point. Matina's worship profile and open map building agree, and the public routing check was unavailable. The queue tracks these venue details and the El Molino lead. [Liberia street](https://www.openstreetmap.org/way/365435376) · [Cartago building](https://www.openstreetmap.org/way/217908823) · [Matina building](https://www.openstreetmap.org/way/1448073442) · [Worldwide queue](worldwide-queue.json)
+Liberia uses a street estimate on Avenida 15. The worship profile names San Roque and the open map places the road in Curime. Cartago's current profile is about 56 meters from the open map building point. Matina’s worship profile and open map building agree. The initial public routing check was unavailable. The queue tracks these venue details and the El Molino lead. [Liberia street](https://www.openstreetmap.org/way/365435376) · [Cartago building](https://www.openstreetmap.org/way/217908823) · [Matina building](https://www.openstreetmap.org/way/1448073442) · [Worldwide queue](worldwide-queue.json)
 
 The Liberia centenary greeting and the Siquirres meeting excerpt advanced in signed-out mobile Chromium. Both are labeled as recordings. The National City recording also played in that check. A recurring public service link remains unverified for these congregations. [Liberia centenary greeting](https://www.facebook.com/reel/3269912939845497/) · [Siquirres recording](https://www.facebook.com/reel/646491614472094/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
