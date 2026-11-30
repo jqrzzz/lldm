@@ -65,6 +65,9 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(replay.state, 'ended')
   assert.equal(replay.label, 'Grabación · 8 nov. 2026')
   assert.equal(replay.url, 'https://www.facebook.com/122129853470955253/videos/1617458167061062/')
+  const puertoReplay = pilotDirectory.broadcasts.find(link => link.id === 'centenario-puerto-la-libertad-replay')
+  assert.equal(puertoReplay.label, 'Grabación · 29 nov. 2026')
+  assert.equal(puertoReplay.url, 'https://www.facebook.com/122129853470955253/videos/1139103082044719/')
   const baptismReplay = pilotDirectory.broadcasts.find(link => link.id === 'lldm-jalisco-lazaro-cardenas-baptism-replay')
   assert.equal(baptismReplay.state, 'ended')
   assert.equal(baptismReplay.label, 'Grabación · 7 sep. 2025')
@@ -199,7 +202,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   }
 
   const recordingIds = new Set([
-    replay.id, baptismReplay.id, nationalCityRecording.id, madridRecording.id,
+    replay.id, puertoReplay.id, baptismReplay.id, nationalCityRecording.id, madridRecording.id,
     'br-rio-anniversary-recording', 'br-curitiba-greeting-recording',
     'lldm-brazil-centennial-choir', 'lldm-brazil-encontro-choir', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',

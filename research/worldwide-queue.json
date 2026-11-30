@@ -1,6 +1,7 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "centenario-puerto-la-libertad-replay": {"url": "https://www.lldmcentenario.org/puerto-de-la-libertad-el-salvador-concierto-cultural-29-de-noviembre-de-2026/", "outcome": "The first-party November 29 concert article links the public Facebook video 1139103082044719. The 92-minute recording advanced past thirteen seconds while signed out on mobile. The link is a regional recording."},
     "br-rio-cnefe": {"url": "https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/Arquivos_CNEFE/CSV/Municipio/33_RJ/", "outcome": "In 3304557_RIO_DE_JANEIRO.csv, record 43649782 identifies IGREJA A LUZ DO MUNDO at Estrada Intendente Magalhães 10, Madureira, CEP 21341332. The current map profile agrees on the name and number. The directory uses the IBGE coordinates with street precision and publishes directions."},
     "br-rio-local-reels": {"url": "https://www.facebook.com/igrejaaluzdomundobrasil/reels/", "outcome": "The local archive showed ten public clip previews. Several descriptions identify the Rio minister and the denomination. The sampled players remained paused while signed out. The Live tab reported no videos."},
     "br-curitiba-local-page": {"url": "https://www.facebook.com/100068493614724/live/", "outcome": "The indexed local page and its accessible Live tab identify A Luz do Mundo Curitiba ALDM. The page entry and About requested sign-in, Reels returned HTTP 500, and the Live tab reported no videos."},
