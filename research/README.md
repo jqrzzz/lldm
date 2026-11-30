@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,306 mapped listings in 37 countries and territories, with 281 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 57 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,306 mapped listings in 37 countries and territories, with 286 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 58 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -116,7 +116,7 @@ The November 30 snapshot includes 1,306 mapped listings in 37 countries and terr
 | United Kingdom | 2 | 2 | 1 | 0 |
 | United States | 137 | 137 | 79 | 38 |
 | Uruguay | 3 | 3 | 1 | 4 |
-| Venezuela | 7 | 7 | 0 | 2 |
+| Venezuela | 7 | 7 | 5 | 5 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. The latest Dutch map search returned no distinct worship profile. The Netherlands, French Guiana, Mozambique and Réunion still have unresolved leads. The queue records the needed evidence. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
 
@@ -978,6 +978,14 @@ The Las Pozas anniversary clip and La Laguna's greeting advanced in signed-out m
 Four additions bring Venezuela to seven mapped congregations. A named worship profile and a national church report support La Victoria in Páez, Apure. The Barinas profile uses the denomination's full name on Avenida La Ribereña. The Valencia profile uses a variant of the long name and links Berea Internacional, and the Coro profile links lldm.org. All four use approximate GeoNames locality pins. The El Soler municipality, the El Corozo affiliation, and the relationship of the San Isidro congregation to other Ureña profiles remain under review. [La Victoria locality](https://www.geonames.org/3634939/) · [Barinas locality](https://www.geonames.org/3648546/) · [Valencia locality](https://www.geonames.org/3625549/) · [Coro locality](https://www.geonames.org/3645213/) · [Worldwide queue](worldwide-queue.json)
 
 The signed-out mobile recheck confirmed playback of the 5:22 Ureña choir video from the May 7, 2025 Santa Cena, the 1:46 San Fernando Santa Convocación clip, and the 5:44 Venezuela choir rehearsal. The recordings began muted. The national Reels index also opened while signed out. Caracas's Reels page remains a source while direct playback and public meeting authorization are checked. National City's Live tab again reported no videos. [Ureña choir](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/santa-cena-7-de-mayo-de-2025-ure%C3%B1a-venezuela-coro-de-venezuela-la-fiesta-m%C3%A1s-gra/1018485750400237/) · [San Fernando recording](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/en-la-santa-convocaci%C3%B3n-2025-sede-san-fernando-venezuela-se-impartieron-consejos/1213710680508067/) · [Venezuela Reels](https://www.facebook.com/LaLuzDelMundoenVenezuela/reels/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Venezuela routes and congregation recordings
+
+The November 30 follow-up confirmed routes to public location codes for Caracas · Agua Salud, Barinas, Valencia, Coro and San Fernando de Apure. The destinations resolved from public landmarks in signed-out Google Maps. The Caracas approach includes the street named by its congregation, and the Barinas worship profile and OpenStreetMap identify Avenida La Ribereña. The app uses approximate OpenStreetMap street points and opens directions to the published location codes. Building entrances remain in verification. [Caracas street](https://www.openstreetmap.org/way/1005609077) · [Barinas avenue](https://www.openstreetmap.org/way/328430715) · [Valencia street](https://www.openstreetmap.org/way/370958743) · [Coro street](https://www.openstreetmap.org/way/97263361) · [San Fernando street](https://www.openstreetmap.org/way/180138504)
+
+Four recordings advanced in signed-out mobile playback. The national publisher credits Caracas in a greeting, La Victoria in a testimony, San Fernando in a welcome ceremony, and San Isidro, Ureña, in Santa Cena preparation. The San Isidro clip is available in **Ver** while its venue is checked. The two Ureña worship profiles still require a separate site check, and the La Victoria pin still marks the locality. [Caracas recording](https://www.facebook.com/reel/217600825835796/) · [La Victoria recording](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/1395476302448069/) · [San Fernando recording](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/2971387749687474/) · [San Isidro recording](https://www.facebook.com/reel/1896292861125367/)
+
+The El Soler profile gave a walking route from the local maternity hospital. Its code lies outside the OpenStreetMap boundary named El Soler. The municipality and congregation venue remain under review. The Barinitas candidate gives a code near El Poncho and Vía a Los Negros, where affiliation and current use remain unconfirmed. Both leads are in the queue. [El Soler boundary](https://www.openstreetmap.org/relation/18879517) · [El Poncho](https://www.openstreetmap.org/node/6488117495) · [Worldwide queue](worldwide-queue.json)
 
 ### Costa Rica locality reconciliation and public recordings
 
