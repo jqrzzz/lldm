@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { pilotDirectory } from '../lib/pilot-directory.mjs'
-import { mexicoRegistryLegalNameCongregations, mexicoRegistryLocalityCongregations, mexicoRegistryStreetCongregations } from '../lib/directory-data/mexico-registry-localities.mjs'
+import {
+  mexicoRegistryLegalNameCongregations,
+  mexicoRegistryLocalityCongregations,
+  mexicoRegistryNameVariantCongregations,
+  mexicoRegistryStreetCongregations,
+} from '../lib/directory-data/mexico-registry-localities.mjs'
 
 const ledger = JSON.parse(await readFile(new URL('../research/pilot-evidence.json', import.meta.url)))
 const slugs = new Set()
@@ -85,7 +90,10 @@ for (const review of venueReview.venue_source_reviews) {
 }
 
 const registryLocalityReview = JSON.parse(await readFile(new URL('../research/mexico-registry-locality-review.json', import.meta.url)))
-const legalNameReview = registryLocalityReview.legal_name_review
+const supplementaryReviews = [
+  [registryLocalityReview.legal_name_review, mexicoRegistryLegalNameCongregations],
+  [registryLocalityReview.name_variant_review, mexicoRegistryNameVariantCongregations],
+]
 const reviewedRegistrationIds = new Set()
 function trackRegistration(id) {
   assert.match(id ?? '', /^\d+$/)
@@ -94,13 +102,13 @@ function trackRegistration(id) {
 }
 
 assert.equal(mexicoRegistryLocalityCongregations.length, registryLocalityReview.published_locality_count)
-assert.equal(mexicoRegistryLegalNameCongregations.length, legalNameReview.published_locality_count)
 assert.deepEqual(mexicoRegistryStreetCongregations.map(church => church.slug), [
   ...registryLocalityReview.published_street_slugs,
-  ...legalNameReview.published_street_slugs,
+  ...supplementaryReviews.flatMap(([review]) => review.published_street_slugs),
 ])
 const matchedPlaceUrls = new Set()
-for (const church of [...mexicoRegistryLocalityCongregations, ...mexicoRegistryLegalNameCongregations]) {
+const registryLocalities = [...mexicoRegistryLocalityCongregations, ...supplementaryReviews.flatMap(([, churches]) => churches)]
+for (const church of registryLocalities) {
   const denueId = church.sources[0].name.match(/Registro (\d+)$/)?.[1]
   const placeUrl = church.sources[1].url
   trackRegistration(denueId)
@@ -120,17 +128,22 @@ for (const hold of registryLocalityReview.held_localities) {
   for (const id of hold.denue_ids) trackRegistration(id)
   for (const slug of hold.existing_slugs ?? []) assert.equal(publishedChurches.get(slug)?.country_code, 'MX')
 }
-for (const hold of legalNameReview.held_registrations) {
-  assert.ok(hold.reason)
-  assert.match(hold.locality_key, /^\d{9}$/)
-  trackRegistration(hold.denue_id)
-  for (const slug of hold.existing_slugs ?? []) assert.equal(publishedChurches.get(slug)?.country_code, 'MX')
+let reviewCount = registryLocalityReview.reviewed_registration_count
+for (const [review, churches] of supplementaryReviews) {
+  assert.equal(churches.length, review.published_locality_count)
+  assert.equal(
+    review.reviewed_registration_count,
+    review.published_locality_count + review.published_street_slugs.length + review.held_registrations.length,
+  )
+  for (const hold of review.held_registrations) {
+    assert.ok(hold.reason)
+    assert.match(hold.locality_key, /^\d{9}$/)
+    trackRegistration(hold.denue_id)
+    for (const slug of hold.existing_slugs ?? []) assert.equal(publishedChurches.get(slug)?.country_code, 'MX')
+  }
+  reviewCount += review.reviewed_registration_count
 }
-assert.equal(
-  legalNameReview.reviewed_registration_count,
-  legalNameReview.published_locality_count + legalNameReview.published_street_slugs.length + legalNameReview.held_registrations.length,
-)
-assert.equal(reviewedRegistrationIds.size, registryLocalityReview.reviewed_registration_count + legalNameReview.reviewed_registration_count)
+assert.equal(reviewedRegistrationIds.size, reviewCount)
 
 const registryChurches = pilotDirectory.churches.filter(church =>
   church.sources.some(source => source.name.startsWith('INEGI · DENUE')),

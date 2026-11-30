@@ -215,6 +215,14 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.equal(rioBlanco.precision, 'street')
   assert.equal(rioBlanco.address, undefined)
   assert.equal(rioBlanco.destinations[0].url, 'https://www.facebook.com/LaLuzDelMundoRioBlanco/videos/')
+  assert.equal(churches.get('mx-nay-san-jose-del-valle').time_zone, 'America/Bahia_Banderas')
+  const bucerias = churches.get('mx-nay-bucerias-javier-ovando')
+  assert.equal(bucerias.precision, 'street')
+  assert.equal(bucerias.time_zone, 'America/Bahia_Banderas')
+  assert.equal(bucerias.address, 'Calle Luis Donaldo Colosio 152, Francisco Javier Ovando, Bucerías, Nayarit')
+  const celaya = churches.get('mx-gto-celaya-lagos')
+  assert.equal(celaya.precision, 'street')
+  assert.equal(celaya.address, undefined)
 })
 
 test('Guatemala and Chile use documented localities and distinguish congregation and publisher pages', () => {

@@ -186,7 +186,9 @@
     "mz-mozambique-report": {"url": "https://lldmnews.com/nacen-nuevos-hijos-de-dios-en-africa-la-luz-del-mundo-llega-a-mozambique-y-almas-se-bautizan/", "outcome": "The archive names Mozambique in 2019 and links a 2018 report. The rendered text gives no city or fixed public venue."},
     "il-haifa-temple-report": {"url": "https://lldmnews.com/1582-2/", "outcome": "The denomination's 2018 report names a house of prayer in Haifa. Verify current use and the venue before publishing."},
     "il-tel-aviv-report": {"url": "https://lldmnews.com/932-2/", "outcome": "A 2018 report names a gathering in Tel Aviv. The text supplies no recurring public venue."},
-    "il-nazareth-report": {"url": "https://lldmnews.com/1661-2/", "outcome": "A 2018 event report names Nazareth. The text supplies no recurring public venue."}
+    "il-nazareth-report": {"url": "https://lldmnews.com/1661-2/", "outcome": "A 2018 event report names Nazareth. The text supplies no recurring public venue."},
+    "mx-qro-vista-hermosa-channel": {"url": "https://www.youtube.com/channel/UCMUEZnMJglvVt79NV4FLU4w", "outcome": "The indexed YouTube channel names Vista Hermosa. Direct access returned 403 and publisher ownership and playback could not be corroborated. The reachable Facebook page names the separate San Cayetano congregation."},
+    "mx-gto-irapuato-juarez-page": {"url": "https://www.facebook.com/laluzdelmundoenirapuato/", "outcome": "The indexed page names the Juárez congregation. Its direct video tab required sign-in. Other public venue listings identify different congregations in Irapuato."}
   },
   "candidates": [
     {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation"], "needs": ["public_playback"], "public_slug": "national-city"},
@@ -303,6 +305,8 @@
     {"id": "mz-mozambique", "locality": "Localidad por confirmar", "country_code": "MZ", "source_ids": ["mz-mozambique-report"], "needs": ["venue_or_locality_coordinates", "current_public_worship_venue", "public_destination"]},
     {"id": "il-haifa", "locality": "Haifa", "country_code": "IL", "source_ids": ["il-haifa-temple-report"], "needs": ["current_public_worship_venue", "public_destination"]},
     {"id": "il-tel-aviv", "locality": "Tel Aviv", "country_code": "IL", "source_ids": ["il-tel-aviv-report"], "needs": ["congregation_identity", "current_public_worship_venue"]},
-    {"id": "il-nazareth", "locality": "Nazaret", "country_code": "IL", "source_ids": ["il-nazareth-report"], "needs": ["congregation_identity", "current_public_worship_venue"]}
+    {"id": "il-nazareth", "locality": "Nazaret", "country_code": "IL", "source_ids": ["il-nazareth-report"], "needs": ["congregation_identity", "current_public_worship_venue"]},
+    {"id": "mx-qro-san-juan-del-rio-vista-hermosa", "locality": "San Juan del Río · Vista Hermosa", "country_code": "MX", "source_ids": ["inegi-denue", "mx-qro-vista-hermosa-channel"], "public_slug": "mx-qro-san-juan-del-rio-vista-hermosa", "needs": ["public_destination"]},
+    {"id": "mx-gto-irapuato", "locality": "Irapuato", "country_code": "MX", "source_ids": ["inegi-denue", "mx-gto-irapuato-juarez-page"], "public_slug": "mx-gto-irapuato", "needs": ["venue", "public_destination"]}
   ]
 }
