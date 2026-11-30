@@ -263,6 +263,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-italy-naples-bari-recording',
     'pt-lisbon-praise-service-recording', 'pt-lisbon-greeting-recording', 'pt-elvas-greeting-recording',
     'us-ca-el-centro-december-2024-recording', 'us-ca-el-centro-santa-cena-recording', 'us-ca-perris-may-2025-recording',
+    'lldm-argentina-catan-sign-language-recording', 'lldm-argentina-tucuman-mission-recording',
+    'py-la-lomita-anniversary-recording', 'lldm-paraguay-villarrica-greeting-recording', 'uy-general-flores-invitation-recording',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
@@ -787,11 +789,12 @@ test('Uruguay keeps the Montevideo sites distinct and preserves the Paysandú lo
   assert.equal(flores.address, 'Avenida General Flores 2580, Montevideo, Uruguay')
   assert.ok([flores, saravia].every(church => church.precision === 'street' && church.position_attribution === 'osm'))
   assert.notEqual(flores.latitude, saravia.latitude)
-  assert.equal(saravia.address, undefined)
+  assert.equal(saravia.address, '5R8P+267, Montevideo, Uruguay')
   assert.equal(paysandu.precision, 'locality')
   assert.equal(paysandu.position_attribution, 'geonames')
   assert.equal(paysandu.address, undefined)
-  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 4)
+  assert.ok(flores.destinations.some(link => link.url === 'https://www.facebook.com/reel/1211352869743257/'))
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 5)
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.id.startsWith('lldm-uruguay-'))
   assert.equal(broadcasts.length, 2)
   assert.ok(broadcasts.every(destination => destination.kind === 'watch' && destination.state === 'ended'))
@@ -823,13 +826,13 @@ test('Argentina keeps the capital and provincial Buenos Aires congregations dist
   assert.equal(virreyDelPino.locality, 'Virrey del Pino')
   assert.equal(alejandroKorn.locality, 'Alejandro Korn')
   assert.notEqual(virreyDelPino.longitude, castillo.longitude)
-  assert.equal(alejandroKorn.address, undefined)
+  assert.equal(alejandroKorn.address, 'Mansilla 902, Alejandro Korn, Buenos Aires, Argentina')
   assert.notEqual(castillo.region, lugano.region)
   assert.ok([castillo, lugano, virreyDelPino, alejandroKorn]
     .every(church => church.precision === 'street' && church.position_attribution === 'osm'))
   assert.ok(lugano.sources.some(source => new URL(source.url).hostname === 'servicios.usig.buenosaires.gob.ar'))
   assert.ok(virreyDelPino.sources.some(source => new URL(source.url).hostname === 'apis.datos.gob.ar'))
-  assert.equal([...churches.values()].filter(church => church.address).length, 3)
+  assert.equal([...churches.values()].filter(church => church.address).length, 4)
   assert.equal(churches.get('ar-salta').precision, 'street')
   assert.equal(churches.get('ar-misiones-posadas').precision, 'locality')
   assert.equal(churches.get('ar-misiones-posadas').time_zone, 'America/Argentina/Cordoba')
@@ -837,7 +840,10 @@ test('Argentina keeps the capital and provincial Buenos Aires congregations dist
   const broadcasts = pilotDirectory.broadcasts.filter(destination => ['lldm-argentina-', 'lldm-buenos-aires-']
     .some(prefix => destination.id.startsWith(prefix)))
   assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [
-    ['watch', 'ended'], ['channel', 'unknown'], ['watch', 'ended'], ['channel', 'unknown'],
+    ['watch', 'ended'], ['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown'], ['watch', 'ended'], ['channel', 'unknown'],
+  ])
+  assert.deepEqual(broadcasts.slice(0, 2).map(link => link.url), [
+    'https://www.facebook.com/reel/2367683880435878/', 'https://www.facebook.com/reel/812105476395578/',
   ])
 })
 
@@ -921,28 +927,34 @@ test('Panama distinguishes local congregations, an event recording and the natio
   assert.equal(broadcasts.find(link => link.id === 'lldm-panama-reels').url, 'https://www.facebook.com/laluzdelmundopanama/reels/')
 })
 
-test('Paraguay distinguishes the Lambaré street estimate from the Luque and Ñemby city pins', () => {
+test('Paraguay publishes directions for Lambaré and La Lomita and retains the Luque city pin', () => {
   const churches = pilotDirectory.churches.filter(church => church.country_code === 'PY')
   assert.deepEqual(churches.map(church => church.slug).sort(), ['py-central-lambare', 'py-central-luque', 'py-nemby-la-lomita'])
+  const addresses = new Map([
+    ['py-central-lambare', 'J9HW+F88, Lambaré, Paraguay'],
+    ['py-nemby-la-lomita', 'HFWQ+JC, Ñemby, Paraguay'],
+  ])
   for (const church of churches) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/Asuncion')
-    assert.equal(church.address, undefined)
+    assert.equal(church.address, addresses.get(church.slug))
     assert.deepEqual(church.schedules, [])
-    const street = church.slug === 'py-central-lambare'
+    const street = addresses.has(church.slug)
     assert.equal(church.precision, street ? 'street' : 'locality')
     assert.equal(church.position_attribution, street ? 'osm' : 'geonames')
-    assert.equal(church.destinations.length, 1)
-    const [recording] = church.destinations
-    assert.equal(recording.kind, 'watch')
-    assert.equal(recording.state, 'ended')
-    assert.ok(church.sources.some(source => source.url === recording.url))
+    assert.equal(church.destinations.length, church.slug === 'py-nemby-la-lomita' ? 2 : 1)
+    for (const recording of church.destinations) {
+      assert.equal(recording.kind, 'watch')
+      assert.equal(recording.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === recording.url))
+    }
   }
   assert.equal(churches.find(church => church.slug === 'py-central-lambare').sources[0].url, 'https://www.openstreetmap.org/way/300731508')
-  assert.equal(churches.find(church => church.slug === 'py-nemby-la-lomita').sources[0].url, 'https://www.geonames.org/3437665/')
+  assert.equal(churches.find(church => church.slug === 'py-nemby-la-lomita').sources[0].url, 'https://www.openstreetmap.org/way/374340185')
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Paraguay')
-  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['channel', 'unknown']])
-  assert.equal(broadcasts[1].url, 'https://www.facebook.com/LldmParaguayOficial/reels/')
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown']])
+  assert.equal(broadcasts[1].url, 'https://www.facebook.com/reel/737496487612428/')
+  assert.equal(broadcasts[2].url, 'https://www.facebook.com/LldmParaguayOficial/reels/')
 })
 
 test('Ecuador uses approximate pins and separates known recordings from the national archive', () => {

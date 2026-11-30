@@ -76,11 +76,11 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 298 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 59 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 302 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 62 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
-| Argentina | 8 | 8 | 3 | 3 |
+| Argentina | 8 | 8 | 4 | 3 |
 | Australia | 3 | 3 | 1 | 3 |
 | Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 0 | 3 |
@@ -106,7 +106,7 @@ The November 30 snapshot includes 1,310 mapped listings in 38 countries and terr
 | New Zealand | 1 | 1 | 0 | 1 |
 | Nicaragua | 14 | 14 | 6 | 6 |
 | Panama | 14 | 14 | 5 | 9 |
-| Paraguay | 3 | 3 | 0 | 3 |
+| Paraguay | 3 | 3 | 2 | 4 |
 | Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 3 | 3 | 2 | 3 |
@@ -116,7 +116,7 @@ The November 30 snapshot includes 1,310 mapped listings in 38 countries and terr
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 2 | 2 |
 | United States | 137 | 137 | 81 | 41 |
-| Uruguay | 3 | 3 | 1 | 4 |
+| Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's first-party temple directory have approximate locality pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
@@ -589,6 +589,12 @@ The national publisher identifies Paysandú and documents a congregation's first
 
 Place searches covered all 19 departments. The Maldonado listing on Roque Massetti is marked permanently closed. Florida and the similarly named venues returned in Rivera and Salto need denomination evidence. Government association-registration pages explain certificates and applications. A public national worship-site list and recurring publicly watchable services remain unverified. [Civil association registry](https://portal.dgr.gub.uy/servicios/usuarios/AsociacionesCivilesYFundaciones.html) · [IDE address service](https://www.gub.uy/infraestructura-datos-espaciales/tramites-y-servicios/servicios/servicio-direcciones-geograficas) · [Worldwide queue](worldwide-queue.json)
 
+
+### Argentina, Paraguay and Uruguay directions and recordings follow-up
+
+The denomination-linked Alejandro Korn profile and Georef agree on Mansilla 902, and the route resolved from the railway station. In Paraguay, the published worship codes for Lambaré and La Lomita returned directions from their municipal buildings. La Lomita now uses an approximate OpenStreetMap street point in Ñemby. In Montevideo, the Aparicio Saravia code returned directions from the Hipódromo de Maroñas and falls about five meters from the existing mapped worship point. The three location-code listings still need numbered entrance verification. [Alejandro Korn street](https://www.openstreetmap.org/way/52378476) · [Lambaré avenue](https://www.openstreetmap.org/way/300731508) · [La Lomita street](https://www.openstreetmap.org/way/374340185) · [Aparicio Saravia venue](https://www.openstreetmap.org/way/457037126)
+
+Five recordings advanced while signed out on mobile. The app links the La Lomita anniversary and Montevideo invitation from the local listings. The sign-language clip in González Catán, missionary greeting from Tucumán, and Villarrica greeting appear under their publishers in **Ver**. The named Tucumán map profile still needs affiliation evidence, the González Catán search returned a differently named church, and the older Villarrica worship profile is marked permanently closed. [La Lomita anniversary](https://www.facebook.com/reel/534922781354676/) · [Montevideo invitation](https://www.facebook.com/reel/1211352869743257/) · [González Catán recording](https://www.facebook.com/reel/2367683880435878/) · [Tucumán greeting](https://www.facebook.com/reel/812105476395578/) · [Villarrica greeting](https://www.facebook.com/reel/737496487612428/) · [Worldwide queue](worldwide-queue.json)
 
 ### Belize congregation coverage and public recordings
 
