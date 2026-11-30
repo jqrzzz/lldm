@@ -1,6 +1,9 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-mor-cuautla-pablo-publisher": {"url": "https://www.facebook.com/lldm.fmadero/", "outcome": "The public temple map for Pablo Torres Burgos links this page. Its title names Francisco I. Madero in Cuautla. Verify the relationship before assigning this publisher to Pablo Torres Burgos."},
+    "mx-mor-cuernavaca-satelite-publisher": {"url": "https://www.facebook.com/LLDMSateliteCuernavaca/", "outcome": "The current worship listing at Jazmín 119 links the congregation page. The signed-out profile asked for Facebook sign-in and the Videos request returned HTTP 503."},
+    "mx-mor-antonio-barona-videos": {"url": "https://www.facebook.com/LLDMAntonioBaronaCuernavaca/videos/", "outcome": "The November 30 signed-out mobile retry redirected to Facebook sign-in. The page remains a source for the existing Antonio Barona congregation."},
     "mx-pue-tehuacan-opening": {"url": "https://www.lldmcentenario.org/una-nueva-casa-de-oracion-se-inaugura-en-tehuacan-puebla/", "outcome": "The opening report names Tehuacán without a neighborhood or street. The directory lists the independently corroborated Gabino Barreda, México Sur and San Vicente Ferrer sites. Reconcile the opening report with those venues before assigning an additional pin."},
     "mx-pue-21-oriente-videos": {"url": "https://www.facebook.com/100079973927148/videos/", "outcome": "The signed-out mobile check redirected to Facebook sign-in. The matching congregation profile remains under Fuentes."},
     "us-pacific-northwest-venue-checks": {"url": "https://geocoding.geo.census.gov/", "outcome": "Named worship profiles and the Census corroborate the Pacific Northwest and Hilo street locations. The U.S. venue ledger records directions and holds individually."},
@@ -371,6 +374,9 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-mor-cuautla-pablo-torres-burgos", "locality": "Cuautla · Pablo Torres Burgos", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mor-cuautla-pablo-publisher"], "public_slug": "mx-mor-cuautla-pablo-torres-burgos", "needs": ["venue", "public_destination"]},
+    {"id": "mx-mor-cuernavaca-satelite", "locality": "Cuernavaca · Satélite", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mor-cuernavaca-satelite-publisher"], "public_slug": "mx-mor-cuernavaca-satelite", "needs": ["public_destination"]},
+    {"id": "mx-mor-cuernavaca-antonio-barona", "locality": "Cuernavaca · Antonio Barona", "country_code": "MX", "source_ids": ["inegi-denue", "mx-mor-antonio-barona-videos"], "public_slug": "mx-mor-cuernavaca", "needs": ["venue", "public_destination"]},
     {"id": "mx-pue-tehuacan-opening", "locality": "Tehuacán", "country_code": "MX", "source_ids": ["mx-pue-tehuacan-opening"], "needs": ["separate_site_check", "current_public_worship_venue", "public_destination"]},
     {"id": "mx-pue-21-oriente", "locality": "Puebla · 21 Oriente", "country_code": "MX", "source_ids": ["inegi-denue", "mx-pue-21-oriente-videos"], "public_slug": "mx-pue-puebla-21-oriente", "needs": ["public_destination"]},
     {"id": "us-ak-anchorage", "locality": "Anchorage", "country_code": "US", "source_ids": ["us-pacific-northwest-venue-checks"], "public_slug": "us-ak-anchorage", "needs": ["public_destination"]},
