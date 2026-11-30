@@ -220,6 +220,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-venezuela-san-isidro-preparation-recording',
     'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-melbourne-anniversary-recording',
     'nz-auckland-centennial-recording', 'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
+    'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
@@ -1438,15 +1439,18 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
   assert.equal(ottawa.precision, 'locality')
   assert.equal(ottawa.address, undefined)
   assert.ok(ottawa.sources.some(source => source.url.startsWith('https://apps.cra-arc.gc.ca/')))
+  assert.deepEqual(ottawa.destinations.map(link => link.url), ['https://www.facebook.com/reel/1510470424010252/'])
   const surrey = churches.get('ca-bc-surrey')
   assert.equal(surrey.locality, 'Surrey')
   assert.equal(surrey.precision, 'street')
   assert.equal(surrey.address, '10705 King George Blvd, Surrey, BC, Canada')
+  assert.deepEqual(surrey.destinations.map(link => link.url), ['https://www.facebook.com/reel/26662696970080925/'])
   const quebec = churches.get('ca-qc-quebec-city')
   assert.equal(quebec.precision, 'street')
-  assert.equal(quebec.address, undefined)
+  assert.equal(quebec.address, '98 Rue Saint-Jean, Québec, QC G1R 1N5')
+  assert.deepEqual(quebec.destinations.map(link => link.url), ['https://www.facebook.com/reel/2063851941196023/'])
   assert.equal(churches.get('us-wa-vancouver').country_code, 'US')
-  for (const slug of ['ca-qc-montreal', 'ca-on-ottawa', 'ca-ab-edmonton', 'ca-bc-surrey', 'ca-qc-quebec-city']) {
+  for (const slug of ['ca-qc-montreal', 'ca-ab-edmonton']) {
     assert.deepEqual(churches.get(slug).destinations, [])
   }
   const sydney = churches.get('au-nsw-sydney')
@@ -1461,6 +1465,8 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
 test('the Mexico registry keeps locality points, numbered venues and border time zones distinct', () => {
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
   for (const [slug, address, denueId] of [
+    ['mx-bc-tijuana-otay-centenario', 'Calle Ing. Juan Ojeda Robles 759, Tijuana, Baja California', '152958'],
+    ['mx-bc-rosarito-plan-libertador', 'CX47+9J, Playas de Rosarito, Baja California, México', '137564'],
     ['mx-jal-tlaquepaque-guayabitos', 'HJX8+G7, San Pedro Tlaquepaque, Jalisco, México', '1738716'],
     ['mx-jal-el-salto-la-huizachera', 'Calle Violeta 12, La Huizachera, Las Pintas, El Salto, Jalisco, México', '1741503'],
     ['mx-mex-san-martin-azcatepec', 'M2MM+CW, San Martín Azcatepec, Estado de México, México', '2093444'],
@@ -1472,6 +1478,13 @@ test('the Mexico registry keeps locality points, numbered venues and border time
     assert.ok(church.sources.some(source => source.name.endsWith(`Registro ${denueId}`)))
     assert.deepEqual(church.destinations, [])
   }
+  const granjas = churches.get('mx-bc-tijuana-granjas-la-esperanza')
+  assert.equal(granjas.time_zone, 'America/Tijuana')
+  assert.equal(granjas.precision, 'street')
+  assert.equal(granjas.position_attribution, 'osm')
+  assert.equal(granjas.address, 'FV8X+7F, Tijuana, Baja California, México')
+  assert.ok(granjas.sources.some(source => source.url.endsWith('/100087248077417/')))
+  assert.deepEqual(granjas.destinations, [])
   assert.equal(churches.get('mx-tab-jalpa-de-mendez-santa-ana').address, 'Calle 18 de Marzo 46, Santa Ana, 86200 Jalpa de Méndez, Tabasco')
   assert.equal(churches.get('mx-tab-macuspana-antiguo-campo-de-aviacion').address, 'Calle Antiguo Campo de Aviación 62, Macuspana, Tabasco')
   const villahermosa = churches.get('mx-tab-villahermosa')

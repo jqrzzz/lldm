@@ -3,7 +3,7 @@
   "release": "MEX-INEGI.EEC2.11-DENUE-2026",
   "scope": "Fixed establishments whose published display name is the full LLDM denomination name, with an optional A.R. suffix.",
   "reviewed_registration_count": 149,
-  "published_locality_count": 92,
+  "published_locality_count": 91,
   "published_street_slugs": [
     "mx-mex-san-martin-azcatepec",
     "mx-hgo-zimapan",
@@ -29,7 +29,9 @@
   ],
   "held_localities": [
     {"state": "Colima", "locality": "Tecomán", "denue_ids": ["7083479"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-col-tecoman"]},
-    {"state": "Baja California", "locality": "Tijuana", "denue_ids": ["108381", "148974", "152958"], "reason": "multiple_records_in_locality"},
+    {"state": "Baja California", "locality": "Tijuana", "denue_ids": ["108381", "148974"], "reason": "multiple_records_in_locality"},
+    {"state": "Baja California", "locality": "Tijuana · Otay Centenario", "denue_ids": ["152958"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-bc-tijuana-otay-centenario"]},
+    {"state": "Baja California", "locality": "Playas de Rosarito · Plan Libertador", "denue_ids": ["137564"], "reason": "resolved_in_venue_review", "existing_slugs": ["mx-bc-rosarito-plan-libertador"]},
     {"state": "Campeche", "locality": "San Francisco de Campeche", "denue_ids": ["187165"], "reason": "existing_locality", "existing_slugs": ["mx-cam-campeche"]},
     {"state": "Campeche", "locality": "Sihochac", "denue_ids": ["197909"], "reason": "existing_registry_record", "existing_slugs": ["mx-cam-sihochac"]},
     {"state": "Chiapas", "locality": "Tapachula de Córdova y Ordóñez", "denue_ids": ["513789", "517238"], "reason": "multiple_records_in_locality"},

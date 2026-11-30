@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,306 mapped listings in 37 countries and territories, with 287 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 58 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,308 mapped listings in 37 countries and territories, with 291 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 58 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -86,7 +86,7 @@ The November 30 snapshot includes 1,306 mapped listings in 37 countries and terr
 | Belize | 10 | 10 | 0 | 3 |
 | Bolivia | 10 | 10 | 1 | 9 |
 | Brazil | 3 | 3 | 1 | 3 |
-| Canada | 6 | 6 | 3 | 1 |
+| Canada | 6 | 6 | 4 | 4 |
 | Chile | 25 | 25 | 7 | 5 |
 | Colombia | 53 | 53 | 7 | 18 |
 | Costa Rica | 23 | 23 | 3 | 7 |
@@ -100,7 +100,7 @@ The November 30 snapshot includes 1,306 mapped listings in 37 countries and terr
 | Honduras | 72 | 72 | 2 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
-| Mexico | 756 | 756 | 121 | 18 |
+| Mexico | 758 | 758 | 124 | 18 |
 | Mozambique | 1 | 1 | 0 | 0 |
 | New Zealand | 1 | 1 | 0 | 1 |
 | Nicaragua | 14 | 14 | 6 | 6 |
@@ -850,6 +850,14 @@ National City's public Events and Live tabs opened without visible service detai
 The denomination identifies a temple opening in Yayantique, El Salvador, on June 15, 2025. Its public worship profile names La Joya and OpenStreetMap supplies the village point. The location code returned a route from the municipal park. The app displays a village pin while the entrance is verified. [Yayantique temple report](https://tlotw.org/new-house-of-worship-opens-in-yayantique-la-union-el-salvador/) · [La Joya map point](https://www.openstreetmap.org/node/6024131275)
 
 The denomination's temple reports and the November INEGI records corroborate Guayabitos in Tlaquepaque and La Huizachera in El Salto. Guayabitos's public map code is near the Cuyucuata registration and returned a route. Its Facebook publisher requested sign-in. The La Huizachera worship profile and INEGI agree on Calle Violeta 12, which also returned directions. San Martín Azcatepec retains one entry, now with an approximate street pin and directions to the code on its public profile. Its map and registry agree on Estado de Tamaulipas. [Guayabitos](https://tlotw.org/a-day-of-joy-in-guayabitos-tlaquepaque-as-new-house-of-worship-is-inaugurated/) · [La Huizachera](https://tlotw.org/a-joyful-celebration-marks-the-opening-of-a-new-house-of-worship-in-el-salto-jalisco/) · [San Martín Tecámac](https://tlotw.org/new-house-of-worship-dedicated-in-san-martin-tecamac-state-of-mexico/) · [Worldwide queue](worldwide-queue.json)
+
+### Baja California directions and Canada recording follow-up
+
+Tijuana adds two worship points with directions. The Otay Centenario profile and INEGI record 152958 agree on Calle Ing. Juan Ojeda Robles 759. The Granjas La Esperanza profile links the area's matching LLDM publisher. Its location code returned a route from the neighborhood community centre, and OpenStreetMap provides the approximate Avenida D pin. The citywide Centenario report remains a separate locality reference while its venue is identified. The Spring Valley profile has a matching civic address and needs independent evidence of current LLDM worship. [Otay worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Tijuana&query_place_id=ChIJ2bGs9RJI2YARrwFEOAKwvCM) · [Granjas La Esperanza street](https://www.openstreetmap.org/way/230771327) · [Worldwide queue](worldwide-queue.json)
+
+In Rosarito, the worship profile and INEGI use different street names. OpenStreetMap shows Pandora meeting Prometeo near the INEGI point, about 16 meters from the published code center. The code returned a route from Parque Metropolitano. The approximate street pin uses the INEGI coordinate, and **Cómo llegar** uses the code while the numbered entrance is checked. [Prometeo](https://www.openstreetmap.org/way/544214509) · [Pandora](https://www.openstreetmap.org/way/1340255490) · [Venue review](mexico-venue-review.json)
+
+The Québec City worship profile and the OpenStreetMap civic point agree on 98 Rue Saint-Jean. The app's address returned walking directions from Grand Théâtre de Québec. Québec City's anniversary, Vancouver · Surrey's May 7 recording, and Ottawa's choir all played while signed out on mobile. Both Ottawa venue profiles still appear independently, and the Vanier civic address also has commercial listings. Ottawa keeps its city-level pin and the choir recording while active worship occupancy is checked. [Québec City civic point](https://www.openstreetmap.org/node/1198687786) · [Québec City recording](https://www.facebook.com/reel/2063851941196023/) · [Vancouver recording](https://www.facebook.com/reel/26662696970080925/) · [Ottawa choir](https://www.facebook.com/reel/1510470424010252/)
 
 ### Old Kent Road directions and English-language congregation recordings
 
