@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,152 mapped listings in 35 countries and territories, with 191 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes eleven regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,164 mapped listings in 35 countries and territories, with 191 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes fourteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -89,7 +89,7 @@ The November 30 snapshot includes 1,152 mapped listings in 35 countries and terr
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 5 | 5 | 0 | 1 |
 | Colombia | 34 | 34 | 2 | 8 |
-| Costa Rica | 9 | 9 | 0 | 4 |
+| Costa Rica | 21 | 21 | 0 | 5 |
 | Dominican Republic | 3 | 3 | 0 | 0 |
 | Ecuador | 7 | 7 | 0 | 0 |
 | El Salvador | 36 | 36 | 2 | 13 |
@@ -766,3 +766,11 @@ Six congregation recordings played signed out on mobile. They include a Jutiapa 
 Four additions bring Venezuela to seven mapped congregations. A named worship profile and a national church report support La Victoria in Páez, Apure. The Barinas profile uses the denomination's full name on Avenida La Ribereña. The Valencia profile uses a variant of the long name and links Berea Internacional, and the Coro profile links lldm.org. All four use approximate GeoNames locality pins. The El Soler municipality, the El Corozo affiliation, and the relationship of the San Isidro congregation to other Ureña profiles remain under review. [La Victoria locality](https://www.geonames.org/3634939/) · [Barinas locality](https://www.geonames.org/3648546/) · [Valencia locality](https://www.geonames.org/3625549/) · [Coro locality](https://www.geonames.org/3645213/) · [Worldwide queue](worldwide-queue.json)
 
 The signed-out mobile recheck confirmed playback of the 5:22 Ureña choir video from the May 7, 2025 Santa Cena, the 1:46 San Fernando Santa Convocación clip, and the 5:44 Venezuela choir rehearsal. The recordings began muted. The national Reels index also opened while signed out. Caracas's Reels page remains a source while direct playback and public meeting authorization are checked. National City's Live tab again reported no videos. [Ureña choir](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/santa-cena-7-de-mayo-de-2025-ure%C3%B1a-venezuela-coro-de-venezuela-la-fiesta-m%C3%A1s-gra/1018485750400237/) · [San Fernando recording](https://www.facebook.com/LaLuzDelMundoenVenezuela/videos/en-la-santa-convocaci%C3%B3n-2025-sede-san-fernando-venezuela-se-impartieron-consejos/1213710680508067/) · [Venezuela Reels](https://www.facebook.com/LaLuzDelMundoenVenezuela/reels/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Costa Rica locality reconciliation and public recordings
+
+Twelve additions bring Costa Rica to 21 mapped congregations. Public worship profiles link the denomination or its broadcaster in Alajuela, Grecia, Ciudad Quesada, Tres Ríos, Guápiles, Parrita, Barrio Cuba, Granadilla, General Viejo and San Isidro de El General. OpenStreetMap's locality references support the Valle La Estrella area and the Tinamaste area for the San Cristóbal temple in Pérez Zeledón. The Guápiles concert remains a regional viewing destination and the new congregation has its own locality record. [Guápiles locality](https://www.geonames.org/3623580/) · [Valle La Estrella area](https://www.openstreetmap.org/node/5173514873) · [Tinamaste locality](https://www.geonames.org/3621275/) · [Country records](../lib/directory-data/costa-rica.mjs)
+
+The existing Quepos entry now uses the city point. The guide places its listing opposite the El Arenal football pitch, and the national report confirms activity in Quepos. The Savegre worship object remains a separate lead while its affiliation and relationship to the guide listing are checked. San Sebastián uses the Avenida 52 street estimate from OpenStreetMap, corroborated by the local publisher and public worship profile. The review found no corroborated numbered address in Costa Rica. Chacarita, Batán, El Cairo and Los Lagos remain in the queue. [Quepos guide](https://infoguia.co.cr/is.asp?emp=iglesia-la-luz-del-mundo-puntarenas&clte=10017452&e=7) · [Quepos report](https://www.facebook.com/reel/999718379375583/) · [San Sebastián map](https://www.openstreetmap.org/way/488018935) · [Worldwide queue](worldwide-queue.json)
+
+The Zona Caribe choir, Zona Sur choir and Heredia anniversary recordings advanced on signed-out mobile. The national Reels page shows public clips. The Costa Rica and San Sebastián Live tabs reported no videos, and the Berea Costa Rica YouTube Streams page was unreachable in the test environment. National City's Live tab also showed no videos. [Zona Caribe choir](https://www.facebook.com/reel/925587803271713/) · [Zona Sur choir](https://www.facebook.com/reel/2145079646323187/) · [Heredia anniversary](https://www.facebook.com/reel/460407959219069/) · [Costa Rica Reels](https://www.facebook.com/LaLuzdelMundoCR/reels/)

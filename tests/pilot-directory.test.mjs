@@ -206,6 +206,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
+    'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -416,6 +417,45 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(rioRecording.state, 'ended')
   assert.match(rioRecording.url, /\/1499340951736955\/$/)
   assert.ok(rio.sources.some(source => source.url === rioRecording.url))
+})
+
+test('Costa Rica distinguishes nearby area pins and identifies archived recordings', () => {
+  const churches = new Map(pilotDirectory.churches
+    .filter(church => church.country_code === 'CR')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 21)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/Costa_Rica')
+    assert.equal(church.address, undefined)
+  }
+
+  const quepos = churches.get('cr-quepos-savegre')
+  assert.equal(quepos.name, 'Quepos')
+  assert.equal(quepos.precision, 'locality')
+  assert.ok(quepos.sources.some(source => source.url === 'https://www.geonames.org/3622193/'))
+  assert.ok(!quepos.sources.some(source => source.url.endsWith('/395904010')))
+  const sanSebastian = churches.get('cr-san-jose-san-sebastian')
+  const barrioCuba = churches.get('cr-san-jose-barrio-cuba')
+  assert.equal(sanSebastian.precision, 'street')
+  assert.equal(barrioCuba.precision, 'locality')
+  assert.notEqual(sanSebastian.latitude, barrioCuba.latitude)
+
+  const guapiles = churches.get('cr-limon-guapiles')
+  const concert = pilotDirectory.broadcasts.find(link => link.id === 'centenario-guapiles-replay')
+  assert.ok(guapiles.sources.some(source => source.url === concert.url))
+  assert.deepEqual(guapiles.destinations, [])
+  const heredia = churches.get('cr-heredia-san-rafael')
+  assert.ok(heredia.destinations.some(link => link.url === 'https://www.facebook.com/reel/460407959219069/' && link.state === 'ended'))
+  const estrella = churches.get('cr-limon-valle-la-estrella')
+  assert.equal(estrella.precision, 'locality')
+  assert.ok(estrella.sources.some(source => source.url === 'https://www.openstreetmap.org/node/5173514873'))
+  const sanCristobal = churches.get('cr-perez-zeledon-san-cristobal')
+  assert.equal(sanCristobal.locality, 'Tinamaste')
+  assert.equal(sanCristobal.precision, 'locality')
+  const channel = pilotDirectory.broadcasts.find(link => link.id === 'lldm-costa-rica-reels')
+  assert.equal(channel.kind, 'channel')
+  assert.equal(channel.state, 'unknown')
 })
 
 test('El Salvador distinguishes nearby congregations and publishes corroborated directions and recordings', () => {
