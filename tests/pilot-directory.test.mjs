@@ -212,6 +212,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
     'lldm-guatemala-las-pozas-anniversary', 'gt-huehuetenango-la-laguna-greeting',
+    'hn-francisco-morazan-ciudad-espana-recording', 'hn-olancho-barrio-ojo-de-agua-recording',
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
@@ -1100,7 +1101,36 @@ test('Honduras attributes locality pins and records the reported La Jimerita con
   assert.equal(hondurasCongregations.length, 71)
   assert.ok(hondurasCongregations.every(hasMapPoint))
   assert.equal(hondurasCongregations.filter(item => item.destinations.length).length, 20)
-  assert.ok(hondurasCongregations.every(item => !item.address && !item.phone))
+  assert.ok(hondurasCongregations.every(item => !item.phone))
+  const churches = new Map(hondurasCongregations.map(church => [church.slug, church]))
+  assert.deepEqual(hondurasCongregations.filter(item => item.address).map(item => item.slug), [
+    'hn-francisco-morazan-colonia-torocagua', 'hn-olancho-barrio-el-campo',
+  ])
+  for (const [slug, address, precision, source] of [
+    ['hn-francisco-morazan-colonia-torocagua', '3QX9+9C6, Tegucigalpa, Honduras', 'street', 'way/320881709'],
+    ['hn-olancho-barrio-el-campo', 'R4X5+J6M, Catacamas, Honduras', 'street', 'way/1025941151'],
+    ['hn-choluteca-choluteca', undefined, 'street', 'way/43659131'],
+    ['hn-cortes-la-lima', undefined, 'street', 'way/754385246'],
+    ['hn-cortes-colonia-14-de-febrero', undefined, 'locality', 'node/13480364449'],
+    ['hn-intibuca-la-esperanza', undefined, 'locality', 'node/11117086062'],
+    ['hn-francisco-morazan-ciudad-espana', undefined, 'locality', 'node/2810358820'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, precision)
+    assert.equal(church.position_attribution, 'osm')
+    assert.ok(church.sources.some(item => item.url === `https://www.openstreetmap.org/${source}`))
+  }
+  assert.equal(churches.get('hn-cortes-barrio-abajo').address, undefined)
+  for (const [slug, url] of [
+    ['hn-francisco-morazan-ciudad-espana', 'https://www.facebook.com/reel/1027156619680340/'],
+    ['hn-olancho-barrio-ojo-de-agua', 'https://www.facebook.com/reel/2003124977294145/'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.destinations[0].url, url)
+    assert.equal(church.destinations[0].state, 'ended')
+    assert.ok(church.destinations.some(destination => destination.kind === 'channel' && destination.state === 'unknown'))
+  }
   const penaBlanca = hondurasCongregations.find(item => item.slug === 'hn-cortes-pena-blanca')
   assert.equal(penaBlanca.locality, 'Peña Blanca')
   assert.equal(penaBlanca.precision, 'locality')

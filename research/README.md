@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,295 mapped listings in 36 countries and territories, with 247 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 51 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,295 mapped listings in 36 countries and territories, with 249 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 51 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -97,7 +97,7 @@ The November 30 snapshot includes 1,295 mapped listings in 36 countries and terr
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 0 |
 | Guatemala | 28 | 28 | 1 | 13 |
-| Honduras | 72 | 72 | 0 | 20 |
+| Honduras | 72 | 72 | 2 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
 | Italy | 2 | 2 | 0 | 0 |
 | Mexico | 754 | 754 | 118 | 18 |
@@ -881,6 +881,14 @@ All 71 names from the national temple directory have approximate locality pins. 
 The first-party June 28, 2026 inauguration and service articles identify a separate house of prayer in La Jimerita, Catacamas municipality. Its pin uses the Catacamas city point. The similar Jimerito map result in El Paraíso is a separate locality. Honduras now has 72 names with attributed approximate pins. [La Jimerita inauguration](https://lldmhonduras.org/una-nueva-casa-de-oracion-en-la-comunidad-de-la-jimerita-fruto-de-la-fe-amor-y-unidad/) · [Worldwide queue](worldwide-queue.json)
 
 The Vida Nueva and Santa Cruz de Yojoa Videos tabs reported no videos while signed out, and their congregation pages are listed under **Fuentes**. The Peña Blanca Videos tab requested sign-in. The national archive's sampled articles did not expose a playable service recording. National City's Live tab again showed no videos. [Honduras video archive](https://lldmhonduras.org/category/videos/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Honduras directions and congregation recordings
+
+The national directory gives street or landmark descriptions for the 71 temple cards. The Torocagua congregation identifies the road toward the power plant. The matching worship profile provides a location code, and the OpenStreetMap church footprint supplies the building point. In Catacamas, the Barrio El Campo profile locates the church between the municipal market and sports center described in the directory. OpenStreetMap supplies a nearby street point. Both published location codes returned routes in a signed-out Google Maps test from local public landmarks. [National temple directory](https://lldmhonduras.org/directorio-templos/) · [Torocagua building](https://www.openstreetmap.org/way/320881709) · [Barrio El Campo street](https://www.openstreetmap.org/way/1025941151)
+
+The Choluteca pin marks the 7ª Avenida SO and 8ª Calle SO intersection, near the published worship profile. La Lima uses a street estimate on Bulevar de las Fuerzas Armadas while the school landmark in the directory is reconciled. The Colonia 14 de Febrero, Ciudad España and La Esperanza records now use OpenStreetMap neighborhood points. The Barrio Abajo profile is closer to 5ª Calle NE and the directory gives 4ª Calle NE. Its city pin remains in place pending a venue check. The Catacamas search returned a candidate in Colonia Maestro Samuel Joaquín. Its affiliation and relationship to the existing congregations remain open. [Choluteca junction](https://www.openstreetmap.org/node/1681030593) · [La Lima boulevard](https://www.openstreetmap.org/way/754385246) · [Worldwide queue](worldwide-queue.json)
+
+A choir clip from the Ciudad España publisher and a temple video from the Barrio Ojo de Agua publisher played without signing in on mobile. Both appear as recordings. A recurring public service stream remains unverified. The National City recording played again in the signed-out mobile check. [Ciudad España choir](https://www.facebook.com/reel/1027156619680340/) · [Barrio Ojo de Agua temple](https://www.facebook.com/reel/2003124977294145/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Nicaragua jurisdiction and Rio de Janeiro playback
 
