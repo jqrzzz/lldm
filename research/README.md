@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,111 mapped listings in 35 countries and territories, with 188 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,124 mapped listings in 35 countries and territories, with 188 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes seven regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -85,7 +85,7 @@ The November 30 snapshot includes 1,111 mapped listings in 35 countries and terr
 | Belgium | 1 | 1 | 1 | 0 |
 | Belize | 4 | 4 | 0 | 3 |
 | Bolivia | 4 | 4 | 0 | 1 |
-| Brazil | 2 | 2 | 0 | 1 |
+| Brazil | 2 | 2 | 0 | 2 |
 | Canada | 6 | 6 | 3 | 1 |
 | Chile | 5 | 5 | 0 | 1 |
 | Colombia | 34 | 34 | 2 | 8 |
@@ -102,7 +102,7 @@ The November 30 snapshot includes 1,111 mapped listings in 35 countries and terr
 | Italy | 2 | 2 | 0 | 0 |
 | Mexico | 754 | 754 | 118 | 16 |
 | New Zealand | 1 | 1 | 0 | 0 |
-| Nicaragua | 1 | 1 | 0 | 1 |
+| Nicaragua | 14 | 14 | 0 | 1 |
 | Panama | 4 | 4 | 0 | 1 |
 | Paraguay | 1 | 1 | 0 | 0 |
 | Peru | 5 | 5 | 1 | 3 |
@@ -738,3 +738,9 @@ All 71 names from the national temple directory have approximate locality pins. 
 The first-party June 28, 2026 inauguration and service articles identify a separate house of prayer in La Jimerita, Catacamas municipality. Its pin uses the Catacamas city point. The similar Jimerito map result in El Paraíso is a separate locality. Honduras now has 72 names with attributed approximate pins. [La Jimerita inauguration](https://lldmhonduras.org/una-nueva-casa-de-oracion-en-la-comunidad-de-la-jimerita-fruto-de-la-fe-amor-y-unidad/) · [Worldwide queue](worldwide-queue.json)
 
 The Vida Nueva and Santa Cruz de Yojoa Videos tabs reported no videos while signed out, and their congregation pages are listed under **Fuentes**. The Peña Blanca Videos tab requested sign-in. The national archive's sampled articles did not expose a playable service recording. National City's Live tab again showed no videos. [Honduras video archive](https://lldmhonduras.org/category/videos/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
+
+### Nicaragua jurisdiction and Rio de Janeiro playback
+
+The Nicaragua review adds 13 congregations using the jurisdiction's own reports, local church pages and named worship profiles. All 14 Nicaragua entries have approximate pins. GeoNames supplies town or neighborhood points, and the OpenStreetMap relation places Las Carolinas in San Marcos, Carazo. The San Marcos on Ometepe entry uses the separate island locality in Rivas. The León congregation page gives barrio Rubén Darío, and the map search also shows a separate organization named Luz del Mundo Internacional. The city pin leaves room to verify the entrance. The verification queue records open leads for Chinandega city, Ciudad Darío, Diriá, El Fortín, El Palenque, La Empresa and Ciudad La Luz del Mundo. [Nicaragua jurisdiction Videos](https://www.facebook.com/laluzdelmundonicaragua/videos/) · [León congregation](https://www.facebook.com/laluzdelmundoleonnicaragua/) · [Las Carolinas locality](https://www.openstreetmap.org/relation/18910424) · [Worldwide queue](worldwide-queue.json)
+
+The Nicaragua publisher's 5:10 choir clip advanced past 15 seconds on signed-out mobile. It covers Santa Cena in Guadalajara, Mexico. The publisher's August 15, 2026 post date is separate from the service date. The Rio publisher's 4:57 anniversary recording advanced past 11 seconds under the same conditions and shows a June 7, 2026 post date. Both clips started muted. The Madureira worship profile and ViaCEP agree on the street and postcode. The Rio pin remains at city level while the numbered entrance is checked. The Salvador, Bahia testimony names the interview location and remains a discovery lead for a congregation. The recurring broadcast checks for National City and San Antonio Delgado yielded no public player. [Nicaragua choir recording](https://www.facebook.com/laluzdelmundonicaragua/videos/el-coro-de-la-jurisdicci%C3%B3n-de-nicaragua-presente-en-la-santa-cena-2026hermosa-pr/1050251064387547/) · [Rio recording](https://www.facebook.com/aluzdomundobrasil/videos/rio-de-janeiro-brasil-comemora-100-anos-de-esperan%C3%A7a-e-salva%C3%A7%C3%A3o-rio-de-janeiro-b/1499340951736955/) · [ViaCEP](https://viacep.com.br/ws/21341332/json/)

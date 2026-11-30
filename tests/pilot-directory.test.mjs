@@ -198,10 +198,13 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     new Intl.DateTimeFormat('es', { timeZone: church.time_zone })
   }
 
-  const recordings = new Set([replay, baptismReplay, nationalCityRecording, madridRecording])
+  const recordingIds = new Set([
+    replay.id, baptismReplay.id, nationalCityRecording.id, madridRecording.id,
+    'br-rio-anniversary-recording', 'lldm-nicaragua-choir-replay',
+  ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
-    assert.equal(target.state, recordings.has(target) ? 'ended' : 'unknown')
+    assert.equal(target.state, recordingIds.has(target.id) ? 'ended' : 'unknown')
     assert.equal(target.live_until, undefined)
   }
 })
@@ -386,6 +389,39 @@ test('Latin American venue listings distinguish directions, area pins and public
   assert.equal(rio.time_zone, 'America/Sao_Paulo')
   assert.equal(rio.precision, 'locality')
   assert.equal(rio.destinations[0].url, 'https://www.facebook.com/aluzdomundobrasil/')
+  const rioRecording = rio.destinations.find(destination => destination.kind === 'watch')
+  assert.equal(rioRecording.state, 'ended')
+  assert.match(rioRecording.url, /\/1499340951736955\/$/)
+  assert.ok(rio.sources.some(source => source.url === rioRecording.url))
+})
+
+test('Nicaragua keeps island and mainland localities distinct and identifies the national recording', () => {
+  const churches = new Map(pilotDirectory.churches
+    .filter(church => church.country_code === 'NI')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 14)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.time_zone, 'America/Managua')
+    assert.equal(church.address, undefined)
+  }
+  const lasCarolinas = churches.get('ni-las-carolinas')
+  assert.equal(lasCarolinas.region, 'Carazo, Nicaragua')
+  assert.equal(lasCarolinas.position_attribution, 'osm')
+  assert.ok(lasCarolinas.sources.some(source => source.url === 'https://www.openstreetmap.org/relation/18910424'))
+  const sanMarcos = churches.get('ni-ometepe-san-marcos')
+  assert.equal(sanMarcos.region, 'Rivas, Nicaragua')
+  assert.equal(sanMarcos.locality, 'San Marcos')
+  assert.ok(sanMarcos.sources.some(source => source.url === 'https://www.geonames.org/3616684/'))
+  assert.deepEqual(churches.get('ni-leon').destinations, [])
+  const choir = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-nicaragua-choir-replay')
+  assert.equal(choir.kind, 'watch')
+  assert.equal(choir.state, 'ended')
+  assert.match(choir.publisher, /Guadalajara/)
+  const channel = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-nicaragua-videos')
+  assert.equal(channel.kind, 'channel')
+  assert.equal(channel.state, 'unknown')
 })
 
 test('Honduras attributes locality pins and records the reported La Jimerita congregation', () => {
