@@ -244,7 +244,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'bz-orange-walk-invitation-recording', 'lldm-belize-anniversary-recording',
     'pr-guayama-anniversary-recording', 'pr-ponce-hymn-recording', 'pr-ponce-greeting-recording',
     'mx-bc-tijuana-valle-dorado-song-recording', 'mx-bc-tijuana-camino-verde-bienaventurados-recording',
-    'gq-bata-sunday-school-excerpt', 'gq-bata-temple-inauguration-recording',
+    'gq-bata-sunday-school-excerpt', 'gq-bata-temple-inauguration-recording', 'gq-bata-history-recording',
+    'lldm-bata-africa-outreach-recording',
     'gq-timbabe-choir-recording', 'gq-niefang-mongo-bible-study-recording', 'lldm-malabo-anniversary-recording',
     'lldm-mozambique-baptism-recording', 'lldm-luanda-baptism-recording',
     'co-antioquia-caucasia-greeting-recording', 'co-antioquia-sopetran-greeting-recording',
@@ -620,10 +621,16 @@ test('Equatorial Guinea keeps corroborated directions and area estimates distinc
     .map(church => [church.slug, church]))
   assert.equal(churches.size, 4)
   const elaNguema = churches.get('gq-malabo')
-  assert.equal(elaNguema.address, '322 Calle Moka Bioko, Barrio Argentina, Malabo, Guinea Ecuatorial')
+  assert.equal(elaNguema.address, 'QR42+46, Malabo, Guinea Ecuatorial')
   assert.equal(elaNguema.precision, 'street')
   assert.equal(elaNguema.position_attribution, 'osm')
   assert.equal(elaNguema.destinations.length, 0)
+  const bata = churches.get('gq-bata')
+  assert.equal(bata.address, 'VQ4Q+GHW, Bata, Guinea Ecuatorial')
+  assert.equal(bata.precision, 'street')
+  assert.equal(bata.position_attribution, 'osm')
+  assert.ok(bata.sources.some(source => source.url === 'https://www.openstreetmap.org/way/623682973'))
+  assert.ok(bata.destinations.some(destination => destination.url === 'https://www.facebook.com/reel/1011135331407923/'))
   const mongo = churches.get('gq-niefang-mongo')
   assert.equal(mongo.locality, 'Distrito de Niefang')
   assert.ok(mongo.sources.some(source => source.url === 'https://www.geonames.org/12168421/'))
@@ -631,7 +638,7 @@ test('Equatorial Guinea keeps corroborated directions and area estimates distinc
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'Africa/Malabo')
     assert.deepEqual(church.schedules, [])
-    if (church !== elaNguema) {
+    if (church !== elaNguema && church !== bata) {
       assert.equal(church.precision, 'locality')
       assert.equal(church.address, undefined)
       assert.ok(church.destinations.length > 0)

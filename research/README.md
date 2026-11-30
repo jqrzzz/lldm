@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,306 mapped listings in 37 countries and territories, with 280 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 56 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,306 mapped listings in 37 countries and territories, with 281 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 57 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -93,7 +93,7 @@ The November 30 snapshot includes 1,306 mapped listings in 37 countries and terr
 | Dominican Republic | 5 | 5 | 1 | 3 |
 | Ecuador | 13 | 13 | 7 | 5 |
 | El Salvador | 37 | 37 | 2 | 13 |
-| Equatorial Guinea | 4 | 4 | 1 | 4 |
+| Equatorial Guinea | 4 | 4 | 2 | 5 |
 | France | 1 | 1 | 0 | 1 |
 | Germany | 1 | 1 | 0 | 0 |
 | Guatemala | 28 | 28 | 1 | 13 |
@@ -610,11 +610,17 @@ The Paraguay, Brazil and Buenos Aires Videos tabs requested sign-in. The Oruro b
 
 ### Equatorial Guinea congregation and recording review
 
-The Ela Nguema congregation and the denomination-linked map profile agree on 322 Calle Moka Bioko in Barrio Argentina. The pin uses the OpenStreetMap street segment, and the detail gives the published address. In Bata, the congregation About page gives Cruce Sialo, the worship map gives a plus code, and the publisher shows the new temple in a July 2026 recording. The city pin remains approximate while the information is reconciled. The June 2026 Timbabé report names a temple in Malabo Urban District 5. The city pin remains while its entrance is checked. [Ela Nguema congregation](https://www.facebook.com/61553222822488/about/) · [Calle Moka Bioko](https://www.openstreetmap.org/way/197139838) · [Bata congregation](https://www.facebook.com/LLDMBataGuineaEcuatorial/about/) · [Timbabé temple](https://www.lldmcentenario.org/profundas-ensenanzas-doctrinales-a-los-fieles-en-guinea-ecuatorial/) · [Malabo district reporting](https://realequatorialguinea.com/destacado/politica/inaugurada-la-carretera-sampaka-timbabe-en-malabo/)
+The Ela Nguema congregation and the denomination-linked map profile agree on 322 Calle Moka Bioko in Barrio Argentina. The pin uses the OpenStreetMap street segment, and the detail gives the published address. In Bata, the congregation About page gives Cruce Sialo, the worship map gives a plus code, and the publisher shows the new temple in a July 2026 recording. The June 2026 Timbabé report names a temple in Malabo Urban District 5. The city pin remains while its entrance is checked. [Ela Nguema congregation](https://www.facebook.com/61553222822488/about/) · [Calle Moka Bioko](https://www.openstreetmap.org/way/197139838) · [Bata congregation](https://www.facebook.com/LLDMBataGuineaEcuatorial/about/) · [Timbabé temple](https://www.lldmcentenario.org/profundas-ensenanzas-doctrinales-a-los-fieles-en-guinea-ecuatorial/) · [Malabo district reporting](https://realequatorialguinea.com/destacado/politica/inaugurada-la-carretera-sampaka-timbabe-en-malabo/)
 
 The Bata publisher shows Sunday school and Bible study in Mongó, Niefang. Two GeoNames locality records have the same name, so the new listing uses the Niefang district point. Five recordings played while signed out on mobile. They include Bata's Sunday-school excerpt and inauguration, the Timbabé choir, the Mongó Bible study, and the Malabo publisher's citywide anniversary clip. Checked congregation Live tabs and National City's Live tab showed no previous videos. [Mongó report](https://www.facebook.com/LLDMBataGuineaEcuatorial/posts/1415809193928607/) · [Niefang district](https://www.geonames.org/12168421/) · [Bata excerpt](https://www.facebook.com/LLDMBataGuineaEcuatorial/videos/1898338470699358/) · [Timbabé choir](https://www.facebook.com/100064780990674/videos/790374518712556/)
 
 The government notice describes registration requirements. The review found no public congregation roster. The OpenStreetMap extract yielded the Ela Nguema street and no named LLDM worship point. Regional map searches returned out-of-area or other-denomination results, and several routes returned HTTP 503. Sampaka has a named 2021 youth greeting. The Bata publisher posted a report on Luanda, Angola baptisms in May 2026. Both remain in the queue while current congregations and venues are checked. [Government notice](https://www.guineaecuatorialpress.com/noticias/el_gobierno_analiza_un_comunicado_con_medidas_estrictas_para_regular_el_ejercicio_de_culto) · [Sampaka greeting](https://www.facebook.com/100064780990674/videos/146838330797993/) · [Luanda report](https://www.facebook.com/100064986181868/videos/2509306846199633/) · [Worldwide queue](worldwide-queue.json)
+
+### Bata and Malabo directions follow-up
+
+Bata's denomination-linked public profile identifies the **VQ4Q+GHW** code near the Sialo cemetery. The congregation previously published Cruce Sialo. The code returned signed-out directions from Centro Cultural de España and Plaza del Reloj, and the pin now uses an approximate point on the ring road. The Ela Nguema profile gives 322 Calle Moka Bioko and **QR42+46**. The numbered address failed in the route service and the street-only query resolved to Moca. Both tested routes to the code reached the correct Malabo area. **Cómo llegar** now uses the code and the numbered address remains in the source details. [Bata worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+LLDM+Cruce+Sialo+Bata+Guinea+Ecuatorial) · [Bata ring road](https://www.openstreetmap.org/way/623682973) · [Ela Nguema congregation](https://www.facebook.com/61553222822488/about/)
+
+The Bata history and Africa outreach clips each advanced more than seven seconds in a signed-out mobile browser. The history opens from the Bata church detail and the outreach appears with the Bata publisher in **Ver**. The latest Bata Live check showed no videos. The Sampaka sample caption remains a congregation lead and its player did not advance. The Luanda search returned a short-name Igreja de Deus vivo profile whose relation to the reported baptisms remains open. [Bata history](https://www.facebook.com/reel/1011135331407923/) · [Africa outreach](https://www.facebook.com/reel/1084426310735977/) · [Bata Live](https://www.facebook.com/LLDMBataGuineaEcuatorial/live/) · [Worldwide queue](worldwide-queue.json)
 
 ### Mozambique and Angola congregation and recording review
 
