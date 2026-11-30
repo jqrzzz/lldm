@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { pilotDirectory } from '../lib/pilot-directory.mjs'
-import { hasMapPoint } from '../lib/viewer.mjs'
+import { hasMapPoint, rankedWatchLinks } from '../lib/viewer.mjs'
 import { hondurasCongregations } from '../lib/directory-data/honduras.mjs'
 import { centenarioRegionalCongregations } from '../lib/directory-data/centenario-regional.mjs'
 import { colombiaCongregations } from '../lib/directory-data/colombia.mjs'
@@ -19,13 +19,18 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const nationalCity = pilotDirectory.churches.find(church => church.slug === 'national-city')
   assert.equal(nationalCity.address, '605 E 8th St, National City, CA 91950')
   assert.ok(nationalCity.sources.some(source => source.url === 'https://www.facebook.com/lldmnationalcity/'))
-  assert.equal(nationalCity.destinations.length, 1)
-  const [nationalCityRecording] = nationalCity.destinations
+  assert.equal(nationalCity.destinations.length, 2)
+  const [nationalCityRecording, nationalCityArchive] = rankedWatchLinks(nationalCity.destinations)
   assert.equal(nationalCityRecording.kind, 'watch')
   assert.equal(nationalCityRecording.state, 'ended')
   assert.equal(nationalCityRecording.url, 'https://www.facebook.com/reel/1309414488028619/')
   assert.equal(nationalCityRecording.label, 'Ver grabación · 25 may. 2026')
   assert.ok(nationalCity.sources.some(source => source.url === nationalCityRecording.url))
+  assert.equal(nationalCityArchive.kind, 'watch')
+  assert.equal(nationalCityArchive.state, 'ended')
+  assert.equal(nationalCityArchive.url, 'https://www.facebook.com/100067185921653/videos/1098533826893874')
+  assert.equal(nationalCityArchive.label, 'Grabación · 10 ago. 2016')
+  assert.ok(nationalCity.sources.some(source => source.url === nationalCityArchive.url))
   const malabo = pilotDirectory.churches.find(church => church.slug === 'gq-malabo')
   const timbabe = pilotDirectory.churches.find(church => church.slug === 'gq-malabo-timbabe')
   assert.equal(malabo.locality, 'Ela Nguema')
@@ -281,7 +286,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   }
 
   const recordingIds = new Set([
-    replay.id, puertoReplay.id, baptismReplay.id, nationalCityRecording.id, madridRecording.id,
+    replay.id, puertoReplay.id, baptismReplay.id, madridRecording.id,
+    nationalCityRecording.id, nationalCityArchive.id,
     'br-rio-anniversary-recording', 'br-rio-baptism-talk-recording', 'br-curitiba-greeting-recording', 'br-curitiba-choir-recording',
     'lldm-brazil-centennial-choir', 'lldm-brazil-encontro-choir', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',

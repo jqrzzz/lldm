@@ -115,7 +115,7 @@ The November 30 snapshot includes 1,331 mapped listings in 38 countries and terr
 | Spain | 45 | 45 | 35 | 12 |
 | Switzerland | 2 | 2 | 0 | 4 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 140 | 140 | 90 | 47 |
+| United States | 140 | 140 | 90 | 48 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
@@ -961,6 +961,8 @@ Girardot, Palmira and Tuluá now use approximate points on Calle 31, Calle 42 an
 ### National City and English-language denomination follow-up
 
 National City's public Events and Live tabs opened without visible service details. The About tab requested sign-in. The congregation's May 25 recording played while signed out, and the mapped address returned a route from Kimball Park. The website linked by South Bay's worship profile opened as the denomination's general English-language site. Its front page gives no local service schedule. Berea Internacional displayed a maintenance notice. The official YouTube Streams page was unreachable from this environment. A recurring public National City service remains in verification. [National City Events](https://www.facebook.com/lldmnationalcity/events/) · [National City recording](https://www.facebook.com/reel/1309414488028619/) · [Denomination site](https://tlotw.org/) · [Berea Internacional](https://bereainternacional.com/)
+
+National City's publisher lists a 2:35 musical recording dated August 10, 2016. It played in two fresh signed-out mobile sessions. The listing credits the publisher, and the filming location remains unverified. It appears as a second link on the congregation detail, with the May 2026 youth retreat recording first on **Inicio** and **Ver**. The current public service schedule and recurring stream remain open. [August 2016 recording](https://www.facebook.com/100067185921653/videos/1098533826893874) · [Worldwide queue](worldwide-queue.json)
 
 The denomination identifies a temple opening in Yayantique, El Salvador, on June 15, 2025. Its public worship profile names La Joya and OpenStreetMap supplies the village point. The location code returned a route from the municipal park. The app displays a village pin while the entrance is verified. [Yayantique temple report](https://tlotw.org/new-house-of-worship-opens-in-yayantique-la-union-el-salvador/) · [La Joya map point](https://www.openstreetmap.org/node/6024131275)
 
