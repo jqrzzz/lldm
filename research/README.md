@@ -76,19 +76,19 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,337 mapped listings in 38 countries and territories, with 448 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 77 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,339 mapped listings in 38 countries and territories, with 451 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 79 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 7 | 4 |
-| Australia | 4 | 4 | 2 | 8 |
+| Australia | 4 | 4 | 2 | 9 |
 | Belgium | 1 | 1 | 1 | 3 |
 | Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 12 | 12 | 7 | 13 |
 | Brazil | 3 | 3 | 1 | 5 |
 | Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
-| Colombia | 57 | 57 | 13 | 25 |
+| Colombia | 57 | 57 | 14 | 26 |
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 9 | 6 |
@@ -96,14 +96,14 @@ The current snapshot includes 1,337 mapped listings in 38 countries and territor
 | Equatorial Guinea | 4 | 4 | 2 | 7 |
 | France | 1 | 1 | 1 | 2 |
 | Germany | 1 | 1 | 0 | 2 |
-| Guatemala | 29 | 29 | 9 | 16 |
+| Guatemala | 29 | 29 | 9 | 18 |
 | Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
 | Italy | 3 | 3 | 2 | 2 |
-| Mexico | 765 | 765 | 139 | 19 |
+| Mexico | 766 | 766 | 140 | 19 |
 | Mozambique | 2 | 2 | 1 | 2 |
 | Netherlands | 1 | 1 | 1 | 0 |
-| New Zealand | 1 | 1 | 0 | 4 |
+| New Zealand | 1 | 1 | 0 | 5 |
 | Nicaragua | 14 | 14 | 10 | 6 |
 | Panama | 15 | 15 | 11 | 10 |
 | Paraguay | 3 | 3 | 2 | 4 |
@@ -115,7 +115,7 @@ The current snapshot includes 1,337 mapped listings in 38 countries and territor
 | Spain | 45 | 45 | 36 | 12 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 142 | 142 | 94 | 52 |
+| United States | 143 | 143 | 95 | 54 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
@@ -136,6 +136,14 @@ Pereira's district archive names El Remanso and Guayacanes. Their named current 
 The named Orange worship profile and civic footprint agree on 305 W Almond Ave. Two local walking routes resolved. In Mexico, the named worship profiles and DENUE agree on Amado Nervo 85 in Coatepec and Monte Sinaí 47 in Silao. The same revision adds tested location-code directions to El Llano, El Crucero, Mártires 31 de Julio, Chocano, La Cureña and Acatlán de Pérez Figueroa. The reviewed Oaxaca codes are within 22 meters of the corresponding DENUE points. The Donají worship profile uses a different road from the registry, so the app retains its area pin. [Orange civic footprint](https://www.openstreetmap.org/way/982887727) · [Coatepec street](https://www.openstreetmap.org/way/98509607) · [Silao worship building](https://www.openstreetmap.org/way/1120241681) · [Mexico registry review](mexico-venue-review.json)
 
 Eight additional photos match Coatepec, Silao, Vallejo, Queens · Jackson Heights, Brooklyn · Sunset Park, Alameda, Portland and Orange. Orange's 2011 photo carries its year. Silao's distinctive dome and spire match the denomination's gallery, and Vallejo's recent exterior matches its congregation website. Each detail links to the creator's original and license. [Photo records](../lib/directory-data/church-photos.mjs) · [Silao gallery image](https://lldm.org/wp-content/uploads/2021/01/silao-Guanajuato.png) · [Vallejo congregation](https://lldmvallejo.org/)
+
+### Manzanillo, Tapachula and Santa Ana venue follow-up
+
+Manzanillo · Hermosa Provincia is a separate listing from Francisco Villa. The congregation gallery matches the licensed photo at the OpenStreetMap worship footprint, and Santiago's DENUE record names the denomination beside Boulevard Miguel de la Madrid. Directions resolved to the nearby Calle Galilea junction. The Santa Ana publisher independently identifies the congregation, and the worship profile and civic map agree on 512 E Santa Ana Blvd. San José de Pare's documented location code returned a rural route from the town plaza. [Manzanillo footprint](https://www.openstreetmap.org/way/1338448356) · [Santa Ana publisher](https://www.instagram.com/lldmsantaana/) · [Worldwide queue](worldwide-queue.json)
+
+Tapachula's gallery and tourism listing show the same temple with two towers, bronze domes and a reflecting pool. The existing congregation now uses the corroborated OpenStreetMap worship point. The address-only route returned a destination nearer the city center. A route to the worship point reported restricted or private roads, so the app shows the approximate pin while a public approach is verified. Five licensed photos show Tapachula, Manzanillo · Hermosa Provincia, the temple on Avenida Leona Vicario in Cancún, Houston · Central and San Salvador · Belén. The Houston photographer gives the existing Eastex Freeway address. The Belén congregation’s own aerial poster identifies the same twin towers and barrel roof. The historic Cancún caption says Región 230. Its geotag matches the fixed church registry used by the existing Región 231 listing. [Tapachula tourism listing](https://tapachulamx.com/lugar/la-luz-del-mundo/) · [OpenStreetMap temple](https://www.openstreetmap.org/way/388814306) · [Photo credits](../lib/directory-data/church-photos.mjs)
+
+Seven congregation recordings played while signed out on mobile, from El Centro, Salinas, Granizal, Chichicastenango, Teculután, Sydney and Auckland. Two choir recordings identify Alcantarilla, Murcia and appear in **Ver** with credit to the Africa jurisdiction publisher. These archived recordings leave the recurring local service links open. [Teculután recording](https://www.facebook.com/lldmgt/videos/4138760099604194/) · [Auckland recording](https://www.facebook.com/tlotwnz/videos/527781434375809/) · [Alcantarilla rehearsal](https://www.facebook.com/reel/1541818116956265/)
 
 ### Initial expansion
 

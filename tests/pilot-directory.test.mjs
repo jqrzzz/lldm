@@ -168,11 +168,15 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(huntingtonPark.address, '6828 Rugby Ave, Huntington Park, CA 90255')
   assert.ok(huntingtonPark.sources.some(source => source.name.endsWith('320346726')))
   const elCentro = pilotDirectory.churches.find(church => church.slug === 'us-ca-el-centro')
-  assert.deepEqual(elCentro.destinations.map(link => link.kind), ['watch', 'watch', 'watch', 'channel'])
+  assert.deepEqual(elCentro.destinations.map(link => link.kind), ['watch', 'watch', 'watch', 'watch', 'channel'])
   assert.deepEqual(elCentro.destinations.filter(link => link.kind === 'watch').map(link => link.url), [
     'https://www.facebook.com/reel/8828008350616718/', 'https://www.facebook.com/reel/1890907818888744/',
     'https://www.facebook.com/reel/447192674798310/',
+    'https://www.facebook.com/reel/1270351531182283/',
   ])
+  const salinas = pilotDirectory.churches.find(church => church.slug === 'us-ca-salinas')
+  assert.equal(salinas.destinations[0].url, 'https://www.facebook.com/reel/1563652007537189/')
+  assert.equal(salinas.destinations[0].state, 'ended')
   const perris = pilotDirectory.churches.find(church => church.slug === 'us-ca-perris')
   assert.deepEqual(perris.destinations.map(link => link.kind), ['watch', 'channel'])
   assert.equal(perris.destinations[0].url, 'https://www.facebook.com/reel/654297090807091/')
@@ -184,6 +188,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     ['us-ca-palmdale', '37707 Palm Vista Ave, Palmdale, CA 93550', 'way/13434221'],
     ['us-ny-buffalo', '1092 Walden Ave, Buffalo, NY 14211', 'node/8457901802'],
     ['us-ca-orange', '305 W Almond Ave, Orange, CA 92866', 'way/982887727'],
+    ['us-ca-santa-ana', '512 E Santa Ana Blvd, Santa Ana, CA 92701', 'node/5514948756'],
   ]) {
     const church = pilotDirectory.churches.find(church => church.slug === slug)
     assert.equal(church.address, address)
@@ -247,6 +252,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'https://www.facebook.com/reel/1203420757890642/',
     'https://www.facebook.com/reel/1481968856221181/',
     'https://www.facebook.com/reel/2998657547056973/',
+    'https://www.facebook.com/tlotwnz/videos/527781434375809/',
   ])
   const paris = pilotDirectory.churches.find(church => church.slug === 'fr-val-de-marne-lhay-les-roses')
   assert.equal(paris.name, 'París · L’Haÿ-les-Roses')
@@ -343,6 +349,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'au-melbourne-greeting-recording', 'nz-auckland-seventh-anniversary-recording',
     'us-ca-fallbrook-anniversary-greeting-recording', 'us-ca-fallbrook-jubilee-recording',
     'us-ca-el-centro-july-2024-recording', 'us-ca-san-francisco-en-su-corazon-recording',
+    'us-ca-el-centro-greeting-recording', 'us-ca-salinas-anniversary-greeting-recording',
+    'au-sydney-birthday-greeting-recording', 'nz-auckland-fourth-anniversary-recording',
+    'co-medellin-granizal-greeting-recording', 'gt-zacapa-teculutan-anniversary-recording',
+    'gt-quiche-chichicastenango-anniversary-recording',
+    'lldm-spain-alcantarilla-outreach-choir-recording', 'lldm-spain-alcantarilla-regional-rehearsal-recording',
     'co-pereira-el-remanso-greeting-recording', 'co-pereira-guayacanes-greeting-recording',
     'co-pereira-villa-santana-worship-recording', 'co-pereira-villa-santana-anniversary-recording',
     'co-bello-metropolitan-choir-rehearsal-recording',
@@ -565,16 +576,21 @@ test('Latin American venue listings distinguish directions, area pins and public
   const sanJoseDePare = churches.get('co-san-jose-de-pare')
   assert.equal(marroquin.locality, 'Cali')
   assert.notEqual(marroquin.longitude, laureano.longitude)
-  for (const church of [marroquin, sanJoseDePare]) {
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.position_attribution, 'geonames')
-    assert.equal(church.address, undefined)
-    assert.deepEqual(church.destinations, [])
-  }
+  assert.equal(marroquin.precision, 'locality')
+  assert.equal(marroquin.position_attribution, 'geonames')
+  assert.equal(marroquin.address, undefined)
+  assert.deepEqual(marroquin.destinations, [])
+  assert.equal(sanJoseDePare.precision, 'street')
+  assert.equal(sanJoseDePare.position_attribution, 'osm')
+  assert.equal(sanJoseDePare.address, 'XC7M+VH, San José de Pare, Boyacá, Colombia')
+  assert.ok(sanJoseDePare.sources.some(source => source.url === 'https://www.openstreetmap.org/way/799358163'))
+  assert.deepEqual(sanJoseDePare.destinations, [])
   const granizal = churches.get('co-medellin-granizal')
   assert.equal(granizal.precision, 'street')
   assert.equal(granizal.position_attribution, 'osm')
   assert.equal(granizal.address, 'Calle 104 #39B-21, Medellín')
+  assert.equal(granizal.destinations[0].url, 'https://www.facebook.com/LldmDistrito1Col/videos/1080355426156545/')
+  assert.equal(granizal.destinations[0].state, 'ended')
   const quiroga = churches.get('co-bogota-quiroga-sur')
   assert.equal(quiroga.precision, 'locality')
   assert.equal(quiroga.address, undefined)
@@ -1776,6 +1792,10 @@ test('Spain publishes corroborated directions and keeps uncertain venues and isl
   const tenerife = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Tenerife')
   assert.equal(tenerife.length, 5)
   assert.ok(tenerife.every(destination => destination.kind === 'watch' && destination.state === 'ended'))
+  const alcantarillaBroadcasts = pilotDirectory.broadcasts.filter(destination => destination.id.startsWith('lldm-spain-alcantarilla-'))
+  assert.equal(alcantarillaBroadcasts.length, 2)
+  assert.ok(alcantarillaBroadcasts.every(destination => destination.publisher === 'La Luz del Mundo · Jurisdicción de África' &&
+    destination.kind === 'watch' && destination.state === 'ended'))
   assert.equal(churches.get('es-el-fraile-tenerife').time_zone, 'Atlantic/Canary')
   assert.ok(churches.get('es-el-fraile-tenerife').destinations.every(destination => destination.state !== 'ended'))
 })
@@ -1949,6 +1969,7 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
     'https://www.facebook.com/reel/2126809777744689/',
     'https://www.facebook.com/reel/398195056107182/',
     'https://www.facebook.com/reel/862754814801962/',
+    'https://www.facebook.com/lldmsydneyaus/videos/225427932689249/',
   ])
 })
 
@@ -2126,6 +2147,8 @@ test('the Mexico registry keeps locality points, numbered venues and border time
     'us-az-phoenix', 'us-ak-anchorage', 'mx-jal-guadalajara-bethel',
     'mx-ver-coatepec', 'mx-gto-silao', 'vallejo', 'us-ny-queens', 'us-ny-brooklyn-sunset-park',
     'us-ca-alameda', 'us-or-portland', 'us-ca-orange',
+    'mx-chis-tapachula', 'mx-col-manzanillo-hermosa-provincia', 'mx-roo-cancun-region-231',
+    'us-tx-houston-central', 'sv-san-salvador-belen',
   ]) {
     const photo = churchPhotoFor(churches.get(slug))
     assert.ok(photo.src.startsWith('/church-photos/'))
@@ -2330,6 +2353,15 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   }
   assert.equal(churches.get('mx-oax-oaxaca-donaji').address, undefined)
   const tuxtepec = churches.get('mx-oax-tuxtepec')
+  const manzanillo = churches.get('mx-col-manzanillo-hermosa-provincia')
+  assert.notEqual(manzanillo.latitude, churches.get('mx-col-manzanillo').latitude)
+  assert.equal(manzanillo.address, 'Boulevard Miguel de la Madrid y Calle Galilea, Santiago, Manzanillo, Colima, México')
+  assert.ok(manzanillo.sources.some(source => source.url === 'https://www.openstreetmap.org/way/1338448356'))
+  const tapachula = churches.get('mx-chis-tapachula')
+  assert.equal(tapachula.precision, 'street')
+  assert.equal(tapachula.position_attribution, 'osm')
+  assert.equal(tapachula.address, undefined)
+  assert.ok(tapachula.sources.some(source => source.url === 'https://tapachulamx.com/lugar/la-luz-del-mundo/'))
   assert.equal(tuxtepec.name, 'San Juan Bautista Tuxtepec · La Esperanza')
   assert.equal(tuxtepec.address, undefined)
   assert.ok(tuxtepec.sources.some(source => source.url === 'https://www.geonames.org/9100664/'))
