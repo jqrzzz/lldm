@@ -22,7 +22,7 @@
     },
     "national-city-congregation": {
       "url": "https://www.facebook.com/lldmnationalcity/",
-      "outcome": "The congregation page and an independent directory identify the same venue. U.S. Census address-range coordinates corroborate 605 E 8th St. Playback remains unverified."
+      "outcome": "The congregation page and an independent directory identify the same venue. U.S. Census address-range coordinates corroborate 605 E 8th St. The page, profile and video routes redirected to sign-in in signed-out mobile browser checks, so the page remains a congregation source."
     },
     "phoenix-congregation": {
       "url": "https://lldmphoenix.org/",
@@ -139,7 +139,11 @@
     },
     "au-nsw-sydney-page": {"url": "https://www.facebook.com/lldmsydneyaus/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
     "bo-el-alto-page": {"url": "https://www.facebook.com/p/Iglesia-La-Luz-Del-Mundo-El-Alto-La-Paz-Bolivia-100069293484638/", "outcome": "The full public profile names El Alto and identifies the denomination by its full name. The directory uses a GeoNames area point. The videos tab requests sign-in and the street venue needs corroboration."},
-    "it-napoles-page": {"url": "https://www.facebook.com/lldmnapoli/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
+    "it-napoles-page": {"url": "https://www.facebook.com/lldmnapoli/about/", "outcome": "Public response metadata identifies La Luce del Mondo Napoli and the denomination's full Italian name. The main and video routes required sign-in in fresh browser sessions. The congregation's street venue and playback remain unverified."},
+    "it-runts": {"url": "https://servizi.lavoro.gov.it/runts/it-it/Lista-enti", "outcome": "The November 30 third-sector Excel export contained 155138 organization names. Italian, Spanish, English and French variants yielded one similarly named volunteer organization in Gela with unverified affiliation. This register covers third-sector entities."},
+    "it-roma-choir": {"url": "https://www.youtube.com/watch?v=ztsooN8GMu8", "outcome": "The search index labels this recording Coro LLDM de Roma, Italia. Direct YouTube access was blocked during review. Verify the publication and whether it represents a current local congregation."},
+    "it-roma-report": {"url": "https://lldmnews.com/4651-2/", "outcome": "A January 2020 denomination report concerns an LLDM member's achievement in Rome. It gives no current worship venue."},
+    "it-roma-map": {"url": "https://www.openstreetmap.org/node/7236635261", "outcome": "The current central Italy extract includes a Christian place of worship named La Luce del Mondo. OpenStreetMap history records a January 2024 check. The map assigns it to Pigneto in Rome. The directory uses the Pigneto area point pending independent venue confirmation."},
     "py-asuncion-page": {"url": "https://www.facebook.com/LldmParaguayOficial/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
     "ve-caracas-page": {"url": "https://www.facebook.com/LaLuzDelMundoCaracasVenezuela/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
     "pr-ponce-page": {"url": "https://www.facebook.com/lldmponcePR/", "outcome": "The indexed congregation lead redirected to Facebook sign-in when checked directly. Find a public page or an independent venue record."},
@@ -282,7 +286,7 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
-    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation"], "needs": ["public_playback"], "public_slug": "national-city"},
+    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation"], "needs": ["public_destination"], "public_slug": "national-city"},
     { "id": "us-queens", "locality": "Queens", "country_code": "US", "source_ids": ["queens-archive"], "needs": ["venue", "public_destination"] },
     {"id": "us-phoenix", "locality": "Phoenix", "country_code": "US", "source_ids": ["world-prototype", "phoenix-congregation"], "needs": ["public_playback"], "public_slug": "us-az-phoenix"},
     { "id": "us-los-angeles", "locality": "Los Ángeles", "country_code": "US", "source_ids": ["world-prototype"], "needs": ["venue", "public_destination"] },
@@ -298,7 +302,8 @@
     { "id": "cr-limon", "locality": "Limón", "country_code": "CR", "source_ids": ["lldm-directory"], "public_slug": "cr-limon", "needs": ["venue", "public_destination"] },
     { "id": "cr-siquirres", "locality": "Siquirres", "country_code": "CR", "source_ids": ["siquirres-congregation"], "public_slug": "cr-siquirres", "needs": ["venue", "public_playback"] },
     {"id": "ar-buenos-aires", "locality": "Buenos Aires", "country_code": "AR", "source_ids": ["world-prototype", "buenos-aires-congregation"], "needs": ["venue", "public_playback"], "public_slug": "ar-buenos-aires"},
-    {"id": "it-napoles", "locality": "Nápoles", "country_code": "IT", "source_ids": ["lldm-directory", "it-napoles-page"], "public_slug": "it-napoles", "needs": ["venue", "public_destination"]},
+    {"id": "it-napoles", "locality": "Nápoles", "country_code": "IT", "source_ids": ["lldm-directory", "it-napoles-page", "it-runts"], "public_slug": "it-napoles", "needs": ["venue", "public_destination"]},
+    {"id": "it-roma", "locality": "Roma · Pigneto", "country_code": "IT", "source_ids": ["it-roma-map", "it-roma-choir", "it-roma-report", "it-runts"], "public_slug": "it-roma-pigneto", "needs": ["current_public_worship_venue", "public_destination"]},
     { "id": "pl-varsovia", "locality": "Varsovia", "country_code": "PL", "source_ids": ["lldm-directory", "pl-religious-register", "pl-warsaw-headquarters-map", "pl-mazowieckie-venue-map"], "public_slug": "pl-varsovia", "needs": ["venue", "public_destination"] },
     {"id": "gq-malabo", "locality": "Malabo", "country_code": "GQ", "source_ids": ["world-prototype", "malabo-congregation"], "needs": ["venue", "public_playback"], "public_slug": "gq-malabo"},
     {"id": "hn-el-paraiso-arenales", "locality": "Arenales", "country_code": "HN", "source_ids": ["honduras_temple_directory"], "public_slug": "hn-el-paraiso-arenales", "needs": ["venue_or_locality_coordinates", "public_destination"]},
