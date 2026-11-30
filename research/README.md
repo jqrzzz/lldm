@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,165 mapped listings in 35 countries and territories, with 192 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes seventeen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,168 mapped listings in 35 countries and territories, with 194 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes nineteen regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ The November 30 snapshot includes 1,165 mapped listings in 35 countries and terr
 | Nicaragua | 14 | 14 | 0 | 1 |
 | Panama | 4 | 4 | 0 | 1 |
 | Paraguay | 1 | 1 | 0 | 0 |
-| Peru | 5 | 5 | 1 | 3 |
+| Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 2 | 2 | 0 | 1 |
 | Puerto Rico | 1 | 1 | 0 | 1 |
@@ -786,3 +786,15 @@ The review searched the Rio, Curitiba and São Paulo CNEFE CSVs by `DSC_ESTABELE
 The Curitiba greeting, June 15 Brazil centenary choir and August 24 Encontro Glorioso videos advanced past twelve seconds in signed-out mobile checks. The videos start muted. The national publisher landing page requested sign-in, and its direct public recordings appear in **Ver**. The Brazil national, Rio, Curitiba and National City Facebook Live tabs showed no videos. The Brazil YouTube Streams route was unreachable during the check. [Curitiba greeting](https://www.facebook.com/aluzdomundobrasil/videos/379884930547736/) · [Brazil choir](https://www.facebook.com/100064860991502/videos/2189118691861626/) · [Encontro Glorioso](https://www.facebook.com/100064860991502/videos/2550696195398356/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)
 
 Centenario's article for the November 29 Puerto de la Libertad concert links a 92-minute public Facebook recording. It advanced past thirteen seconds while signed out on mobile. **Ver** lists the dated event with the regional publisher. [Centenario article](https://www.lldmcentenario.org/puerto-de-la-libertad-el-salvador-concierto-cultural-29-de-noviembre-de-2026/) · [Concert recording](https://www.facebook.com/122129853470955253/videos/1139103082044719/)
+
+### Peru congregation directions and playback
+
+The country adds Cajamarca, Cusco and Tacna. Cajamarca's congregation page and denomination-linked worship profile agree on Jirón Mariscal Cáceres 677. The second profile gives number 691 and is about nine meters away. The directory uses one street pin, with the address supplied by the congregation. The Cusco profile links lldm.org and names Avenida Tica Tica. The pin marks Cusco while the venue entrance is verified. [Cajamarca congregation](https://www.facebook.com/332271604051460/about/) · [Cajamarca street](https://www.openstreetmap.org/way/95227994) · [Cusco profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Cusco+Per%C3%BA)
+
+The Arequipa congregation and the current worship profile agree on Malecón Arica A-27, Paucarpata. The congregation's page shows an October 2026 post. The OpenStreetMap street junction is about five meters from the profile's plus-code center and supports approximate placement. Huaral's public profile and OpenStreetMap support a pin on Avenida Los Naturales. Number 632 still needs congregation confirmation. Trujillo's About page names the city. The similarly named Los Cedros profile needs independent affiliation evidence. [Arequipa congregation](https://www.facebook.com/people/Iglesia-La-Luz-del-Mundo-Arequipa/100079039879641/) · [Malecón Arica](https://www.openstreetmap.org/way/549041097) · [Huaral street](https://www.openstreetmap.org/way/1375859672) · [Trujillo congregation](https://www.facebook.com/100069787945989/about/)
+
+The Tacna congregation links lldm.org and places its venue in Los Pedregales near Avenida Humboldt and Simón Bolívar. OpenStreetMap identifies Pedregal in the same district and area. The app uses that neighborhood point while the lot number is independently checked. Its Live tab reported no videos and the sampled Reels remained paused. [Tacna congregation](https://www.facebook.com/lldmtacna/about/) · [Pedregal locality](https://www.openstreetmap.org/node/5171799527) · [Tacna report](https://lldmnews.com/5246-2/)
+
+The review screened public map results across Peru and searched the denomination's three publishing sites. The national government registry records legal entities. Pativilca, Villa El Salvador and Chiclayo need affiliation evidence. Similar results in Piura and San Juan de Lurigancho were marked permanently closed. [Religious entity register](https://www.gob.pe/institucion/minjus/colecciones/2367-registro-de-entidades-religiosas) · [Worldwide queue](worldwide-queue.json)
+
+The 20-second Lima Sunday-school excerpt, 1:09 Lima greeting, 54-second Trujillo greeting and 2:21 national welcome video played while signed out on mobile. The Lima and Trujillo detail pages link their recordings. **Ver** includes the national archive and its welcome video. The Arequipa, Huaral and Tumbes congregation pages appear in **Fuentes**. Live tabs for those congregations, Cajamarca, Trujillo, Lima, the national publisher and National City reported no videos. The Lima and Huaral YouTube Streams routes were unreachable. [Lima excerpt](https://www.facebook.com/LaLuzdelMundoLima/videos/459993521361627/) · [Peru Reels](https://www.facebook.com/LaLuzDelMundoPeru/reels/) · [National City Live](https://www.facebook.com/lldmnationalcity/live/)

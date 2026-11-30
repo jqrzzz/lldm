@@ -211,6 +211,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
+    'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -392,22 +393,6 @@ test('Latin American venue listings distinguish directions, area pins and public
     assert.equal(church.address, undefined)
     assert.deepEqual(church.destinations, [])
   }
-  const arequipa = churches.get('pe-arequipa-paucarpata')
-  assert.equal(arequipa.precision, 'locality')
-  assert.equal(arequipa.locality, 'Paucarpata')
-  assert.equal(arequipa.address, undefined)
-  const lima = churches.get('pe-lima')
-  assert.equal(lima.precision, 'street')
-  assert.equal(lima.address, 'Avenida Perú 1505, San Martín de Porres, 15101 Lima')
-  assert.ok(lima.sources.some(source => source.name === 'Ministerio de Justicia · Registro 059-2017-JUS/RER'))
-  assert.ok(lima.sources.some(source => source.url === 'https://www.facebook.com/LaLuzdelMundoLima/about/'))
-  assert.deepEqual(lima.destinations, [])
-  const trujillo = churches.get('pe-trujillo')
-  assert.equal(trujillo.precision, 'locality')
-  assert.equal(trujillo.address, undefined)
-  assert.equal(trujillo.time_zone, 'America/Lima')
-  assert.ok(trujillo.sources.some(source => source.url === 'https://www.geonames.org/3691175/'))
-  assert.deepEqual(trujillo.destinations, [])
   const elAlto = churches.get('bo-el-alto')
   assert.equal(elAlto.precision, 'locality')
   assert.equal(elAlto.address, undefined)
@@ -451,6 +436,62 @@ test('Brazil displays corroborated directions and keeps locality pins and record
   const countryRecordings = pilotDirectory.broadcasts.filter(link => link.id.startsWith('lldm-brazil-'))
   assert.equal(countryRecordings.length, 2)
   assert.ok(countryRecordings.every(link => link.kind === 'watch' && link.state === 'ended'))
+})
+
+test('Peru has corroborated directions, approximate pins and signed-out recordings', () => {
+  const churches = new Map(pilotDirectory.churches
+    .filter(church => church.country_code === 'PE')
+    .map(church => [church.slug, church]))
+  assert.equal(churches.size, 8)
+  for (const church of churches.values()) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.time_zone, 'America/Lima')
+    assert.deepEqual(church.schedules, [])
+  }
+
+  const cajamarca = churches.get('pe-cajamarca')
+  assert.equal(cajamarca.address, 'Jirón Mariscal Cáceres 677, Cajamarca, Perú')
+  assert.equal(cajamarca.precision, 'street')
+  assert.ok(cajamarca.sources.some(source => source.url === 'https://www.openstreetmap.org/way/95227994'))
+  const arequipa = churches.get('pe-arequipa-paucarpata')
+  assert.equal(arequipa.locality, 'Paucarpata')
+  assert.equal(arequipa.precision, 'street')
+  assert.match(arequipa.address, /Malecón Arica A-27/)
+  assert.ok(arequipa.sources.some(source => source.url === 'https://www.openstreetmap.org/way/549041097'))
+
+  const cusco = churches.get('pe-cusco')
+  const huaral = churches.get('pe-huaral')
+  const tacna = churches.get('pe-tacna')
+  assert.equal(cusco.precision, 'locality')
+  assert.equal(huaral.precision, 'street')
+  assert.equal(tacna.locality, 'Pedregal')
+  assert.equal(tacna.precision, 'locality')
+  assert.ok(tacna.sources.some(source => source.url === 'https://www.openstreetmap.org/node/5171799527'))
+  for (const church of [cusco, huaral, tacna]) {
+    assert.equal(church.address, undefined)
+    assert.deepEqual(church.destinations, [])
+  }
+  const lima = churches.get('pe-lima')
+  assert.equal(lima.precision, 'street')
+  assert.equal(lima.address, 'Avenida Perú 1505, San Martín de Porres, 15101 Lima')
+  assert.ok(lima.sources.some(source => source.name === 'Ministerio de Justicia · Registro 059-2017-JUS/RER'))
+  assert.ok(lima.sources.some(source => source.url === 'https://www.facebook.com/LaLuzdelMundoLima/about/'))
+  assert.equal(lima.destinations[0].url, 'https://www.facebook.com/LaLuzdelMundoLima/videos/459993521361627/')
+  assert.equal(lima.destinations[0].label, 'Extracto · Escuela dominical')
+  assert.equal(lima.destinations.length, 2)
+
+  const trujillo = churches.get('pe-trujillo')
+  assert.equal(trujillo.precision, 'locality')
+  assert.equal(trujillo.address, undefined)
+  assert.ok(trujillo.sources.some(source => source.url === 'https://www.geonames.org/3691175/'))
+  assert.match(trujillo.destinations[0].url, /\/233779118873426\/$/)
+
+  const archive = pilotDirectory.broadcasts.find(link => link.id === 'lldm-peru-reels')
+  assert.equal(archive.url, 'https://www.facebook.com/LaLuzDelMundoPeru/reels/')
+  assert.equal(archive.state, 'unknown')
+  const welcome = pilotDirectory.broadcasts.find(link => link.id === 'lldm-peru-santa-cena-welcome')
+  assert.equal(welcome.url, 'https://www.facebook.com/reel/4051024655109925/')
+  assert.equal(welcome.state, 'ended')
 })
 
 test('Costa Rica distinguishes nearby area pins and identifies archived recordings', () => {
