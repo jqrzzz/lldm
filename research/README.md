@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,104 listings in 35 countries and territories, with 1,101 map pins and 183 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,110 listings in 35 countries and territories, with 1,107 map pins and 185 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes five regional or central publisher destinations. Channels, dated recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -112,7 +112,7 @@ The November 30 snapshot includes 1,104 listings in 35 countries and territories
 | Spain | 45 | 45 | 6 | 9 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
-| United States | 85 | 85 | 50 | 16 |
+| United States | 91 | 91 | 52 | 16 |
 | Uruguay | 1 | 1 | 0 | 0 |
 | Venezuela | 3 | 3 | 0 | 0 |
 
@@ -714,3 +714,11 @@ National City's Videos page also opened signed out on retry. It showed the estab
 San José de Pare and Cali · Marroquín bring Colombia to 34 listings. The archived LLDM News article and the current denomination-linked map listing corroborate San José de Pare. Both Cali map sources list Sede Marroquín on Calle 103A. The older Yandex listing identifies José Manuel Marroquín I. A separate geographic search returned Marroquín II and the city boundary service could not be reached. The published pin uses Cali's GeoNames city point. The existing Laureano Gómez entry and the Marroquín site have separate sources. [San José de Pare report](https://lldmnews.com/predican-el-evangelio-en-san-jose-de-pare-iglesia-en-boyaca-colombia-se-une-al-trabajo-apostolico/) · [Marroquín listing](https://yandex.com/maps/org/la_luz_del_mundo_sede_marroquin_church/64229885128/) · [Cali locality](https://www.geonames.org/3687925/)
 
 Antonio Nariño's mirror gives a different street from the newly corroborated listing. The Bucaramanga Norte publisher and the Ministry's directory route returned HTTP 503. The available Manizales profile title could not be reconciled with its reported street number. The Misión #4 map object has a Pentecostal tag and omits its municipality. Four additional Cali worship profiles are in the queue for separate-site and denomination checks. No new public player or recurring service time was confirmed. [Colombia coverage and leads](worldwide-queue.json) · [Misión #4 map object](https://www.openstreetmap.org/node/14195631120)
+
+### U.S. venue and pilot playback follow-up
+
+The November 30 pass adds six U.S. listings. The Queens congregation archive and named place result agree on 37-38 92nd St. The Census geocoder returns that hyphenated address in Jackson Heights. In San Bernardino, the Highland congregation identity, worship profile and Census match support directions to 248 W Highland Ave. E Street stays a separate listing. Sources for Alameda agree on its existing 2167 Central Ave address. [Queens congregation archive](https://github.com/LldmQueens/LldmQueens.github.io/blob/e4a819416610898fb23304058ecbd2d20bbdb643/en_contact.html) · [Highland congregation](https://www.facebook.com/lldm.sb.Highland/) · [U.S. venue review](us-venue-review.json)
+
+Fontana's registration and the public worship listing use different addresses. The West Los Angeles congregation mirror gives only 901 W., and the public map gives Washington Boulevard. Madison's 2019 congregation report and a current named worship listing identify the same city. Frederick's IRS and named worship records give the same street address as the county's Saint Barnabas Episcopal Chapel listing. These four entries use GeoNames city pins while the entrances are reconciled. The Louisville Greenwood Road lead and the Waterbury result marked closed remain in the queue. [Fontana organization](https://projects.propublica.org/nonprofits/organizations/954762143) · [Madison report](https://lldmnews.com/3415-2/) · [Frederick worship layer](https://fcgis.frederickcountymd.gov/server_pub/rest/services/Basemap/PointsOfInterest/MapServer/4) · [Worldwide queue](worldwide-queue.json)
+
+National City's signed-out Live tab showed “No hay videos para mostrar.” San Antonio's Delgado site displayed its worship times, and the linked YouTube player was unreachable in this environment. The Centenario page headed “En Vivo” still linked the previously verified Guápiles recording. The Wisconsin opening post displayed a photo album. This pass yielded no new public service player. [National City Live](https://www.facebook.com/lldmnationalcity/live/) · [San Antonio congregation](https://www.lldmsat.org/) · [Centenario broadcast page](https://www.lldmcentenario.org/en-vivo/)
