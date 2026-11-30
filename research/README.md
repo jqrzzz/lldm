@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,323 mapped listings in 38 countries and territories, with 383 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 65 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,324 mapped listings in 38 countries and territories, with 389 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -105,7 +105,7 @@ The November 30 snapshot includes 1,323 mapped listings in 38 countries and terr
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 2 |
 | Nicaragua | 14 | 14 | 10 | 6 |
-| Panama | 14 | 14 | 5 | 9 |
+| Panama | 15 | 15 | 11 | 10 |
 | Paraguay | 3 | 3 | 2 | 4 |
 | Peru | 8 | 8 | 5 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
@@ -554,7 +554,15 @@ The Las Mañanitas map profile and the locally published listing place the venue
 
 The Almirante and San Juan worship profiles show the church names on their facades. San Juan’s profile identifies La Gloria, which matches the administrative area of the GeoNames San Juan point. Both entries use approximate locality points. The San Pedro and San Pedrito references still need reconciliation with the La Barriada record. The Cuango result is in Colón province, and the separately named Darién profiles need affiliation evidence. [Almirante locality](https://www.geonames.org/3714896/) · [San Juan locality](https://www.geonames.org/12202347/)
 
-The Panama publisher’s 71-second Corriente Grande recording played without signing in on mobile and appears in **Ver**. The caption identifies Bocas del Toro. GeoNames has two same-name localities in the province, so the location stays in the queue. The La Chorrera choir, San José temple and Las Garzas greeting also played in signed-out checks. The National City recording played again, and a recurring public service link remains unverified. [Corriente Grande recording](https://www.facebook.com/reel/3108909949292947/) · [La Chorrera choir](https://www.facebook.com/reel/970858667766407/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
+The Panama publisher’s 71-second Corriente Grande recording played without signing in on mobile and appears in **Ver**. Its caption identifies Bocas del Toro. The La Chorrera choir, San José temple and Las Garzas greeting also played in signed-out checks. The National City recording played again, and a recurring public service link remains unverified. [Corriente Grande recording](https://www.facebook.com/reel/3108909949292947/) · [La Chorrera choir](https://www.facebook.com/reel/970858667766407/) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
+
+### Panama census localities and directions
+
+Corriente Grande joins the map as an approximate locality in Cochigró. The 2010 census nomenclature and its separate Bocas del Toro table each record one Corriente Grande in the province, in the Cochigró corregimiento. GeoNames 3711863 assigns the same corregimiento and supplies the pin. The other GeoNames entry dates to 1993 and has no district or corregimiento. The Panama publisher's recording names this congregation and played again without signing in. The recording now opens from its church detail and **Ver** while the worship entrance remains open. [INEC census tables](https://www.inec.gob.pa/publicaciones/Default3.aspx?ID_PUBLICACION=355&ID_CATEGORIA=13&ID_SUBCATEGORIA=59) · [Corriente Grande locality](https://www.geonames.org/3711863/) · [Corriente Grande recording](https://www.facebook.com/reel/3108909949292947/)
+
+Six published worship codes returned routes in a signed-out mobile browser. Almirante and Las Tablas gain directions in Bocas del Toro. David, Las Mañanitas, Santiago de Veraguas and Tocumen gain directions using approximate OpenStreetMap street points. Las Mañanitas uses the published code and retains its Calle Unamuno pin while the conflicting Cermeño address text is reconciled. In Tocumen the code routes, and nearby Calle Setetule supplies the approximate point while the Calle 491 reference is checked. San Juan retains the La Gloria area pin because the nearest independently mapped path is about 200 metres from its worship code. [Almirante street](https://www.openstreetmap.org/way/599423109) · [Las Tablas street](https://www.openstreetmap.org/way/186812774) · [Tocumen street](https://www.openstreetmap.org/way/621528524) · [Worldwide queue](worldwide-queue.json)
+
+The census separately lists Barriada 14 de Abril and Tiger Hill in Las Tablas. The local publisher of the existing La Barriada congregation names El Mayor. The census also distinguishes San Pedrito localities in Darién, Veraguas and the Ngöbe-Buglé comarca. Filo de Cañaza and Cilico Creek are recorded in Tuwai. The Filo profile still needs affiliation evidence. The official geographic and health ministry map layers requested access tokens. The National City recording played again and the Live tab reported no videos. [INEC nomenclature workbook](https://www.inec.gob.pa/archivos/P3551Nomenclatura.xls) · [Tommy Guardia populated-place layer](https://www.arcgis.com/home/item.html?id=7e94d13293d9455e83d128ddf9144b3d) · [National City recording](https://www.facebook.com/reel/1309414488028619/)
 
 ### Paraguay congregation coverage and public recordings
 

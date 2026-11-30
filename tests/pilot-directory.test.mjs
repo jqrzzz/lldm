@@ -962,19 +962,25 @@ test('Bolivia separates verified directions, neighborhood pins and recorded even
 test('Panama distinguishes local congregations, an event recording and the national archive', () => {
   const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'PA')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 14)
+  assert.equal(churches.size, 15)
   assert.equal(new Set([...churches.values()].map(church => `${church.latitude},${church.longitude}`)).size, churches.size)
   const venueRoutes = new Map([
+    ['pa-bocas-almirante', '7HRW+Q7R, Almirante, Bocas del Toro, Panamá'],
     ['pa-bocas-guabito', 'F9VP+G8, Guabito, Panamá'],
+    ['pa-bocas-las-tablas', 'G7W6+33H, Las Tablas, Changuinola, Panamá'],
+    ['pa-chiriqui-david', 'CHMM+P9J, David, Panamá'],
     ['pa-la-chorrera', 'V6MH+V49, La Chorrera, Panamá'],
     ['pa-panama-las-garzas', '4PGX+45, Panamá'],
+    ['pa-panama-las-mananitas', '3HXQ+5VW, Las Mañanitas, Panamá'],
     ['pa-panama-nueva-esperanza', '4M39+844, Nueva Esperanza, Panamá'],
+    ['pa-panama-tocumen', '4J2G+GM, Tocumen, Panamá'],
     ['pa-panama-oeste-arraijan-san-jose', 'W7H7+VG, Nuevo Arraiján, Panamá'],
+    ['pa-veraguas-santiago', '423P+MG, Santiago, Veraguas, Panamá'],
   ])
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/Panama')
-    const street = venueRoutes.has(church.slug) || church.slug === 'pa-panama-las-mananitas'
+    const street = venueRoutes.has(church.slug)
     assert.equal(church.precision, street ? 'street' : 'locality')
     assert.equal(church.position_attribution, street ? 'osm' : 'geonames')
     assert.equal(church.address, venueRoutes.get(church.slug))
@@ -992,16 +998,21 @@ test('Panama distinguishes local congregations, an event recording and the natio
   assert.equal(churches.get('pa-bocas-la-barriada').locality, 'Changuinola')
   assert.deepEqual(churches.get('pa-bocas-la-barriada').destinations, [])
   assert.equal(churches.get('pa-bocas-las-tablas').region, 'Bocas del Toro, Panamá')
-  assert.equal(churches.get('pa-bocas-las-tablas').sources[0].url, 'https://www.geonames.org/3703895/')
+  assert.equal(churches.get('pa-bocas-las-tablas').sources[0].url, 'https://www.openstreetmap.org/way/186812774')
   assert.equal(churches.get('pa-bocas-la-mina').sources[0].url, 'https://www.geonames.org/12199305/')
-  assert.equal(churches.get('pa-bocas-almirante').sources[0].url, 'https://www.geonames.org/3714896/')
+  assert.equal(churches.get('pa-bocas-almirante').sources[0].url, 'https://www.openstreetmap.org/way/599423109')
   assert.equal(churches.get('pa-bocas-san-juan').sources[0].url, 'https://www.geonames.org/12202347/')
   assert.equal(churches.get('pa-panama-las-mananitas').sources[0].url, 'https://www.openstreetmap.org/way/176381684')
-  assert.equal(churches.has('pa-bocas-corriente-grande'), false)
-  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 9)
+  const corriente = churches.get('pa-bocas-corriente-grande')
+  assert.equal(corriente.locality, 'Corriente Grande')
+  assert.equal(corriente.sources[0].url, 'https://www.geonames.org/3711863/')
+  assert.ok(corriente.sources.some(source => new URL(source.url).hostname === 'www.inec.gob.pa'))
+  assert.equal(corriente.destinations[0].id, 'lldm-panama-corriente-grande')
+  assert.equal(corriente.destinations[0].url, 'https://www.facebook.com/reel/3108909949292947/')
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 10)
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Panamá')
-  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown']])
-  assert.equal(broadcasts.find(link => link.id === 'lldm-panama-corriente-grande').url, 'https://www.facebook.com/reel/3108909949292947/')
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['channel', 'unknown']])
+  assert.ok(!broadcasts.some(link => link.id === 'lldm-panama-corriente-grande'))
   assert.equal(broadcasts.find(link => link.id === 'lldm-panama-reels').url, 'https://www.facebook.com/laluzdelmundopanama/reels/')
 })
 
