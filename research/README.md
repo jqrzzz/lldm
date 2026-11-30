@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 309 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 63 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 317 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -84,7 +84,7 @@ The November 30 snapshot includes 1,310 mapped listings in 38 countries and terr
 | Australia | 3 | 3 | 1 | 3 |
 | Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 4 | 3 |
-| Bolivia | 10 | 10 | 1 | 9 |
+| Bolivia | 10 | 10 | 7 | 11 |
 | Brazil | 3 | 3 | 1 | 3 |
 | Canada | 6 | 6 | 4 | 4 |
 | Chile | 25 | 25 | 7 | 5 |
@@ -107,7 +107,7 @@ The November 30 snapshot includes 1,310 mapped listings in 38 countries and terr
 | Nicaragua | 14 | 14 | 6 | 6 |
 | Panama | 14 | 14 | 5 | 9 |
 | Paraguay | 3 | 3 | 2 | 4 |
-| Peru | 8 | 8 | 3 | 3 |
+| Peru | 8 | 8 | 5 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 3 | 3 | 2 | 3 |
 | Puerto Rico | 2 | 2 | 1 | 5 |
@@ -555,11 +555,15 @@ Asunción event coverage still needs reconciliation with a separate regular wors
 
 ### Bolivia congregation coverage and public recordings
 
-Six additions bring Bolivia to ten congregations. Cochabamba · Central, Riberalta and Warnes · La Noria use OpenStreetMap street estimates supported by congregation pages and named worship profiles. Cochabamba · Central and Capinota are distinct. The 2019 Satélite Norte report and named local publisher support a separate approximate neighborhood pin. Tarija and Trinidad use city points while their worship entrances are checked. [Cochabamba congregation](https://www.facebook.com/100064672726581/about_contact_and_basic_info/) · [Warnes congregation](https://www.facebook.com/LLDMWarnes/about_contact_and_basic_info/) · [Satélite Norte report](https://lldmnews.com/2571-2/) · [Riberalta publisher](https://www.facebook.com/lldmriberalta.bolivia/reels/)
+The follow-up resolved six additional routes using published street numbers or location codes. The map uses approximate OpenStreetMap street points for Riberalta, Trinidad, Cochabamba · Central, El Alto, Oruro and Warnes · La Noria. El Alto's local code needed its full prefix to resolve. The nearby OpenStreetMap street is Calle Oruro. Copachuncho remains in the queue while its affiliation and worship venue are corroborated. [Bolivia review sources](worldwide-queue.json) · [El Alto street](https://www.openstreetmap.org/way/156859672)
+
+Trinidad's greeting, the Warnes choir clip and the national centennial preparations clip advanced while signed out on mobile. Local clips appear in their congregation details and the national clip appears in **Ver**. [Trinidad greeting](https://www.facebook.com/reel/935735892613450/) · [Warnes choir](https://www.facebook.com/reel/3096743617183061/) · [Bolivia recording](https://www.facebook.com/reel/1041693042284115/)
+
+Six additions bring Bolivia to ten congregations. Cochabamba · Central, Riberalta and Warnes · La Noria use OpenStreetMap street estimates supported by congregation pages and named worship profiles. Cochabamba · Central and Capinota are distinct. The 2019 Satélite Norte report and named local publisher support a separate approximate neighborhood pin. Tarija uses a city point while its worship entrance is checked. [Cochabamba congregation](https://www.facebook.com/100064672726581/about_contact_and_basic_info/) · [Warnes congregation](https://www.facebook.com/LLDMWarnes/about_contact_and_basic_info/) · [Satélite Norte report](https://lldmnews.com/2571-2/) · [Riberalta publisher](https://www.facebook.com/lldmriberalta.bolivia/reels/)
 
 The Las Brisas publisher links directly to the worship listing at Río Madera 160, and the listing links back to the congregation. **Cómo llegar** uses this published address. The pin uses the approximate OpenStreetMap street segment. The invitations reviewed refer to specific dated services. [Congregation invitation](https://www.facebook.com/laluzdelmundobo/videos/1845978109563502/) · [Published location](https://maps.app.goo.gl/mnYb1wr9hwSdR5ReA) · [Calle Río Madera](https://www.openstreetmap.org/way/85185124)
 
-Ten recordings advanced in signed-out mobile tests. They include the Zona Oriente Sunday school excerpt, the El Alto publisher's concert in La Paz, the Oruro baptism report, and recordings from Cochabamba, Tarija, Warnes, Riberalta and Trinidad. The Bolivia archive opened signed out and its Live tab listed no prior videos. A recurring publicly watchable service remains unverified. [Sunday school excerpt](https://www.facebook.com/100071744772809/videos/226056975241648/) · [Oruro recording](https://www.facebook.com/noticiaslldmnews/videos/264471312522318/) · [Bolivia national archive](https://www.facebook.com/IglesiaLaLuzDelMundoBolivia/reels/)
+The initial ten recordings advanced in signed-out mobile tests. They include the Zona Oriente Sunday school excerpt, the El Alto publisher's concert in La Paz, the Oruro baptism report, and recordings from Cochabamba, Tarija, Warnes, Riberalta and Trinidad. The Bolivia archive opened signed out and its Live tab listed no prior videos. A recurring publicly watchable service remains unverified. [Sunday school excerpt](https://www.facebook.com/100071744772809/videos/226056975241648/) · [Oruro recording](https://www.facebook.com/noticiaslldmnews/videos/264471312522318/) · [Bolivia national archive](https://www.facebook.com/IglesiaLaLuzDelMundoBolivia/reels/)
 
 The public government page explains how legal registrations are published. The gazette and open-data searches did not yield a current national worship-site list. Sucre, Yacuiba and a separate La Paz city venue remain in the queue. Potosí and other provincial searches returned similarly named churches, including a Baptist listing in Potosí. [Government procedure](https://www.gob.bo/tramites/publicacion-de-personerias-juridicas-de-organizaciones-religiosas) · [Geofabrik Bolivia](https://download.geofabrik.de/south-america/bolivia.html) · [Worldwide queue](worldwide-queue.json)
 
@@ -1094,11 +1098,13 @@ Centenario's article for the November 29 Puerto de la Libertad concert links a 9
 
 ### Peru congregation directions and playback
 
-The country adds Cajamarca, Cusco and Tacna. Cajamarca's congregation page and denomination-linked worship profile agree on Jirón Mariscal Cáceres 677. The second profile gives number 691 and is about nine meters away. The directory uses one street pin, with the address supplied by the congregation. The Cusco profile links lldm.org and names Avenida Tica Tica. The pin marks Cusco while the venue entrance is verified. [Cajamarca congregation](https://www.facebook.com/332271604051460/about/) · [Cajamarca street](https://www.openstreetmap.org/way/95227994) · [Cusco profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Cusco+Per%C3%BA)
+Cusco and Huaral gained directions after named worship profiles returned routes from their central plazas. Cusco's denomination-linked listing gives FXRV+XRQ near Avenida Tica Tica, and Huaral's listing gives Av. los Naturales 632. OpenStreetMap supplies the approximate street pins. Two Tacna clips played signed out and promote the wider celebration. Tacna retains its neighborhood pin while the worship entrance and a local service recording are checked. [Cusco street](https://www.openstreetmap.org/way/864244397) · [Huaral street](https://www.openstreetmap.org/way/1375859672) · [Tacna review](worldwide-queue.json)
 
-The Arequipa congregation and the current worship profile agree on Malecón Arica A-27, Paucarpata. The congregation's page shows an October 2026 post. The OpenStreetMap street junction is about five meters from the profile's plus-code center and supports approximate placement. Huaral's public profile and OpenStreetMap support a pin on Avenida Los Naturales. Number 632 still needs congregation confirmation. Trujillo's About page names the city. The similarly named Los Cedros profile needs independent affiliation evidence. [Arequipa congregation](https://www.facebook.com/people/Iglesia-La-Luz-del-Mundo-Arequipa/100079039879641/) · [Malecón Arica](https://www.openstreetmap.org/way/549041097) · [Huaral street](https://www.openstreetmap.org/way/1375859672) · [Trujillo congregation](https://www.facebook.com/100069787945989/about/)
+The country adds Cajamarca, Cusco and Tacna. Cajamarca's congregation page and denomination-linked worship profile agree on Jirón Mariscal Cáceres 677. The second profile gives number 691 and is about nine meters away. The directory uses one street pin, with the address supplied by the congregation. [Cajamarca congregation](https://www.facebook.com/332271604051460/about/) · [Cajamarca street](https://www.openstreetmap.org/way/95227994) · [Cusco profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Cusco+Per%C3%BA)
 
-The Tacna congregation links lldm.org and places its venue in Los Pedregales near Avenida Humboldt and Simón Bolívar. OpenStreetMap identifies Pedregal in the same district and area. The app uses that neighborhood point while the lot number is independently checked. Its Live tab reported no videos and the sampled Reels remained paused. [Tacna congregation](https://www.facebook.com/lldmtacna/about/) · [Pedregal locality](https://www.openstreetmap.org/node/5171799527) · [Tacna report](https://lldmnews.com/5246-2/)
+The Arequipa congregation and the current worship profile agree on Malecón Arica A-27, Paucarpata. The congregation's page shows an October 2026 post. The OpenStreetMap street junction is about five meters from the profile's plus-code center and supports approximate placement. Trujillo's About page names the city. The similarly named Los Cedros profile needs independent affiliation evidence. [Arequipa congregation](https://www.facebook.com/people/Iglesia-La-Luz-del-Mundo-Arequipa/100079039879641/) · [Malecón Arica](https://www.openstreetmap.org/way/549041097) · [Huaral street](https://www.openstreetmap.org/way/1375859672) · [Trujillo congregation](https://www.facebook.com/100069787945989/about/)
+
+The Tacna congregation links lldm.org and places its venue in Los Pedregales near Avenida Humboldt and Simón Bolívar. OpenStreetMap identifies Pedregal in the same district and area. The app uses that neighborhood point while the lot number is independently checked. Its Live tab reported no videos. [Tacna congregation](https://www.facebook.com/lldmtacna/about/) · [Pedregal locality](https://www.openstreetmap.org/node/5171799527) · [Tacna report](https://lldmnews.com/5246-2/)
 
 The review screened public map results across Peru and searched the denomination's three publishing sites. The national government registry records legal entities. Pativilca, Villa El Salvador and Chiclayo need affiliation evidence. Similar results in Piura and San Juan de Lurigancho were marked permanently closed. [Religious entity register](https://www.gob.pe/institucion/minjus/colecciones/2367-registro-de-entidades-religiosas) · [Worldwide queue](worldwide-queue.json)
 

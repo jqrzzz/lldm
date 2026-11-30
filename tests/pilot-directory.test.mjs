@@ -284,10 +284,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-panama-centennial-changuinola',
     'py-lambare-greeting-recording', 'py-la-lomita-greeting-recording', 'py-luque-greeting-recording',
     'lldm-paraguay-greeting-recording',
-    'bo-riberalta-greeting-recording', 'bo-trinidad-outreach-recording', 'bo-cochabamba-greeting-recording',
+    'bo-riberalta-greeting-recording', 'bo-trinidad-outreach-recording', 'bo-trinidad-greeting-recording', 'bo-cochabamba-greeting-recording',
     'bo-el-alto-la-paz-choir-recording', 'bo-oruro-baptism-recording', 'bo-las-brisas-greeting-recording',
-    'bo-las-brisas-sunday-school-excerpt', 'bo-warnes-greeting-recording', 'bo-tarija-greeting-recording',
-    'lldm-bolivia-fifty-years-recording',
+    'bo-las-brisas-sunday-school-excerpt', 'bo-warnes-greeting-recording', 'bo-warnes-choir-recording', 'bo-tarija-greeting-recording',
+    'lldm-bolivia-fifty-years-recording', 'lldm-bolivia-centennial-preparations',
     'ar-rafael-castillo-baptism-recording', 'ar-corrientes-greeting-recording', 'ar-mendoza-greeting-recording',
     'lldm-argentina-choir-excerpt', 'lldm-buenos-aires-december-baptism-recording',
     'uy-general-flores-santa-cena-recording', 'uy-general-flores-greeting-recording',
@@ -881,19 +881,37 @@ test('Bolivia separates verified directions, neighborhood pins and recorded even
   assert.equal(lasBrisas.precision, 'street')
   assert.equal(lasBrisas.position_attribution, 'osm')
   assert.equal(lasBrisas.destinations[0].id, 'bo-las-brisas-sunday-school-excerpt')
-  assert.equal([...churches.values()].filter(church => church.address).length, 1)
+  const reviewedRoutes = new Map([
+    ['bo-beni-riberalta', 'XXH4+5M7, Riberalta, Bolivia'],
+    ['bo-beni-trinidad', '54FP+W3F, Trinidad, Bolivia'],
+    ['bo-cochabamba-centro', 'Av. Melchor Pérez de Olguín 1166, Cochabamba, Bolivia'],
+    ['bo-el-alto', '57MHGRFG+G3'],
+    ['bo-oruro', '3VFV+QM9, Oruro, Bolivia'],
+    ['bo-santa-cruz-warnes', 'FRPH+3R8, Warnes, Bolivia'],
+  ])
+  for (const [slug, address] of reviewedRoutes) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+  }
+  assert.equal([...churches.values()].filter(church => church.address).length, 7)
   const laNoria = churches.get('bo-santa-cruz-warnes')
   const satelite = churches.get('bo-santa-cruz-satelite-norte')
   assert.equal(laNoria.precision, 'street')
   assert.equal(satelite.precision, 'locality')
   assert.equal(satelite.locality, 'Satélite Norte')
+  assert.equal(satelite.address, undefined)
   assert.notEqual(laNoria.latitude, satelite.latitude)
   assert.deepEqual(satelite.destinations, [])
   assert.notEqual(churches.get('bo-cochabamba-centro').latitude, churches.get('bo-cochabamba-capinota').latitude)
-  assert.equal(churches.get('bo-el-alto').precision, 'locality')
-  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 9)
+  assert.equal(churches.get('bo-beni-trinidad').destinations[1].id, 'bo-trinidad-greeting-recording')
+  assert.equal(laNoria.destinations[1].id, 'bo-warnes-choir-recording')
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 11)
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Bolivia')
-  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['channel', 'unknown']])
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [
+    ['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown'],
+  ])
 })
 
 test('Panama distinguishes local congregations, an event recording and the national archive', () => {
@@ -1085,15 +1103,16 @@ test('Peru has corroborated directions, approximate pins and signed-out recordin
   const cusco = churches.get('pe-cusco')
   const huaral = churches.get('pe-huaral')
   const tacna = churches.get('pe-tacna')
-  assert.equal(cusco.precision, 'locality')
+  assert.equal(cusco.precision, 'street')
+  assert.equal(cusco.address, 'FXRV+XRQ, Cusco, Perú')
+  assert.ok(cusco.sources.some(source => source.url === 'https://www.openstreetmap.org/way/864244397'))
   assert.equal(huaral.precision, 'street')
+  assert.equal(huaral.address, 'Av. los Naturales 632, Huaral 15201, Perú')
   assert.equal(tacna.locality, 'Pedregal')
   assert.equal(tacna.precision, 'locality')
   assert.ok(tacna.sources.some(source => source.url === 'https://www.openstreetmap.org/node/5171799527'))
-  for (const church of [cusco, huaral, tacna]) {
-    assert.equal(church.address, undefined)
-    assert.deepEqual(church.destinations, [])
-  }
+  assert.equal(tacna.address, undefined)
+  for (const church of [cusco, huaral, tacna]) assert.deepEqual(church.destinations, [])
   const lima = churches.get('pe-lima')
   assert.equal(lima.precision, 'street')
   assert.equal(lima.address, 'Avenida Perú 1505, San Martín de Porres, 15101 Lima')
