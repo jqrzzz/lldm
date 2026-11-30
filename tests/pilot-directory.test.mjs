@@ -5,6 +5,7 @@ import { hasMapPoint } from '../lib/viewer.mjs'
 import { hondurasCongregations } from '../lib/directory-data/honduras.mjs'
 import { centenarioRegionalCongregations } from '../lib/directory-data/centenario-regional.mjs'
 import { colombiaCongregations } from '../lib/directory-data/colombia.mjs'
+import { floridaCongregations } from '../lib/directory-data/florida.mjs'
 
 test('the reviewed pilot keeps approximate pins, attributable sources, and public links separate from live status', () => {
   assert.ok(pilotDirectory.churches.length > 1)
@@ -243,6 +244,9 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'co-antioquia-yarumal-greeting-recording', 'co-pereira-alfonso-lopez-anniversary-recording',
     'co-santa-marta-choir-recording', 'co-viterbo-greeting-recording', 'co-ocana-greeting-recording',
     'co-marsella-baptism-recording', 'lldm-colombia-bucaramanga-norte-recording',
+    'us-fl-miami-greeting-recording', 'us-fl-miami-anniversary-recording',
+    'us-fl-orlando-outreach-recording', 'us-fl-orlando-community-recording',
+    'us-fl-bradenton-santa-cena-recording', 'us-fl-bradenton-may-2026-recording', 'lldm-tampa-2019-greeting-recording',
   ])
   for (const target of [...pilotDirectory.churches.flatMap(church => church.destinations), ...pilotDirectory.broadcasts]) {
     assert.equal(new URL(target.url).protocol, 'https:')
@@ -377,6 +381,35 @@ test('Latin American venue listings distinguish directions, area pins and public
   const elSalvador = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador')
   assert.equal(elSalvador.url, 'https://www.facebook.com/LaLuzdelMundoElSalvador/reels/')
   assert.equal(elSalvador.state, 'unknown')
+})
+
+test('Florida names the corroborated addresses, marks Pensacola approximate and credits Tampa recordings by city', () => {
+  assert.equal(floridaCongregations.length, 6)
+  const addresses = new Map([
+    ['us-fl-bradenton', '1202 Manatee Ave E, Bradenton, FL 34208'],
+    ['us-fl-miami', '815 SW 12th Ave, Miami, FL 33130'],
+    ['us-fl-orlando', '6415 Winegard Rd, Orlando, FL 32809'],
+    ['us-fl-lake-worth-beach', '231 N Federal Hwy, Lake Worth Beach, FL 33460'],
+    ['us-fl-tampa-busch', '1919 E Busch Blvd, Tampa, FL 33612'],
+  ])
+  for (const church of floridaCongregations) {
+    assert.ok(hasMapPoint(church))
+    assert.equal(church.country_code, 'US')
+    assert.equal(church.precision, 'street')
+    assert.equal(church.address, addresses.get(church.slug))
+    assert.equal(church.time_zone, church.slug === 'us-fl-pensacola' ? 'America/Chicago' : 'America/New_York')
+    assert.deepEqual(church.schedules, [])
+    assert.ok(church.sources.some(source => source.url.startsWith('https://geocoding.geo.census.gov/')))
+    for (const target of church.destinations) {
+      assert.equal(target.kind, 'watch')
+      assert.equal(target.state, 'ended')
+      assert.ok(church.sources.some(source => source.url === target.url))
+    }
+  }
+  assert.equal(floridaCongregations.flatMap(church => church.destinations).length, 6)
+  const tampaGreeting = pilotDirectory.broadcasts.find(target => target.id === 'lldm-tampa-2019-greeting-recording')
+  assert.equal(tampaGreeting.publisher, 'La Luz del Mundo · Tampa')
+  assert.equal(tampaGreeting.state, 'ended')
 })
 
 test('Colombia uses attributable locality estimates and separately credits the district recording', () => {

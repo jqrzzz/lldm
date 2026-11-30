@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,244 mapped listings in 36 countries and territories, with 206 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 41 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,249 mapped listings in 36 countries and territories, with 210 corroborated addresses for directions. The table counts congregation-specific viewing links. **Ver** also includes 42 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -113,7 +113,7 @@ The November 30 snapshot includes 1,244 mapped listings in 36 countries and terr
 | Spain | 45 | 45 | 9 | 10 |
 | Switzerland | 2 | 2 | 0 | 2 |
 | United Kingdom | 2 | 2 | 1 | 0 |
-| United States | 91 | 91 | 52 | 16 |
+| United States | 96 | 96 | 56 | 21 |
 | Uruguay | 3 | 3 | 1 | 4 |
 | Venezuela | 7 | 7 | 0 | 2 |
 
@@ -805,6 +805,14 @@ Nineteen additions bring Colombia to 53 mapped listings. Denomination-linked wor
 Fusagasugá's congregation and map profile publish Calle 5 #1-37 Este, Barrio Pekín. The app uses a city pin while the mapped entrance is checked. Tunja's congregation mirror gives Calle 18 #2-50 Este in Curubal, and its worship profile omits Este. The Yopal sources give Calle 40B and Calle 41. Villavicencio's sources disagree on Calle versus Carrera. Buenaventura has two full-name worship profiles whose separate venues still need confirmation. Santa Marta's similarly named evangelical and trinitarian results were excluded. The Pereira municipal file returned 56 entries and still corroborates Villa Navarra. The Palmira regional facilities data and the national registry were unavailable in this pass. [Fusagasugá congregation](https://www.facebook.com/share/1Air2N7zym/) · [Tunja publisher mirror](https://www.findglocal.com/CO/Tunja/104596334255647/Iglesia-la-luz-del-mundo-Tunja-Boyac%C3%A1) · [Yopal publisher mirror](https://www.findglocal.com/CO/Yopal/260886397106299/La-Luz-Del-Mundo-Yopal) · [Pereira municipal register](https://www.datos.gov.co/d/m7ny-e6v7) · [Worldwide queue](worldwide-queue.json)
 
 Eleven published recordings advanced in a signed-out mobile browser. The District 1 archive identifies five Antioquia congregations in its greetings. The publisher currently labeled Distrito 10 identifies Alfonso López and Marsella, and the Marsella caption uses its earlier Distrito 5 label. **Ver** includes the District 7 recording honoring seniors in Bucaramanga Norte while research checks its relationship to the existing Bucaramanga listing. Two replay samples from a similarly named Montería-area publisher played. Its affiliation remains open, along with the candidate venues in Montería, San Andrés, Pasto, Ipiales, Cazucá, Jamundí and Sogamoso. [District 1 archive](https://www.facebook.com/LldmDistrito1Col/reels/) · [Alfonso López recording](https://www.facebook.com/reel/2240803889739459/) · [Bucaramanga Norte recording](https://www.facebook.com/reel/1319544372913754/) · [Worldwide queue](worldwide-queue.json)
+
+### Florida congregation and playback review
+
+Five additions bring Florida to six mapped congregations. Miami's congregation page and public directory give 815 SW 12th Ave. Orlando's publisher and MapQuest give 6415 Winegard Rd. The Lake Worth Beach worship profile links lldm.org and matches the Chamber directory at 231 N Federal Hwy. A full-denomination worship profile and MapQuest agree on 1919 E Busch Blvd in Tampa. The Census geocoder supplies the four approximate street points. [Miami congregation](https://www.facebook.com/LLDMMIAMI18/) · [Orlando address](https://www.facebook.com/reel/1147127639612464/) · [Lake Worth Beach directory](https://www.chamberofcommerce.com/business-directory/florida/lake-worth/church/2015674158-iglesia-la-luz-del-mundo) · [Tampa directory](https://www.mapquest.com/us/florida/iglesia-la-luz-del-mundo-inc-400721948)
+
+The full-name Pensacola profile gives East Johnson Avenue. The Census match supplies a street estimate, and the entrance is still in the queue. Pensacola uses Central Time. An OpenStreetMap result named Light of the World Holy Church of God is at a separate location. The Florida IRS file returned 28 similar names among 115,512 organizations. The Miami result on SW 6th Street identifies an Assemblies of God congregation. The MacDill Avenue registration and current worship profile share a name, and their affiliation with the Busch Boulevard congregation remains unresolved. Fort Myers and Sarasota also remain in the queue. [Pensacola worship profile](https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+Columna+y+Apoyo+Pensacola+Florida) · [Pensacola name match](https://www.openstreetmap.org/node/358720182) · [Florida IRS file](https://www.irs.gov/pub/irs-soi/eo_fl.csv) · [Worldwide queue](worldwide-queue.json)
+
+Seven recordings played in a signed-out mobile browser. Miami and Orlando each have two, including Orlando's 2019 outreach. Bradenton keeps its Manatee Avenue directions and adds two direct recordings from its current publisher. Tampa's 2019 greeting appears in **Ver** with citywide attribution while its venue is checked. The Orlando Live tab showed one older clip. Miami, Bradenton and National City showed no previous live videos. The MacDill publisher's past services played, and its denomination still needs corroboration. [Orlando recording](https://www.facebook.com/lldmorlandofl/videos/2062374013873028/) · [Bradenton Santa Cena](https://www.facebook.com/reel/630039624614158/) · [Tampa greeting](https://www.facebook.com/100068712634111/videos/428102994422631/) · [MacDill Live page](https://www.facebook.com/ldmtampa/live/)
 
 ### U.S. venue and pilot playback follow-up
 
