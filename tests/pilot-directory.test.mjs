@@ -293,6 +293,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
     'cl-quinta-normal-recording', 'cl-colina-recording', 'cl-maule-recording',
     'cl-villa-hurtado-recording', 'cl-valdivia-choir-recording',
+    'cl-nueva-imperial-praise-recording', 'cl-osorno-santa-cena-recording', 'cl-puerto-montt-recording',
     'do-hato-fiesta-recording', 'do-la-romana-baptism-excerpt', 'do-la-romana-ministerial-greeting',
     'ec-ambato-congregation-recording', 'ec-esmeraldas-public-clip', 'ec-guayaquil-sunday-school-excerpt',
     'ec-esmeraldas-gathering-recording', 'lldm-colombia-medellin-7-de-mayo-recording',
@@ -2131,6 +2132,7 @@ test('Chile publishes numbered directions and distinguishes the three Talca-area
     .filter(church => church.country_code === 'CL')
     .map(church => [church.slug, church]))
   assert.equal(churches.size, 25)
+  assert.equal([...churches.values()].filter(church => church.address).length, 20)
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.deepEqual(church.schedules, [])
@@ -2148,7 +2150,7 @@ test('Chile publishes numbered directions and distinguishes the three Talca-area
   const renca = churches.get('cl-santiago-renca')
   assert.match(quinta.address, /Meza Bell 2757/)
   assert.match(pudahuel.address, /Santa Victoria 1184/)
-  assert.equal(renca.address, undefined)
+  assert.equal(renca.address, 'Rafael Negrete 5095, Renca, Santiago, Chile')
   assert.equal(new Set([quinta.latitude, pudahuel.latitude, renca.latitude]).size, 3)
   assert.equal(quinta.destinations[0].url, 'https://www.facebook.com/reel/1916671942441870/')
 
@@ -2156,14 +2158,40 @@ test('Chile publishes numbered directions and distinguishes the three Talca-area
   const hurtado = churches.get('cl-talca-villa-hurtado')
   const paltos = churches.get('cl-talca-los-paltos')
   assert.match(talca.address, /3½ Sur 2485/)
-  assert.equal(hurtado.address, undefined)
+  assert.equal(hurtado.address, 'Calle 3 Oriente 3009, Talca, Chile')
   assert.equal(paltos.precision, 'locality')
   assert.equal(new Set([talca.latitude, hurtado.latitude, paltos.latitude]).size, 3)
   assert.equal(hurtado.destinations[0].url, 'https://www.facebook.com/reel/2252996078469134/')
 
   const coronel = churches.get('cl-biobio-coronel')
   assert.equal(coronel.locality, 'Coronel')
+  assert.equal(coronel.address, 'XVQ4+2F, Coronel, Biobío, Chile')
   assert.deepEqual(coronel.destinations, [])
+  for (const [slug, address, way] of [
+    ['cl-alto-hospicio', 'MVGP+FR, Alto Hospicio, Chile', 1283051454],
+    ['cl-maule-maule', 'F8M7+4Q, Maule, Chile', 784660961],
+    ['cl-los-angeles', 'GJMG+F5, Los Ángeles, Biobío, Chile', 1237119054],
+    ['cl-puerto-montt', 'J48Q+V8, Arrayán, Puerto Montt, Chile', 266639591],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'osm')
+    assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/way/${way}`))
+  }
+  for (const slug of ['cl-la-serena', 'cl-maule-puipuyen', 'cl-temuco', 'cl-osorno']) {
+    const church = churches.get(slug)
+    assert.equal(church.address, undefined)
+    assert.equal(church.precision, 'locality')
+  }
+  for (const [slug, id] of [
+    ['cl-nueva-imperial', '560442606405655'], ['cl-osorno', '630716881238048'], ['cl-puerto-montt', '2606040416258096'],
+  ]) {
+    const [recording] = churches.get(slug).destinations
+    assert.equal(recording.url, `https://www.facebook.com/reel/${id}/`)
+    assert.equal(recording.kind, 'watch')
+    assert.equal(recording.state, 'ended')
+  }
   assert.equal(churches.get('cl-valdivia').destinations[0].url, 'https://www.facebook.com/reel/1239774644320229/')
   const chile = pilotDirectory.broadcasts.find(link => link.id === 'lldm-chile')
   assert.equal(chile.kind, 'channel')
