@@ -58,6 +58,13 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.ok(melbourne.sources.some(source => source.url === 'https://www.openstreetmap.org/node/12419396177'))
   assert.deepEqual(melbourne.schedules.map(rule => [rule.weekday, rule.time]), [[7, '10:00']])
   assert.deepEqual(melbourne.destinations.map(link => link.url), ['https://www.facebook.com/reel/548691784673149/'])
+  const brisbane = pilotDirectory.churches.find(church => church.slug === 'au-qld-brisbane-carina')
+  assert.equal(brisbane.address, '270 Stanley Road, Carina QLD 4152')
+  assert.equal(brisbane.time_zone, 'Australia/Brisbane')
+  assert.equal(brisbane.precision, 'street')
+  assert.ok(brisbane.sources.some(source => source.url === 'https://www.openstreetmap.org/node/6292375830'))
+  assert.deepEqual(brisbane.schedules, [])
+  assert.deepEqual(brisbane.destinations, [])
   const alburyWodonga = pilotDirectory.churches.find(church => church.slug === 'au-albury-wodonga')
   assert.equal(alburyWodonga.precision, 'locality')
   assert.equal(alburyWodonga.position_attribution, 'abs')
@@ -180,7 +187,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(auckland.precision, 'locality')
   assert.equal(auckland.address, undefined)
   assert.ok(auckland.sources.some(source => source.name.includes('CC63554')))
-  assert.deepEqual(auckland.destinations.map(link => link.url), ['https://www.facebook.com/reel/1271028254983109/'])
+  assert.deepEqual(auckland.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/1271028254983109/',
+    'https://www.facebook.com/reel/1203420757890642/',
+  ])
   const paris = pilotDirectory.churches.find(church => church.slug === 'fr-val-de-marne-lhay-les-roses')
   assert.equal(paris.name, 'París · L’Haÿ-les-Roses')
   assert.equal(paris.locality, 'L’Haÿ-les-Roses')
@@ -256,8 +266,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     've-urena-choir-recording', 've-san-fernando-convocation-recording', 'lldm-venezuela-choir-rehearsal',
     've-caracas-greeting-recording', 've-la-victoria-testimony-recording', 've-san-fernando-welcome-recording',
     'lldm-venezuela-san-isidro-preparation-recording',
-    'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-melbourne-anniversary-recording',
-    'nz-auckland-centennial-recording', 'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
+    'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-sydney-hymn-recording', 'au-melbourne-anniversary-recording',
+    'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
     'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'it-naples-anniversary-recording',
     'lldm-italy-naples-bari-recording',
@@ -1564,6 +1574,7 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
   assert.deepEqual(sydney.destinations.map(link => link.url), [
     'https://www.facebook.com/reel/25054007307603401/',
     'https://www.facebook.com/reel/2126809777744689/',
+    'https://www.facebook.com/reel/398195056107182/',
   ])
 })
 

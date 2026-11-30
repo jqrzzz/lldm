@@ -76,12 +76,12 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 317 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,311 mapped listings in 38 countries and territories, with 318 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 64 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 4 | 3 |
-| Australia | 3 | 3 | 1 | 3 |
+| Australia | 4 | 4 | 2 | 4 |
 | Belgium | 1 | 1 | 1 | 1 |
 | Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 10 | 10 | 7 | 11 |
@@ -103,7 +103,7 @@ The November 30 snapshot includes 1,310 mapped listings in 38 countries and terr
 | Mexico | 758 | 758 | 124 | 18 |
 | Mozambique | 1 | 1 | 0 | 0 |
 | Netherlands | 1 | 1 | 1 | 0 |
-| New Zealand | 1 | 1 | 0 | 1 |
+| New Zealand | 1 | 1 | 0 | 2 |
 | Nicaragua | 14 | 14 | 6 | 6 |
 | Panama | 14 | 14 | 5 | 9 |
 | Paraguay | 3 | 3 | 2 | 4 |
@@ -405,6 +405,10 @@ The Google Maps profile for the Ixtlahuacán del Río temple names the San José
 The denomination’s linked Facebook profile and Videos tab requested sign-in. The Centenario article search returned no hits for National City or San Diego, and the National City Videos tab requested sign-in on the follow-up. A public service link remains open in the queue. [Denomination directory](https://lldm.org/casas-de-oracion/) · [National City publisher](https://www.facebook.com/lldmnationalcity/)
 
 ### Australia worship sites and Scottish and Irish register review
+
+Brisbane’s congregation page and its named public worship listing agree on 270 Stanley Road, Carina QLD 4152. The Facebook locality suffix says VIC. The street field and OpenStreetMap address agree on the Queensland postcode. The address returned a walking route from Carina Library, and the map marks the approximate street location. Brisbane’s signed-out Videos tab showed no videos. [Brisbane congregation](https://www.facebook.com/profile.php?id=61583979279007&sk=about_contact_and_basic_info) · [Carina address point](https://www.openstreetmap.org/node/6292375830)
+
+Sydney’s hymn and Auckland’s anniversary recording played while signed out on mobile. Both congregations retain city pins while their worship venues are checked. The review found a similarly named church in Port Moresby, Papua New Guinea, which remains in the queue pending affiliation evidence. The sampled map results for Brisbane, Adelaide, Perth, Wellington, Christchurch, Suva and Port Moresby contained only one new corroborated congregation, in Brisbane. [Sydney hymn](https://www.facebook.com/reel/398195056107182/) · [Auckland recording](https://www.facebook.com/reel/1203420757890642/) · [Worldwide queue](worldwide-queue.json)
 
 Melbourne’s congregation listing contains posts through October 2026 and names Unit 8, 9 Lindaway Place, Tullamarine. The public Google Maps listing, Vicmap Address record 4845125 and the OpenStreetMap unit address agree. The pin uses the OpenStreetMap point. The congregation listing consistently gives Sunday school at 10 a.m. Its general evening time and the weekday listings differ on some days, so the app publishes the Sunday school time. The congregation’s Facebook profile and Videos tab asked for sign-in on mobile. Its page remains in **Fuentes**. [Melbourne congregation listing](https://www.findglocal.com/AU/Melbourne/288329014676869/The-Light-of-the-World-Church%2C-Melbourne) · [Vicmap Address](https://discover.data.vic.gov.au/dataset/vicmap-address) · [OpenStreetMap unit point](https://www.openstreetmap.org/node/12419396177)
 
