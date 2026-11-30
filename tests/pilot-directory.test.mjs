@@ -270,7 +270,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'au-sydney-greeting-recording', 'au-sydney-april-2025-recording', 'au-sydney-hymn-recording', 'au-melbourne-anniversary-recording',
     'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
-    'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'it-naples-anniversary-recording',
+    'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'de-berlin-may-2024-recording', 'it-naples-anniversary-recording',
+    'ch-vernier-may-2024-recording', 'ch-lausanne-anniversary-recording',
     'lldm-italy-naples-bari-recording',
     'pt-lisbon-praise-service-recording', 'pt-lisbon-greeting-recording', 'pt-elvas-greeting-recording',
     'us-ca-el-centro-december-2024-recording', 'us-ca-el-centro-santa-cena-recording', 'us-ca-perris-may-2025-recording',
@@ -1532,7 +1533,21 @@ test('the denomination gallery supports locality pins and separately corroborate
   assert.deepEqual(rome.destinations, [])
   const berlin = churches.get('de-berlin')
   assert.equal(berlin.precision, 'locality')
-  assert.deepEqual(berlin.destinations.map(link => link.url), ['https://www.facebook.com/reel/1265126835690023/'])
+  assert.equal(berlin.address, undefined)
+  assert.deepEqual(berlin.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/1265126835690023/',
+    'https://www.facebook.com/reel/758433349735975/',
+  ])
+  for (const [slug, url] of [
+    ['ch-geneva-vernier', 'https://www.facebook.com/reel/407944055390773/'],
+    ['ch-vaud-lausanne', 'https://www.facebook.com/reel/1721704481791980/'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.precision, 'locality')
+    assert.equal(church.address, undefined)
+    assert.ok(church.destinations.some(link => link.url === url && link.state === 'ended'))
+  }
+  assert.equal(churches.has('ch-zurich'), false)
   const bariRecording = pilotDirectory.broadcasts.find(link => link.id === 'lldm-italy-naples-bari-recording')
   assert.equal(bariRecording.publisher, 'Italia · Nápoles y Bari')
   assert.equal(bariRecording.url, 'https://www.facebook.com/reel/337716808432446/')

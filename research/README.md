@@ -95,7 +95,7 @@ The November 30 snapshot includes 1,312 mapped listings in 38 countries and terr
 | El Salvador | 38 | 38 | 6 | 14 |
 | Equatorial Guinea | 4 | 4 | 2 | 5 |
 | France | 1 | 1 | 0 | 1 |
-| Germany | 1 | 1 | 0 | 1 |
+| Germany | 1 | 1 | 0 | 2 |
 | Guatemala | 28 | 28 | 4 | 13 |
 | Honduras | 72 | 72 | 2 | 22 |
 | Israel | 2 | 2 | 0 | 0 |
@@ -113,7 +113,7 @@ The November 30 snapshot includes 1,312 mapped listings in 38 countries and terr
 | Puerto Rico | 2 | 2 | 1 | 5 |
 | São Tomé and Príncipe | 1 | 1 | 1 | 0 |
 | Spain | 45 | 45 | 23 | 11 |
-| Switzerland | 2 | 2 | 0 | 2 |
+| Switzerland | 2 | 2 | 0 | 4 |
 | United Kingdom | 2 | 2 | 2 | 2 |
 | United States | 137 | 137 | 81 | 41 |
 | Uruguay | 3 | 3 | 2 | 5 |
@@ -337,6 +337,12 @@ Four recordings played in signed-out mobile Chromium. The Brussels outreach, Ber
 Poland’s October 2026 religious register confirms LLDM under its full Polish name at entry 186. The denomination’s gallery separately identifies Warsaw. The government record identifies a headquarters address, which OpenStreetMap classifies as an office building. The app uses the Warsaw city point pending public worship confirmation. Both Varsovia and Warszawa now find the same listing. The Mazovia map extract returned no matching named or operator-tagged worship feature for the reviewed variants. [Polish religious register](https://www.gov.pl/web/mswia/rejestr-kosciolow-i-innych-zwiazkow-wyznaniowych) · [Denomination gallery](https://lldm.org/casas-de-oracion/) · [Headquarters map record](https://www.openstreetmap.org/way/952963969) · [Mazovia extract](https://download.geofabrik.de/europe/poland/mazowieckie.html)
 
 Berlin’s October and November 2026 congregation posts corroborate the existing city listing. The Berlin map extract yielded no related name or operator match. Germany’s federal donation register provided 511,134 name rows. Four short-name matches need denomination evidence. The commercial register search had a connection error during review. An older Cologne outreach report supplies a lead for a current congregation and regular worship venue. Berlin’s Facebook main and video routes requested sign-in during the check. [Berlin congregation](https://www.findglocal.com/DE/Berlin/210003356206535/La-Luz-Del-Mundo-Berlin) · [Berlin map extract](https://download.geofabrik.de/europe/germany/berlin.html) · [German donation register](https://zer.bzst.de/) · [German commercial register](https://www.handelsregister.de/rp_web/welcome.xhtml) · [Cologne report](https://lldmnews.com/3159-2/) · [Worldwide queue](worldwide-queue.json)
+
+### Germany, Switzerland and Austria follow-up
+
+The Berlin, Geneva and Lausanne recordings advanced on signed-out mobile. Geneva's publisher gives Vernier 1214 without a street number. The Avenue de Morges Lausanne listing is marked temporarily closed, and the congregation page gives no current worship address. Both Swiss listings keep approximate locality pins. The Lausanne publisher's greeting from a Zürich group is a lead for a separate congregation. A current venue and recurring public service stream remain unverified. [Berlin recording](https://www.facebook.com/reel/758433349735975/) · [Geneva recording](https://www.facebook.com/reel/407944055390773/) · [Lausanne recording](https://www.facebook.com/reel/1721704481791980/) · [Worldwide queue](worldwide-queue.json)
+
+Austria's Federal Chancellery lists 16 legally recognized churches and religious societies and 12 registered religious confessional communities. The reviewed Spanish and German variants yielded no match in these two legal registers. Local congregation evidence remains a separate question. [Recognized churches and religious societies](https://www.bundeskanzleramt.gv.at/agenda/kultusamt/kirchen-und-religionsgesellschaften.html) · [Registered confessional communities](https://www.bundeskanzleramt.gv.at/agenda/kultusamt/religioese-bekenntnisgemeinschaften.html)
 
 ### Canada charity and worship venue review
 
