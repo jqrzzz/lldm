@@ -244,7 +244,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(oldKentRoad.schedules, [])
   assert.equal(churchPhotoFor(oldKentRoad).author, 'Stephen Richards')
   assert.equal(churchPhotoFor(oldKentRoad).year, '2013')
-  assert.deepEqual(oldKentRoad.destinations.map(link => link.url), ['https://www.facebook.com/reel/2330146904409238/'])
+  assert.deepEqual(oldKentRoad.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/2330146904409238/',
+    'https://www.facebook.com/TlotwUK/videos/931771472823743/',
+    'https://www.facebook.com/watch/?v=1804450660985674',
+  ])
   const auckland = pilotDirectory.churches.find(church => church.slug === 'nz-auckland')
   assert.equal(auckland.time_zone, 'Pacific/Auckland')
   assert.equal(auckland.precision, 'locality')
@@ -370,6 +374,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'co-bello-metropolitan-choir-rehearsal-recording',
     'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'nz-auckland-11th-anniversary-recording',
     'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
+    'gb-old-kent-road-april-2026-recording', 'gb-old-kent-road-centennial-testimony-recording',
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
     'ca-edmonton-alberta-hymn-recording', 'ca-toronto-anniversary-recording', 'ca-toronto-choir-recording',
     'fr-lhay-paris-choir-recording', 'fr-lhay-paris-centennial-recording',
@@ -426,9 +431,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'bz-pomona-english-song-recording', 'bz-santa-elena-english-song-recording',
     'bz-orange-walk-invitation-recording', 'lldm-belize-anniversary-recording',
     'pr-guayama-anniversary-recording', 'pr-ponce-hymn-recording', 'pr-ponce-greeting-recording',
+    'pr-guayama-believe-in-jesus-recording', 'pr-guayama-2019-visit-recording', 'pr-guayama-2025-birthday-recording',
     'mx-bc-tijuana-valle-dorado-song-recording', 'mx-bc-tijuana-camino-verde-bienaventurados-recording',
     'gq-bata-sunday-school-excerpt', 'gq-bata-temple-inauguration-recording', 'gq-bata-history-recording',
     'gq-bata-presentation-recording', 'gq-ela-nguema-day-of-joy-recording', 'lldm-africa-un-grande-honor-recording',
+    'gq-bata-centenary-art-recording', 'lldm-bata-africa-centenary-recording',
     'bo-santa-cruz-palmira-greeting-recording', 'bo-el-alto-la-paz-temple-anniversary-recording',
     'bz-benque-viejo-congregation-recording', 'lldm-belize-santa-cena-2022-recording',
     'gq-ela-nguema-choir-recording', 'gq-ela-nguema-history-recording',
@@ -678,6 +685,7 @@ test('Florida names the corroborated addresses, marks Pensacola approximate and 
     ['us-fl-bradenton', '1202 Manatee Ave E, Bradenton, FL 34208'],
     ['us-fl-miami', '815 SW 12th Ave, Miami, FL 33130'],
     ['us-fl-orlando', '6415 Winegard Rd, Orlando, FL 32809'],
+    ['us-fl-pensacola', '6 E Johnson Ave, Pensacola, FL 32534'],
     ['us-fl-quincy', '2489 Pat Thomas Pkwy, Quincy, FL 32351'],
     ['us-fl-lake-worth-beach', '231 N Federal Hwy, Lake Worth Beach, FL 33460'],
     ['us-fl-tampa-busch', '1919 E Busch Blvd, Tampa, FL 33612'],
@@ -976,6 +984,9 @@ test('Puerto Rico keeps the two worship locations approximate and links local re
   assert.equal(ponce.address, undefined)
   assert.deepEqual(guayama.destinations.map(link => link.url), [
     'https://www.facebook.com/reel/552735407912930/', 'https://www.facebook.com/reel/1576968999691609/',
+    'https://www.facebook.com/LldmPuertoRico/videos/m%C3%A1s-el-que-cree-en-jes%C3%BAs-en-memoria-de-dios-estar%C3%A1/2154791964601346/',
+    'https://www.facebook.com/LldmPuertoRico/videos/2565167963777085/',
+    'https://www.facebook.com/reel/1052007146778975/',
   ])
   assert.equal(ponce.destinations.length, 3)
   assert.equal(ponce.destinations[0].url, 'https://www.facebook.com/reel/307320173943678/')
@@ -1564,7 +1575,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 41)
+  assert.equal(churches.size, 42)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
 
   const reviewedDirections = [
@@ -1584,6 +1595,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     ['sv-usulutan', '8HV4+8JP, Usulután, El Salvador', 'way/169406276'],
     ['sv-sonsonate-san-genaro', 'P7M9+HP9, Sonsonate, El Salvador', 'way/386534213'],
     ['sv-chirilagua', '6VC6+MFP, Chirilagua, El Salvador', 'way/741088077'],
+    ['sv-loma-larga', '622J+8J8, Loma Larga, El Salvador', 'way/379397018'],
     ['sv-yayantique-la-joya', 'FX88+J9, Yayantique, El Salvador', 'way/835877606'],
   ]
   for (const [slug, address, osmId] of reviewedDirections) {
@@ -1623,6 +1635,9 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const laJoya = churches.get('sv-yayantique-la-joya')
   assert.deepEqual(laJoya.destinations, [])
   assert.ok(laJoya.sources.some(source => source.url === 'https://www.openstreetmap.org/node/6024131275'))
+  const lomaLarga = churches.get('sv-loma-larga')
+  assert.equal(churchPhotoFor(lomaLarga).author, 'Peter Parker')
+  assert.equal(churchPhotoFor(lomaLarga).year, '2010')
   const baptisms = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-national-baptism-replay')
   assert.equal(baptisms.url, 'https://www.facebook.com/reel/741216672386546/')
   assert.equal(baptisms.state, 'ended')
@@ -1900,6 +1915,9 @@ test('the denomination gallery supports locality pins and separately corroborate
     assert.equal(church.precision, 'street')
     assert.ok(church.sources.some(source => source.url === `https://www2.census.gov/geo/tiger/TIGER2025/EDGES/tl_2025_${county}_edges.zip`))
   }
+  const saltLake = churches.get('us-ut-salt-lake-city')
+  assert.equal(churchPhotoFor(saltLake).author, 'Stephaniet')
+  assert.equal(churchPhotoFor(saltLake).year, '2013')
   const providence = churches.get('us-ri-providence')
   assert.equal(providence.precision, 'locality')
   assert.equal(providence.address, undefined)

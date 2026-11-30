@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,366 mapped listings in 38 countries and territories, with 482 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 83 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,367 mapped listings in 38 countries and territories, with 485 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 84 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -92,8 +92,8 @@ The current snapshot includes 1,366 mapped listings in 38 countries and territor
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 10 | 8 |
-| El Salvador | 41 | 41 | 19 | 14 |
-| Equatorial Guinea | 4 | 4 | 2 | 9 |
+| El Salvador | 42 | 42 | 20 | 14 |
+| Equatorial Guinea | 4 | 4 | 2 | 10 |
 | France | 1 | 1 | 1 | 4 |
 | Germany | 1 | 1 | 0 | 3 |
 | Guatemala | 29 | 29 | 11 | 18 |
@@ -110,16 +110,24 @@ The current snapshot includes 1,366 mapped listings in 38 countries and territor
 | Peru | 8 | 8 | 5 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 3 | 3 | 2 | 5 |
-| Puerto Rico | 2 | 2 | 1 | 5 |
+| Puerto Rico | 2 | 2 | 1 | 8 |
 | São Tomé and Príncipe | 1 | 1 | 1 | 0 |
 | Spain | 45 | 45 | 38 | 13 |
 | Switzerland | 2 | 2 | 0 | 5 |
-| United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 151 | 151 | 104 | 55 |
+| United Kingdom | 2 | 2 | 2 | 4 |
+| United States | 151 | 151 | 106 | 55 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's temple directory have approximate pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+
+### Loma Larga, Roswell and Pensacola
+
+Loma Larga's current named worship profile gives code 622J+8J8. Its point is about 12 metres from the 2010 licensed photograph, which shows the congregation sign. The app uses an approximate point along OpenStreetMap's CA-2 approach. Both the code and the named church returned a signed-out route from Intipucá. Salt Lake City's licensed 2013 photo shows the church sign at the East Broadway address. Both proportional source variants carry dates and license credits. [Loma Larga approach](https://www.openstreetmap.org/way/379397018) · [Loma Larga photo](https://commons.wikimedia.org/wiki/File:La_Luz_del_Mundo_Loma_Larga.jpg) · [Salt Lake City photo](https://commons.wikimedia.org/wiki/File:First_Church_of_Christ_Scientist_2.JPG)
+
+Roswell's named profile, municipal parcel and OpenStreetMap place of worship agree on 211 N Garden Ave. The Pensacola profile and Escambia County church parcel give 6 E Johnson Ave. Both numbered routes returned on signed-out mobile. The Florida Fort Pierce parcel has religious land use and a tested route. Current LLDM worship there remains under review. [U.S. venue reviews](us-venue-review.json) · [Roswell worship map](https://www.openstreetmap.org/way/369200388) · [Pensacola named venue](https://www.google.com/maps?cid=8256412821436654767)
+
+Seven recordings advanced on signed-out mobile. The three Guayama and two Old Kent Road clips appear on their local listings. Bata's local art clip and regional centenary recording retain publisher credit. The Ponce street point remains in review. The Scotland and Ireland charity archives yielded no verified venue matches. The Sinaloa and Tabasco map rechecks returned service errors or pages without place details. Villahermosa's signed-out publisher check reached sign-in prompts and showed no usable public player. [Guayama recording](https://www.facebook.com/reel/1052007146778975/) · [Old Kent Road recording](https://www.facebook.com/TlotwUK/videos/931771472823743/) · [Villahermosa choir report](https://lldmnews.com/4523-2/) · [Worldwide queue](worldwide-queue.json)
 
 ### Census venue points, Palmira and local archives
 
