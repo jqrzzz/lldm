@@ -76,21 +76,21 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 302 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 62 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The November 30 snapshot includes 1,310 mapped listings in 38 countries and territories, with 309 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 63 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 4 | 3 |
 | Australia | 3 | 3 | 1 | 3 |
 | Belgium | 1 | 1 | 1 | 1 |
-| Belize | 10 | 10 | 0 | 3 |
+| Belize | 10 | 10 | 4 | 3 |
 | Bolivia | 10 | 10 | 1 | 9 |
 | Brazil | 3 | 3 | 1 | 3 |
 | Canada | 6 | 6 | 4 | 4 |
 | Chile | 25 | 25 | 7 | 5 |
 | Colombia | 53 | 53 | 7 | 18 |
 | Costa Rica | 23 | 23 | 3 | 7 |
-| Dominican Republic | 5 | 5 | 1 | 3 |
+| Dominican Republic | 5 | 5 | 3 | 5 |
 | Ecuador | 13 | 13 | 7 | 5 |
 | El Salvador | 37 | 37 | 2 | 13 |
 | Equatorial Guinea | 4 | 4 | 2 | 5 |
@@ -110,7 +110,7 @@ The November 30 snapshot includes 1,310 mapped listings in 38 countries and terr
 | Peru | 8 | 8 | 3 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 3 | 3 | 2 | 3 |
-| Puerto Rico | 2 | 2 | 0 | 3 |
+| Puerto Rico | 2 | 2 | 1 | 5 |
 | São Tomé and Príncipe | 1 | 1 | 1 | 0 |
 | Spain | 45 | 45 | 23 | 11 |
 | Switzerland | 2 | 2 | 0 | 2 |
@@ -604,6 +604,14 @@ The San Pedro congregation uses the town point because the current worship profi
 
 Four recordings advanced in a signed-out mobile browser. The Pomona and Santa Elena listings link English-language songs, and Orange Walk links its dated 2024 invitation. The national archive and its commemoration appear in **Ver**. Checked congregation Live tabs showed no past videos. English and Spanish searches covered all six districts. The national nonprofit register confirms the denomination's legal name. A complete national roster, numbered entrances, and a recurring public service remain open in the queue. [Pomona recording](https://www.facebook.com/reel/907914096966869/) · [Santa Elena recording](https://www.facebook.com/reel/1705481306528960/) · [Orange Walk invitation](https://www.facebook.com/100064281595808/videos/861395809289631/) · [Belize national archive](https://www.facebook.com/lldmbelice/reels/) · [Nonprofit register](https://bccar.bz/non-profit-organizations/) · [Worldwide queue](worldwide-queue.json)
 
+
+### Belize, Dominican Republic and Puerto Rico routing and playback follow-up
+
+The full-name Belmopán worship profile gives 10 Tangerine Street. Its route resolved from the National Assembly. The published codes in Belize City, Pomona and Duck Run 1 also returned directions, and OpenStreetMap supplies nearby points for all four listings. The Benque Viejo profile's code is near Juan Gongora and José Martí, while the congregation names Kennedy Street. The app retains the town pin while its entrance is checked. [Belmopán street](https://www.openstreetmap.org/way/138275208) · [Belize City street](https://www.openstreetmap.org/way/375468402) · [Pomona worship point](https://www.openstreetmap.org/node/5595543621) · [Duck Run access road](https://www.openstreetmap.org/way/599996901)
+
+La Milagrosa's published code returned directions from Megacentro. The public profile and congregation mirror give different numbered addresses near Carretera Mella. Los Ciruelitos uses the published code near Carretera Jacagua and Calle 24, with a route from Estadio Cibao. Guayama's published code returned walking directions to Calle Enrique González, the street of the legal registration. La Romana and Ponce retain city pins while their worship sites are checked. The La Romana profile is marked permanently closed, and the Ponce profile also names a restaurant at the listed address. [La Milagrosa street](https://www.openstreetmap.org/way/28089644) · [Jacagua road](https://www.openstreetmap.org/way/60882546) · [Guayama street](https://www.openstreetmap.org/way/22159710) · [Worldwide queue](worldwide-queue.json)
+
+Five recordings advanced while signed out in mobile Chromium. The app links the Villa Duarte anniversary, Hato Mayor ceremony invitation, Guayama New Year greeting and Ponce anniversary from their congregations. The Belize greeting appears under the national publisher. The recordings carry no live status. [Villa Duarte](https://www.facebook.com/reel/1150882980545460/) · [Hato Mayor](https://www.facebook.com/reel/1660492718524520/) · [Guayama](https://www.facebook.com/reel/1576968999691609/) · [Ponce](https://www.facebook.com/reel/1701693787373026/) · [Belize](https://www.facebook.com/reel/1211529287224459/)
 
 ### Veracruz venue and San Diego viewing follow-up
 

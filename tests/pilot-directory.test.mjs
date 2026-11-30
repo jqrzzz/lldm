@@ -265,6 +265,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'us-ca-el-centro-december-2024-recording', 'us-ca-el-centro-santa-cena-recording', 'us-ca-perris-may-2025-recording',
     'lldm-argentina-catan-sign-language-recording', 'lldm-argentina-tucuman-mission-recording',
     'py-la-lomita-anniversary-recording', 'lldm-paraguay-villarrica-greeting-recording', 'uy-general-flores-invitation-recording',
+    'lldm-belize-congregations-greeting-recording', 'do-hato-invitation-recording', 'do-villa-duarte-anniversary-recording',
+    'pr-guayama-new-year-recording', 'pr-ponce-anniversary-recording',
     'cr-heredia-anniversary-recording', 'lldm-costa-rica-caribbean-choir', 'lldm-costa-rica-southern-choir',
     'cr-liberia-centenary-recording', 'cr-siquirres-meeting-recording',
     'pe-lima-sunday-school-excerpt', 'pe-lima-greeting-recording', 'pe-trujillo-greeting-recording', 'lldm-peru-santa-cena-welcome',
@@ -728,9 +730,6 @@ test('Puerto Rico keeps the two worship locations approximate and links local re
   assert.deepEqual(churches.map(church => church.slug), ['pr-guayama', 'pr-ponce'])
   for (const church of churches) {
     assert.ok(hasMapPoint(church))
-    assert.equal(church.precision, 'locality')
-    assert.equal(church.position_attribution, 'geonames')
-    assert.equal(church.address, undefined)
     assert.equal(church.time_zone, 'America/Puerto_Rico')
     assert.deepEqual(church.schedules, [])
     for (const target of church.destinations) {
@@ -740,21 +739,36 @@ test('Puerto Rico keeps the two worship locations approximate and links local re
     }
   }
   const [guayama, ponce] = churches
-  assert.equal(guayama.destinations[0].url, 'https://www.facebook.com/reel/552735407912930/')
+  assert.equal(guayama.precision, 'street')
+  assert.equal(guayama.position_attribution, 'osm')
+  assert.equal(guayama.address, 'XVMM+FM, Guayama, Puerto Rico')
+  assert.equal(ponce.precision, 'locality')
+  assert.equal(ponce.position_attribution, 'geonames')
+  assert.equal(ponce.address, undefined)
+  assert.deepEqual(guayama.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/552735407912930/', 'https://www.facebook.com/reel/1576968999691609/',
+  ])
+  assert.equal(ponce.destinations.length, 3)
   assert.equal(ponce.destinations[0].url, 'https://www.facebook.com/reel/307320173943678/')
+  assert.equal(ponce.destinations[2].url, 'https://www.facebook.com/reel/1701693787373026/')
 })
 
 test('Belize separates approximate church locations from national videos and local recordings', () => {
   const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'BZ')
     .map(church => [church.slug, church]))
   assert.equal(churches.size, 10)
-  const streetEstimates = new Set(['bz-belize-city', 'bz-pomona'])
+  const addresses = new Map([
+    ['bz-belize-city', 'GQ2V+RC9, Belize City, Belize'],
+    ['bz-belmopan', '10 Tangerine St, Belmopan, Belize'],
+    ['bz-pomona', 'XMV2+X56, Pomona, Belize'],
+    ['bz-duck-run-1', '6X8P+X66, Duck Run 1, Cayo, Belize'],
+  ])
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/Belize')
-    assert.equal(church.address, undefined)
-    assert.equal(church.precision, streetEstimates.has(church.slug) ? 'street' : 'locality')
-    assert.equal(church.position_attribution, streetEstimates.has(church.slug) ? 'osm' : 'geonames')
+    assert.equal(church.address, addresses.get(church.slug))
+    assert.equal(church.precision, addresses.has(church.slug) ? 'street' : 'locality')
+    assert.equal(church.position_attribution, addresses.has(church.slug) ? 'osm' : 'geonames')
     assert.deepEqual(church.schedules, [])
     for (const target of church.destinations) {
       assert.equal(target.kind, 'watch')
@@ -766,7 +780,8 @@ test('Belize separates approximate church locations from national videos and loc
   assert.equal(churches.get('bz-san-pedro').latitude, 17.91598)
   assert.equal(churches.get('bz-belize-city').destinations.length, 0)
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.id.startsWith('lldm-belize-'))
-  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['channel', 'unknown']])
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown']])
+  assert.equal(broadcasts[0].url, 'https://www.facebook.com/reel/1211529287224459/')
 })
 
 test('Uruguay keeps the Montevideo sites distinct and preserves the Paysandú locality estimate', () => {
@@ -1107,10 +1122,15 @@ test('Dominican listings distinguish the Santo Domingo areas and label recording
     .filter(church => church.country_code === 'DO')
     .map(church => [church.slug, church]))
   assert.equal(churches.size, 5)
+  const addresses = new Map([
+    ['do-hato-mayor-del-rey', 'QP7W+G8, Hato Mayor del Rey, República Dominicana'],
+    ['do-santo-domingo-este-la-milagrosa', 'G43Q+4X, Santo Domingo Este, República Dominicana'],
+    ['do-santiago-ciruelitos', 'F7HQ+8V, Santiago de los Caballeros, República Dominicana'],
+  ])
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/Santo_Domingo')
-    if (church.slug !== 'do-hato-mayor-del-rey') assert.equal(church.address, undefined)
+    assert.equal(church.address, addresses.get(church.slug))
     assert.deepEqual(church.schedules, [])
   }
 
@@ -1120,11 +1140,12 @@ test('Dominican listings distinguish the Santo Domingo areas and label recording
   assert.ok(milagrosa.sources.some(source => source.url === 'https://www.openstreetmap.org/way/28089644'))
   assert.equal(duarte.precision, 'locality')
   assert.notEqual(milagrosa.longitude, duarte.longitude)
-  assert.deepEqual(duarte.destinations, [])
+  assert.deepEqual(duarte.destinations.map(link => link.url), ['https://www.facebook.com/reel/1150882980545460/'])
 
   const santiago = churches.get('do-santiago-ciruelitos')
   assert.equal(santiago.locality, 'Los Ciruelitos')
-  assert.equal(santiago.precision, 'locality')
+  assert.equal(santiago.precision, 'street')
+  assert.ok(santiago.sources.some(source => source.url === 'https://www.openstreetmap.org/way/60882546'))
   assert.deepEqual(santiago.destinations, [])
   const romana = churches.get('do-la-romana')
   assert.equal(romana.precision, 'locality')
@@ -1134,9 +1155,11 @@ test('Dominican listings distinguish the Santo Domingo areas and label recording
   ])
   const hatoMayor = churches.get('do-hato-mayor-del-rey')
   assert.equal(hatoMayor.precision, 'street')
-  assert.equal(hatoMayor.address, 'QP7W+G8, Hato Mayor del Rey, República Dominicana')
-  assert.deepEqual(hatoMayor.destinations.map(link => link.url), ['https://www.facebook.com/reel/1532378538931544/'])
-  assert.ok([...romana.destinations, ...hatoMayor.destinations].every(link => link.kind === 'watch' && link.state === 'ended'))
+  assert.deepEqual(hatoMayor.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/1532378538931544/', 'https://www.facebook.com/reel/1660492718524520/',
+  ])
+  assert.ok([...romana.destinations, ...hatoMayor.destinations, ...duarte.destinations]
+    .every(link => link.kind === 'watch' && link.state === 'ended'))
 })
 
 test('Costa Rica distinguishes nearby area pins and identifies archived recordings', () => {
