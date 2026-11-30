@@ -14,10 +14,20 @@ RELIGIOUS_ORGANIZATION = '813210'
 NAME_PATTERN = re.compile(r'\bLUZ\s+DEL\s+MUNDO\b|\bLLDM\b')
 WORSHIP_PATTERN = re.compile(r'\b(?:IGLESIA|TEMPLO|CASA DE ORACION)\b')
 OTHER_ORGANIZATION_PATTERN = re.compile(r'\b(?:BAUTISTA|PRESBITERIANA|PENTECOSTAL|CRISTO ES LA LUZ|JESUS LA LUZ)\b')
+LLDM_NAME = 'IGLESIA DEL DIOS VIVO COLUMNA Y APOYO DE LA VERDAD LA LUZ DEL MUNDO'
+FULL_LLDM_NAME = re.compile(LLDM_NAME + r'(?: A R)?')
+FULL_LLDM_LEGAL_NAME = re.compile(LLDM_NAME + r'(?: A ?R)?')
+LLDM_DISPLAY_VARIANT = re.compile(r'\bDIOS VIVO(?:COLUMNA)?\b')
+LLDM_NAME_DESCRIPTOR = re.compile(r'\b(?:COLUMNA|COLUMA|COLUMBA|APOYO|APOLLO|BALUARTE|VALUARTE|VALUARTES)\b')
+LLDM_ORGANIZATION_WEBSITE = re.compile(r'^(?:https?://)?(?:www\.)?lldm\.org(?::\d+)?(?:[/#?]|$)', re.IGNORECASE)
 
 
 def normalize_name(value):
     return unicodedata.normalize('NFKD', value).encode('ascii', 'ignore').decode().upper()
+
+
+def name_words(value):
+    return ' '.join(re.sub(r'[^A-Z0-9]+', ' ', value).split())
 
 
 def candidates(archive_path):
@@ -32,9 +42,13 @@ def candidates(archive_path):
                     continue
                 name = row['NOM_ESTAB'].strip()
                 display_name = normalize_name(name)
-                search_name = f"{display_name} {normalize_name(row['RAZ_SOCIAL'])}"
+                legal_name = normalize_name(row['RAZ_SOCIAL'])
+                search_name = f"{display_name} {legal_name}"
                 if not NAME_PATTERN.search(search_name):
                     continue
+                display_words = name_words(display_name)
+                legal_words = name_words(legal_name)
+                locality_code = ''.join(row.get(field, '').strip() for field in ('CVE_ENT', 'CVE_MUN', 'CVE_LOC'))
                 yield {
                     'denue_id': row['ID'],
                     'source_file': Path(csv_name).name,
@@ -42,6 +56,21 @@ def candidates(archive_path):
                     'state': row['ENTIDAD'],
                     'municipality': row['MUNICIPIO'],
                     'locality': row['LOCALIDAD'],
+                    'locality_code': locality_code,
+                    'is_fixed_establishment': normalize_name(row.get('TIPOUNIECO', '').strip()) == 'FIJO',
+                    'has_full_lldm_name': bool(FULL_LLDM_NAME.fullmatch(display_words)),
+                    'has_full_lldm_legal_name': bool(FULL_LLDM_LEGAL_NAME.fullmatch(legal_words)),
+                    'has_distinctive_lldm_display_name': (
+                        'LUZ DEL MUNDO' in display_words
+                        and bool(LLDM_DISPLAY_VARIANT.search(display_words))
+                        and bool(LLDM_NAME_DESCRIPTOR.search(display_words))
+                    ),
+                    'has_distinctive_lldm_legal_name': (
+                        'IGLESIA DEL DIOS VIVO' in legal_words
+                        and 'LUZ DEL MUNDO' in legal_words
+                        and bool(LLDM_NAME_DESCRIPTOR.search(legal_words))
+                    ),
+                    'references_lldm_organization_website': bool(LLDM_ORGANIZATION_WEBSITE.match(row.get('WWW', '').strip())),
                     'has_worship_term': bool(WORSHIP_PATTERN.search(display_name)),
                     'has_conflicting_identity_term': bool(OTHER_ORGANIZATION_PATTERN.search(search_name)),
                 }
