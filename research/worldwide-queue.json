@@ -1,6 +1,14 @@
 {
   "checked_on": "2026-11-30",
   "sources": {
+    "mx-yuc-merida-centenario-report": {"url": "https://www.lldmcentenario.org/casa-de-oracion-un-referente-arquitectonico-en-merida-yucatan/", "outcome": "The July 3 report describes a temple in Mérida without an address. The former city pin now represents the separate evidence for Sambulá. Match the pictured temple to a specific venue before adding another Mérida entry."},
+    "mx-yuc-sambula-dominical": {"url": "https://www.facebook.com/61554684712638/videos/1570226181535414/", "outcome": "The public title identifies a November 8 Sunday gathering published by Sambulá. The signed-out mobile player did not advance. The named Videos page remains under Fuentes."},
+    "mx-yuc-mexico-poniente-report": {"url": "https://www.facebook.com/61554684712638/videos/967303922924305/", "outcome": "The Sambulá publisher names a different church in México Poniente. Compare the named venue with the Plantel México registry address. The sampled video did not advance."},
+    "mx-yuc-ticul-calle-38-listing": {"url": "https://firmania.mx/ticul/iglesia-la-luz-del-mundo-ar-350661", "outcome": "The public map and venue listing identify Calle 38 number 188A in Ticul, postal code 97864. The registry candidate and the other local listing identify Calle 30 and postal code 97862. Confirm that Calle 38 is an additional active worship site."},
+    "mx-yuc-motul-videos": {"url": "https://www.facebook.com/61582177846176/videos/", "outcome": "The Videos tab identifies Motul while signed out. The April 6 Centenario clip opened with a title and yielded no playable video in the signed-out check. A recurring public service destination remains open."},
+    "mx-yuc-motul-official-site-lead": {"url": "https://www.lldmmotul.com/", "outcome": "Global Church Maps displays this site in HTTP. The two HTTPS hostnames could not be reached through the current network and the church website remains unverified."},
+    "mx-yuc-pustunich-youtube": {"url": "https://www.youtube.com/@LALUZDELMUNDOPustunichYucatan", "outcome": "The indexed title names the Pustunich congregation. Videos and Streams requests could not connect. The Ticul publisher independently identifies a Pustunich house of prayer with a different street from the registry."},
+    "mx-yuc-piste-worship": {"url": "https://volviendoalabiblia.com.mx/iglesia/iglesia-la-luz-del-mundo-396/", "outcome": "The directory names a worship venue in Pisté. OpenStreetMap node 2185820851 is about 30 km from the similarly named Presbyterian Uayma registry candidate. Confirm the denomination of the Pisté listing independently."},
     "mx-jal-degollado-distrito-ii-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+DEGOLLADO+Degollado+Jalisco", "outcome": "Distrito II appears on the public map at Libramiento 562. The two Jiménez 165 registrations give different legal affiliations. Confirm the distinct addresses and affiliation."},
     "mx-jal-tesistan-santa-lucia-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+SANTA+MONICA+Tesist%C3%A1n+%28San+Francisco+Tesist%C3%A1n%29+Jalisco", "outcome": "The public map gives Lluvia 720 in Santa Lucía, Tesistán. The registry lead describes Río Verde in Santa Mónica and a different postal code."},
     "mx-jal-zapopan-arroyo-hondo-map": {"url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+del+Mundo+ARROYO+HONDO+Zapopan+Jalisco", "outcome": "The public map links LLDM headquarters and gives Federalismo 233, also present in the registry. The registry legal name is Fraternidad Levítica A.R."},
@@ -67,6 +75,7 @@
       "outcome": "The congregation page and an independent directory identify the same venue. U.S. Census address-range coordinates corroborate 605 E 8th St. The profile opened in the latest signed-out mobile check. The dated recording and Videos tab were checked separately."
     },
     "national-city-videos": {"url": "https://www.facebook.com/lldmnationalcity/videos/", "outcome": "The November 30 signed-out mobile retry redirected to Facebook sign-in. Public search did not produce a direct local service player."},
+    "national-city-other-video": {"url": "https://www.facebook.com/lldmnationalcity/videos/631922427809890/", "outcome": "The indexed congregation video opened as a Reel while signed out. The playback check did not verify a recurring local service or an additional usable recording."},
     "mx-ver-tequila-map": {"url": "https://www.openstreetmap.org/way/1543303228", "outcome": "The mapped church and DENUE record 4359784 both identify Tequila in Veracruz. Their points differ by 137 meters. GeoNames 3515799 supplies the municipal seat point. Verify the public entrance and congregation broadcast link."},
     "phoenix-congregation": {
       "url": "https://lldmphoenix.org/",
@@ -405,6 +414,13 @@
     "sv-usulutan-page": {"url": "https://www.facebook.com/827094033814703/", "outcome": "The indexed name refers to Usulután. The page and video tab required sign-in. Confirm the venue and municipality."}
   },
   "candidates": [
+    {"id": "mx-yuc-merida-centenario-venue", "locality": "Mérida", "country_code": "MX", "source_ids": ["mx-yuc-merida-centenario-report"], "needs": ["separate_site_check", "current_public_worship_venue"]},
+    {"id": "mx-yuc-sambula-media", "locality": "Mérida · Sambulá", "country_code": "MX", "source_ids": ["mx-yuc-sambula-dominical"], "needs": ["signed_out_playback", "recurring_public_service"], "public_slug": "mx-yuc-merida"},
+    {"id": "mx-yuc-merida-mexico-poniente", "locality": "Mérida · México Poniente", "country_code": "MX", "source_ids": ["mx-yuc-mexico-poniente-report"], "needs": ["separate_site_check", "current_public_worship_venue"]},
+    {"id": "mx-yuc-ticul-calle-38", "locality": "Ticul · Calle 38", "country_code": "MX", "source_ids": ["mx-yuc-ticul-calle-38-listing"], "needs": ["separate_site_check", "current_public_worship_venue"]},
+    {"id": "mx-yuc-motul-publisher", "locality": "Motul", "country_code": "MX", "source_ids": ["mx-yuc-motul-videos", "mx-yuc-motul-official-site-lead"], "needs": ["signed_out_playback", "recurring_public_service", "official_website"], "public_slug": "mx-yuc-motul"},
+    {"id": "mx-yuc-pustunich-publisher", "locality": "Pustunich · Ticul", "country_code": "MX", "source_ids": ["mx-yuc-pustunich-youtube"], "needs": ["public_destination", "signed_out_playback", "street_confirmation"], "public_slug": "mx-yuc-pustunich"},
+    {"id": "mx-yuc-piste", "locality": "Pisté", "country_code": "MX", "source_ids": ["mx-yuc-piste-worship"], "needs": ["denomination_affiliation", "current_public_worship_venue"]},
     {"id": "mx-jal-degollado-distrito-ii", "locality": "Degollado · Distrito II", "country_code": "MX", "source_ids": ["mx-jal-degollado-distrito-ii-map"], "needs": ["denomination_affiliation", "current_public_worship_venue"]},
     {"id": "mx-jal-tesistan-santa-lucia", "locality": "Tesistán · Santa Lucía", "country_code": "MX", "source_ids": ["mx-jal-tesistan-santa-lucia-map"], "needs": ["separate_site_check", "current_public_worship_venue"]},
     {"id": "mx-jal-zapopan-arroyo-hondo", "locality": "Zapopan · Arroyo Hondo", "country_code": "MX", "source_ids": ["mx-jal-zapopan-arroyo-hondo-map"], "needs": ["denomination_affiliation", "current_public_worship_venue"]},
@@ -441,7 +457,7 @@
     {"id": "us-wa-vancouver", "locality": "Vancouver, Washington", "country_code": "US", "source_ids": ["us-pacific-northwest-venue-checks", "us-wa-vancouver-orthodox-building"], "public_slug": "us-wa-vancouver", "needs": ["public_destination"]},
     {"id": "us-hi-hilo", "locality": "Hilo", "country_code": "US", "source_ids": ["us-pacific-northwest-venue-checks"], "public_slug": "us-hi-hilo", "needs": ["street_number", "public_destination"]},
     {"id": "us-hi-kihei", "locality": "Kīhei", "country_code": "US", "source_ids": ["us-hi-kihei-map"], "needs": ["congregation_identity", "current_public_worship_venue", "public_destination"]},
-    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation", "national-city-videos", "national-city-may-2026-recording"], "needs": ["public_destination"], "public_slug": "national-city"},
+    {"id": "us-national-city", "locality": "National City", "country_code": "US", "source_ids": ["waze-national-city", "national-city-congregation", "national-city-videos", "national-city-may-2026-recording", "national-city-other-video"], "needs": ["public_destination"], "public_slug": "national-city"},
     {"id": "mx-ver-tequila", "locality": "Tequila, Veracruz", "country_code": "MX", "source_ids": ["inegi-denue", "mx-ver-tequila-map"], "needs": ["venue", "public_destination"], "public_slug": "mx-ver-tequila"},
     { "id": "us-queens", "locality": "Queens", "country_code": "US", "source_ids": ["queens-archive"], "needs": ["venue", "public_destination"] },
     {"id": "us-phoenix", "locality": "Phoenix", "country_code": "US", "source_ids": ["world-prototype", "phoenix-congregation"], "needs": ["public_playback"], "public_slug": "us-az-phoenix"},
