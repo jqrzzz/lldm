@@ -76,32 +76,32 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,339 mapped listings in 38 countries and territories, with 451 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 79 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,367 mapped listings in 38 countries and territories, with 485 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 84 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
 | Argentina | 8 | 8 | 7 | 4 |
 | Australia | 4 | 4 | 2 | 9 |
 | Belgium | 1 | 1 | 1 | 3 |
-| Belize | 10 | 10 | 4 | 3 |
-| Bolivia | 12 | 12 | 7 | 13 |
-| Brazil | 3 | 3 | 1 | 5 |
+| Belize | 10 | 10 | 4 | 4 |
+| Bolivia | 13 | 13 | 7 | 15 |
+| Brazil | 3 | 3 | 1 | 10 |
 | Canada | 6 | 6 | 4 | 7 |
 | Chile | 25 | 25 | 20 | 8 |
-| Colombia | 57 | 57 | 14 | 26 |
+| Colombia | 58 | 58 | 15 | 27 |
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
-| Ecuador | 13 | 13 | 9 | 6 |
-| El Salvador | 41 | 41 | 19 | 14 |
-| Equatorial Guinea | 4 | 4 | 2 | 7 |
-| France | 1 | 1 | 1 | 2 |
-| Germany | 1 | 1 | 0 | 2 |
-| Guatemala | 29 | 29 | 9 | 18 |
+| Ecuador | 13 | 13 | 10 | 8 |
+| El Salvador | 42 | 42 | 20 | 14 |
+| Equatorial Guinea | 4 | 4 | 2 | 10 |
+| France | 1 | 1 | 1 | 4 |
+| Germany | 1 | 1 | 0 | 3 |
+| Guatemala | 29 | 29 | 11 | 18 |
 | Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
-| Italy | 3 | 3 | 2 | 2 |
-| Mexico | 766 | 766 | 140 | 19 |
-| Mozambique | 2 | 2 | 1 | 2 |
+| Italy | 4 | 4 | 3 | 5 |
+| Mexico | 782 | 782 | 155 | 19 |
+| Mozambique | 2 | 2 | 1 | 4 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 5 |
 | Nicaragua | 14 | 14 | 10 | 6 |
@@ -110,16 +110,52 @@ The current snapshot includes 1,339 mapped listings in 38 countries and territor
 | Peru | 8 | 8 | 5 | 3 |
 | Poland | 1 | 1 | 0 | 0 |
 | Portugal | 3 | 3 | 2 | 5 |
-| Puerto Rico | 2 | 2 | 1 | 5 |
+| Puerto Rico | 2 | 2 | 1 | 8 |
 | São Tomé and Príncipe | 1 | 1 | 1 | 0 |
-| Spain | 45 | 45 | 36 | 12 |
+| Spain | 45 | 45 | 38 | 13 |
 | Switzerland | 2 | 2 | 0 | 5 |
-| United Kingdom | 2 | 2 | 2 | 2 |
-| United States | 143 | 143 | 95 | 54 |
+| United Kingdom | 2 | 2 | 2 | 4 |
+| United States | 151 | 151 | 106 | 55 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 
 Mexico has a reconciled government registry release across all 32 federal entities. All 71 entries in Honduras's temple directory have approximate pins, and a separate inauguration report identifies La Jimerita. Spain has a denomination listing with city-level coverage. Other countries draw from selected congregation pages, denomination reports, worship profiles and public organization registers. Amsterdam is the first Netherlands listing. Additional Dutch venues and leads in French Guiana, Mozambique and Réunion remain in the queue. [Worldwide queue](worldwide-queue.json) · [Mexico venue review](mexico-venue-review.json) · [Honduras temple directory](https://lldmhonduras.org/directorio-templos/)
+
+### Loma Larga, Roswell and Pensacola
+
+Loma Larga's current named worship profile gives code 622J+8J8. Its point is about 12 metres from the 2010 licensed photograph, which shows the congregation sign. The app uses an approximate point along OpenStreetMap's CA-2 approach. Both the code and the named church returned a signed-out route from Intipucá. Salt Lake City's licensed 2013 photo shows the church sign at the East Broadway address. Both proportional source variants carry dates and license credits. [Loma Larga approach](https://www.openstreetmap.org/way/379397018) · [Loma Larga photo](https://commons.wikimedia.org/wiki/File:La_Luz_del_Mundo_Loma_Larga.jpg) · [Salt Lake City photo](https://commons.wikimedia.org/wiki/File:First_Church_of_Christ_Scientist_2.JPG)
+
+Roswell's named profile, municipal parcel and OpenStreetMap place of worship agree on 211 N Garden Ave. The Pensacola profile and Escambia County church parcel give 6 E Johnson Ave. Both numbered routes returned on signed-out mobile. The Florida Fort Pierce parcel has religious land use and a tested route. Current LLDM worship there remains under review. [U.S. venue reviews](us-venue-review.json) · [Roswell worship map](https://www.openstreetmap.org/way/369200388) · [Pensacola named venue](https://www.google.com/maps?cid=8256412821436654767)
+
+Seven recordings advanced on signed-out mobile. The three Guayama and two Old Kent Road clips appear on their local listings. Bata's local art clip and regional centenary recording retain publisher credit. The Ponce street point remains in review. The Scotland and Ireland charity archives yielded no verified venue matches. The Sinaloa and Tabasco map rechecks returned service errors or pages without place details. Villahermosa's signed-out publisher check reached sign-in prompts and showed no usable public player. [Guayama recording](https://www.facebook.com/reel/1052007146778975/) · [Old Kent Road recording](https://www.facebook.com/TlotwUK/videos/931771472823743/) · [Villahermosa choir report](https://lldmnews.com/4523-2/) · [Worldwide queue](worldwide-queue.json)
+
+### Census venue points, Palmira and local archives
+
+County TIGER/Line address ranges supply approximate street points for Allentown, Lancaster, Philadelphia, Memphis and Nashville · Pegram. Signed-out routes returned for each published number. Four pins use interpolation on an address range. Memphis uses the closest point on the corroborated street segment. Reading remains in review pending denomination affiliation and a matching address range. [U.S. venue reviews](us-venue-review.json) · [Shelby County TIGER/Line data](https://www2.census.gov/geo/tiger/TIGER2025/EDGES/tl_2025_47157_edges.zip)
+
+The Santa Cruz publisher names Palmira as a congregation in the city of Santa Cruz. The OSM market and school identify the municipality. The new pin uses the city point while the worship entrance is checked. Nine recordings advanced on signed-out mobile, including greetings or church clips from Palmira, El Alto, Benque Viejo, Paris, Bata and Ela Nguema. The Belize montage and joint African performance retain their publisher credit. [Palmira congregation greeting](https://www.facebook.com/laluzdelmundobo/videos/3174886156171888/) · [Palmira open map context](https://www.openstreetmap.org/way/1206684778) · [Paris choir](https://www.facebook.com/reel/726562487138294/) · [Bata presentation](https://www.facebook.com/100064986181868/videos/4637266909893649/)
+
+The London Old Kent Road photo shows the congregation's sign in 2013. The Québec photo shows the numbered 98 Rue Saint-Jean entrance in 2022. Both display the capture year and license links. Québec's file is a proportional Wikimedia size variant. [London exterior](https://commons.wikimedia.org/wiki/File:155_Old_Kent_Road_(geograph_4831854).jpg) · [Québec exterior](https://commons.wikimedia.org/wiki/File:98,_rue_Saint-Jean_-_2022-11-06_-_01.jpg)
+
+The Gabon map extract yielded 195 worship features and no attributable LLDM venue. The current Haifa entrance remains in review alongside the historical publisher account. Scandinavian religious records have different scopes. Sweden's marriage-authority list covers 35 organizations. Norway's statistics include an aggregate group, and the detailed Norway and Denmark registry requests encountered access errors. These sources support the follow-up queue. The San Antonio and Houston official websites link public media hosts, whose player availability remained unverified in the signed-out check. [Gabon map extract](https://download.geofabrik.de/africa/gabon.html) · [Haifa archive](https://lldmnews.com/3051-2/) · [Worldwide queue](worldwide-queue.json)
+
+### Jalisco and regional verification
+
+The Jalisco pass compared public worship profiles against the INEGI registry. Twelve new street-level listings include Colotlán, Mezcala, Ocotlán · San Felipe, Atotonilco el Alto, San Miguel el Alto, San José del Valle, and distinct sites in Guadalajara, Tonalá and Zapopan. Ten have tested directions. Sayula, Encarnación de Díaz and Zapopan · Nuevo Vergel now have approximate venue pins, with routes held while the public entrance is checked. Coyula and Tonalá · Jalisco I Sección remain in review because their recorded addresses or points differ. [Mexico venue review](mexico-venue-review.json) · [Tonalá · Jalisco IV profile](https://www.google.com/maps?cid=14361045264898820501) · [Ocotlán · San Felipe profile](https://www.google.com/maps?cid=8201709044404901697)
+
+The District 1 recording and named worship profile identify Medellín · 7 de Mayo at the same OpenStreetMap footprint as the La Pradera lead. Its existing recording now appears on that congregation's detail page. Signed-out directions also worked for Chimaltenango and Villa Nueva. Turín · Moncalieri gained a pin and directions, and Milan's congregation page confirmed Via Melchiorre Gioia 86. [7 de Mayo worship point](https://www.openstreetmap.org/way/279258702) · [Villa Nueva approach](https://www.openstreetmap.org/way/50877778) · [Milan civic dataset](https://dati.comune.milano.it/dataset/ds634-numeri-civici-coordinate)
+
+The Pennsylvania and Tennessee pass screened 121,949 IRS records. Allentown, Lancaster, Philadelphia, Memphis and Nashville · Pegram have GeoNames locality pins backed by named worship profiles and denomination references. Numbered routes returned for all five. Their street pins and directions remain in review pending independent civic points. Reading, Pittsburgh, Hancock Street in Philadelphia and Clarksville have separate follow-up records. [IRS exempt organizations extract](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf) · [Memphis congregation report](https://lldmnews.com/4755-2/) · [Worldwide queue](worldwide-queue.json)
+
+Twelve recordings advanced on signed-out mobile. The app credits the local publishers in Curitiba, Rio de Janeiro, Milan, Turin, Berlin and Nashville, and the national publishers for a Brazil hymn and a joint Paris–Lyon greeting. The six-municipality IBGE scan reviewed 1,336,045 address rows and recorded 16 name matches. The matches still need current LLDM venue corroboration. The Loma Larga archive photo shows the historic temple. Its current worship occupancy remains unverified. The London and Québec exact-address image files were unavailable for visual review. [Curitiba hymn](https://www.facebook.com/100068493614724/videos/2520686921365268/) · [Turin recording](https://www.facebook.com/reel/3009108205908267/) · [Nashville recording](https://www.facebook.com/reel/3642835715930129/) · [Worldwide queue](worldwide-queue.json)
+
+### Cancún, Veracruz, and international verification
+
+Cancún · Región 63 and Región 210 have distinct denomination-linked worship profiles and INEGI registrations. Tested public location codes supply directions for both and for Región 97, Región 231, and Cozumel · San Gervasio. The Región 231 pin uses the registry coordinates near the current named worship profile and the archived facade. Xalapa · Álvaro Obregón and Veracruz · Francisco Canal each have a mapped worship point near the public registry pin and a licensed photo. Xalapa's directions returned a service error. The Veracruz records give three different street numbers. Both use approximate pins while directions are checked. [Región 231 profile](https://www.google.com/maps/search/?api=1&query=La+Luz+Del+Mundo+Reg+231+Canc%C3%BAn+Quintana+Roo&query_place_id=ChIJWfCImGssTI8R0BhfSUyce_g) · [Xalapa worship point](https://www.openstreetmap.org/node/2961908243) · [Veracruz worship point](https://www.openstreetmap.org/node/6421442960)
+
+East Boston, Silver Spring and Quincy gained new listings with tested directions. Washington, D.C. now uses the verified Rhode Island Avenue NE venue on its existing listing. Silver Spring, Quincy and Washington have dated exterior photos. The available East Boston photo shows a cross-like brick detail, so the venue remains in the photo queue for another angle. [U.S. map review](us-venue-review.json) · [Quincy photo](https://commons.wikimedia.org/wiki/File:La_Luz_del_Mundo,_Quincy,_Florida.jpg) · [Washington photo](https://commons.wikimedia.org/wiki/File:LLDM_Washington_DC.jpg)
+
+Guayaquil, Córdoba and Valencia Centro have tested directions. Six recordings played in signed-out mobile Chromium. They include two each from Durán and Dondo, a Barcelona greeting, and a Sofala outreach recording credited to the Africa jurisdiction. Dondo retains the city pin because the proposed worship point and its named clinic differ by about 1 km. The recurring public stream for National City remains open in the queue. [Durán hymn](https://www.facebook.com/100083037106921/videos/412159284519004/) · [Dondo anniversary](https://www.facebook.com/100080351985310/videos/301303362268246/) · [Sofala outreach](https://www.facebook.com/100094155125118/videos/1654636065202901/) · [Worldwide queue](worldwide-queue.json)
 
 ### Congregation, playback and photo review
 
@@ -218,6 +254,16 @@ Ten additional DENUE matches have evidence from local directories or the LLDM ne
 
 
 ### United States venue and source review
+
+The reusable IRS scan read all 53 downloads linked by the November 16, 2026 extract page. These cover the 50 states, the District of Columbia, Puerto Rico and the international file. The scan processed 1,984,891 rows and returned 243 unique name matches. The file keeps organization names, EINs, cities, source files and flags for similar names or administrative records. Public worship sightings and independently sourced venue points are checked separately. For example, the National City entity matches the congregation name and city, and its mailing street differs from the published worship address. [IRS exempt organizations extract](https://www.irs.gov/charities-non-profits/exempt-organizations-business-master-file-extract-eo-bmf) · [Discovery script](../scripts/discover-irs.py)
+
+Run the scan with state or regional CSV files from the same release.
+
+```sh
+python3 scripts/discover-irs.py --release 2026-11-16 eo_*.csv > irs-candidates.json
+```
+
+Keep the downloaded files and the generated leads outside the public directory. The scanner groups matching records by EIN and retains their source filenames. Review matching names and address-for-service roles before looking for a current congregation or worship entrance.
 
 The November 29 Geofabrik worship layers yielded 29 named features across 11 state extracts. The review added 11 congregations and found four features already represented in the directory. The other 14 are tracked with their affiliation or venue gaps. Ten added listings have corroborated street addresses. Nine of these addresses also matched the U.S. Census geocoder. Two named venue listings corroborate Port Arthur's highway address, and its OpenStreetMap point provides the approximate pin. Henderson uses the city point because the congregation page establishes the locality and the street evidence remains unresolved. [Geofabrik United States extracts](https://download.geofabrik.de/north-america/us.html) · [U.S. Census geocoder](https://geocoding.geo.census.gov/) · [Port Arthur venue listing](https://www.mapquest.com/us/texas/la-luz-del-mundo-port-arthur-texas-652586929) · [Henderson congregation](https://www.facebook.com/lldm.henderson.NV/)
 

@@ -35,7 +35,7 @@ function fitPins(map, points) {
   map.fitBounds(bounds, { padding: 55, maxZoom: points.length === 1 ? 10 : 13, duration: 0 })
 }
 
-export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
+export default function ChurchMap({ churches, onSelect, favorite, now, demo, camera }) {
   const container = useRef(null)
   const map = useRef(null)
   const lastPositions = useRef(null)
@@ -56,7 +56,7 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
       setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href)
       instance = new LibreMap({
         container: container.current, style, center, zoom: 0.65,
-        minZoom: 0.5, maxZoom, dragRotate: false,
+        minZoom: -2, maxZoom, renderWorldCopies: false, dragRotate: false,
         pitchWithRotate: false, touchPitch: false, scrollZoom: false, attributionControl: false,
       })
       instance.touchZoomRotate.disableRotation()
@@ -86,8 +86,10 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
       properties: { slug: church.slug },
     })))
     const markers = new Map()
+    const positions = points.map(church => [church.slug, church.longitude, church.latitude].join(':')).join(';')
 
     function renderPins() {
+      camera.current = { positions, center: instance.getCenter(), zoom: instance.getZoom() }
       const bounds = instance.getBounds()
       const visible = index.getClusters([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()], Math.floor(instance.getZoom()))
       const keep = new Set()
@@ -127,9 +129,9 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
       paintPins(buttons.current, pinState.current)
     }
 
-    const positions = points.map(church => [church.slug, church.longitude, church.latitude].join(':')).join(';')
     if (lastPositions.current !== positions) {
-      fitPins(instance, points)
+      if (camera.current?.positions === positions) instance.jumpTo(camera.current)
+      else fitPins(instance, points)
       lastPositions.current = positions
     }
     renderPins()
@@ -141,7 +143,7 @@ export default function ChurchMap({ churches, onSelect, favorite, now, demo }) {
       markers.forEach(marker => marker.remove())
       buttons.current.clear()
     }
-  }, [churches, fallback])
+  }, [churches, fallback, camera])
 
   useEffect(() => {
     paintPins(buttons.current, pinState.current)

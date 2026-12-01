@@ -45,6 +45,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(malabo.destinations.map(destination => destination.url), [
     'https://www.facebook.com/reel/1521010919525711/',
     'https://www.facebook.com/reel/2156337898269738/',
+    'https://www.facebook.com/61553222822488/videos/382008304914467/',
   ])
   const israel = pilotDirectory.churches.filter(church => church.country_code === 'IL')
   assert.deepEqual(israel.map(church => church.slug).sort(), ['il-nazareth', 'il-tel-aviv'])
@@ -210,7 +211,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   }
   const spain = pilotDirectory.churches.filter(church => church.country_code === 'ES')
   assert.equal(spain.length, 45)
-  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 36)
+  assert.equal(spain.filter(church => church.address && church.precision === 'street').length, 38)
   assert.equal(spain.find(church => church.slug === 'es-fuengirola').precision, 'street')
   const barcelona = spain.find(church => church.slug === 'es-barcelona')
   assert.equal(barcelona.precision, 'street')
@@ -241,7 +242,13 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(oldKentRoad.address, '155 Old Kent Road, London SE1 5UT')
   assert.ok(oldKentRoad.sources.some(source => source.url === 'https://www.openstreetmap.org/way/455961865'))
   assert.deepEqual(oldKentRoad.schedules, [])
-  assert.deepEqual(oldKentRoad.destinations.map(link => link.url), ['https://www.facebook.com/reel/2330146904409238/'])
+  assert.equal(churchPhotoFor(oldKentRoad).author, 'Stephen Richards')
+  assert.equal(churchPhotoFor(oldKentRoad).year, '2013')
+  assert.deepEqual(oldKentRoad.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/2330146904409238/',
+    'https://www.facebook.com/TlotwUK/videos/931771472823743/',
+    'https://www.facebook.com/watch/?v=1804450660985674',
+  ])
   const auckland = pilotDirectory.churches.find(church => church.slug === 'nz-auckland')
   assert.equal(auckland.time_zone, 'Pacific/Auckland')
   assert.equal(auckland.precision, 'locality')
@@ -265,6 +272,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(paris.destinations.map(link => link.url), [
     'https://www.facebook.com/reel/791956636802552/',
     'https://www.facebook.com/reel/1690521569041352/',
+    'https://www.facebook.com/reel/726562487138294/',
+    'https://www.facebook.com/reel/2522202258249565/',
   ])
   const warsaw = pilotDirectory.churches.find(church => church.slug === 'pl-varsovia')
   assert.equal(warsaw.name, 'Varsovia')
@@ -330,6 +339,12 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const recordingIds = new Set([
     replay.id, puertoReplay.id, baptismReplay.id, madridRecording.id,
     nationalCityRecording.id, nationalCityArchive.id,
+    'br-curitiba-revelation-recording', 'br-curitiba-calvary-recording',
+    'br-rio-reflection-part-one-recording', 'br-rio-reflection-part-two-recording', 'br-rio-reflection-part-three-recording',
+    'lldm-brazil-louvo-tua-vontade-recording', 'it-milan-centenary-recording',
+    'it-turin-december-2024-recording', 'it-turin-po-hymn-recording',
+    'us-tn-pegram-nashville-choir-recording',
+    'de-berlin-november-2023-testimony-recording', 'lldm-france-paris-lyon-new-year-recording',
     'br-rio-anniversary-recording', 'br-rio-baptism-talk-recording', 'br-curitiba-greeting-recording', 'br-curitiba-choir-recording',
     'lldm-brazil-centennial-choir', 'lldm-brazil-encontro-choir', 'lldm-nicaragua-choir-replay',
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
@@ -359,9 +374,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'co-bello-metropolitan-choir-rehearsal-recording',
     'nz-auckland-centennial-recording', 'nz-auckland-anniversary-recording', 'nz-auckland-11th-anniversary-recording',
     'gb-lewisham-history-recording', 'gb-old-kent-road-centennial-recording',
+    'gb-old-kent-road-april-2026-recording', 'gb-old-kent-road-centennial-testimony-recording',
     'ca-surrey-may-service-recording', 'ca-quebec-anniversary-recording', 'ca-ottawa-choir-recording',
     'ca-edmonton-alberta-hymn-recording', 'ca-toronto-anniversary-recording', 'ca-toronto-choir-recording',
     'fr-lhay-paris-choir-recording', 'fr-lhay-paris-centennial-recording',
+    'fr-lhay-paris-plus-pres-recording', 'fr-lhay-paris-centennial-gala-recording',
     'be-brussels-outreach-recording', 'de-berlin-anniversary-recording', 'de-berlin-may-2024-recording', 'it-naples-anniversary-recording',
     'be-brussels-july-2026-choir-recording', 'be-brussels-may-2026-greeting-recording',
     'it-naples-august-2021-recording', 'lldm-italy-bari-introduction-recording',
@@ -390,7 +407,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'do-hato-fiesta-recording', 'do-la-romana-baptism-excerpt', 'do-la-romana-ministerial-greeting',
     'ec-ambato-congregation-recording', 'ec-esmeraldas-public-clip', 'ec-guayaquil-sunday-school-excerpt',
     'ec-esmeraldas-gathering-recording', 'lldm-colombia-medellin-7-de-mayo-recording',
-    'ec-duran-reading-recording', 'lldm-ecuador-benevolence-reflection',
+    'ec-duran-reading-recording', 'ec-duran-children-hymn-recording', 'ec-duran-year-end-2022-recording', 'lldm-ecuador-benevolence-reflection',
     'ec-machala-24-greeting-recording', 'lldm-ecuador-november-broadcast-replay',
     'lldm-ecuador-november-replay', 'lldm-ecuador-worship-excerpt',
     'pa-la-chorrera-choir-recording', 'pa-david-anniversary-recording', 'pa-las-garzas-greeting-recording',
@@ -414,8 +431,13 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'bz-pomona-english-song-recording', 'bz-santa-elena-english-song-recording',
     'bz-orange-walk-invitation-recording', 'lldm-belize-anniversary-recording',
     'pr-guayama-anniversary-recording', 'pr-ponce-hymn-recording', 'pr-ponce-greeting-recording',
+    'pr-guayama-believe-in-jesus-recording', 'pr-guayama-2019-visit-recording', 'pr-guayama-2025-birthday-recording',
     'mx-bc-tijuana-valle-dorado-song-recording', 'mx-bc-tijuana-camino-verde-bienaventurados-recording',
     'gq-bata-sunday-school-excerpt', 'gq-bata-temple-inauguration-recording', 'gq-bata-history-recording',
+    'gq-bata-presentation-recording', 'gq-ela-nguema-day-of-joy-recording', 'lldm-africa-un-grande-honor-recording',
+    'gq-bata-centenary-art-recording', 'lldm-bata-africa-centenary-recording',
+    'bo-santa-cruz-palmira-greeting-recording', 'bo-el-alto-la-paz-temple-anniversary-recording',
+    'bz-benque-viejo-congregation-recording', 'lldm-belize-santa-cena-2022-recording',
     'gq-ela-nguema-choir-recording', 'gq-ela-nguema-history-recording',
     'lldm-bata-africa-outreach-recording',
     'gq-timbabe-choir-recording', 'gq-niefang-mongo-bible-study-recording', 'lldm-malabo-anniversary-recording',
@@ -449,7 +471,8 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'lldm-spain-tenerife-june-2024-service-recording', 'lldm-spain-tenerife-august-2026-welcome-recording',
     'lldm-italy-bari-hymnbook-recording', 'lldm-malabo-may-2026-baptism-recording',
     'lldm-gabon-libreville-hymn-recording',
-    'mz-dondo-choir-rehearsal-recording',
+    'mz-dondo-choir-rehearsal-recording', 'mz-dondo-fellowship-recording', 'mz-dondo-ninth-anniversary-recording',
+    'lldm-mozambique-sofala-outreach-recording', 'es-barcelona-may-2024-greeting-recording',
     'co-antioquia-santa-fe-de-antioquia-greeting-recording',
     'co-antioquia-san-carlos-greeting-recording',
   ])
@@ -657,11 +680,13 @@ test('Latin American venue listings distinguish directions, area pins and public
 })
 
 test('Florida names the corroborated addresses, marks Pensacola approximate and credits Tampa recordings by city', () => {
-  assert.equal(floridaCongregations.length, 6)
+  assert.equal(floridaCongregations.length, 7)
   const addresses = new Map([
     ['us-fl-bradenton', '1202 Manatee Ave E, Bradenton, FL 34208'],
     ['us-fl-miami', '815 SW 12th Ave, Miami, FL 33130'],
     ['us-fl-orlando', '6415 Winegard Rd, Orlando, FL 32809'],
+    ['us-fl-pensacola', '6 E Johnson Ave, Pensacola, FL 32534'],
+    ['us-fl-quincy', '2489 Pat Thomas Pkwy, Quincy, FL 32351'],
     ['us-fl-lake-worth-beach', '231 N Federal Hwy, Lake Worth Beach, FL 33460'],
     ['us-fl-tampa-busch', '1919 E Busch Blvd, Tampa, FL 33612'],
   ])
@@ -672,7 +697,13 @@ test('Florida names the corroborated addresses, marks Pensacola approximate and 
     assert.equal(church.address, addresses.get(church.slug))
     assert.equal(church.time_zone, church.slug === 'us-fl-pensacola' ? 'America/Chicago' : 'America/New_York')
     assert.deepEqual(church.schedules, [])
-    assert.ok(church.sources.some(source => source.url.startsWith('https://geocoding.geo.census.gov/')))
+    if (church.slug === 'us-fl-quincy') {
+      const photo = churchPhotoFor(church)
+      assert.equal(photo.year, '2026')
+      assert.ok(church.sources.some(source => source.url === photo.source))
+    } else {
+      assert.ok(church.sources.some(source => source.url.startsWith('https://geocoding.geo.census.gov/')))
+    }
     for (const target of church.destinations) {
       assert.equal(target.kind, 'watch')
       assert.equal(target.state, 'ended')
@@ -833,10 +864,14 @@ test('Colombia attributes street and locality estimates and credits the district
   const districtRecording = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-colombia-bucaramanga-norte-recording')
   assert.equal(districtRecording.publisher, 'La Luz del Mundo · Distrito 7 Colombia')
   assert.equal(districtRecording.state, 'ended')
-  const medellinRecording = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-colombia-medellin-7-de-mayo-recording')
-  assert.equal(medellinRecording.publisher, 'La Luz del Mundo · Distrito 1 Colombia')
+  const sevenMay = pilotDirectory.churches.find(church => church.slug === 'co-medellin-7-de-mayo')
+  const medellinRecording = sevenMay.destinations.find(destination => destination.id === 'lldm-colombia-medellin-7-de-mayo-recording')
+  assert.equal(medellinRecording.url, 'https://www.facebook.com/reel/1074360033663152/')
+  assert.ok(sevenMay.sources.some(source => source.url === medellinRecording.url))
+  assert.ok(!pilotDirectory.broadcasts.some(destination => destination.id === medellinRecording.id))
   assert.equal(medellinRecording.state, 'ended')
   for (const [slug, address, osmId] of [
+    ['co-medellin-7-de-mayo', '797M+MJ, Medellín, Antioquia, Colombia', '279258702'],
     ['co-medellin-moravia', '7CHM+C5, Medellín, Antioquia, Colombia', '174389079'],
     ['co-popayan', 'FCQF+JF, Popayán, Cauca, Colombia', '65478745'],
   ]) {
@@ -845,7 +880,6 @@ test('Colombia attributes street and locality estimates and credits the district
     assert.equal(church.precision, 'street')
     assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/way/${osmId}`))
   }
-  assert.equal(pilotDirectory.churches.some(church => church.slug === 'co-medellin-7-de-mayo'), false)
 })
 
 test('Mozambique distinguishes tested directions and locality pins from regional recordings', () => {
@@ -897,7 +931,7 @@ test('Equatorial Guinea keeps corroborated directions and area estimates distinc
   assert.equal(elaNguema.address, 'QR42+46, Malabo, Guinea Ecuatorial')
   assert.equal(elaNguema.precision, 'street')
   assert.equal(elaNguema.position_attribution, 'osm')
-  assert.equal(elaNguema.destinations.length, 2)
+  assert.equal(elaNguema.destinations.length, 3)
   const bata = churches.get('gq-bata')
   assert.equal(bata.address, 'VQ4Q+GHW, Bata, Guinea Ecuatorial')
   assert.equal(bata.precision, 'street')
@@ -923,6 +957,9 @@ test('Equatorial Guinea keeps corroborated directions and area estimates distinc
     }
   }
   assert.equal(pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-malabo-anniversary-recording').state, 'ended')
+  const regionalChoir = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-africa-un-grande-honor-recording')
+  assert.equal(regionalChoir.state, 'ended')
+  assert.equal(regionalChoir.publisher, 'La Luz del Mundo · Ela Nguema')
 })
 
 test('Puerto Rico keeps the two worship locations approximate and links local recordings', () => {
@@ -947,6 +984,9 @@ test('Puerto Rico keeps the two worship locations approximate and links local re
   assert.equal(ponce.address, undefined)
   assert.deepEqual(guayama.destinations.map(link => link.url), [
     'https://www.facebook.com/reel/552735407912930/', 'https://www.facebook.com/reel/1576968999691609/',
+    'https://www.facebook.com/LldmPuertoRico/videos/m%C3%A1s-el-que-cree-en-jes%C3%BAs-en-memoria-de-dios-estar%C3%A1/2154791964601346/',
+    'https://www.facebook.com/LldmPuertoRico/videos/2565167963777085/',
+    'https://www.facebook.com/reel/1052007146778975/',
   ])
   assert.equal(ponce.destinations.length, 3)
   assert.equal(ponce.destinations[0].url, 'https://www.facebook.com/reel/307320173943678/')
@@ -979,9 +1019,13 @@ test('Belize separates approximate church locations from national videos and loc
   assert.notEqual(churches.get('bz-pomona').longitude, churches.get('bz-dangriga').longitude)
   assert.equal(churches.get('bz-san-pedro').latitude, 17.91598)
   assert.equal(churches.get('bz-belize-city').destinations.length, 0)
+  assert.equal(churches.get('bz-benque-viejo').destinations[0].url, 'https://www.facebook.com/reel/7859056154218548/')
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.id.startsWith('lldm-belize-'))
-  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown']])
+  assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [
+    ['watch', 'ended'], ['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown'],
+  ])
   assert.equal(broadcasts[0].url, 'https://www.facebook.com/reel/1211529287224459/')
+  assert.equal(broadcasts[2].label, 'Video breve · Santa Cena 2022')
 })
 
 test('Uruguay keeps the Montevideo sites distinct and preserves the Paysandú locality estimate', () => {
@@ -1081,7 +1125,7 @@ test('Argentina keeps the capital and provincial Buenos Aires congregations dist
 test('Bolivia separates verified directions, neighborhood pins and recorded events', () => {
   const churches = new Map(pilotDirectory.churches.filter(church => church.country_code === 'BO')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 12)
+  assert.equal(churches.size, 13)
   for (const church of churches.values()) {
     assert.ok(hasMapPoint(church))
     assert.equal(church.time_zone, 'America/La_Paz')
@@ -1097,6 +1141,13 @@ test('Bolivia separates verified directions, neighborhood pins and recorded even
   assert.equal(lasBrisas.precision, 'street')
   assert.equal(lasBrisas.position_attribution, 'osm')
   assert.equal(lasBrisas.destinations[0].id, 'bo-las-brisas-sunday-school-excerpt')
+  const palmira = churches.get('bo-santa-cruz-palmira')
+  assert.equal(palmira.locality, 'Santa Cruz de la Sierra')
+  assert.equal(palmira.precision, 'locality')
+  assert.equal(palmira.address, undefined)
+  assert.notEqual(palmira.latitude, lasBrisas.latitude)
+  assert.ok(palmira.sources.some(source => source.url === 'https://www.openstreetmap.org/node/415163462'))
+  assert.equal(churches.get('bo-el-alto').destinations[1].url, 'https://www.facebook.com/reel/1524078477938542/')
   const reviewedRoutes = new Map([
     ['bo-beni-riberalta', 'XXH4+5M7, Riberalta, Bolivia'],
     ['bo-beni-trinidad', '54FP+W3F, Trinidad, Bolivia'],
@@ -1134,7 +1185,7 @@ test('Bolivia separates verified directions, neighborhood pins and recorded even
     assert.deepEqual(church.destinations.map(destination => destination.url), [url])
   }
   assert.equal(churches.has('bo-montero'), false)
-  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 13)
+  assert.equal([...churches.values()].flatMap(church => church.destinations).length, 15)
   const broadcasts = pilotDirectory.broadcasts.filter(destination => destination.publisher === 'La Luz del Mundo · Bolivia')
   assert.deepEqual(broadcasts.map(({ kind, state }) => [kind, state]), [
     ['watch', 'ended'], ['watch', 'ended'], ['channel', 'unknown'],
@@ -1234,6 +1285,7 @@ test('Ecuador uses approximate pins and separates known recordings from the nati
     ['ec-azuay-cuenca', '4X2F+7W5, Cuenca, Ecuador'],
     ['ec-cotopaxi-la-mana', '3Q7G+8Q, La Maná, Ecuador'],
     ['ec-guayas-daule', '42VC+R6, Daule, Ecuador'],
+    ['ec-guayas-guayaquil', 'R32G+V9Q, Guayaquil, Ecuador'],
     ['ec-loja', '2QHP+GJP, Loja, Ecuador'],
     ['ec-los-rios-babahoyo', '5FRQ+CP7, Babahoyo, Ecuador'],
     ['ec-los-rios-quevedo', '2G6H+PP2, Quevedo, Ecuador'],
@@ -1302,7 +1354,8 @@ test('Brazil displays corroborated directions and keeps locality pins and record
     assert.equal(church.precision, 'locality')
     assert.equal(church.address, undefined)
   }
-  const [curitibaRecording, curitibaChoir, curitibaArchive] = curitiba.destinations
+  const [curitibaRecording, curitibaChoir] = curitiba.destinations
+  const curitibaArchive = curitiba.destinations.find(link => link.kind === 'channel')
   assert.equal(curitibaRecording.kind, 'watch')
   assert.equal(curitibaRecording.state, 'ended')
   assert.match(curitibaRecording.url, /\/379884930547736\/$/)
@@ -1319,7 +1372,8 @@ test('Brazil displays corroborated directions and keeps locality pins and record
   const countryRecordings = brazilLinks.filter(link => link.kind === 'watch')
   assert.deepEqual(countryRecordings.map(link => link.id).sort(), [
     'lldm-brazil-aflicao-recording', 'lldm-brazil-brasilia-hymn-recording', 'lldm-brazil-centennial-choir',
-    'lldm-brazil-centennial-testimony-recording', 'lldm-brazil-encontro-choir', 'lldm-brazil-salvador-testimony-recording',
+    'lldm-brazil-centennial-testimony-recording', 'lldm-brazil-encontro-choir',
+    'lldm-brazil-louvo-tua-vontade-recording', 'lldm-brazil-salvador-testimony-recording',
   ])
   assert.ok(countryRecordings.every(link => link.state === 'ended'))
   assert.equal(brazilLinks.find(link => link.id === 'lldm-brazil-brasilia-hymn-recording').publisher,
@@ -1521,7 +1575,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 41)
+  assert.equal(churches.size, 42)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
 
   const reviewedDirections = [
@@ -1541,6 +1595,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     ['sv-usulutan', '8HV4+8JP, Usulután, El Salvador', 'way/169406276'],
     ['sv-sonsonate-san-genaro', 'P7M9+HP9, Sonsonate, El Salvador', 'way/386534213'],
     ['sv-chirilagua', '6VC6+MFP, Chirilagua, El Salvador', 'way/741088077'],
+    ['sv-loma-larga', '622J+8J8, Loma Larga, El Salvador', 'way/379397018'],
     ['sv-yayantique-la-joya', 'FX88+J9, Yayantique, El Salvador', 'way/835877606'],
   ]
   for (const [slug, address, osmId] of reviewedDirections) {
@@ -1580,6 +1635,9 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const laJoya = churches.get('sv-yayantique-la-joya')
   assert.deepEqual(laJoya.destinations, [])
   assert.ok(laJoya.sources.some(source => source.url === 'https://www.openstreetmap.org/node/6024131275'))
+  const lomaLarga = churches.get('sv-loma-larga')
+  assert.equal(churchPhotoFor(lomaLarga).author, 'Peter Parker')
+  assert.equal(churchPhotoFor(lomaLarga).year, '2010')
   const baptisms = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-national-baptism-replay')
   assert.equal(baptisms.url, 'https://www.facebook.com/reel/741216672386546/')
   assert.equal(baptisms.state, 'ended')
@@ -1743,9 +1801,8 @@ test('Spain publishes corroborated directions and keeps uncertain venues and isl
   assert.equal(berriozar.locality, 'Berriozar')
   assert.equal(berriozar.address, 'Calle Lekoartea 11, 31013 Berriozar')
   assert.equal(valencia.address, 'Camí de Montcada 37, 46009 València')
-  assert.equal(churches.get('es-valencia').address, undefined)
   assert.equal(churches.get('es-almeria').address, 'Carretera de Níjar 36, Los Molinos, 04006 Almería')
-  assert.equal([...churches.values()].filter(church => church.address).length, 36)
+  assert.equal([...churches.values()].filter(church => church.address).length, 38)
   for (const [slug, address] of [
     ['es-granada', 'Calle Ziríes 1, 18005 Granada'],
     ['es-motril', 'Calle Santísimo 27, 18600 Motril'],
@@ -1755,6 +1812,7 @@ test('Spain publishes corroborated directions and keeps uncertain venues and isl
     ['es-badajoz', 'Camino de Madre Vieja 29, 06006 Badajoz'],
     ['es-alcazar-de-san-juan', 'Calle Recreo 55, 13600 Alcázar de San Juan'],
     ['es-el-ejido', 'Calle Semillero 9, 04700 El Ejido'],
+    ['es-valencia', 'Carrer del Puigcampana 19, 46013 València'],
   ]) {
     const church = churches.get(slug)
     assert.equal(church.address, address)
@@ -1762,6 +1820,7 @@ test('Spain publishes corroborated directions and keeps uncertain venues and isl
     assert.equal(church.position_attribution, 'cartociudad')
   }
   for (const [slug, address] of [
+    ['es-cordoba', 'V6M4+XF, Córdoba, España'],
     ['es-lorca', 'M79X+Q5, Lorca, Murcia, España'],
     ['es-santander', 'C524+6H, Guarnizo, El Astillero, España'],
     ['es-tarancon', '2X5V+VG, Tarancón, Cuenca, España'],
@@ -1844,6 +1903,21 @@ test('the denomination gallery supports locality pins and separately corroborate
   assert.equal(madero.address, 'Cecilio Guzmán Calle 15 506, Heriberto Kehoe, 89510 Ciudad Madero, Tamaulipas')
   assert.ok(madero.sources.some(source => new URL(source.url).hostname === 'www.lldmcentenario.org'))
   assert.deepEqual(madero.destinations, [])
+  for (const [slug, address, county] of [
+    ['us-pa-allentown', '114 N 13th St, Allentown, PA 18102', '42077'],
+    ['us-pa-lancaster', '148 Locust St, Lancaster, PA 17602', '42071'],
+    ['us-pa-philadelphia', '900 W Lehigh Ave, Philadelphia, PA 19133', '42101'],
+    ['us-tn-memphis', '3310 Raleigh Millington Rd, Memphis, TN 38128', '47157'],
+    ['us-tn-pegram', '8663 Old Charlotte Pike, Pegram, TN 37143', '47037'],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church?.address, address)
+    assert.equal(church.precision, 'street')
+    assert.ok(church.sources.some(source => source.url === `https://www2.census.gov/geo/tiger/TIGER2025/EDGES/tl_2025_${county}_edges.zip`))
+  }
+  const saltLake = churches.get('us-ut-salt-lake-city')
+  assert.equal(churchPhotoFor(saltLake).author, 'Stephaniet')
+  assert.equal(churchPhotoFor(saltLake).year, '2013')
   const providence = churches.get('us-ri-providence')
   assert.equal(providence.precision, 'locality')
   assert.equal(providence.address, undefined)
@@ -1868,20 +1942,34 @@ test('the denomination gallery supports locality pins and separately corroborate
   assert.deepEqual(rome.destinations, [])
   const milan = churches.get('it-milan')
   assert.equal(milan.locality, 'Milano')
-  assert.equal(milan.address, 'F6R3+JG, Milano, Italia')
+  assert.equal(milan.address, 'Via Melchiorre Gioia 86, 20125 Milano MI, Italia')
   assert.equal(milan.precision, 'street')
   assert.equal(milan.position_attribution, 'osm')
   assert.equal(milan.time_zone, 'Europe/Rome')
   assert.ok(milan.sources.some(source => source.url === 'https://dati.comune.milano.it/dataset/ds634-numeri-civici-coordinate'))
   assert.deepEqual(milan.schedules, [])
-  assert.deepEqual(milan.destinations, [])
+  assert.deepEqual(milan.destinations.map(link => link.url), ['https://www.facebook.com/reel/1767744660600423/'])
+  const turin = churches.get('it-turin-moncalieri')
+  assert.equal(turin.address, 'Corso Fratelli Rosselli 2, 10024 Moncalieri TO, Italia')
+  assert.equal(turin.precision, 'street')
+  assert.equal(turin.position_attribution, 'osm')
+  assert.ok(turin.sources.some(source => source.url === 'https://www.openstreetmap.org/way/58779942'))
+  assert.deepEqual(turin.destinations.map(link => link.url), [
+    'https://www.facebook.com/reel/3009108205908267/',
+    'https://www.facebook.com/reel/543082951526982/',
+  ])
   const berlin = churches.get('de-berlin')
   assert.equal(berlin.precision, 'locality')
   assert.equal(berlin.address, undefined)
   assert.deepEqual(berlin.destinations.map(link => link.url), [
     'https://www.facebook.com/reel/1265126835690023/',
     'https://www.facebook.com/reel/758433349735975/',
+    'https://www.facebook.com/reel/347637124522637/',
   ])
+  const franceGreeting = pilotDirectory.broadcasts.find(link => link.id === 'lldm-france-paris-lyon-new-year-recording')
+  assert.equal(franceGreeting.publisher, 'La Lumière du Monde · Francia')
+  assert.equal(franceGreeting.url, 'https://www.facebook.com/reel/1288354843058321/')
+  assert.equal(franceGreeting.state, 'ended')
   for (const [slug, url] of [
     ['ch-geneva-vernier', 'https://www.facebook.com/reel/407944055390773/'],
     ['ch-geneva-vernier', 'https://www.facebook.com/reel/1198185285185163/'],
@@ -1954,6 +2042,8 @@ test('Canadian listings keep verified directions and signed-out viewing availabi
   const quebec = churches.get('ca-qc-quebec-city')
   assert.equal(quebec.precision, 'street')
   assert.equal(quebec.address, '98 Rue Saint-Jean, Québec, QC G1R 1N5')
+  assert.equal(churchPhotoFor(quebec).author, 'Jeangagnon')
+  assert.equal(churchPhotoFor(quebec).year, '2022')
   assert.deepEqual(quebec.destinations.map(link => link.url), ['https://www.facebook.com/reel/2063851941196023/'])
   assert.equal(churches.get('us-wa-vancouver').country_code, 'US')
   assert.deepEqual(montreal.destinations, [])
@@ -2148,6 +2238,8 @@ test('the Mexico registry keeps locality points, numbered venues and border time
     'mx-ver-coatepec', 'mx-gto-silao', 'vallejo', 'us-ny-queens', 'us-ny-brooklyn-sunset-park',
     'us-ca-alameda', 'us-or-portland', 'us-ca-orange',
     'mx-chis-tapachula', 'mx-col-manzanillo-hermosa-provincia', 'mx-roo-cancun-region-231',
+    'mx-ver-xalapa-alvaro-obregon', 'mx-ver-veracruz-francisco-canal', 'us-dc-washington',
+    'us-fl-quincy', 'us-md-silver-spring-georgia-avenue',
     'us-tx-houston-central', 'sv-san-salvador-belen',
   ]) {
     const photo = churchPhotoFor(churches.get(slug))
@@ -2386,15 +2478,39 @@ test('the Mexico registry keeps locality points, numbered venues and border time
   assert.equal([...churches.values()].filter(church => church.locality === 'Fresnillo' && church.region === 'Zacatecas, México').length, 1)
   assert.equal(churches.get('mx-ags-aguascalientes-ojocaliente-iii').address, 'San Pedro 612, Ojocaliente III, 20196 Aguascalientes, Aguascalientes')
   assert.equal(churches.get('mx-col-armeria-lazaro-cardenas').address, 'Calle Cuauhtémoc 365, Lázaro Cárdenas, Ciudad de Armería, Colima')
+  for (const [slug, address] of [
+    ['mx-jal-colotlan', '4P6P+4F, Colotlán, Jalisco, México'],
+    ['mx-jal-atotonilco-el-alto', 'GFXR+8R, Atotonilco el Alto, Jalisco, México'],
+    ['mx-jal-tonala-jalisco-cuarta-seccion', 'Avenida San Gaspar 335, Tonalá, Jalisco, México'],
+    ['mx-jal-san-jose-del-valle', 'Calle Pinos 1, San José del Valle, Tlajomulco de Zúñiga, Jalisco, México'],
+    ['mx-jal-guadalajara-tetlan', 'Calle Marcelino Rentería 4317, Guadalajara, Jalisco, México'],
+    ['mx-jal-guadalajara-maestro-aaron-joaquin', undefined],
+    ['mx-jal-sayula', undefined],
+    ['mx-jal-encarnacion-de-diaz', undefined],
+  ]) {
+    const church = churches.get(slug)
+    assert.equal(church.address, address)
+    assert.equal(church.precision, 'street')
+    assert.equal(church.position_attribution, 'inegi')
+    assert.equal(church.time_zone, 'America/Mexico_City')
+  }
   const region97 = churches.get('mx-roo-cancun-region-97')
   assert.equal(region97.time_zone, 'America/Cancun')
   assert.equal(region97.precision, 'street')
-  assert.equal(region97.address, undefined)
+  assert.equal(region97.address, '44WM+X3, Cancún, Quintana Roo, México')
   assert.equal(region97.destinations[0].id, 'mx-roo-cancun-region-97-facebook')
   assert.equal(region97.destinations[0].state, 'unknown')
   const region231 = churches.get('mx-roo-cancun-region-231')
-  assert.equal(region231.precision, 'locality')
+  assert.equal(region231.precision, 'street')
+  assert.equal(region231.address, '55H3+MX, Cancún, Quintana Roo, México')
   assert.notEqual(region231.longitude, region97.longitude)
+  assert.equal(churches.get('mx-roo-cancun-region-63').address, '55C9+5Q, Cancún, Quintana Roo, México')
+  assert.equal(churches.get('mx-roo-cancun-region-210').address, '546C+9M, Cancún, Quintana Roo, México')
+  assert.equal(churches.get('mx-roo-cozumel').address, 'F3V7+32, San Miguel de Cozumel, Quintana Roo, México')
+  for (const slug of ['mx-ver-xalapa-alvaro-obregon', 'mx-ver-veracruz-francisco-canal']) {
+    assert.equal(churches.get(slug).precision, 'street')
+    assert.equal(churches.get(slug).address, undefined)
+  }
   assert.deepEqual(churches.get('mx-roo-isla-mujeres').destinations, [])
   assert.equal(churches.get('mx-col-manzanillo').name, 'Manzanillo · Francisco Villa')
   assert.equal(churches.get('mx-col-manzanillo-jalipa').precision, 'locality')
@@ -2418,15 +2534,12 @@ test('Guatemala uses documented localities and distinguishes congregation and pu
   const churches = new Map(pilotDirectory.churches.map(church => [church.slug, church]))
   const guatemala = pilotDirectory.churches.filter(church => church.country_code === 'GT')
   assert.equal(guatemala.length, 29)
-  assert.equal(guatemala.filter(church => church.address).length, 9)
+  assert.equal(guatemala.filter(church => church.address).length, 11)
   assert.ok(guatemala.every(church => hasMapPoint(church) && church.time_zone === 'America/Guatemala'))
-  const chimaltenango = churches.get('gt-chimaltenango')
-  assert.equal(chimaltenango.precision, 'locality')
-  assert.equal(chimaltenango.position_attribution, 'geonames')
-  assert.equal(chimaltenango.address, undefined)
-  assert.ok(chimaltenango.sources.some(source => source.url === 'https://www.geonames.org/3598572/'))
-  assert.deepEqual(chimaltenango.destinations, [])
+  assert.deepEqual(churches.get('gt-chimaltenango').destinations, [])
   const reviewedDirections = [
+    ['gt-chimaltenango', 'M59Q+C3, Chimaltenango, Guatemala', 'way/104289509'],
+    ['gt-villa-nueva', 'GC7G+2WF, Villa Nueva, Guatemala', 'way/50877778'],
     ['gt-barberena', '8J6J+7V, Barberena, Santa Rosa, Guatemala', 'way/163875131'],
     ['gt-alta-verapaz-coban', 'FJ88+27F, Cobán, Guatemala', 'way/1102459510'],
     ['gt-guatemala-ciudad-peronia', 'H9GQ+RFC, Villa Nueva, Guatemala', 'way/1315254032'],
