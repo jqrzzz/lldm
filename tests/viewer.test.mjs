@@ -13,18 +13,25 @@ test('the demo has no viewing destinations and the live label expires locally', 
 })
 
 test('YouTube checks an exact public video and account before asserting live', () => {
+  const now = Date.parse('2026-11-30T14:00:00Z')
   const target = { video_id: 'a1b2c3d4e5f', channel_id: 'UC1234567890123456789012' }
   const video = {
     id: target.video_id, status: { privacyStatus: 'public' },
     snippet: { channelId: target.channel_id, liveBroadcastContent: 'live' },
     liveStreamingDetails: { actualStartTime: '2026-11-30T12:00:00Z' },
   }
-  assert.equal(youtubeState(video, target), 'live')
-  assert.equal(youtubeState(undefined, target), 'unknown')
-  assert.equal(youtubeState({ ...video, status: { privacyStatus: 'unlisted' } }, target), 'unknown')
-  assert.equal(youtubeState({ ...video, liveStreamingDetails: {} }, target), 'unknown')
-  assert.equal(youtubeState(video, { ...target, channel_id: 'some-other-account' }), 'unknown')
-  assert.equal(youtubeState({ ...video, liveStreamingDetails: { ...video.liveStreamingDetails, actualEndTime: '2026-11-30T13:00:00Z' } }, target), 'ended')
+  assert.equal(youtubeState(video, target, now), 'live')
+  assert.equal(youtubeState(undefined, target, now), 'unknown')
+  assert.equal(youtubeState({ ...video, status: { privacyStatus: 'unlisted' } }, target, now), 'unknown')
+  assert.equal(youtubeState({ ...video, liveStreamingDetails: {} }, target, now), 'unknown')
+  assert.equal(youtubeState(video, { ...target, channel_id: 'some-other-account' }, now), 'unknown')
+  assert.equal(youtubeState({ ...video, liveStreamingDetails: { actualStartTime: 'invalid' } }, target, now), 'unknown')
+  assert.equal(youtubeState(video, target, Date.parse('2026-11-30T11:59:00Z')), 'unknown')
+  assert.equal(youtubeState({ ...video, liveStreamingDetails: { ...video.liveStreamingDetails, actualEndTime: '2026-11-30T13:00:00Z' } }, target, now), 'ended')
+  assert.equal(youtubeState({ ...video, liveStreamingDetails: { ...video.liveStreamingDetails, actualEndTime: '2026-11-30T11:00:00Z' } }, target, now), 'unknown')
+  assert.equal(youtubeState({ ...video, snippet: { ...video.snippet, liveBroadcastContent: 'upcoming' }, liveStreamingDetails: {
+    scheduledStartTime: '2026-11-30T15:00:00Z',
+  } }, target, now), 'upcoming')
 })
 
 test('viewer prefers a direct watch link and ranks a fresh live destination first', () => {

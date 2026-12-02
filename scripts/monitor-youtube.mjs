@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { setTimeout as wait } from 'node:timers/promises'
 import pg from 'pg'
 import { checkYouTube, retryDeadline, youtubeState } from '../lib/youtube.mjs'
 
@@ -44,19 +45,33 @@ async function poll(client, key) {
   console.log(`Checked ${ids.length} public YouTube video(s).`)
 }
 
-if (!process.env.MONITOR_DATABASE_URL || !process.env.YOUTUBE_API_KEY) {
-  console.error('Set MONITOR_DATABASE_URL and YOUTUBE_API_KEY for the monitoring worker.')
-  process.exitCode = 1
-} else {
+async function runCheck() {
   const client = new pg.Client({ connectionString: process.env.MONITOR_DATABASE_URL, connectionTimeoutMillis: 5000, statement_timeout: 8000 })
   try {
     await client.connect()
     await poll(client, process.env.YOUTUBE_API_KEY)
+    return true
   } catch (error) {
     // Connection errors may contain deployment details. Only echo our provider diagnostic.
     console.error(error.message.startsWith('YouTube') ? error.message : 'YouTube monitor could not complete its database operations.')
-    process.exitCode = 1
+    return false
   } finally {
     await client.end()
   }
+}
+
+if (!process.env.MONITOR_DATABASE_URL || !process.env.YOUTUBE_API_KEY) {
+  console.error('Set MONITOR_DATABASE_URL and YOUTUBE_API_KEY for the monitoring worker.')
+  process.exitCode = 1
+} else if (process.argv.includes('--watch')) {
+  const stop = new AbortController()
+  for (const signal of ['SIGINT', 'SIGTERM']) process.once(signal, () => stop.abort())
+  while (!stop.signal.aborted) {
+    await runCheck()
+    await wait(60000, undefined, { signal: stop.signal }).catch(error => {
+      if (error.name !== 'AbortError') throw error
+    })
+  }
+} else if (!await runCheck()) {
+  process.exitCode = 1
 }
