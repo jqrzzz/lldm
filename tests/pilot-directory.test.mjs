@@ -159,6 +159,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.deepEqual(fallbrook.destinations.map(link => link.url), [
     'https://www.facebook.com/reel/532449608321502/',
     'https://www.facebook.com/reel/272876486951892/',
+    'https://www.facebook.com/reel/2036086066605342/',
   ])
   const southBay = pilotDirectory.churches.find(church => church.slug === 'us-ca-san-diego-south-bay')
   assert.equal(southBay.address, '635 Beyer Way, San Diego, CA 92154')
@@ -184,8 +185,9 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(salinas.destinations[0].url, 'https://www.facebook.com/reel/1563652007537189/')
   assert.equal(salinas.destinations[0].state, 'ended')
   const perris = pilotDirectory.churches.find(church => church.slug === 'us-ca-perris')
-  assert.deepEqual(perris.destinations.map(link => link.kind), ['watch', 'channel'])
+  assert.deepEqual(perris.destinations.map(link => link.kind), ['watch', 'watch', 'channel'])
   assert.equal(perris.destinations[0].url, 'https://www.facebook.com/reel/654297090807091/')
+  assert.equal(perris.destinations[1].url, 'https://www.facebook.com/reel/223753850472391/')
   const queens = pilotDirectory.churches.find(church => church.slug === 'us-ny-queens')
   assert.equal(queens.address, '37-38 92nd St, Jackson Heights, NY 11372')
   assert.equal(queens.time_zone, 'America/New_York')
@@ -369,6 +371,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'au-melbourne-tenth-anniversary-recording', 'au-melbourne-seventh-anniversary-recording',
     'au-melbourne-greeting-recording', 'nz-auckland-seventh-anniversary-recording',
     'us-ca-fallbrook-anniversary-greeting-recording', 'us-ca-fallbrook-jubilee-recording',
+    'us-ca-fallbrook-birthday-greeting-recording', 'us-ca-perris-youth-greeting-recording',
     'us-ca-el-centro-july-2024-recording', 'us-ca-san-francisco-en-su-corazon-recording',
     'us-ca-el-centro-greeting-recording', 'us-ca-salinas-anniversary-greeting-recording',
     'au-sydney-birthday-greeting-recording', 'nz-auckland-fourth-anniversary-recording',
@@ -1585,7 +1588,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 45)
+  assert.equal(churches.size, 46)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
 
   const reviewedDirections = [
@@ -1596,6 +1599,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     ['sv-colon-hermosa-provincia', 'PJPF+C58, Lourdes, El Salvador', 'way/398196631'],
     ['sv-ciudad-barrios', 'QP7H+CHC, Ciudad Barrios, El Salvador', 'node/3987114007'],
     ['sv-cinquera', 'V2QR+3G6, Cinquera, El Salvador', 'way/259973440'],
+    ['sv-torola-laguna', 'WP2C+738, Carolina, El Salvador', 'way/559262651'],
     ['sv-el-transito', '9M42+GFR, El Tránsito, El Salvador', 'node/3982897918'],
     ['sv-el-transito-la-pradera', '8MW2+3P9, El Tránsito, El Salvador', 'node/4698364496'],
     ['sv-el-transito-primavera', '9M3F+39Q, El Tránsito, El Salvador', 'way/390889456'],
@@ -1617,6 +1621,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     assert.ok(church.sources.some(source => source.url === `https://www.openstreetmap.org/${osmId}`))
   }
   assert.equal(churches.get('sv-torola').address, undefined)
+  assert.equal(churches.get('sv-torola-laguna').region, 'El Salvador')
   assert.ok(churches.get('sv-la-libertad-melara').destinations.some(link =>
     link.id === 'sv-melara-anniversary-recording' && link.state === 'ended'))
 
@@ -1668,7 +1673,7 @@ test('Nicaragua distinguishes approximate pins, verified directions and congrega
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'NI')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 18)
+  assert.equal(churches.size, 19)
   const routes = new Map([
     ['ni-esteli', ['3JVX+JPV, Estelí, Nicaragua', 'way/335986617']],
     ['ni-juigalpa', ['3JVM+39, Juigalpa, Nicaragua', 'way/252840660']],
@@ -1703,6 +1708,7 @@ test('Nicaragua distinguishes approximate pins, verified directions and congrega
   assert.ok(laEmpresa.sources.some(source => source.url === 'https://www.openstreetmap.org/node/13807285343'))
   assert.ok(laEmpresa.destinations.some(link => link.state === 'ended' && link.url.endsWith('/4268717466772395/')))
   assert.equal(churches.get('ni-siuna').destinations.length, 0)
+  assert.ok(churches.get('ni-rivas').sources.some(source => source.url === 'https://www.openstreetmap.org/node/175896610'))
   const sanMarcos = churches.get('ni-ometepe-san-marcos')
   assert.equal(sanMarcos.region, 'Rivas, Nicaragua')
   assert.equal(sanMarcos.locality, 'San Marcos')

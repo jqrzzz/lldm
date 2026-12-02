@@ -155,10 +155,11 @@ export function MiIglesia({ directory }) {
   const publicBroadcasts = demo || view !== 'streams' ? [] : rankedWatchLinks(directory.broadcasts
     .filter(link => matchesSearch([link.publisher, viewingLabel(link), platforms[link.provider]], streamSearch)), now)
   const watchable = view !== 'streams' ? [] : churches.map(item => {
-    const link = rankedWatchLinks(item.destinations, now)[0]
+    const link = rankedWatchLinks(item.destinations, now).find(destination => matchesSearch([
+      ...churchSearchText(item), viewingLabel(destination), platforms[destination.provider], destination.publisher,
+    ], streamSearch))
     return { item, link, live: Boolean(link && liveNow(link, now)) }
-  }).filter(({ item, link }) => demo ? item.demoLive : link &&
-    matchesSearch([...churchSearchText(item), viewingLabel(link), platforms[link.provider]], streamSearch))
+  }).filter(({ item, link }) => demo ? item.demoLive : link)
     .sort((a, b) => Number(b.item.slug === favorite) - Number(a.item.slug === favorite) ||
       a.item.name.localeCompare(b.item.name, 'es'))
   const liveResults = [
@@ -372,7 +373,7 @@ export function MiIglesia({ directory }) {
       </>}
       {view === 'streams' && <>
         <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
-        {!demo && <SearchField label="Buscar iglesia, ciudad o canal" placeholder="Buscar iglesia o canal" value={streamSearch} onChange={setStreamSearch} />}
+        {!demo && <SearchField label="Buscar iglesia, ciudad, canal o video" placeholder="Buscar iglesia o video" value={streamSearch} onChange={setStreamSearch} />}
         {!!liveResults.length && <section className="watch-section">
           <h2>En vivo</h2>
           <Results key={streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo"
