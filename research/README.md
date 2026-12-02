@@ -76,7 +76,11 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,369 mapped listings in 38 countries and territories, with 486 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 86 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,374 mapped listings in 38 countries and territories, with 489 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 86 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+
+Four additions bring Nicaragua to 18 listings. The jurisdiction's distinct congregations include La Dalia, La Empresa, Sébaco and Siuna. La Dalia's signed worship profile gives a location code that returned a 450-metre walk from its municipal building. La Empresa uses an OpenStreetMap village point and opens the national publisher's signed-out greeting as a recording. Sébaco and Siuna use GeoNames town pins while the worship entrances are checked. [Jurisdiction report](https://www.facebook.com/laluzdelmundonicaragua/posts/442214195120433/) · [La Dalia approach](https://www.openstreetmap.org/way/400886336) · [La Empresa village](https://www.openstreetmap.org/node/13807285343)
+
+Cinquera in El Salvador has a signed worship profile and tested directions from the central park. Shakopee's bilingual worship listing and the current Census address point support directions to 502 1st Ave E. The Fort Pierce denomination archive documents an earlier congregation, and current county data leaves the worship site unresolved. The Uniondale broadcast page showed two past videos and both played signed out. It is listed as a channel with unknown live status. [Cinquera approach](https://www.openstreetmap.org/way/259973440) · [Shakopee profile](https://www.google.com/maps/search/?api=1&query=La+Luz+Del+Mundo+502+1st+Ave+E+Shakopee+MN) · [Fort Pierce report](https://lldmnews.com/2457-2/) · [Uniondale channel](https://www.facebook.com/lldmuniondaleny/live/)
 
 The December 3 review separated two congregations named El Tamarindo in El Salvador. In San Miguel, the congregation page and school directory agree on Cantón Las Delicias. Its pin marks the canton, and the national publisher's inauguration recording now opens from that listing. In coastal La Unión, the named worship profile and mapped access road support an approximate street pin. The published location code returned a signed-out route from Intipucá. Local video tabs showed no public videos for either congregation. Buena Vista, La Agencia and Los Ángeles remain queued for corroboration. [San Miguel congregation](https://www.findglocal.com/SV/San-Miguel/104679449062929/Iglesia-La-Luz-del-Mundo-cas.-El-Tamarindo-SM) · [San Miguel canton](https://www.geonames.org/3584977/las-delicias.html) · [La Unión access road](https://www.openstreetmap.org/way/195399165) · [Evidence queue](worldwide-queue.json)
 
@@ -96,7 +100,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 10 | 8 |
-| El Salvador | 44 | 44 | 21 | 15 |
+| El Salvador | 45 | 45 | 22 | 15 |
 | Equatorial Guinea | 4 | 4 | 2 | 10 |
 | France | 1 | 1 | 1 | 4 |
 | Germany | 1 | 1 | 0 | 3 |
@@ -108,7 +112,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Mozambique | 2 | 2 | 1 | 4 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 5 |
-| Nicaragua | 14 | 14 | 10 | 6 |
+| Nicaragua | 18 | 18 | 11 | 7 |
 | Panama | 15 | 15 | 11 | 10 |
 | Paraguay | 3 | 3 | 2 | 4 |
 | Peru | 8 | 8 | 5 | 3 |
@@ -119,7 +123,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Spain | 45 | 45 | 38 | 13 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 4 |
-| United States | 151 | 151 | 106 | 55 |
+| United States | 151 | 151 | 107 | 57 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 

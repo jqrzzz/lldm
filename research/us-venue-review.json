@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-11-30",
+  "checked_on": "2026-12-03",
   "source": "https://download.geofabrik.de/north-america/us.html",
   "map_states": ["AZ", "CA", "CO", "DC", "FL", "GA", "IL", "MA", "MD", "NC", "NJ", "NM", "NV", "NY", "TX", "WA"],
   "reviews": [
@@ -102,7 +102,7 @@
     {"public_slug": "us-ca-huntington-park", "precision": "street", "corroboration_url": "https://www.google.com/maps/search/?api=1&query=Iglesia+La+Luz+Del+Mundo+6828+Rugby+Avenue+Huntington+Park+California", "detail": "The worship profile, active IRS record 320346726 and Census street geocoder agree on 6828 Rugby Ave. A signed-out route opened from Salt Lake Park. Huntington Park remains separate from the East Los Angeles listing."},
     {"public_slug": "us-in-east-chicago", "precision": "locality", "corroboration_url": "https://www.arcgis.com/home/item.html?id=56508803647f4fc6bd1690325a795d56", "detail": "The Indiana IRS filing, the denomination report and Lake County exempt church parcels 107286 and 152552 identify the congregation. The records give multiple street numbers. The public worship entrance is under review."},
     {"public_slug": "us-in-indianapolis", "precision": "street", "corroboration_url": "https://www.openstreetmap.org/way/958945369", "detail": "The IRS granted exemption in January 2026 under the full congregation name. The named OpenStreetMap building, public worship profile and Census all give 2842 Shelby St. A signed-out route returned from the Garfield Park library."},
-    {"public_slug": "us-mn-shakopee", "precision": "locality", "corroboration_url": "https://lldmnews.com/4597-2/", "detail": "The active Minnesota IRS entry and separate denomination reports identify Shakopee. Confirm the public worship street address."},
+    {"public_slug": "us-mn-shakopee", "precision": "street", "corroboration_url": "https://www.google.com/maps/search/?api=1&query=La+Luz+Del+Mundo+502+1st+Ave+E+Shakopee+MN", "detail": "The bilingual named worship profile and numbered building profile both show the church at 502 1st Ave E. The active IRS registration and denomination report corroborate the congregation. The Census matches the number and the walking route returned from Shakopee Library."},
     {"public_slug": "us-wi-delavan", "precision": "locality", "corroboration_url": "https://lldmnews.com/3415-2/", "detail": "The Wisconsin IRS entry and denomination reports identify Delavan. The same report mentions a Madison congregation that requires a separate current source."}
   ]
 }
