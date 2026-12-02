@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { demoChurches } from '../lib/demo.mjs'
-import { liveNow, rankedWatchLinks, watchLinks, searchKey } from '../lib/viewer.mjs'
+import { liveNow, rankedWatchLinks, watchLinks, searchKey, viewerHref, viewerRoute } from '../lib/viewer.mjs'
 import { checkYouTube, retryDeadline, youtubeState } from '../lib/youtube.mjs'
 
 test('the demo has no viewing destinations and the live label expires locally', () => {
@@ -34,6 +34,30 @@ test('viewer prefers a direct watch link and ranks a fresh live destination firs
   const livePage = { kind: 'broadcast_page', state: 'live', live_until: '2026-11-30T12:01:00Z' }
   assert.deepEqual(rankedWatchLinks([channel, watch, livePage], now), [livePage, watch, channel])
   assert.deepEqual(rankedWatchLinks([channel, watch, livePage], now + 60000), [watch, livePage, channel])
+})
+
+test('a church channel takes precedence after a direct live observation expires', () => {
+  const now = Date.parse('2026-12-03T00:00:00Z')
+  const channel = { kind: 'channel', state: 'unknown' }
+  const recording = { kind: 'watch', state: 'ended' }
+  const liveWatch = { kind: 'watch', state: 'live', live_until: '2026-12-03T00:01:00Z' }
+  assert.equal(rankedWatchLinks([recording, channel], now)[0], channel)
+  assert.equal(rankedWatchLinks([recording], now)[0], recording)
+  assert.equal(rankedWatchLinks([recording, channel, liveWatch], now)[0], liveWatch)
+  assert.equal(rankedWatchLinks([recording, liveWatch, channel], now + 60000)[0], channel)
+})
+
+test('church and tab URLs reopen the intended screen and preserve unrelated parameters', () => {
+  const base = 'https://mi-iglesia.example/?vista=mapa&ref=directorio'
+  const church = { view: 'detail', slug: 'national-city', demo: false }
+  const href = viewerHref(base, church)
+  assert.equal(href, '/?ref=directorio&iglesia=national-city')
+  assert.deepEqual(viewerRoute(new URL(href, base).searchParams), church)
+  const demo = { view: 'streams', slug: null, demo: true }
+  assert.deepEqual(viewerRoute(new URL(viewerHref(base, demo), base).searchParams), demo)
+  assert.deepEqual(viewerRoute(new URLSearchParams('iglesia=https%3A%2F%2Fexample.org')), {
+    view: 'home', slug: null, demo: false,
+  })
 })
 
 test('YouTube request scopes its lookup and handles a rate limit without parsing video state', async () => {
