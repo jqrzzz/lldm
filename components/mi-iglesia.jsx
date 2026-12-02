@@ -2,13 +2,13 @@
 
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Icon } from './icons'
 import { BrandMark } from './brand-mark'
 import { demoChurches } from '../lib/demo.mjs'
 import { churchPhotoFor } from '../lib/directory-data/church-photos.mjs'
-import { hasMapPoint, liveNow, rankedWatchLinks, searchKey } from '../lib/viewer.mjs'
+import { hasMapPoint, liveNow, rankedWatchLinks, searchKey, viewerHref, viewerRoute } from '../lib/viewer.mjs'
 
 const ChurchMap = dynamic(() => import('./church-map'), {
   ssr: false,
@@ -23,6 +23,7 @@ const watchLabels = { join: 'Entrar a Zoom', watch: 'Ver transmisión', broadcas
 
 function viewingLabel(link) {
   if (link.label) return link.label
+  if (link.kind === 'watch' && link.state === 'ended') return 'Ver grabación'
   return link.kind === 'channel' && link.provider === 'facebook' ? 'Página de Facebook' : watchLabels[link.kind]
 }
 
@@ -118,9 +119,10 @@ function VenuePhoto({ photo, cover = false }) {
 
 export function MiIglesia({ directory }) {
   const router = useRouter()
-  const [view, setView] = useState('home')
-  const [previous, setPrevious] = useState('home')
-  const [selected, setSelected] = useState(null)
+  const initialParams = useSearchParams()
+  // Change the screen and its focus target together during a browser traversal.
+  const [{ view, slug: selected, demo }, setRoute] = useState(() => viewerRoute(initialParams))
+  const [detailOrigin, setDetailOrigin] = useState(null)
   const [favorite, setFavorite] = useState('national-city')
   const [search, setSearch] = useState('')
   const [streamSearch, setStreamSearch] = useState('')
@@ -128,14 +130,12 @@ export function MiIglesia({ directory }) {
   const [mapChurchSlug, setMapChurchSlug] = useState(null)
   const [mapVisible, setMapVisible] = useState(true)
   const [directoryPage, setDirectoryPage] = useState(null)
-  const [demo, setDemo] = useState(false)
   const [now, setNow] = useState(null)
   const [announcement, setAnnouncement] = useState('')
   const heading = useRef(null)
   const dialog = useRef(null)
   const moveFocus = useRef(false)
   const focusTarget = useRef(null)
-  const openedResult = useRef(null)
   const mapCamera = useRef(null)
   const churches = demo ? demoChurches : directory.churches
   const countries = useMemo(() => [...new Set(churches.map(item => item.country_code).filter(Boolean))]
@@ -152,19 +152,26 @@ export function MiIglesia({ directory }) {
       .sort((a, b) => a.name.localeCompare(b.name, 'es'))
   }, [churches, search, selectedCountry, mapChurchSlug])
   const mappedCount = filtered.filter(hasMapPoint).length
-  const publicBroadcasts = demo || view !== 'streams' ? [] : directory.broadcasts
-    .filter(link => matchesSearch([link.publisher, viewingLabel(link), platforms[link.provider]], streamSearch))
-    .sort((a, b) => Number(liveNow(b, now)) - Number(liveNow(a, now)))
+  const publicBroadcasts = demo || view !== 'streams' ? [] : rankedWatchLinks(directory.broadcasts
+    .filter(link => matchesSearch([link.publisher, viewingLabel(link), platforms[link.provider]], streamSearch)), now)
   const watchable = view !== 'streams' ? [] : churches.map(item => {
     const link = rankedWatchLinks(item.destinations, now)[0]
     return { item, link, live: Boolean(link && liveNow(link, now)) }
   }).filter(({ item, link }) => demo ? item.demoLive : link &&
     matchesSearch([...churchSearchText(item), viewingLabel(link), platforms[link.provider]], streamSearch))
-    .sort((a, b) => Number(b.live) - Number(a.live) ||
-      Number(b.item.slug === favorite) - Number(a.item.slug === favorite) ||
+    .sort((a, b) => Number(b.item.slug === favorite) - Number(a.item.slug === favorite) ||
       a.item.name.localeCompare(b.item.name, 'es'))
+  const liveResults = [
+    ...watchable.filter(row => row.live).map(({ item, link }) => ({
+      link, name: item.name, region: item.region, favorite: item.slug === favorite,
+    })),
+    ...publicBroadcasts.filter(link => liveNow(link, now)).map(link => ({ link, name: link.publisher })),
+  ]
+  const otherChurches = watchable.filter(row => !row.live)
+  const otherBroadcasts = publicBroadcasts.filter(link => !liveNow(link, now))
   const links = rankedWatchLinks(church?.destinations, now)
   const primary = links[0]
+  const primaryLive = primary && liveNow(primary, now)
   const homeRecording = view === 'home' && primary?.state === 'ended' && primary.kind === 'watch'
   const recordingContext = homeRecording && primary.label?.replace(/^(ver )?grabación\s*·\s*/i, '')
   const website = church?.destinations?.find(link => link.kind === 'official_site')
@@ -175,7 +182,21 @@ export function MiIglesia({ directory }) {
 
   useEffect(() => {
     try { setFavorite(localStorage.getItem('mi-iglesia-favorite') || 'national-city') } catch {}
+    setDetailOrigin(window.history.state?.miIglesiaOrigin ?? null)
   }, [])
+
+  useEffect(() => {
+    function restoreNavigation(event) {
+      const next = viewerRoute(new URLSearchParams(window.location.search))
+      if (view === next.view && selected === next.slug && demo === next.demo) return
+      moveFocus.current = true
+      focusTarget.current = view === 'detail' && detailOrigin?.view === next.view ? detailOrigin.resultId : null
+      setDetailOrigin(event.state?.miIglesiaOrigin ?? null)
+      setRoute(next)
+    }
+    window.addEventListener('popstate', restoreNavigation)
+    return () => window.removeEventListener('popstate', restoreNavigation)
+  }, [view, selected, demo, detailOrigin])
 
   useEffect(() => {
     if (!directory.configured || demo) return
@@ -215,31 +236,28 @@ export function MiIglesia({ directory }) {
     }
   }, [view, selected, demo])
 
-  function go(next, focusId = null) {
-    if (next === view) return
+  function go(next, { slug = null, nextDemo = demo, origin = null, replace = false } = {}) {
+    if (next === view && slug === selected && nextDemo === demo) return
     moveFocus.current = true
-    focusTarget.current = focusId
-    setView(next)
-    setSelected(null)
+    focusTarget.current = null
+    setDetailOrigin(origin)
+    const route = { view: next, slug, demo: nextDemo }
+    const href = viewerHref(window.location.href, route)
+    window.history[replace ? 'replaceState' : 'pushState'](origin ? { miIglesiaOrigin: origin } : null, '', href)
+    setRoute(route)
   }
 
   function openChurch(slug, resultId = null) {
-    moveFocus.current = true
-    openedResult.current = resultId
-    setPrevious(view)
-    setSelected(slug)
-    setView('detail')
+    go('detail', { slug, origin: { view, resultId } })
   }
 
   function returnFromChurch() {
-    go(previous, openedResult.current)
+    if (detailOrigin) window.history.back()
+    else go('map', { replace: true })
   }
 
   function toggleDemo() {
-    moveFocus.current = true
-    setDemo(!demo)
-    setView('home')
-    setSelected(null)
+    go('home', { nextDemo: !demo })
     clearMapFilters()
     setStreamSearch('')
     setMapVisible(true)
@@ -270,7 +288,7 @@ export function MiIglesia({ directory }) {
   const churchAction = demo && church?.demoLive
     ? <Action icon="video" onClick={() => dialog.current.showModal()}>Entrar</Action>
     : primary
-      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primary.kind === 'watch' ? 'play' : 'globe'}>{homeRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
+      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primaryLive || primary.kind === 'watch' ? 'play' : 'globe'}>{primaryLive ? 'Ver en vivo' : homeRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
       : website
         ? <Action href={website.url} icon="globe">{website.label ?? 'Sitio de la iglesia'}</Action>
         : <Action onClick={() => go('streams')}>Buscar transmisiones</Action>
@@ -289,7 +307,7 @@ export function MiIglesia({ directory }) {
             {church && <div className="favorite-tag"><Icon name={demo || church.slug === favorite ? 'star' : 'church'} /> {demo || church.slug === favorite ? 'Mi iglesia' : 'Congregación'}</div>}
             <h1 tabIndex={-1} ref={heading}>{church?.name ?? 'Directorio'}</h1>
             {church && <p className="subtitle">{church.region || church.locality}</p>}
-            {(demo || (primary && liveNow(primary, now))) && <Status church={church} now={now} demo={demo} />}
+            {(demo || primaryLive) && <Status church={church} now={now} demo={demo} />}
             <div className="stack">
               {churchAction}
               {homeRecording && <p className="home-watch-context">{[platforms[primary.provider], recordingContext].filter(Boolean).join(' · ')}</p>}
@@ -355,15 +373,20 @@ export function MiIglesia({ directory }) {
       {view === 'streams' && <>
         <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
         {!demo && <SearchField label="Buscar iglesia, ciudad o canal" placeholder="Buscar iglesia o canal" value={streamSearch} onChange={setStreamSearch} />}
-        {!!watchable.length && <section className="watch-section">
+        {!!liveResults.length && <section className="watch-section">
+          <h2>En vivo</h2>
+          <Results key={streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo"
+            render={result => <Destination key={result.link.id} {...result} now={now} />} />
+        </section>}
+        {!!otherChurches.length && <section className="watch-section">
           <h2>Iglesias</h2>
-          <Results key={streamSearch} items={watchable} pageSize={5} moreLabel="Mostrar más iglesias" render={({ item, link }) => demo
+          <Results key={streamSearch} items={otherChurches} pageSize={5} moreLabel="Mostrar más iglesias" render={({ item, link }) => demo
             ? <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo favorite={favorite} />
             : <Destination key={item.slug} link={link} now={now} name={item.name} region={item.region} favorite={item.slug === favorite} />} />
         </section>}
-        {!!publicBroadcasts.length && <section className="watch-section">
+        {!!otherBroadcasts.length && <section className="watch-section">
           <h2>Canales y archivos</h2>
-          <Results key={streamSearch} items={publicBroadcasts} pageSize={5} moreLabel="Mostrar más canales"
+          <Results key={streamSearch} items={otherBroadcasts} pageSize={5} moreLabel="Mostrar más canales"
             render={link => <Destination key={link.id} link={link} now={now} name={link.publisher} />} />
         </section>}
         {!watchable.length && !publicBroadcasts.length && <div className="glass empty" role="status">
@@ -380,17 +403,17 @@ export function MiIglesia({ directory }) {
           {church.precision === 'locality' && <p className="fine-print">Área aproximada · {church.locality}{!church.address && ' · Dirección por confirmar'}</p>}
           {church.precision === 'street' && <p className="fine-print">Ubicación aproximada en el mapa{!church.address && ' · Dirección por confirmar'}</p>}
           {!hasMapPoint(church) && <p className="fine-print">Ubicación por confirmar</p>}
-          {(demo || (primary && liveNow(primary, now))) && <Status church={church} now={now} demo={demo} />}
+          {(demo || primaryLive) && <Status church={church} now={now} demo={demo} />}
           <div className="stack">
             {churchAction}
-            {primary && website && <Action href={website.url} icon="globe" secondary>{website.label ?? 'Sitio de la iglesia'}</Action>}
-            {directions && <Action href={directions} icon="pin" secondary>Cómo llegar</Action>}
-            {hasMapPoint(church) &&
-              <button type="button" className="text-action" onClick={showChurchOnMap}><Icon name="pin" /> Ver en el mapa</button>}
             {!demo && <button type="button" className="text-action" onClick={saveFavorite}>
               <Icon name={favorite === church.slug ? 'check' : 'star'} />
               {favorite === church.slug ? 'Mi iglesia guardada' : 'Guardar mi iglesia'}
             </button>}
+            {primary && website && <Action href={website.url} icon="globe" secondary>{website.label ?? 'Sitio de la iglesia'}</Action>}
+            {directions && <Action href={directions} icon="pin" secondary>Cómo llegar</Action>}
+            {hasMapPoint(church) &&
+              <button type="button" className="text-action" onClick={showChurchOnMap}><Icon name="pin" /> Ver en el mapa</button>}
           </div>
           {links.length > 1 && <div className="church-list">{links.slice(1).map(link => <Destination key={link.id} link={link} now={now} />)}</div>}
           {!!church.schedules?.length && <section className="schedule">
@@ -413,7 +436,7 @@ export function MiIglesia({ directory }) {
       <div className="sr-only" aria-live="polite">{announcement}</div>
     </main>
     <nav aria-label="Navegación principal" className="glass bottom-nav">
-      {nav.map(([key, label, icon]) => <button type="button" key={key} aria-current={(view === key || (view === 'detail' && previous === key)) ? 'page' : undefined} onClick={() => go(key)}><Icon name={icon} />{label}</button>)}
+      {nav.map(([key, label, icon]) => <button type="button" key={key} aria-current={(view === key || (view === 'detail' && (detailOrigin?.view ?? 'map') === key)) ? 'page' : undefined} onClick={() => go(key)}><Icon name={icon} />{label}</button>)}
     </nav>
   </>
 }

@@ -105,6 +105,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const puertoReplay = pilotDirectory.broadcasts.find(link => link.id === 'centenario-puerto-la-libertad-replay')
   assert.equal(puertoReplay.label, 'Grabación · 29 nov. 2026')
   assert.equal(puertoReplay.url, 'https://www.facebook.com/122129853470955253/videos/1139103082044719/')
+  const centenarioChannel = pilotDirectory.broadcasts.find(link => link.id === 'centenario-facebook-broadcasts')
+  assert.equal(centenarioChannel.url, 'https://www.facebook.com/lldmcentenario/live/')
+  assert.equal(centenarioChannel.state, 'unknown')
+  assert.equal(centenarioChannel.kind, 'channel')
+  assert.equal(rankedWatchLinks([puertoReplay, centenarioChannel])[0], centenarioChannel)
   const baptismReplay = pilotDirectory.broadcasts.find(link => link.id === 'lldm-jalisco-lazaro-cardenas-baptism-replay')
   assert.equal(baptismReplay.state, 'ended')
   assert.equal(baptismReplay.label, 'Grabación · 7 sep. 2025')
@@ -350,6 +355,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
     'sv-melara-anniversary-recording', 'lldm-el-salvador-western-concert-recording',
     'lldm-el-salvador-el-tamarindo-opening-recording',
+    'centenario-plaza-bolivar-replay', 'centenario-un-siglo-de-luz-replay',
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
@@ -458,11 +464,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'us-ny-queens-si-oscura-recording', 'us-ny-queens-cada-paso-recording',
     'us-ny-brooklyn-santa-cena-recording', 'us-ny-brooklyn-greeting-recording',
     'us-ny-bay-shore-gratitude-recording', 'us-ny-bay-shore-marina-recording',
-    'us-ny-uniondale-choir-recording', 'lldm-new-york-new-rochelle-choir-recording',
+    'us-ny-uniondale-choir-recording', 'us-ny-uniondale-roosevelt-recording', 'lldm-new-york-new-rochelle-choir-recording',
     'lldm-new-york-veterans-parade-recording',
     'us-ga-alma-temple-recording', 'us-ga-norcross-choir-recording',
     'us-nc-lexington-new-year-recording', 'us-nc-lexington-century-invitation-recording',
-    'ni-juigalpa-recording', 'ni-nandasmo-recording', 'ni-posoltega-recording',
+    'ni-juigalpa-recording', 'ni-la-empresa-recording', 'ni-nandasmo-recording', 'ni-posoltega-recording',
     'ni-ometepe-san-marcos-recording', 'ni-ometepe-tichana-recording', 'lldm-nicaragua-el-fortin-recording',
     'lldm-brazil-aflicao-recording', 'lldm-brazil-centennial-testimony-recording',
     'lldm-brazil-brasilia-hymn-recording', 'lldm-brazil-salvador-testimony-recording',
@@ -785,15 +791,19 @@ test('New York and New Jersey preserve address confidence and attribute regional
   assert.equal(bySlug.get('us-nj-pleasantville').precision, 'street')
   assert.ok(!bySlug.has('us-ny-rochester-child'))
   for (const [slug, count] of [
-    ['us-ny-queens', 2], ['us-ny-brooklyn-sunset-park', 2], ['us-ny-bay-shore', 2], [uniondale.slug, 1],
+    ['us-ny-queens', 2], ['us-ny-brooklyn-sunset-park', 2], ['us-ny-bay-shore', 2], [uniondale.slug, 2],
   ]) {
     const church = bySlug.get(slug)
-    assert.equal(church.destinations.length, count)
-    for (const target of church.destinations) {
+    const recordings = church.destinations.filter(target => target.kind === 'watch')
+    assert.equal(recordings.length, count)
+    for (const target of recordings) {
       assert.equal(target.state, 'ended')
       assert.ok(church.sources.some(source => source.url === target.url))
     }
   }
+  const uniondalePrimary = rankedWatchLinks(uniondale.destinations)[0]
+  assert.equal(uniondalePrimary.url, 'https://www.facebook.com/lldmuniondaleny/live/')
+  assert.equal(uniondalePrimary.state, 'unknown')
   const parade = pilotDirectory.broadcasts.find(target => target.id === 'lldm-new-york-new-rochelle-choir-recording')
   assert.equal(parade.publisher, 'La Luz del Mundo · Nueva York')
   assert.ok(!pilotDirectory.churches.some(church => church.slug === 'us-ny-new-rochelle'))
@@ -1575,7 +1585,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 42)
+  assert.equal(churches.size, 45)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
 
   const reviewedDirections = [
@@ -1585,6 +1595,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     ['sv-sonsonate', 'P77C+VVV, Sonsonate, El Salvador', 'way/397528815'],
     ['sv-colon-hermosa-provincia', 'PJPF+C58, Lourdes, El Salvador', 'way/398196631'],
     ['sv-ciudad-barrios', 'QP7H+CHC, Ciudad Barrios, El Salvador', 'node/3987114007'],
+    ['sv-cinquera', 'V2QR+3G6, Cinquera, El Salvador', 'way/259973440'],
     ['sv-el-transito', '9M42+GFR, El Tránsito, El Salvador', 'node/3982897918'],
     ['sv-el-transito-la-pradera', '8MW2+3P9, El Tránsito, El Salvador', 'node/4698364496'],
     ['sv-el-transito-primavera', '9M3F+39Q, El Tránsito, El Salvador', 'way/390889456'],
@@ -1596,6 +1607,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     ['sv-sonsonate-san-genaro', 'P7M9+HP9, Sonsonate, El Salvador', 'way/386534213'],
     ['sv-chirilagua', '6VC6+MFP, Chirilagua, El Salvador', 'way/741088077'],
     ['sv-loma-larga', '622J+8J8, Loma Larga, El Salvador', 'way/379397018'],
+    ['sv-la-union-el-tamarindo', '53FP+J3P, El Tamarindo, El Salvador', 'way/195399165'],
     ['sv-yayantique-la-joya', 'FX88+J9, Yayantique, El Salvador', 'way/835877606'],
   ]
   for (const [slug, address, osmId] of reviewedDirections) {
@@ -1641,20 +1653,26 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const baptisms = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-national-baptism-replay')
   assert.equal(baptisms.url, 'https://www.facebook.com/reel/741216672386546/')
   assert.equal(baptisms.state, 'ended')
-  const tamarindo = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-el-tamarindo-opening-recording')
-  assert.equal(tamarindo.url, 'https://www.facebook.com/reel/1164653225803733/')
-  assert.equal(tamarindo.state, 'ended')
-  assert.equal(churches.has('sv-san-miguel-el-tamarindo'), false)
+  const inlandTamarindo = churches.get('sv-san-miguel-el-tamarindo')
+  assert.equal(inlandTamarindo.locality, 'Cantón Las Delicias')
+  assert.equal(inlandTamarindo.precision, 'locality')
+  assert.equal(inlandTamarindo.address, undefined)
+  assert.equal(inlandTamarindo.destinations[0].url, 'https://www.facebook.com/reel/1164653225803733/')
+  assert.equal(inlandTamarindo.destinations[0].state, 'ended')
+  assert.equal(inlandTamarindo.destinations[0].publisher, 'La Luz del Mundo · El Salvador')
+  assert.ok(pilotDirectory.broadcasts.every(link => link.url !== inlandTamarindo.destinations[0].url))
+  assert.equal(churches.get('sv-la-union-el-tamarindo').destinations.length, 0)
 })
 
 test('Nicaragua distinguishes approximate pins, verified directions and congregation recordings', () => {
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'NI')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 14)
+  assert.equal(churches.size, 18)
   const routes = new Map([
     ['ni-esteli', ['3JVX+JPV, Estelí, Nicaragua', 'way/335986617']],
     ['ni-juigalpa', ['3JVM+39, Juigalpa, Nicaragua', 'way/252840660']],
+    ['ni-la-dalia', ['47Q7+95G, La Dalia, Nicaragua', 'way/400886336']],
     ['ni-leon', ['C4JR+XWR, León, Nicaragua', 'way/161303101']],
     ['ni-managua', ['5Q2J+553, Managua, Nicaragua', 'node/6185115304']],
     ['ni-masaya', ['XWG7+WM4, Masaya, Nicaragua', 'way/77888922']],
@@ -1679,6 +1697,12 @@ test('Nicaragua distinguishes approximate pins, verified directions and congrega
   assert.equal(lasCarolinas.region, 'Carazo, Nicaragua')
   assert.equal(lasCarolinas.position_attribution, 'osm')
   assert.ok(lasCarolinas.sources.some(source => source.url === 'https://www.openstreetmap.org/relation/18910424'))
+  const laEmpresa = churches.get('ni-la-empresa')
+  assert.equal(laEmpresa.locality, 'La Empresa')
+  assert.notEqual(laEmpresa.latitude, churches.get('ni-la-dalia').latitude)
+  assert.ok(laEmpresa.sources.some(source => source.url === 'https://www.openstreetmap.org/node/13807285343'))
+  assert.ok(laEmpresa.destinations.some(link => link.state === 'ended' && link.url.endsWith('/4268717466772395/')))
+  assert.equal(churches.get('ni-siuna').destinations.length, 0)
   const sanMarcos = churches.get('ni-ometepe-san-marcos')
   assert.equal(sanMarcos.region, 'Rivas, Nicaragua')
   assert.equal(sanMarcos.locality, 'San Marcos')
