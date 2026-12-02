@@ -122,12 +122,12 @@ h1:focus { outline: none; }
 .status::before { content: ""; width: 11px; height: 11px; flex: none; border-radius: 50%; background: #71899b; }
 .status.live { color: #176343; }
 .status.live::before { background: #1c7e54; }
-.stack { display: grid; gap: 10px; margin-top: 15px; }
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 15px; }
 .action {
   display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%;
   min-height: 68px; border-radius: 19px; padding: 10px 13px; text-decoration: none;
   font-size: clamp(1.09rem, 5.65vw, 1.35rem); font-weight: 800; line-height: 1.2;
-  text-align: center; letter-spacing: -.022em;
+  text-align: center; letter-spacing: -.022em; overflow-wrap: anywhere;
 }
 .action svg { flex: none; width: 27px; height: 27px; }
 .primary {
@@ -202,10 +202,11 @@ h1:focus { outline: none; }
 .map-footer { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; padding: 8px 12px; border-top: 1px solid #fff; background: #f4f9fe; }
 .map-controls { display: flex; gap: 6px; }
 .map-credit { flex: 1 1 130px; font-size: .68rem; }
-.church-list { display: grid; gap: 11px; margin-top: 15px; }
+.church-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 11px; margin-top: 15px; }
 .watch-section { margin-top: 24px; }
 .watch-section h2 { font-size: 1.14rem; letter-spacing: -.018em; }
 .watch-section .church-list { margin-top: 9px; }
+.recordings summary { min-height: 48px; padding: 9px 12px; cursor: pointer; font-size: 1.14rem; font-weight: 750; }
 .church-row {
   display: flex; align-items: center; gap: 13px; text-align: start; text-decoration: none;
   width: 100%; min-height: 89px; padding: 12px; border-radius: 20px;
@@ -218,16 +219,14 @@ h1:focus { outline: none; }
 .row-icon svg { width: 27px; height: 27px; }
 .row-copy { display: grid; flex: 1; gap: 2px; min-width: 0; }
 .row-copy strong { font-size: 1.2rem; line-height: 1.15; overflow-wrap: anywhere; }
-.row-copy > span { color: var(--muted); font-size: .88rem; }
+.row-copy > span { color: var(--muted); font-size: .88rem; overflow-wrap: anywhere; }
 .row-copy .status { margin-top: 2px; }
 .church-row > svg { flex: none; }
 .destination-favorite { border-color: #c4ad79; background: linear-gradient(122deg, #fffbf1, #edf6ff); }
 .destination-favorite .row-icon { background: linear-gradient(145deg, #fff9e9, #f4e3b7); border-color: #d6bf89; color: var(--gold-ink); }
 .destination-live .row-icon { color: #176343; background: #d9f5e8; border-color: #90d1b7; }
 .more-results { justify-self: start; padding-inline: 9px; }
-.notice, .empty { padding: 16px; border-radius: 19px; background-color: #f5faff; color: #36536b; }
-.notice, .empty { margin-top: 15px; }
-.empty { min-height: 178px; display: grid; justify-items: center; align-content: center; gap: 10px; text-align: center; }
+.notice { margin-top: 15px; padding: 16px; border-radius: 19px; background-color: #f5faff; color: #36536b; overflow-wrap: anywhere; }
 .back { margin-top: -3px; }
 .detail { margin-top: 7px; }
 .address { margin-top: 8px; }
@@ -238,7 +237,7 @@ h1:focus { outline: none; }
 .source-link, .schedule { margin-top: 15px; }
 .source-link summary { cursor: pointer; min-height: 44px; padding-block: 8px; font-weight: 730; }
 .source-link ul { margin: 0; padding-inline-start: 24px; }
-.source-link li a { display: inline-block; padding-block: 8px; }
+.source-link li a { display: inline-block; max-width: 100%; padding-block: 8px; overflow-wrap: anywhere; }
 .schedule h2 { font-size: 1.12rem; letter-spacing: 0; }
 .schedule ul { padding: 0; margin: 9px 0 0; list-style: none; }
 .schedule li { display: flex; align-items: center; gap: 8px; margin-top: 5px; }

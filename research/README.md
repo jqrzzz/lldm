@@ -76,7 +76,11 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,374 mapped listings in 38 countries and territories, with 489 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 86 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,376 mapped listings in 38 countries and territories, with 490 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 86 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+
+Laguna de Torola and Rivas join the map. Laguna de Torola's signed facade and location code support directions from the Torola central park and an approximate OpenStreetMap road point. The province remains under review because its profile names Morazán and gives a Carolina address. Rivas uses the city point corroborated by the local worship profile and the jurisdiction's November report. Las Flores and Colonia Bethel remain in venue reconciliation with the new La Unión temple. [Laguna de Torola road](https://www.openstreetmap.org/way/559262651) · [Rivas city point](https://www.openstreetmap.org/node/175896610) · [La Unión opening](https://www.lldmcentenario.org/un-nuevo-templo-engalana-la-celebracion-del-centenario-en-el-salvador/)
+
+Fallbrook and Perris each add a local greeting that played in November 30 signed-out mobile checks. The December 3 recheck returned HTTP 503 on these and several previously reachable Facebook videos. Tijuana · Valle Dorado's older live recording remains in the queue while direct playback is verified. [Fallbrook recording](https://www.facebook.com/reel/2036086066605342/) · [Perris recording](https://www.facebook.com/reel/223753850472391/) · [Worldwide queue](worldwide-queue.json)
 
 Four additions bring Nicaragua to 18 listings. The jurisdiction's distinct congregations include La Dalia, La Empresa, Sébaco and Siuna. La Dalia's signed worship profile gives a location code that returned a 450-metre walk from its municipal building. La Empresa uses an OpenStreetMap village point and opens the national publisher's signed-out greeting as a recording. Sébaco and Siuna use GeoNames town pins while the worship entrances are checked. [Jurisdiction report](https://www.facebook.com/laluzdelmundonicaragua/posts/442214195120433/) · [La Dalia approach](https://www.openstreetmap.org/way/400886336) · [La Empresa village](https://www.openstreetmap.org/node/13807285343)
 
@@ -100,7 +104,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 10 | 8 |
-| El Salvador | 45 | 45 | 22 | 15 |
+| El Salvador | 46 | 46 | 23 | 15 |
 | Equatorial Guinea | 4 | 4 | 2 | 10 |
 | France | 1 | 1 | 1 | 4 |
 | Germany | 1 | 1 | 0 | 3 |
@@ -112,7 +116,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Mozambique | 2 | 2 | 1 | 4 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 5 |
-| Nicaragua | 18 | 18 | 11 | 7 |
+| Nicaragua | 19 | 19 | 11 | 7 |
 | Panama | 15 | 15 | 11 | 10 |
 | Paraguay | 3 | 3 | 2 | 4 |
 | Peru | 8 | 8 | 5 | 3 |
@@ -123,7 +127,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Spain | 45 | 45 | 38 | 13 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 4 |
-| United States | 151 | 151 | 107 | 57 |
+| United States | 151 | 151 | 107 | 59 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 

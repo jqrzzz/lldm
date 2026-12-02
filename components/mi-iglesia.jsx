@@ -19,12 +19,17 @@ const directoryPageSize = 24
 const platforms = { youtube: 'YouTube', facebook: 'Facebook', website: 'Sitio web', zoom: 'Zoom' }
 const dayNames = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 const countryNames = new Intl.DisplayNames(['es'], { type: 'region' })
-const watchLabels = { join: 'Entrar a Zoom', watch: 'Ver transmisión', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
+const watchLabels = { join: 'Entrar a Zoom', watch: 'Abrir video', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
 
 function viewingLabel(link) {
   if (link.label) return link.label
   if (link.kind === 'watch' && link.state === 'ended') return 'Ver grabación'
   return link.kind === 'channel' && link.provider === 'facebook' ? 'Página de Facebook' : watchLabels[link.kind]
+}
+
+function viewingGroup(link, now) {
+  if (liveNow(link, now)) return 'live'
+  return link.state === 'ended' ? 'recording' : 'link'
 }
 
 function churchSearchText(church) {
@@ -152,23 +157,29 @@ export function MiIglesia({ directory }) {
       .sort((a, b) => a.name.localeCompare(b.name, 'es'))
   }, [churches, search, selectedCountry, mapChurchSlug])
   const mappedCount = filtered.filter(hasMapPoint).length
-  const publicBroadcasts = demo || view !== 'streams' ? [] : rankedWatchLinks(directory.broadcasts
-    .filter(link => matchesSearch([link.publisher, viewingLabel(link), platforms[link.provider]], streamSearch)), now)
-  const watchable = view !== 'streams' ? [] : churches.map(item => {
-    const link = rankedWatchLinks(item.destinations, now)[0]
-    return { item, link, live: Boolean(link && liveNow(link, now)) }
-  }).filter(({ item, link }) => demo ? item.demoLive : link &&
-    matchesSearch([...churchSearchText(item), viewingLabel(link), platforms[link.provider]], streamSearch))
-    .sort((a, b) => Number(b.item.slug === favorite) - Number(a.item.slug === favorite) ||
-      a.item.name.localeCompare(b.item.name, 'es'))
-  const liveResults = [
-    ...watchable.filter(row => row.live).map(({ item, link }) => ({
-      link, name: item.name, region: item.region, favorite: item.slug === favorite,
-    })),
-    ...publicBroadcasts.filter(link => liveNow(link, now)).map(link => ({ link, name: link.publisher })),
+  const viewingResults = demo || view !== 'streams' ? [] : [
+    ...churches.flatMap(item => {
+      const fields = churchSearchText(item)
+      const groups = new Set()
+      return rankedWatchLinks(item.destinations, now).flatMap(link => {
+        const group = viewingGroup(link, now)
+        if (groups.has(group) || !matchesSearch([
+          ...fields, viewingLabel(link), platforms[link.provider], link.publisher,
+        ], streamSearch)) return []
+        groups.add(group)
+        return [{ group, link, name: item.name, region: item.region, favorite: item.slug === favorite }]
+      })
+    }).sort((a, b) => Number(b.favorite) - Number(a.favorite) || a.name.localeCompare(b.name, 'es')),
+    ...rankedWatchLinks(directory.broadcasts.filter(link => matchesSearch([
+      link.publisher, viewingLabel(link), platforms[link.provider],
+    ], streamSearch)), now).map(link => ({ group: viewingGroup(link, now), link, name: link.publisher })),
   ]
-  const otherChurches = watchable.filter(row => !row.live)
-  const otherBroadcasts = publicBroadcasts.filter(link => !liveNow(link, now))
+  const liveResults = viewingResults.filter(result => result.group === 'live')
+  const publicLinks = viewingResults.filter(result => result.group === 'link')
+    .sort((a, b) => Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)) ||
+      Number(b.link.kind === 'broadcast_page') - Number(a.link.kind === 'broadcast_page'))
+  const recordings = viewingResults.filter(result => result.group === 'recording')
+  const renderViewingResult = ({ link, name, region, favorite }) => <Destination key={link.id} link={link} name={name} region={region} favorite={favorite} now={now} />
   const links = rankedWatchLinks(church?.destinations, now)
   const primary = links[0]
   const primaryLive = primary && liveNow(primary, now)
@@ -372,27 +383,28 @@ export function MiIglesia({ directory }) {
       </>}
       {view === 'streams' && <>
         <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
-        {!demo && <SearchField label="Buscar iglesia, ciudad o canal" placeholder="Buscar iglesia o canal" value={streamSearch} onChange={setStreamSearch} />}
-        {!!liveResults.length && <section className="watch-section">
-          <h2>En vivo</h2>
-          <Results key={streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo"
-            render={result => <Destination key={result.link.id} {...result} now={now} />} />
-        </section>}
-        {!!otherChurches.length && <section className="watch-section">
+        {demo ? <section className="watch-section">
           <h2>Iglesias</h2>
-          <Results key={streamSearch} items={otherChurches} pageSize={5} moreLabel="Mostrar más iglesias" render={({ item, link }) => demo
-            ? <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo favorite={favorite} />
-            : <Destination key={item.slug} link={link} now={now} name={item.name} region={item.region} favorite={item.slug === favorite} />} />
-        </section>}
-        {!!otherBroadcasts.length && <section className="watch-section">
-          <h2>Canales y archivos</h2>
-          <Results key={streamSearch} items={otherBroadcasts} pageSize={5} moreLabel="Mostrar más canales"
-            render={link => <Destination key={link.id} link={link} now={now} name={link.publisher} />} />
-        </section>}
-        {!watchable.length && !publicBroadcasts.length && <div className="glass empty" role="status">
-          <div className="row-icon"><Icon name="video" /></div>
-          <p>{directory.unavailable ? 'Las transmisiones no están disponibles por ahora.' : streamSearch.trim() ? 'No encontramos enlaces para esta búsqueda.' : 'Aún no hay enlaces confirmados.'}</p>
-        </div>}
+          <Results items={churches.filter(item => item.demoLive)} pageSize={5} moreLabel="Mostrar más iglesias"
+            render={item => <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo favorite={favorite} />} />
+        </section> : <>
+          <SearchField label="Buscar iglesia, ciudad, canal o video" placeholder="Buscar iglesia o video" value={streamSearch} onChange={setStreamSearch} />
+          <section className="watch-section">
+            <h2>En vivo ahora</h2>
+            {liveResults.length ? <Results key={streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo" render={renderViewingResult} />
+              : <p className="notice" role="status">{directory.unavailable ? 'Estado en vivo no disponible por ahora.' : streamSearch.trim()
+                ? 'Sin transmisiones en vivo confirmadas para esta búsqueda.' : 'Sin transmisiones en vivo confirmadas.'}</p>}
+          </section>
+          {!!publicLinks.length && <section className="watch-section">
+            <h2>Canales y enlaces</h2>
+            <Results key={streamSearch} items={publicLinks} pageSize={5} moreLabel="Mostrar más enlaces" render={renderViewingResult} />
+          </section>}
+          {!!recordings.length && <details key={streamSearch} className="watch-section recordings" open={Boolean(streamSearch.trim())}>
+            <summary>Grabaciones</summary>
+            <Results items={recordings} pageSize={5} moreLabel="Mostrar más grabaciones" render={renderViewingResult} />
+          </details>}
+          {!directory.unavailable && streamSearch.trim() && !viewingResults.length && <p className="notice" role="status">No encontramos enlaces para esta búsqueda.</p>}
+        </>}
       </>}
       {view === 'detail' && church && <>
         <button type="button" className="text-action back" onClick={returnFromChurch}><Icon name="back" /> Volver</button>
