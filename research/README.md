@@ -76,7 +76,11 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,367 mapped listings in 38 countries and territories, with 485 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 84 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,369 mapped listings in 38 countries and territories, with 486 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 86 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+
+The December 3 review separated two congregations named El Tamarindo in El Salvador. In San Miguel, the congregation page and school directory agree on Cantón Las Delicias. Its pin marks the canton, and the national publisher's inauguration recording now opens from that listing. In coastal La Unión, the named worship profile and mapped access road support an approximate street pin. The published location code returned a signed-out route from Intipucá. Local video tabs showed no public videos for either congregation. Buena Vista, La Agencia and Los Ángeles remain queued for corroboration. [San Miguel congregation](https://www.findglocal.com/SV/San-Miguel/104679449062929/Iglesia-La-Luz-del-Mundo-cas.-El-Tamarindo-SM) · [San Miguel canton](https://www.geonames.org/3584977/las-delicias.html) · [La Unión access road](https://www.openstreetmap.org/way/195399165) · [Evidence queue](worldwide-queue.json)
+
+National City's signed-out About page links a legacy Livestream event. The provider now redirects the event and account to Vimeo's product page. The local Live and Events tabs yielded no current service broadcasts. The two approved recordings advanced in signed-out mobile playback. The separate Centenario channel listed past broadcasts. Two dated concert recordings from November 15 and 22 advanced in the same check and are available as recordings. [National City About](https://www.facebook.com/lldmnationalcity/about/) · [Legacy event](https://livestream.com/accounts/2785228/events/3073153) · [Centenario channel](https://www.facebook.com/lldmcentenario/live/)
 
 | Country or territory | Listings | Map pins | Directions | Viewing links |
 | --- | ---: | ---: | ---: | ---: |
@@ -92,7 +96,7 @@ The current snapshot includes 1,367 mapped listings in 38 countries and territor
 | Costa Rica | 23 | 23 | 11 | 7 |
 | Dominican Republic | 5 | 5 | 3 | 7 |
 | Ecuador | 13 | 13 | 10 | 8 |
-| El Salvador | 42 | 42 | 20 | 14 |
+| El Salvador | 44 | 44 | 21 | 15 |
 | Equatorial Guinea | 4 | 4 | 2 | 10 |
 | France | 1 | 1 | 1 | 4 |
 | Germany | 1 | 1 | 0 | 3 |

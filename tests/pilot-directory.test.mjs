@@ -105,6 +105,11 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const puertoReplay = pilotDirectory.broadcasts.find(link => link.id === 'centenario-puerto-la-libertad-replay')
   assert.equal(puertoReplay.label, 'Grabación · 29 nov. 2026')
   assert.equal(puertoReplay.url, 'https://www.facebook.com/122129853470955253/videos/1139103082044719/')
+  const centenarioChannel = pilotDirectory.broadcasts.find(link => link.id === 'centenario-facebook-broadcasts')
+  assert.equal(centenarioChannel.url, 'https://www.facebook.com/lldmcentenario/live/')
+  assert.equal(centenarioChannel.state, 'unknown')
+  assert.equal(centenarioChannel.kind, 'channel')
+  assert.equal(rankedWatchLinks([puertoReplay, centenarioChannel])[0], centenarioChannel)
   const baptismReplay = pilotDirectory.broadcasts.find(link => link.id === 'lldm-jalisco-lazaro-cardenas-baptism-replay')
   assert.equal(baptismReplay.state, 'ended')
   assert.equal(baptismReplay.label, 'Grabación · 7 sep. 2025')
@@ -350,6 +355,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'sv-belen-sunday-school-baptism-recording', 'sv-chirilagua-recording',
     'sv-melara-anniversary-recording', 'lldm-el-salvador-western-concert-recording',
     'lldm-el-salvador-el-tamarindo-opening-recording',
+    'centenario-plaza-bolivar-replay', 'centenario-un-siglo-de-luz-replay',
     'sv-tonacatepeque-san-jose-las-flores-recording', 'lldm-el-salvador-national-baptism-replay',
     'gt-amatitlan-recording', 'gt-escuintla-el-carmen-recording', 'gt-jutiapa-recording',
     'gt-barberena-choir-recording', 'gt-escuintla-choir-recording', 'gt-jumaytepeque-anniversary-recording',
@@ -1575,7 +1581,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const churches = new Map(pilotDirectory.churches
     .filter(church => church.country_code === 'SV')
     .map(church => [church.slug, church]))
-  assert.equal(churches.size, 42)
+  assert.equal(churches.size, 44)
   assert.ok([...churches.values()].every(church => hasMapPoint(church) && church.time_zone === 'America/El_Salvador'))
 
   const reviewedDirections = [
@@ -1596,6 +1602,7 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
     ['sv-sonsonate-san-genaro', 'P7M9+HP9, Sonsonate, El Salvador', 'way/386534213'],
     ['sv-chirilagua', '6VC6+MFP, Chirilagua, El Salvador', 'way/741088077'],
     ['sv-loma-larga', '622J+8J8, Loma Larga, El Salvador', 'way/379397018'],
+    ['sv-la-union-el-tamarindo', '53FP+J3P, El Tamarindo, El Salvador', 'way/195399165'],
     ['sv-yayantique-la-joya', 'FX88+J9, Yayantique, El Salvador', 'way/835877606'],
   ]
   for (const [slug, address, osmId] of reviewedDirections) {
@@ -1641,10 +1648,15 @@ test('El Salvador distinguishes nearby congregations and publishes corroborated 
   const baptisms = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-national-baptism-replay')
   assert.equal(baptisms.url, 'https://www.facebook.com/reel/741216672386546/')
   assert.equal(baptisms.state, 'ended')
-  const tamarindo = pilotDirectory.broadcasts.find(destination => destination.id === 'lldm-el-salvador-el-tamarindo-opening-recording')
-  assert.equal(tamarindo.url, 'https://www.facebook.com/reel/1164653225803733/')
-  assert.equal(tamarindo.state, 'ended')
-  assert.equal(churches.has('sv-san-miguel-el-tamarindo'), false)
+  const inlandTamarindo = churches.get('sv-san-miguel-el-tamarindo')
+  assert.equal(inlandTamarindo.locality, 'Cantón Las Delicias')
+  assert.equal(inlandTamarindo.precision, 'locality')
+  assert.equal(inlandTamarindo.address, undefined)
+  assert.equal(inlandTamarindo.destinations[0].url, 'https://www.facebook.com/reel/1164653225803733/')
+  assert.equal(inlandTamarindo.destinations[0].state, 'ended')
+  assert.equal(inlandTamarindo.destinations[0].publisher, 'La Luz del Mundo · El Salvador')
+  assert.ok(pilotDirectory.broadcasts.every(link => link.url !== inlandTamarindo.destinations[0].url))
+  assert.equal(churches.get('sv-la-union-el-tamarindo').destinations.length, 0)
 })
 
 test('Nicaragua distinguishes approximate pins, verified directions and congregation recordings', () => {
