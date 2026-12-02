@@ -43,7 +43,7 @@ function matchesSearch(fields, query) {
 
 function Action({ children, icon = 'play', href, onClick, secondary = false }) {
   const className = `action ${secondary ? 'secondary' : 'primary'}`
-  const contents = <><Icon name={icon} />{children}</>
+  const contents = <><Icon name={icon} /><span>{children}</span></>
   return href
     ? <a className={className} href={href} referrerPolicy="no-referrer">{contents}</a>
     : <button className={className} type="button" onClick={onClick}>{contents}</button>
@@ -112,11 +112,13 @@ function Results({ items, pageSize, moreLabel, render, limit: controlledLimit, o
 }
 
 function VenuePhoto({ photo, cover = false }) {
+  const credit = `${photo.author}${photo.year ? ` (${photo.year})` : ''}`
   return <figure className={cover ? 'home-cover' : 'venue-photo'}>
     <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} preload={cover}
-      sizes={cover ? '(max-width: 680px) calc(100vw - 42px), 576px' : '(max-width: 680px) calc(100vw - 84px), 526px'} />
+      sizes={cover ? '(max-width: 640px) calc(100vw - 44px), (max-width: 799px) 580px, (max-width: 1040px) 52vw, 532px'
+        : '(max-width: 680px) calc(100vw - 84px), 575px'} />
     <figcaption className="fine-print">
-      <a href={photo.source} referrerPolicy="no-referrer">Foto de {photo.author}{photo.year && ` (${photo.year})`}</a>
+      <a href={photo.source} referrerPolicy="no-referrer" aria-label={cover ? `Foto de ${credit}` : undefined}>{cover ? credit : `Foto de ${credit}`}</a>
       <a href={photo.licenseUrl} referrerPolicy="no-referrer">{photo.license}</a>
     </figcaption>
   </figure>
@@ -183,8 +185,10 @@ export function MiIglesia({ directory }) {
   const links = rankedWatchLinks(church?.destinations, now)
   const primary = links[0]
   const primaryLive = primary && liveNow(primary, now)
-  const homeRecording = view === 'home' && primary?.state === 'ended' && primary.kind === 'watch'
-  const recordingContext = homeRecording && primary.label?.replace(/^(ver )?grabación\s*·\s*/i, '')
+  const primaryRecording = primary?.state === 'ended' && primary.kind === 'watch'
+  const recordingContext = primaryRecording && [platforms[primary.provider],
+    primary.label?.replace(/^(ver )?grabación(?:\s*·\s*|$)/i, ''),
+  ].filter(Boolean).join(' · ')
   const website = church?.destinations?.find(link => link.kind === 'official_site')
   const photo = church && !demo ? churchPhotoFor(church) : null
   const directions = !demo && church?.address && ['street', 'parcel', 'building'].includes(church.precision)
@@ -299,17 +303,18 @@ export function MiIglesia({ directory }) {
   const churchAction = demo && church?.demoLive
     ? <Action icon="video" onClick={() => dialog.current.showModal()}>Entrar</Action>
     : primary
-      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primaryLive || primary.kind === 'watch' ? 'play' : 'globe'}>{primaryLive ? 'Ver en vivo' : homeRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
+      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primaryLive || primary.kind === 'watch' ? 'play' : 'globe'}>{primaryLive ? 'Ver en vivo' : primaryRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
       : website
         ? <Action href={website.url} icon="globe">{website.label ?? 'Sitio de la iglesia'}</Action>
         : <Action onClick={() => go('streams')}>Buscar transmisiones</Action>
+  const shellClass = view === 'map' ? ' wide' : view === 'home' ? ' home-shell' : ''
 
   return <>
-    <header className={view === 'map' ? 'app-header wide' : 'app-header'}>
+    <header className="app-header">
       <span className="brand-icon"><BrandMark /></span>
-      <div><span className="eyebrow">LA LUZ DEL MUNDO</span><span className="wordmark">Mi Iglesia</span></div>
+      <div className="brand-text"><span className="wordmark">Mi Iglesia</span><span className="eyebrow">La Luz del Mundo</span></div>
     </header>
-    <main className={view === 'map' ? 'main wide' : 'main'}>
+    <main className={`main${shellClass}`}>
       {demo && <div className="demo-banner"><span>Modo de prueba</span><button type="button" onClick={toggleDemo}>Salir</button></div>}
       {view === 'home' && <>
         <section className="hero glass home-hero">
@@ -321,7 +326,7 @@ export function MiIglesia({ directory }) {
             {(demo || primaryLive) && <Status church={church} now={now} demo={demo} />}
             <div className="stack">
               {churchAction}
-              {homeRecording && <p className="home-watch-context">{[platforms[primary.provider], recordingContext].filter(Boolean).join(' · ')}</p>}
+              {recordingContext && <p className="watch-context">{recordingContext}</p>}
               {church && <button type="button" className="text-action home-details" onClick={() => openChurch(church.slug)}>Ver detalles <Icon name="next" /></button>}
             </div>
             {!church && directory.unavailable && <p className="notice">El directorio no está disponible por ahora.</p>}
@@ -389,10 +394,10 @@ export function MiIglesia({ directory }) {
             render={item => <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo favorite={favorite} />} />
         </section> : <>
           <SearchField label="Buscar iglesia, ciudad, canal o video" placeholder="Buscar iglesia o video" value={streamSearch} onChange={setStreamSearch} />
-          <section className="watch-section">
-            <h2>En vivo ahora</h2>
+          <section className={`watch-section glass live-panel${liveResults.length ? ' has-live' : ''}`}>
+            <div className="live-heading"><span className="row-icon"><Icon name="video" /></span><h2>En vivo ahora</h2></div>
             {liveResults.length ? <Results key={streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo" render={renderViewingResult} />
-              : <p className="notice" role="status">{directory.unavailable ? 'Estado en vivo no disponible por ahora.' : streamSearch.trim()
+              : <p className="live-note" role="status">{directory.unavailable ? 'Estado en vivo no disponible por ahora.' : streamSearch.trim()
                 ? 'Sin transmisiones en vivo confirmadas para esta búsqueda.' : 'Sin transmisiones en vivo confirmadas.'}</p>}
           </section>
           {!!publicLinks.length && <section className="watch-section">
@@ -418,6 +423,7 @@ export function MiIglesia({ directory }) {
           {(demo || primaryLive) && <Status church={church} now={now} demo={demo} />}
           <div className="stack">
             {churchAction}
+            {recordingContext && <p className="watch-context">{recordingContext}</p>}
             {!demo && <button type="button" className="text-action" onClick={saveFavorite}>
               <Icon name={favorite === church.slug ? 'check' : 'star'} />
               {favorite === church.slug ? 'Mi iglesia guardada' : 'Guardar mi iglesia'}
