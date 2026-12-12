@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { demoChurches } from '../lib/demo.mjs'
-import { liveNow, rankedWatchLinks, watchLinks, searchKey, viewerHref, viewerRoute } from '../lib/viewer.mjs'
+import { distanceKm, liveNow, rankedWatchLinks, watchLinks, searchKey, viewerHref, viewerRoute } from '../lib/viewer.mjs'
 import { checkYouTube, retryDeadline, youtubeState } from '../lib/youtube.mjs'
 
 test('the demo has no viewing destinations and the live label expires locally', () => {
@@ -84,4 +84,13 @@ test('YouTube cooldown respects retry delays across scheduler runs', () => {
   assert.equal(retryDeadline(429, '120', now).toISOString(), '2026-11-30T12:10:00.000Z')
   assert.equal(retryDeadline(503, 'Mon, 30 Nov 2026 12:15:00 GMT', now).toISOString(), '2026-11-30T12:15:00.000Z')
   assert.equal(retryDeadline(403, null, now).toISOString(), '2026-11-30T13:00:00.000Z')
+})
+
+test('nearby churches use the shortest distance across the date line and exclude missing positions', () => {
+  const origin = { latitude: 0, longitude: 179.9 }
+  assert.equal(distanceKm(origin, origin), 0)
+  const km = distanceKm(origin, { latitude: 0, longitude: -179.9 })
+  assert.ok(km > 22 && km < 23)
+  assert.equal(distanceKm(origin, { latitude: null, longitude: null }), Infinity)
+  assert.equal(distanceKm(origin, { latitude: 100, longitude: 0 }), Infinity)
 })

@@ -4,24 +4,32 @@ import dynamic from 'next/dynamic'
 import Image from 'next/image'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { Alerts } from './alerts'
+import { useZoom, ZoomDialog } from './zoom'
 import { Icon } from './icons'
 import { BrandMark } from './brand-mark'
 import { demoChurches } from '../lib/demo.mjs'
 import { churchPhotoFor } from '../lib/directory-data/church-photos.mjs'
-import { hasMapPoint, liveNow, rankedWatchLinks, searchKey, viewerHref, viewerRoute } from '../lib/viewer.mjs'
+import { distanceKm, hasMapPoint, isChurchLive, liveNow, rankedWatchLinks, searchKey, viewerHref, viewerRoute } from '../lib/viewer.mjs'
 
 const ChurchMap = dynamic(() => import('./church-map'), {
   ssr: false,
   loading: () => <div className="map-frame map-fallback" role="status"><Icon name="globe" />Cargando mapa…</div>,
 })
-const nav = [['home', 'Inicio', 'home'], ['map', 'Mapa', 'pin'], ['streams', 'Ver', 'play']]
+const nav = [['home', 'Inicio', 'home'], ['map', 'Mapa', 'map'], ['streams', 'Transmisiones', 'broadcast']]
 const directoryPageSize = 24
 const platforms = { youtube: 'YouTube', facebook: 'Facebook', website: 'Sitio web', zoom: 'Zoom' }
 const dayNames = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 const countryNames = new Intl.DisplayNames(['es'], { type: 'region' })
 const watchLabels = { join: 'Entrar a Zoom', watch: 'Abrir video', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
 
+const featuredIds = ['centenario-facebook-broadcasts', 'lldm-youtube', 'us-ny-uniondale-broadcasts', 'us-tx-houston-central-youtube']
+const numberFormat = new Intl.NumberFormat('es-MX')
+const byName = new Intl.Collator('es')
+const platformIcon = { zoom: 'video', website: 'globe', facebook: 'facebook', youtube: 'youtube' }
+
 function viewingLabel(link) {
+  if (link.kind === 'join' && link.provider === 'zoom') return 'Entrar a Zoom'
   if (link.label) return link.label
   if (link.kind === 'watch' && link.state === 'ended') return 'Ver grabación'
   return link.kind === 'channel' && link.provider === 'facebook' ? 'Página de Facebook' : watchLabels[link.kind]
@@ -58,28 +66,44 @@ function Status({ church, now, demo }) {
   return label && <span className={`status ${live ? 'live' : ''}`}>{label}</span>
 }
 
-function ChurchRow({ church, onSelect, favorite, demo, now, id }) {
+function ChurchRow({ church, onSelect, favorite, demo, now, id, distance, hasZoom }) {
   return <button id={id} className="church-row" type="button" onClick={() => onSelect(church.slug)}>
     <span className="row-icon"><Icon name={church.slug === favorite ? 'star' : 'church'} /></span>
     <span className="row-copy">
       <strong>{church.name}</strong>
-      <span>{church.region || church.locality}</span>
+      <span>{distance != null && <>{numberFormat.format(Math.round(distance))} km · </>}{church.region || church.locality}</span>
+      {hasZoom && <span className="zoom-label">Zoom guardado</span>}
       <Status church={church} now={now} demo={demo} />
     </span>
     <Icon name="next" />
   </button>
 }
 
-function Destination({ link, now, name, region, favorite }) {
+function Destination({ link, now, name, region, saved, onSave }) {
   const live = liveNow(link, now)
-  return <a className={`church-row destination${live ? ' destination-live' : ''}${favorite ? ' destination-favorite' : ''}`} href={link.url} referrerPolicy="no-referrer">
-    <span className="row-icon"><Icon name={live || link.kind === 'watch' ? 'play' : link.kind === 'join' ? 'video' : 'globe'} /></span>
-    <span className="row-copy">
-      <strong>{name ?? viewingLabel(link)}</strong>
-      <span>{[region, name ? viewingLabel(link) : platforms[link.provider], live ? 'En vivo' : null].filter(Boolean).join(' · ')}</span>
-    </span>
+  const provider = platforms[link.provider]
+  const caption = live ? 'En vivo' : link.kind === 'join' || link.kind === 'watch' ? viewingLabel(link) : region
+  return <div className={`destination${live ? ' destination-live' : ''}`}>
+    <a className="church-row" href={link.url} referrerPolicy="no-referrer" rel="noreferrer">
+      <span className={`row-icon provider-${link.provider}`}><Icon name={live ? 'play' : platformIcon[link.provider] || 'globe'} /></span>
+      <span className="row-copy">
+        <strong>{name ?? viewingLabel(link)}</strong>
+        <span>{[provider, name && caption].filter(Boolean).join(' · ')}</span>
+      </span>
+      {!onSave && <Icon name="next" />}
+    </a>
+    {onSave && <button type="button" className="star-button" aria-pressed={saved}
+      aria-label={`${saved ? 'Quitar de Inicio' : 'Guardar en Inicio'} · ${name} · ${provider}`}
+      title={saved ? 'Quitar de Inicio' : 'Guardar en Inicio'} onClick={() => onSave(link.id)}><Icon name="star" /></button>}
+  </div>
+}
+
+function MeetingLinks({ meetings }) {
+  return meetings.map(meeting => <a key={meeting.id} className="church-row meeting" href={meeting.url} referrerPolicy="no-referrer" rel="noreferrer">
+    <span className="row-icon provider-zoom"><Icon name="video" /></span>
+    <span className="row-copy"><strong>Entrar a Zoom</strong><span>{meeting.name}</span></span>
     <Icon name="next" />
-  </a>
+  </a>)
 }
 
 function SearchField({ label, placeholder = label, value, onChange }) {
@@ -115,7 +139,7 @@ function VenuePhoto({ photo, cover = false }) {
   const credit = `${photo.author}${photo.year ? ` (${photo.year})` : ''}`
   return <figure className={cover ? 'home-cover' : 'venue-photo'}>
     <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} preload={cover}
-      sizes={cover ? '(max-width: 640px) calc(100vw - 44px), (max-width: 799px) 580px, (max-width: 1040px) 52vw, 532px'
+      sizes={cover ? '(max-width: 780px) 100vw, 790px'
         : '(max-width: 680px) calc(100vw - 84px), 575px'} />
     <figcaption className="fine-print">
       <a href={photo.source} referrerPolicy="no-referrer" aria-label={cover ? `Foto de ${credit}` : undefined}>{cover ? credit : `Foto de ${credit}`}</a>
@@ -126,6 +150,15 @@ function VenuePhoto({ photo, cover = false }) {
 
 export function MiIglesia({ directory }) {
   const router = useRouter()
+  const zoom = useZoom()
+  const zoomRef = useRef(null)
+  const alertsRef = useRef(null)
+  const [savedChannels, setSavedChannels] = useState([])
+  const [platform, setPlatform] = useState('')
+  const [mapFilter, setMapFilter] = useState('')
+  const [nearby, setNearby] = useState(null)
+  const [locationNote, setLocationNote] = useState('')
+  const locationRequest = useRef(0)
   const initialParams = useSearchParams()
   // Change the screen and its focus target together during a browser traversal.
   const [{ view, slug: selected, demo }, setRoute] = useState(() => viewerRoute(initialParams))
@@ -148,40 +181,65 @@ export function MiIglesia({ directory }) {
   const countries = useMemo(() => [...new Set(churches.map(item => item.country_code).filter(Boolean))]
     .sort((a, b) => countryNames.of(a).localeCompare(countryNames.of(b), 'es')), [churches])
   const selectedCountry = countries.includes(country) ? country : ''
-  const directoryKey = JSON.stringify([search, selectedCountry, mapChurchSlug])
+  const directoryKey = JSON.stringify([search, selectedCountry, mapChurchSlug, mapFilter, Boolean(nearby)])
   const directoryLimit = directoryPage?.key === directoryKey ? directoryPage.limit : directoryPageSize
   const homeChurch = churches.find(church => church.slug === (demo ? 'national-city' : favorite)) ?? (demo ? demoChurches[0] : churches[0])
   const church = view === 'detail' ? churches.find(item => item.slug === selected) : homeChurch
+  const meetings = demo ? [] : zoom.meetings
+  const linkedMeetings = meetings.filter(meeting => meeting.slug === church?.slug)
+  const zoomChurches = useMemo(() => new Set(zoom.meetings.map(meeting => meeting.slug)), [zoom.meetings])
+  const liveSlugs = useMemo(() => new Set(churches.filter(item => isChurchLive(item, now, demo)).map(item => item.slug)), [churches, now, demo])
   const filtered = useMemo(() => {
     if (mapChurchSlug) return churches.filter(item => item.slug === mapChurchSlug)
-    return churches.filter(item => (!selectedCountry || item.country_code === selectedCountry) &&
-      matchesSearch(churchSearchText(item), search))
-      .sort((a, b) => a.name.localeCompare(b.name, 'es'))
-  }, [churches, search, selectedCountry, mapChurchSlug])
+    const results = churches.filter(item => {
+      if (selectedCountry && item.country_code !== selectedCountry) return false
+      if (mapFilter === 'live' && !liveSlugs.has(item.slug)) return false
+      if (mapFilter === 'channel' && !item.destinations?.some(link => ['channel', 'broadcast_page', 'join'].includes(link.kind) || liveNow(link, now))) return false
+      if (mapFilter === 'zoom' && !zoomChurches.has(item.slug) && !item.destinations?.some(link => link.kind === 'join')) return false
+      return !search.trim() || matchesSearch(churchSearchText(item), search)
+    })
+    if (nearby) return results.filter(hasMapPoint)
+      .sort((a, b) => distanceKm(nearby, a) - distanceKm(nearby, b)).slice(0, 12)
+    return results.sort((a, b) => Number(liveSlugs.has(b.slug)) - Number(liveSlugs.has(a.slug)) ||
+      byName.compare(a.name, b.name))
+  }, [churches, search, selectedCountry, mapChurchSlug, mapFilter, nearby, liveSlugs, zoomChurches, now])
   const mappedCount = filtered.filter(hasMapPoint).length
-  const viewingResults = demo || view !== 'streams' ? [] : [
-    ...churches.flatMap(item => {
-      const fields = churchSearchText(item)
-      const groups = new Set()
-      return rankedWatchLinks(item.destinations, now).flatMap(link => {
-        const group = viewingGroup(link, now)
-        if (groups.has(group) || !matchesSearch([
-          ...fields, viewingLabel(link), platforms[link.provider], link.publisher,
-        ], streamSearch)) return []
-        groups.add(group)
-        return [{ group, link, name: item.name, region: item.region, favorite: item.slug === favorite }]
-      })
-    }).sort((a, b) => Number(b.favorite) - Number(a.favorite) || a.name.localeCompare(b.name, 'es')),
-    ...rankedWatchLinks(directory.broadcasts.filter(link => matchesSearch([
-      link.publisher, viewingLabel(link), platforms[link.provider],
-    ], streamSearch)), now).map(link => ({ group: viewingGroup(link, now), link, name: link.publisher })),
-  ]
-  const liveResults = viewingResults.filter(result => result.group === 'live')
-  const publicLinks = viewingResults.filter(result => result.group === 'link')
-    .sort((a, b) => Number(Boolean(b.favorite)) - Number(Boolean(a.favorite)) ||
-      Number(b.link.kind === 'broadcast_page') - Number(a.link.kind === 'broadcast_page'))
-  const recordings = viewingResults.filter(result => result.group === 'recording')
-  const renderViewingResult = ({ link, name, region, favorite }) => <Destination key={link.id} link={link} name={name} region={region} favorite={favorite} now={now} />
+  const viewingResults = useMemo(() => {
+    if (demo) return []
+    const collect = (links, item) => rankedWatchLinks(links, now).map(link => ({
+      group: viewingGroup(link, now), link, name: item?.name ?? link.publisher, region: item?.region,
+      slug: item?.slug, fields: item ? churchSearchText(item) : [],
+    }))
+    return [...churches.flatMap(item => collect(item.destinations, item)), ...collect(directory.broadcasts)]
+  }, [churches, demo, directory.broadcasts, now])
+  const allLive = viewingResults.filter(result => result.group === 'live')
+    .sort((a, b) => Number(b.slug === favorite) - Number(a.slug === favorite))
+  const matching = view !== 'streams' ? [] : viewingResults.filter(({ link, fields }) =>
+    (!platform || platform === link.provider) &&
+    (!streamSearch.trim() || matchesSearch([...fields, viewingLabel(link), platforms[link.provider], link.publisher], streamSearch)))
+  const liveResults = matching.filter(result => result.group === 'live')
+  const channelRank = ({ slug, link }) => {
+    if (savedChannels.includes(link.id)) return -3
+    if (slug === favorite) return -2
+    if (link.kind === 'join') return -1
+    const index = featuredIds.indexOf(link.id)
+    return index < 0 ? featuredIds.length : index
+  }
+  const publicLinks = (view === 'home' ? viewingResults : matching).filter(result => result.group === 'link')
+    .sort((a, b) => channelRank(a) - channelRank(b) || byName.compare(a.name, b.name))
+  const recordings = matching.filter(result => result.group === 'recording')
+    .sort((a, b) => Number(b.slug === favorite) - Number(a.slug === favorite) || byName.compare(a.name, b.name))
+  const savedCount = publicLinks.filter(({ link }) => savedChannels.includes(link.id)).length
+  const mapOptions = [['', 'Todas'], ['live', 'En vivo']]
+  if (!demo) {
+    mapOptions.push(['channel', 'Con canal'])
+    if (meetings.some(meeting => meeting.slug) || churches.some(item => item.destinations?.some(link => link.kind === 'join'))) {
+      mapOptions.push(['zoom', 'Zoom'])
+    }
+  }
+  const renderViewingResult = ({ link, name, region, group }) => <Destination key={link.id} link={link} name={name}
+    region={region} saved={savedChannels.includes(link.id)} onSave={group === 'link' ? toggleChannel : null} now={now} />
+  const matchingMeetings = meetings.filter(item => (!platform || platform === 'zoom') && matchesSearch([item.name, 'Zoom'], streamSearch))
   const links = rankedWatchLinks(church?.destinations, now)
   const primary = links[0]
   const primaryLive = primary && liveNow(primary, now)
@@ -197,6 +255,10 @@ export function MiIglesia({ directory }) {
 
   useEffect(() => {
     try { setFavorite(localStorage.getItem('mi-iglesia-favorite') || 'national-city') } catch {}
+    try {
+      const channels = JSON.parse(localStorage.getItem('mi-iglesia-channels'))
+      if (Array.isArray(channels)) setSavedChannels(channels.filter(id => typeof id === 'string'))
+    } catch {}
     setDetailOrigin(window.history.state?.miIglesiaOrigin ?? null)
   }, [])
 
@@ -235,17 +297,28 @@ export function MiIglesia({ directory }) {
       const time = Date.now()
       setNow(time)
       const next = Math.min(...expiryTimes.filter(expiry => expiry > time))
-      if (Number.isFinite(next)) timer = window.setTimeout(update, next - time + 10)
+      if (Number.isFinite(next)) timer = window.setTimeout(update, Math.min(next - time + 10, 2147483647))
+    }
+    function resume() {
+      window.clearTimeout(timer)
+      update()
     }
     update()
-    return () => window.clearTimeout(timer)
+    window.addEventListener('pageshow', resume)
+    document.addEventListener('visibilitychange', resume)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('pageshow', resume)
+      document.removeEventListener('visibilitychange', resume)
+    }
   }, [directory])
 
   useEffect(() => {
     if (moveFocus.current) {
       const target = focusTarget.current && document.getElementById(focusTarget.current)
       const nextFocus = target || heading.current
-      nextFocus?.focus()
+      if (!target) window.scrollTo(0, 0)
+      nextFocus?.focus({ preventScroll: !target })
       focusTarget.current = null
       moveFocus.current = false
     }
@@ -275,16 +348,54 @@ export function MiIglesia({ directory }) {
     go('home', { nextDemo: !demo })
     clearMapFilters()
     setStreamSearch('')
+    setPlatform('')
     setMapVisible(true)
   }
 
+  function toggleChannel(id) {
+    const saved = savedChannels.includes(id)
+    const next = saved ? savedChannels.filter(key => key !== id) : [...savedChannels, id]
+    setSavedChannels(next)
+    try {
+      localStorage.setItem('mi-iglesia-channels', JSON.stringify(next))
+      setAnnouncement(saved ? 'Canal quitado de Inicio' : 'Canal guardado en Inicio')
+    } catch { setAnnouncement('Cambio disponible hasta cerrar la aplicación') }
+  }
+
+  function locate() {
+    const request = ++locationRequest.current
+    if (nearby) {
+      setNearby(null)
+      setLocationNote('')
+      return
+    }
+    const failed = () => {
+      if (request === locationRequest.current) setLocationNote('No se pudo obtener tu ubicación. Busca tu ciudad o permite el acceso a la ubicación.')
+    }
+    if (!navigator.geolocation) return failed()
+    setLocationNote('Buscando tu ubicación…')
+    navigator.geolocation.getCurrentPosition(({ coords }) => {
+      if (request !== locationRequest.current) return
+      setNearby({ latitude: coords.latitude, longitude: coords.longitude })
+      setLocationNote('Distancias aproximadas en línea recta. Tu ubicación no se guarda.')
+      setSearch('')
+      setCountry('')
+      setMapChurchSlug(null)
+    }, failed, { timeout: 9000, maximumAge: 60000 })
+  }
+
   function clearMapFilters() {
+    locationRequest.current++
+    setMapFilter('')
+    setNearby(null)
+    setLocationNote('')
     setSearch('')
     setCountry('')
     setMapChurchSlug(null)
   }
 
   function showChurchOnMap() {
+    clearMapFilters()
     setSearch(church.name)
     setCountry(church.country_code ?? '')
     setMapChurchSlug(church.slug)
@@ -300,50 +411,97 @@ export function MiIglesia({ directory }) {
     } catch { setAnnouncement('Mi iglesia guardada por ahora') }
   }
 
+  function showStreams() {
+    setPlatform('')
+    setStreamSearch('')
+    go('streams')
+  }
+
+  const openZoom = () => zoomRef.current?.showModal()
+  const openAlerts = () => alertsRef.current?.showModal()
   const churchAction = demo && church?.demoLive
     ? <Action icon="video" onClick={() => dialog.current.showModal()}>Entrar</Action>
     : primary
-      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primaryLive || primary.kind === 'watch' ? 'play' : 'globe'}>{primaryLive ? 'Ver en vivo' : primaryRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
+      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primaryLive || primary.kind === 'watch' ? 'play' : 'globe'}>{primary.kind === 'join' ? 'Entrar a Zoom' : primaryLive ? 'Ver en vivo' : primaryRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
       : website
         ? <Action href={website.url} icon="globe">{website.label ?? 'Sitio de la iglesia'}</Action>
-        : <Action onClick={() => go('streams')}>Buscar transmisiones</Action>
+        : <Action onClick={showStreams}>Buscar transmisiones</Action>
+  const zoomShortcut = <button type="button" className="church-row zoom-shortcut" onClick={openZoom}>
+    <span className="row-icon provider-zoom"><Icon name="video" /></span>
+    <span className="row-copy"><strong>Mi Zoom</strong><span>{meetings.length ? 'Administrar reuniones' : 'Agregar invitación'}</span></span>
+    <Icon name="next" />
+  </button>
   const shellClass = view === 'map' ? ' wide' : view === 'home' ? ' home-shell' : ''
 
   return <>
-    <header className="app-header">
-      <span className="brand-icon"><BrandMark /></span>
-      <div className="brand-text"><span className="wordmark">Mi Iglesia</span><span className="eyebrow">La Luz del Mundo</span></div>
-    </header>
+    <header className="masthead"><div className="app-header">
+      <button type="button" className="brand" onClick={() => go('home')}><BrandMark />
+        <span className="brand-text"><span className="wordmark">Mi Iglesia</span><span className="eyebrow">La Luz del Mundo</span></span>
+      </button>
+      <nav aria-label="Navegación principal" className="bottom-nav">
+        {nav.map(([key, label, icon]) => <button type="button" key={key}
+          aria-current={(view === key || (view === 'detail' && (detailOrigin?.view ?? 'map') === key)) ? 'page' : undefined}
+          onClick={() => go(key)}><Icon name={icon} />{label}
+          {key === 'streams' && allLive.length > 0 && <span className="live-dot" aria-label="En vivo" />}</button>)}
+      </nav>
+      {!demo && <Alerts dialogRef={alertsRef} church={church} churches={churches} monitoring={directory.configured && !directory.unavailable}
+        live={view === 'streams' || view === 'home' || primaryLive && view === 'detail' ? [] : allLive} />}
+    </div></header>
     <main className={`main${shellClass}`}>
       {demo && <div className="demo-banner"><span>Modo de prueba</span><button type="button" onClick={toggleDemo}>Salir</button></div>}
       {view === 'home' && <>
-        <section className="hero glass home-hero">
-          {photo ? <VenuePhoto photo={photo} cover /> : <div className="hero-art hero-art-brand"><span className="hero-mark"><BrandMark /></span></div>}
+        <section className="home-hero">
+          {photo ? <VenuePhoto photo={photo} cover /> : <div className="hero-art hero-art-brand"><BrandMark /></div>}
           <div className="hero-content">
-            {church && <div className="favorite-tag"><Icon name={demo || church.slug === favorite ? 'star' : 'church'} /> {demo || church.slug === favorite ? 'Mi iglesia' : 'Congregación'}</div>}
+            {church && <div className="favorite-tag"><Icon name={demo || church.slug === favorite ? 'star' : 'church'} />
+              {demo || church.slug === favorite ? 'Mi iglesia' : 'Congregación'}</div>}
             <h1 tabIndex={-1} ref={heading}>{church?.name ?? 'Directorio'}</h1>
-            {church && <p className="subtitle">{church.region || church.locality}</p>}
+            {church && <p className="subtitle"><Icon name="pin" />{church.region || church.locality}</p>}
             {(demo || primaryLive) && <Status church={church} now={now} demo={demo} />}
-            <div className="stack">
-              {churchAction}
-              {recordingContext && <p className="watch-context">{recordingContext}</p>}
-              {church && <button type="button" className="text-action home-details" onClick={() => openChurch(church.slug)}>Ver detalles <Icon name="next" /></button>}
+            <div className="hero-actions">
+              {demo || primaryLive || primary?.kind === 'join' ? churchAction
+                : <Action onClick={showStreams}>Ver transmisiones</Action>}
+              {church && <button type="button" className="text-action home-details" onClick={() => openChurch(church.slug)}>
+                Ver detalles <Icon name="next" /></button>}
             </div>
             {!church && directory.unavailable && <p className="notice">El directorio no está disponible por ahora.</p>}
           </div>
         </section>
-        <button type="button" className="church-row home-directory" onClick={() => go('map')}>
-          <span className="row-icon"><Icon name="pin" /></span>
-          <span className="row-copy"><strong>Buscar una iglesia</strong></span>
-          <Icon name="next" />
-        </button>
+        {!!allLive.length && <section className="watch-section home-live" aria-live="polite">
+          <div className="section-bar"><h2><span className="live-dot" />En vivo ahora</h2>
+            <button type="button" className="text-action" onClick={showStreams}>Ver todo <Icon name="arrow" /></button>
+          </div>
+          <div className="channel-grid">{allLive.slice(0, 4).map(renderViewingResult)}</div>
+        </section>}
+        {!!meetings.length && <div className="channel-grid my-meetings"><MeetingLinks meetings={meetings} /></div>}
+        <div className="quick-actions">
+          {!demo && zoomShortcut}
+          <button type="button" className="church-row home-directory" onClick={() => { clearMapFilters(); setMapVisible(true); go('map') }}>
+            <span className="row-icon"><Icon name="map" /></span>
+            <span className="row-copy"><strong>Mapa de iglesias</strong><span>{churches.length ? numberFormat.format(churches.length) + ' iglesias' : 'Buscar una iglesia'}{countries.length > 1 && ' en ' + countries.length + ' países'}</span></span>
+            <Icon name="next" />
+          </button>
+        </div>
+        {!!publicLinks.length && <section className="watch-section">
+          <div className="section-bar">
+            <h2>{savedCount ? 'Mis canales' : 'Canales destacados'}</h2>
+            <button type="button" className="text-action" onClick={showStreams}>Ver todos <Icon name="arrow" /></button>
+          </div>
+          <div className="channel-grid">{publicLinks.slice(0, Math.max(4, savedCount)).map(renderViewingResult)}</div>
+        </section>}
         <details className="footer-line">
           <summary>Directorio independiente</summary>
           {!demo && <button type="button" className="text-action" onClick={toggleDemo}>Probar la demostración</button>}
         </details>
       </>}
       {view === 'map' && <>
-        <h1 tabIndex={-1} ref={heading}>Iglesias del mundo</h1>
+        <div className="section-bar directory-title">
+          <h1 tabIndex={-1} ref={heading}><span className="map-title-prefix">Mapa de </span><span className="map-title-noun">iglesias</span></h1>
+          <div className="directory-views" role="group" aria-label="Vista del directorio">
+            <button type="button" aria-pressed={mapVisible} onClick={() => setMapVisible(true)}><Icon name="map" /> Mapa</button>
+            <button type="button" aria-pressed={!mapVisible} onClick={() => setMapVisible(false)}><Icon name="list" /> Lista</button>
+          </div>
+        </div>
         <div className="directory-filters">
           <SearchField label="Buscar ciudad o iglesia" value={search} onChange={value => {
             setSearch(value)
@@ -361,30 +519,51 @@ export function MiIglesia({ directory }) {
           </label>}
         </div>
         <div className="directory-tools">
-          <div className="directory-views glass" role="group" aria-label="Vista del directorio">
-            <button type="button" aria-pressed={mapVisible} onClick={() => setMapVisible(true)}><Icon name="pin" /> Mapa</button>
-            <button type="button" aria-pressed={!mapVisible} onClick={() => setMapVisible(false)}><Icon name="list" /> Lista</button>
+          <div className="chips" role="group" aria-label="Filtrar iglesias">
+            {mapOptions.map(([key, label]) =>
+              <button type="button" key={key} aria-pressed={mapFilter === key} onClick={() => {
+                setMapFilter(key)
+                setMapChurchSlug(null)
+              }}>
+                {key === 'live' && <Icon name="broadcast" />}{label}
+              </button>)}
+            {!demo && <button type="button" aria-pressed={Boolean(nearby)} onClick={locate}><Icon name="locate" /><span>Cerca<span className="near-suffix"> de mí</span></span></button>}
           </div>
           <div className="directory-summary">
-            <p role="status">{filtered.length} {filtered.length === 1 ? 'iglesia' : 'iglesias'}
+            <p role="status">{numberFormat.format(filtered.length)} {filtered.length === 1 ? 'iglesia' : 'iglesias'}
               {mapVisible && mappedCount !== filtered.length && ` · ${mappedCount} en el mapa`}
             </p>
-            {(search || selectedCountry) && <button type="button" className="text-action" onClick={clearMapFilters}>Quitar filtros</button>}
+            {(search || selectedCountry || nearby || mapFilter) && <button type="button" className="text-action" onClick={clearMapFilters}>Quitar filtros</button>}
           </div>
         </div>
-        {mapVisible && mappedCount > 0 && <>
-          <ChurchMap churches={filtered} onSelect={openChurch} favorite={demo ? 'national-city' : favorite} now={now} demo={demo} camera={mapCamera} />
-          <p className="fine-print map-hint">Toca un número para acercarte o un pin para ver la iglesia.</p>
-        </>}
-        {mapVisible && filtered.length > 0 && mappedCount === 0 && <p className="notice">Las ubicaciones están por confirmar. Consulta la lista.</p>}
-        {filtered.length ? <Results key={directoryKey} items={filtered} pageSize={directoryPageSize}
-          limit={directoryLimit} onLimitChange={limit => setDirectoryPage({ key: directoryKey, limit })}
-          moreLabel="Mostrar más iglesias" render={item => {
-            const id = `directory-result-${item.slug}`
-            return <ChurchRow key={item.slug} id={id} church={item} onSelect={slug => openChurch(slug, id)}
-              now={now} demo={demo} favorite={demo ? 'national-city' : favorite} />
-          }} />
-          : <p className="notice">{directory.unavailable && !demo ? 'El directorio no está disponible por ahora.' : search.trim() ? 'No encontramos iglesias para esta búsqueda.' : 'Aún no hay congregaciones verificadas.'}</p>}
+        {locationNote && <p className="fine-print" role="status">{locationNote}</p>}
+        <div className={mapVisible && mappedCount ? 'map-layout' : 'list-layout'}>
+          {mapVisible && mappedCount > 0 && <div className="map-pane">
+            <ChurchMap churches={filtered} onSelect={openChurch} favorite={demo ? 'national-city' : favorite} now={now} demo={demo} camera={mapCamera} />
+            <p className="fine-print map-hint">Toca un número para acercarte o un pin para ver la iglesia. El brillo verde indica una transmisión en vivo{demo && ' de ejemplo'}.</p>
+          </div>}
+          {mapVisible && filtered.length > 0 && mappedCount === 0 && <p className="notice">Las ubicaciones están por confirmar. Consulta la lista.</p>}
+          {filtered.length ? <Results key={directoryKey} items={filtered} pageSize={directoryPageSize}
+            limit={directoryLimit} onLimitChange={limit => setDirectoryPage({ key: directoryKey, limit })}
+            moreLabel="Mostrar más iglesias" render={item => {
+              const id = `directory-result-${item.slug}`
+              return <ChurchRow key={item.slug} id={id} church={item} onSelect={slug => openChurch(slug, id)}
+                hasZoom={!demo && zoomChurches.has(item.slug)} distance={nearby ? distanceKm(nearby, item) : null}
+                now={now} demo={demo} favorite={demo ? 'national-city' : favorite} />
+            }} />
+            : <div className="notice">
+              <p>{directory.unavailable && !demo ? 'El directorio no está disponible por ahora.'
+                : mapFilter === 'live' ? 'No hay iglesias con transmisiones en vivo confirmadas en esta selección.'
+                : 'No encontramos iglesias para esta búsqueda.'}</p>
+              <button type="button" className="text-action" onClick={mapFilter === 'live' ? showStreams : clearMapFilters}>
+                {mapFilter === 'live' ? 'Ver canales y transmisiones' : 'Mostrar todas las iglesias'}</button>
+              {mapFilter === 'live' && !demo && <button type="button" className="text-action" onClick={() => {
+                clearMapFilters()
+                setMapVisible(true)
+                go('map', { nextDemo: true })
+              }}>Probar el mapa de ejemplo</button>}
+            </div>}
+        </div>
       </>}
       {view === 'streams' && <>
         <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
@@ -394,21 +573,31 @@ export function MiIglesia({ directory }) {
             render={item => <ChurchRow key={item.slug} church={item} onSelect={openChurch} now={now} demo favorite={favorite} />} />
         </section> : <>
           <SearchField label="Buscar iglesia, ciudad, canal o video" placeholder="Buscar iglesia o video" value={streamSearch} onChange={setStreamSearch} />
+          <div className="chips filters" role="group" aria-label="Filtrar por plataforma">
+            {[['', 'Todos'], ['zoom', 'Zoom'], ['facebook', 'Facebook'], ['youtube', 'YouTube']].map(([key, label]) =>
+              <button key={key} type="button" aria-pressed={platform === key} onClick={() => setPlatform(key)}>{label}</button>)}
+          </div>
           <section className={`watch-section glass live-panel${liveResults.length ? ' has-live' : ''}`}>
             <div className="live-heading"><span className="row-icon"><Icon name="video" /></span><h2>En vivo ahora</h2></div>
-            {liveResults.length ? <Results key={streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo" render={renderViewingResult} />
-              : <p className="live-note" role="status">{directory.unavailable ? 'Estado en vivo no disponible por ahora.' : streamSearch.trim()
+            {liveResults.length ? <Results key={platform + ":" + streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo" render={renderViewingResult} />
+              : <p className="live-note" role="status">{directory.unavailable ? 'Estado en vivo no disponible por ahora.' : streamSearch.trim() || platform
                 ? 'Sin transmisiones en vivo confirmadas para esta búsqueda.' : 'Sin transmisiones en vivo confirmadas.'}</p>}
+            {!liveResults.length && <button className="text-action" type="button" onClick={openAlerts}><Icon name="bell" /> Avisos en vivo</button>}
           </section>
+          {(!platform || platform === 'zoom') && <div className="church-list">
+            <MeetingLinks meetings={matchingMeetings} />
+            {zoomShortcut}
+          </div>}
           {!!publicLinks.length && <section className="watch-section">
             <h2>Canales y enlaces</h2>
-            <Results key={streamSearch} items={publicLinks} pageSize={5} moreLabel="Mostrar más enlaces" render={renderViewingResult} />
+            <p className="fine-print">Toca la estrella para guardar un canal en Inicio.</p>
+            <Results key={platform + ":" + streamSearch} items={publicLinks} pageSize={5} moreLabel="Mostrar más enlaces" render={renderViewingResult} />
           </section>}
-          {!!recordings.length && <details key={streamSearch} className="watch-section recordings" open={Boolean(streamSearch.trim())}>
+          {!!recordings.length && <details key={platform + ":" + streamSearch} className="watch-section recordings" open={Boolean(streamSearch.trim())}>
             <summary>Grabaciones</summary>
             <Results items={recordings} pageSize={5} moreLabel="Mostrar más grabaciones" render={renderViewingResult} />
           </details>}
-          {!directory.unavailable && streamSearch.trim() && !viewingResults.length && <p className="notice" role="status">No encontramos enlaces para esta búsqueda.</p>}
+          {!directory.unavailable && streamSearch.trim() && !matching.length && !matchingMeetings.length && <p className="notice" role="status">No encontramos enlaces para esta búsqueda.</p>}
         </>}
       </>}
       {view === 'detail' && church && <>
@@ -422,8 +611,14 @@ export function MiIglesia({ directory }) {
           {!hasMapPoint(church) && <p className="fine-print">Ubicación por confirmar</p>}
           {(demo || primaryLive) && <Status church={church} now={now} demo={demo} />}
           <div className="stack">
-            {churchAction}
+            {primaryLive && churchAction}
+            <MeetingLinks meetings={linkedMeetings} />
+            {!primaryLive && churchAction}
             {recordingContext && <p className="watch-context">{recordingContext}</p>}
+            {!demo && <div className="detail-links">
+              <button type="button" className="text-action" onClick={openZoom}><Icon name="video" /> Mi Zoom</button>
+              <button type="button" className="text-action" onClick={openAlerts}><Icon name="bell" /> Avisos</button>
+            </div>}
             {!demo && <button type="button" className="text-action" onClick={saveFavorite}>
               <Icon name={favorite === church.slug ? 'check' : 'star'} />
               {favorite === church.slug ? 'Mi iglesia guardada' : 'Guardar mi iglesia'}
@@ -450,11 +645,9 @@ export function MiIglesia({ directory }) {
         <p className="subtitle">Vuelve al directorio.</p>
         <button type="button" className="text-action back" onClick={returnFromChurch}><Icon name="back" /> Volver</button>
       </>}
+      {!demo && <ZoomDialog dialogRef={zoomRef} zoom={zoom} church={view === 'streams' ? null : church} />}
       <dialog ref={dialog} className="glass" aria-labelledby="demo-title" aria-describedby="demo-description"><div className="hero-art"><Icon name="video" /></div><h2 id="demo-title">¡Lista para entrar!</h2><p id="demo-description" className="subtitle">Esto es una demostración.</p><form method="dialog"><button className="action primary" autoFocus><Icon name="back" /> Volver</button></form></dialog>
       <div className="sr-only" aria-live="polite">{announcement}</div>
     </main>
-    <nav aria-label="Navegación principal" className="glass bottom-nav">
-      {nav.map(([key, label, icon]) => <button type="button" key={key} aria-current={(view === key || (view === 'detail' && (detailOrigin?.view ?? 'map') === key)) ? 'page' : undefined} onClick={() => go(key)}><Icon name={icon} />{label}</button>)}
-    </nav>
   </>
 }

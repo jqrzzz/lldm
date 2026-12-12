@@ -1,200 +1,246 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { LngLatBounds, Map as LibreMap, Marker, setWorkerUrl } from 'maplibre-gl'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
+import './church-map.css'
 import world from 'world-atlas/countries-110m.json'
-import { feature, mesh } from 'topojson-client'
-import Supercluster from 'supercluster'
+import { feature } from 'topojson-client'
 import { Icon } from './icons'
-import { hasMapPoint, liveNow, watchLinks } from '../lib/viewer.mjs'
+import { clusterIndex, mapPoints, maxZoom, pinStatus, separatePins, visiblePins } from '../lib/map-pins.mjs'
 
-const land = feature(world, world.objects.land)
-const center = [-30, 20]
-const maxZoom = 16
-const style = {
-  version: 8,
-  sources: {
-    land: { type: 'geojson', data: land },
-    borders: { type: 'geojson', data: mesh(world, world.objects.countries, (a, b) => a !== b) },
-  },
-  layers: [
-    { id: 'water', type: 'background', paint: { 'background-color': '#e9f4ff' } },
-    { id: 'land', type: 'fill', source: 'land', paint: { 'fill-color': '#a7c7e6', 'fill-outline-color': '#f6faff' } },
-    { id: 'borders', type: 'line', source: 'borders', paint: { 'line-color': '#f3f7ff', 'line-width': 1 } },
-  ],
+// Natural Earth wraps a few rings at 180°. Keep those in a continuous
+// longitude range so Leaflet does not draw Fiji and Russia across the oceans.
+const countries = feature(world, world.objects.countries)
+for (const { geometry } of countries.features) {
+  if (geometry.type !== 'MultiPolygon') continue
+  for (const [ring] of geometry.coordinates) {
+    if (!ring.some(([lng], i) => i && Math.abs(lng - ring[i - 1][0]) > 180)) continue
+    if (ring.some(([,lat]) => lat <= -80)) continue
+    for (const point of ring) if (point[0] < 0) point[0] += 360
+  }
+}
+const colors = ['#f6f5ec', '#f0f3e9', '#fff9ed', '#f8f9f1']
+const continents = [
+  ['América', 66, -95], ['Europa', 71, 32], ['Asia', 46, 104], ['África', -14, 20], ['Oceanía', -18, 130],
+]
+
+function addBaseMap(map, setUnavailable) {
+  // The built-in overview remains beneath individual street tiles on slow or offline connections.
+  L.geoJSON(countries, {
+    interactive: false,
+    style: area => ({
+      fillColor: colors[Number(area.id) % colors.length] ?? colors[0], fillOpacity: 1,
+      color: '#b1c8c7', weight: 0.8,
+    }),
+  }).addTo(map)
+  map.createPane('streets').style.zIndex = 425
+  const streets = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    pane: 'streets', minZoom: 5, maxZoom, noWrap: true, updateWhenIdle: true,
+    keepBuffer: 0, referrerPolicy: 'strict-origin-when-cross-origin',
+  })
+  streets.on('loading', () => setUnavailable(false))
+  streets.on('tileerror', () => setUnavailable(true))
+  streets.addTo(map)
+}
+
+function focusZoom(church) {
+  return church.precision === 'locality' ? 11 : 15
 }
 
 function fitPins(map, points) {
-  if (!map) return
-  if (!points.length) {
-    map.jumpTo({ center, zoom: 0.65 })
-    return
-  }
-  const bounds = new LngLatBounds()
-  points.forEach(church => bounds.extend([church.longitude, church.latitude]))
-  map.fitBounds(bounds, { padding: 55, maxZoom: points.length === 1 ? 10 : 13, duration: 0 })
+  if (!map || !points.length) return
+  const bounds = L.latLngBounds(points.map(item => [item.latitude, item.longitude]))
+  const worldView = bounds.getEast() - bounds.getWest() > 300
+  map.fitBounds(bounds, {
+    padding: [worldView ? 20 : 44, 52], maxZoom: points.length === 1 ? focusZoom(points[0]) : 15, animate: false,
+  })
+}
+
+// Leaflet handles dragging and positioning. Native buttons retain keyboard
+// activation, focus, and the latest React handlers when the directory refreshes.
+function Marker({ map, lat, lng, children, priority = 0 }) {
+  const [element] = useState(() => document.createElement('div'))
+  useEffect(() => {
+    const icon = L.divIcon({ html: element, className: 'map-anchor', iconSize: [0, 0] })
+    const marker = L.marker([lat, lng], {
+      icon, keyboard: false, interactive: false, zIndexOffset: priority,
+    }).addTo(map)
+    L.DomEvent.disableClickPropagation(element)
+    return () => {
+      L.DomEvent.off(element)
+      marker.remove()
+    }
+  }, [map, element, lat, lng, priority])
+  return createPortal(children, element)
+}
+
+function Pin({ map, pin, status, demo, favorite, onClick, caption }) {
+  const { entries, live, place } = status
+  const cluster = entries.length > 1
+  const active = live.length > 0
+  const saved = pin.slugs.includes(favorite)
+  const broadcast = `${cluster ? live.length + ' en vivo' : 'En vivo'}${demo ? ' · ejemplo' : ''}`
+  const label = [
+    place, cluster && `${entries.length} iglesias`, saved && 'Mi iglesia',
+    active && broadcast,
+    cluster && 'Ver grupo',
+  ].filter(Boolean).join(' · ')
+
+  return <Marker map={map} lat={pin.lat} lng={pin.lng} priority={active ? 2000 : saved ? 1000 : 0}>
+    <button type="button" className={`map-pin${cluster ? ' map-group' : ''}${active ? ' live' : ''}${saved ? ' favorite' : ''}`}
+      aria-label={label} title={label} onClick={onClick}>
+      {cluster ? entries.length : <Icon name={active ? 'play' : saved ? 'star' : 'church'} />}
+      {cluster && active && <span className="map-live-count"><Icon name="play" />{live.length}</span>}
+      {saved && !active && cluster && <span className="map-saved"><Icon name="star" /></span>}
+      {caption && <span className="map-caption">{active ? broadcast : place}</span>}
+    </button>
+  </Marker>
+}
+
+function Credits({ points }) {
+  const sources = new Set(points.map(church => church.position_attribution))
+  return <div className="map-credit">
+    Natural Earth · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a>
+    {sources.has('geonames') && <> · <a href="https://www.geonames.org/">GeoNames</a></>}
+    {sources.has('inegi') && <> · <a href="https://www.inegi.org.mx/app/mapa/denue/">INEGI · DENUE</a></>}
+    {sources.has('ibge') && <> · <a href="https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/">IBGE · CNEFE 2022</a></>}
+    {sources.has('toronto') && <> · <a href="https://open.toronto.ca/open-data-licence/">City of Toronto</a></>}
+    {sources.has('cartociudad') && <> · <a href="https://www.cartociudad.es/">CartoCiudad 2026 · CC BY 4.0 · IGN y colaboradores</a></>}
+    {sources.has('abs') && <> · <a href="https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SUA/MapServer/2">ABS · ASGS 2021 · CC BY 4.0</a></>}
+  </div>
 }
 
 export default function ChurchMap({ churches, onSelect, favorite, now, demo, camera }) {
   const container = useRef(null)
   const map = useRef(null)
-  const lastPositions = useRef(null)
-  const buttons = useRef(new Map())
-  const select = useRef(onSelect)
-  const groupDialog = useRef(null)
-  const pinState = useRef(null)
-  select.current = onSelect
-  pinState.current = { churches, favorite, now, demo }
+  const picker = useRef(null)
+  const [group, setGroup] = useState(null)
+  const [view, setView] = useState(null)
   const [fallback, setFallback] = useState(false)
-  const [group, setGroup] = useState([])
-  const points = churches.filter(hasMapPoint)
+  const [unavailable, setUnavailable] = useState(false)
+  const points = useMemo(() => mapPoints(churches), [churches])
+  const bySlug = useMemo(() => new Map(points.map(item => [item.slug, item])), [points])
+  const saved = bySlug.get(favorite)
+  const status = pin => pinStatus(pin, bySlug, now, demo)
+  const choice = group && status(group)
+  const choices = choice ? group.liveOnly ? choice.live : [
+    ...choice.live, ...choice.entries.filter(item => !choice.live.includes(item)),
+  ] : []
 
   useEffect(() => {
-    let instance
+    if (group) picker.current.showModal()
+  }, [group])
+
+  useEffect(() => {
+    let instance, observer
     try {
-      // Webpack emits the worker as a same-origin asset alongside the application.
-      setWorkerUrl(new URL('maplibre-gl/dist/maplibre-gl-worker.mjs', import.meta.url).href)
-      instance = new LibreMap({
-        container: container.current, style, center, zoom: 0.65,
-        minZoom: -2, maxZoom, renderWorldCopies: false, dragRotate: false,
-        pitchWithRotate: false, touchPitch: false, scrollZoom: false, attributionControl: false,
+      instance = L.map(container.current, {
+        zoomControl: false, attributionControl: false, scrollWheelZoom: false,
+        zoomSnap: 0.125, minZoom: 0, maxZoom, zoomAnimation: false, inertia: false,
+        maxBounds: [[-85, -190], [85, 190]], maxBoundsViscosity: 1,
       })
-      instance.touchZoomRotate.disableRotation()
+      addBaseMap(instance, setUnavailable)
+      if (window.ResizeObserver) {
+        observer = new ResizeObserver(() => instance.invalidateSize({ animate: false }))
+        observer.observe(container.current)
+      }
       map.current = instance
-      instance.on('error', () => setFallback(true))
     } catch {
-      instance?.remove()
-      instance = null
       setFallback(true)
     }
     return () => {
+      observer?.disconnect()
       instance?.remove()
       map.current = null
-      lastPositions.current = null
     }
   }, [])
 
   useEffect(() => {
     const instance = map.current
-    if (!instance || fallback) return
-    const points = churches.filter(hasMapPoint)
-    const bySlug = new Map(points.map(church => [church.slug, church]))
-    // MapLibre uses 512px world tiles. At that extent these groups separate touch-sized pins.
-    const index = new Supercluster({ radius: 58, maxZoom, extent: 512 }).load(points.map(church => ({
-      type: 'Feature',
-      geometry: { type: 'Point', coordinates: [church.longitude, church.latitude] },
-      properties: { slug: church.slug },
-    })))
-    const markers = new Map()
-    const positions = points.map(church => [church.slug, church.longitude, church.latitude].join(':')).join(';')
+    if (!instance || !points.length) return
+    const index = clusterIndex(points)
+    const positions = points.map(item => [item.slug, item.latitude, item.longitude].join(':')).join(';')
+    if (camera.current?.positions !== positions) fitPins(instance, points)
+    else if (instance.getZoom() === undefined) instance.setView(camera.current.center, camera.current.zoom, { animate: false })
 
     function renderPins() {
-      camera.current = { positions, center: instance.getCenter(), zoom: instance.getZoom() }
+      const zoom = instance.getZoom()
       const bounds = instance.getBounds()
-      const visible = index.getClusters([bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()], Math.floor(instance.getZoom()))
-      const keep = new Set()
-      for (const { geometry, properties } of visible) {
-        const id = properties.cluster ? `cluster-${properties.cluster_id}` : properties.slug
-        keep.add(id)
-        if (markers.has(id)) continue
-        const button = document.createElement('button')
-        button.type = 'button'
-        button.className = 'map-pin'
-        if (properties.cluster) {
-          button.classList.add('map-group')
-          button.textContent = properties.point_count
-          button.setAttribute('aria-label', `${properties.point_count} iglesias · Ver grupo`)
-          button.addEventListener('click', () => {
-            const zoom = index.getClusterExpansionZoom(properties.cluster_id)
-            if (zoom <= maxZoom) {
-              instance.jumpTo({ center: geometry.coordinates, zoom })
-            } else {
-              const entries = index.getLeaves(properties.cluster_id, Infinity).map(leaf => bySlug.get(leaf.properties.slug))
-              setGroup(entries)
-              groupDialog.current?.showModal()
-            }
-          })
-        } else {
-          button.addEventListener('click', () => select.current(properties.slug))
-          buttons.current.set(properties.slug, button)
-        }
-        markers.set(id, new Marker({ element: button, anchor: 'center' }).setLngLat(geometry.coordinates).addTo(instance))
-      }
-      for (const [id, marker] of markers) {
-        if (keep.has(id)) continue
-        marker.remove()
-        markers.delete(id)
-        buttons.current.delete(id)
-      }
-      paintPins(buttons.current, pinState.current)
-    }
-
-    if (lastPositions.current !== positions) {
-      if (camera.current?.positions === positions) instance.jumpTo(camera.current)
-      else fitPins(instance, points)
-      lastPositions.current = positions
+      camera.current = { positions, center: instance.getCenter(), zoom }
+      const project = pin => instance.latLngToContainerPoint(pin)
+      const visible = visiblePins(index, [bounds.getWest(), bounds.getSouth(), bounds.getEast(), bounds.getNorth()], zoom)
+      const pins = separatePins(visible, zoom, project)
+      const coords = pins.map(project)
+      // Leave small and densely populated areas uncluttered.
+      const size = instance.getSize()
+      const spaceFor = ({ x, y }, offset) => x > 42 && size.x - x > 42 && y > 12 && size.y - y > offset + 12 &&
+        !coords.some(p => Math.abs(x - p.x) < (offset ? 82 : 56) && Math.abs(y + offset - p.y) < 35)
+      const labels = zoom < 3.5 ? continents.filter(([,lat,lng]) => spaceFor(instance.latLngToContainerPoint([lat,lng]), 0)) : []
+      setView({ pins, labels, zoom, captions: coords.map(p => spaceFor(p, 39)) })
     }
     renderPins()
-    instance.on('moveend', renderPins)
-    instance.on('resize', renderPins)
-    return () => {
-      instance.off('moveend', renderPins)
-      instance.off('resize', renderPins)
-      markers.forEach(marker => marker.remove())
-      buttons.current.clear()
-    }
-  }, [churches, fallback, camera])
+    instance.on('moveend resize', renderPins)
+    return () => { instance.off('moveend resize', renderPins) }
+  }, [points, camera])
 
-  useEffect(() => {
-    paintPins(buttons.current, pinState.current)
-  }, [churches, favorite, now, demo, fallback])
+  function expand(pin) {
+    map.current.setView([pin.lat, pin.lng], pin.zoom, { animate: false })
+    map.current.getContainer().focus({ preventScroll: true })
+  }
 
-  function zoom(delta) {
-    if (map.current) map.current.jumpTo({ zoom: map.current.getZoom() + delta })
+  function selectPin(pin, info) {
+    if (pin.slugs.length === 1) return onSelect(pin.slugs[0])
+    if (!info.live.length && pin.zoom <= maxZoom) return expand(pin)
+    setGroup({ ...pin, liveOnly: pin.zoom <= maxZoom })
   }
 
   return <><div className="map-frame" role="region" aria-label="Mapa de congregaciones">
-    <div ref={container} className="map-canvas" hidden={fallback} />
+    <div ref={container} className="map-canvas" hidden={fallback} aria-label="Mapa interactivo" />
     {fallback ? <div className="map-fallback"><Icon name="globe" /><p>El mapa no está disponible. Usa la lista.</p></div>
-      : <div className="map-footer">
+      : view && <>
+        {view.labels.map(([label, lat, lng]) => <Marker key={label} map={map.current} lat={lat} lng={lng} priority={-1000}>
+          <span aria-hidden="true" className="map-region">{label}</span>
+        </Marker>)}
+        {view.pins.map((pin, i) => {
+          const info = status(pin)
+          return info.entries.length > 0 && <Pin key={pin.id} map={map.current} pin={pin} status={info} demo={demo}
+            favorite={favorite} caption={view.captions[i] && (info.place || info.live.length > 0)} onClick={() => selectPin(pin, info)} />
+        })}
+        {unavailable && view.zoom >= 5 && <p className="map-credit" role="status">No se pudieron cargar todas las calles. Los pines siguen disponibles.</p>}
         <div className="map-controls" role="group" aria-label="Controles del mapa">
-          <button type="button" aria-label="Acercar" onClick={() => zoom(1)}>+</button>
-          <button type="button" aria-label="Alejar" onClick={() => zoom(-1)}>−</button>
-          <button type="button" aria-label="Ver todos los pines" onClick={() => fitPins(map.current, points)}><Icon name="globe" /></button>
+          <button type="button" aria-label="Alejar" disabled={view.zoom <= 0} onClick={() => map.current.zoomOut()}>−</button>
+          <button type="button" aria-label="Acercar" disabled={view.zoom >= maxZoom} onClick={() => map.current.zoomIn()}>+</button>
+          <button type="button" aria-label="Ver todos los pines" title="Ver todos los pines" onClick={() => fitPins(map.current, points)}><Icon name="globe" /></button>
+          {saved && <button type="button" className="map-my-church" onClick={() =>
+            map.current.setView([saved.latitude, saved.longitude], focusZoom(saved), { animate: false })}>
+            <Icon name="star" />Mi iglesia
+          </button>}
         </div>
-        <span className="map-credit">
-          Natural Earth
-          {points.some(church => church.position_attribution === 'geonames') && <> · <a href="https://www.geonames.org/">GeoNames</a></>}
-          {points.some(church => church.position_attribution === 'osm') && <> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap</a></>}
-          {points.some(church => church.position_attribution === 'inegi') && <> · <a href="https://www.inegi.org.mx/app/mapa/denue/">INEGI · DENUE</a></>}
-          {points.some(church => church.position_attribution === 'ibge') && <> · <a href="https://ftp.ibge.gov.br/Cadastro_Nacional_de_Enderecos_para_Fins_Estatisticos/Censo_Demografico_2022/">IBGE · CNEFE 2022</a></>}
-          {points.some(church => church.position_attribution === 'toronto') && <> · <a href="https://open.toronto.ca/open-data-licence/">City of Toronto</a></>}
-          {points.some(church => church.position_attribution === 'cartociudad') && <> · <a href="https://www.cartociudad.es/">CartoCiudad 2026 · CC BY 4.0 · IGN y colaboradores</a></>}
-          {points.some(church => church.position_attribution === 'abs') && <> · <a href="https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SUA/MapServer/2">ABS · ASGS 2021 · CC BY 4.0</a></>}
-        </span>
-      </div>}
+      </>}
+    <Credits points={points} />
   </div>
-    <dialog ref={groupDialog} className="glass" aria-labelledby="map-group-title">
-      <h2 id="map-group-title">Iglesias en esta zona</h2>
+    <dialog ref={picker} className="glass map-picker" aria-labelledby="map-group-title" onClose={() => setGroup(null)}>
+      <h2 id="map-group-title">{group?.liveOnly ? `En vivo${demo ? ' · ejemplo' : ''}` : 'Iglesias en esta zona'}</h2>
       <div className="church-list">
-        {group.map(church => <button type="button" className="church-row" key={church.slug} onClick={() => {
-          groupDialog.current.close()
-          select.current(church.slug)
-        }}>{church.name}</button>)}
+        {choices.map(church => <button type="button" className="church-row" key={church.slug} onClick={() => {
+          picker.current.close()
+          onSelect(church.slug)
+        }}>
+          <span className="row-copy">
+            <strong>{church.name}</strong>
+            <span>{church.region || church.locality}</span>
+            {choice.live.includes(church) && <span className="status live">En vivo{demo && ' · ejemplo'}</span>}
+          </span>
+          <Icon name="next" />
+        </button>)}
+        {!choices.length && <p role="status">{group?.liveOnly ? 'La transmisión ya no está confirmada.' : 'Ya no hay iglesias en esta zona.'}</p>}
       </div>
-      <form method="dialog"><button className="action secondary">Volver al mapa</button></form>
+      <form method="dialog">
+        {group?.zoom <= maxZoom && <button type="button" className="action secondary" onClick={() => { picker.current.close(); expand(group) }}>Acercar en el mapa</button>}
+        <button className="text-action">Volver al mapa</button>
+      </form>
     </dialog>
   </>
-}
-
-function paintPins(buttons, { churches, favorite, now, demo }) {
-  for (const church of churches) {
-    const button = buttons.get(church.slug)
-    if (!button) continue
-    const live = demo ? church.demoLive : watchLinks(church.destinations).some(link => liveNow(link, now))
-    button.classList.toggle('favorite', church.slug === favorite)
-    button.classList.toggle('live', Boolean(live))
-    button.textContent = live ? '▶' : church.slug === favorite ? '★' : '●'
-    button.setAttribute('aria-label', live ? `${church.name} · ${demo ? 'En vivo · ejemplo' : 'En vivo'}` : church.name)
-  }
 }

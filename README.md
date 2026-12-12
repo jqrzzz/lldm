@@ -1,6 +1,6 @@
 # Mi Iglesia
 
-Spanish-first directory of LLDM congregations and their existing public broadcasts. The interface follows the supplied prototype with sky-blue glass, gold viewing actions, large Spanish labels and cross-free icons. Mi Iglesia is an independent project.
+Spanish-first directory of LLDM congregations and their existing public broadcasts. Mi Iglesia is an independent project.
 
 ## Run locally
 
@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open the local Next.js URL. With neither database variable set, the directory uses the reviewed public pilot snapshot in [lib/pilot-directory.mjs](lib/pilot-directory.mjs). **Probar la demostración** opens a separate example with map search and a simulated viewing flow. The example cannot launch a broadcast. The app uses bundled Natural Earth geometry in MapLibre and falls back to a searchable list without WebGL.
+Open the local Next.js URL. With neither database variable set, the directory uses the reviewed public pilot snapshot in [lib/pilot-directory.mjs](lib/pilot-directory.mjs). **Probar la demostración** opens a separate example with map search and a simulated viewing flow. The example cannot launch a broadcast. The Leaflet overview uses bundled Natural Earth geometry and works without WebGL. At zoom level 5 and closer, the map requests standard OpenStreetMap tiles for the area in view. Check the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) before scaling up. No street tiles are prefetched for offline use.
 
 ```sh
 npm run research:check
@@ -19,6 +19,26 @@ npm test
 npm run build
 npm start
 ```
+
+## Finding a service
+
+- **Inicio** opens the saved church, offers direct access to confirmed live services and shows channel shortcuts. Tap a channel’s star to keep it on this device. **Transmisiones** separates live services, channels and recordings. The Zoom, Facebook and YouTube filters apply to search results.
+- **Mapa → En vivo** filters for confirmed public transmissions. Green glowing pins and groups include at least one live church. Tap a green group to choose one of its live churches. **Cerca de mí** requests the phone’s position on demand and shows up to 12 nearest matching churches by straight-line distance. Coordinates stay in memory. Street tiles can reveal the displayed area to the tile provider.
+- **Mi Zoom** accepts a meeting ID or an invitation. A saved meeting opens directly from Inicio. Names and links, including embedded Zoom keys, stay in this browser’s local storage. Anyone with access to this profile can use them. On a shared phone, choose **Entrar sin guardar**. Only the meeting host can grant access. Use **Recordarme** and import the downloaded calendar file for a one-time or weekly reminder ten minutes before the chosen local time. The calendar file omits meeting details. Deleting a meeting does not remove previously imported calendar events.
+- **Avisos** explains installation and shows the notification options available to this device. On iOS, install from Safari and reopen the home screen icon before adding meetings or subscribing. The service worker provides an offline retry page and never caches viewing links. [A separate map demonstration](https://lldm.vercel.app/?demo=1&vista=mapa) shows a simulated live pin with no external join action.
+
+## Enabling live information and push
+
+The snapshot works without credentials and makes no live claims. Add only the monitoring sources you can verify. A public channel may contain past videos even if the page is named “En vivo”. The two YouTube channels linked by [the church](https://lldm.org/) and [Houston Central](https://lldmhoustoncentral.org/) were added as ordinary channel links on December 12, 2026. Their live playback could not be confirmed during that review.
+
+| Feature | Configuration |
+| --- | --- |
+| Public YouTube discovery for the snapshot | [YouTube Data API key and approved channel mappings](docs/youtube-discovery.md) |
+| Public Facebook or Zoom verification | [Participating Page or meeting host authorization](docs/live-providers.md) |
+| Supabase with enrolled YouTube events | [Separate worker](#monitoring) |
+| Background notifications | [Private Postgres tables, VAPID keys, a protected minute schedule and a live source](docs/alerts.md) |
+
+Private Zoom invitations, saved channels, calendar reminders and the demonstration cannot create public live markers or trigger Web Push. Test delivery on a consenting device before announcing availability.
 
 ## Research and editorial review
 
@@ -51,11 +71,11 @@ Enroll an event with an approved direct YouTube URL such as `https://www.youtube
 
 ## Current public directory
 
-The bundled snapshot includes **1,376 mapped directory entries in 38 countries and territories** and **428 public viewing destinations**. In **Mapa**, search by church or city, filter by country, and switch to **Lista** to browse without the map. Tap a numbered group to zoom or choose a congregation when pins share a location. Tap a pin to open church details. **Volver** and browser Back restore the map position or return to the same church in the expanded list. **Cómo llegar** uses a published address or location code when a street-level or more precise location is available. [Coverage by country](research/README.md#current-source-coverage)
+The bundled snapshot includes **1,376 mapped directory entries in 38 countries and territories** and **430 public viewing destinations**. In **Mapa**, search by church or city, filter by country, and switch to **Lista** to browse without the map. Tap a numbered group to zoom or choose a congregation when pins share a location. Tap a pin to open church details. **Volver** and browser Back restore the map position or return to the same church in the expanded list. **Cómo llegar** uses a published address or location code when a street-level or more precise location is available. [Coverage by country](research/README.md#current-source-coverage)
 
 Honduras contributes all 71 congregations from its national temple directory and a separate congregation in La Jimerita. City and neighborhood pins indicate approximate locations. Mexico contributes 782 congregations from INEGI, the denomination's gallery, OpenStreetMap and local sources. The November 2026 INEGI review covers all 1,232 identified registry leads across the 32 federal entities. The United States has 151 listings, including 32 in Texas, nine in Georgia and five in North Carolina. Its street pins use public address estimates and mapped places of worship. [Honduras temple directory](https://lldmhonduras.org/directorio-templos/) · [Mexico registry review](research/mexico-venue-review.json) · [U.S. coverage](research/README.md#current-source-coverage)
 
-The directory includes 94 congregation Facebook channels, 86 central or regional destinations, and 317 recordings across the directory. Open a church directly with `/?iglesia=national-city` or its own slug, then use **Guardar mi iglesia** to bring it to **Inicio** on that phone. **Ver en vivo** appears on the church's viewing button while a positive observation is fresh. **Ver** shows **En vivo ahora** first, followed by **Canales y enlaces** and a separate **Grabaciones** section. Search by church, city, publisher or recording title. Both National City recordings played signed out on mobile. Its recurring public stream remains in verification. [National City recording](https://www.facebook.com/reel/1309414488028619/) · [Centenario channel](https://www.facebook.com/lldmcentenario/live/)
+The directory includes 94 congregation Facebook channels, a congregation YouTube channel, 87 central or regional destinations, and 317 recordings across the directory. Open a church directly with `/?iglesia=national-city` or its own slug, then use **Guardar mi iglesia** to bring it to **Inicio** on that phone. **Ver en vivo** appears on the church's viewing button while a positive observation is fresh. **Transmisiones** shows **En vivo ahora** first, followed by **Canales y enlaces** and a separate **Grabaciones** section. Search by church, city, publisher or recording title. Both National City recordings played signed out on mobile. Its recurring public stream remains in verification. [National City recording](https://www.facebook.com/reel/1309414488028619/) · [Centenario channel](https://www.facebook.com/lldmcentenario/live/)
 
 The saved church card and church details show a photo when a reusable image matches the published venue. Twenty-seven listings have reusable exterior photos, including National City, Orange, Tapachula, Houston · Central and San Salvador · Belén. The photo credits link to the original and its license. The display works with the bundled snapshot and with Supabase records that cite the same venue source. [Photo records](lib/directory-data/church-photos.mjs)
 
