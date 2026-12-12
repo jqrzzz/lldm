@@ -65,7 +65,12 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   const sanAntonio = pilotDirectory.churches.find(church => church.slug === 'san-antonio')
   assert.deepEqual(sanAntonio.destinations.map(link => link.url), ['https://www.lldmsat.org/'])
   const houston = pilotDirectory.churches.find(church => church.slug === 'us-tx-houston-central')
-  assert.deepEqual(houston.destinations.map(link => link.url), ['https://lldmhoustoncentral.org/'])
+  assert.deepEqual(houston.destinations.map(link => link.url), [
+    'https://www.youtube.com/channel/UC0pWIUTOqVky7m32bOYkwgQ',
+    'https://lldmhoustoncentral.org/',
+  ])
+  assert.equal(houston.destinations[0].state, 'unknown')
+  assert.equal(pilotDirectory.broadcasts.find(link => link.id === 'lldm-youtube').url, 'https://www.youtube.com/@IglesiaLaLuzdelMundo')
   const northAustin = pilotDirectory.churches.find(church => church.slug === 'us-tx-austin-north')
   assert.equal(northAustin.precision, 'street')
   assert.equal(northAustin.address, '507 E Wonsley Dr, Austin, TX 78753')

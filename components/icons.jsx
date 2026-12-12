@@ -1,4 +1,12 @@
 const icons = {
+  bell: <><path d="M18 9a6 6 0 0 0-12 0c0 5-2 5-2 8h16c0-3-2-3-2-8ZM10 20a2.5 2.5 0 0 0 4 0"/></>,
+  close: <path d="m6 6 12 12M6 18 18 6"/>,
+  arrow: <path d="M4 12h16m-6-6 6 6-6 6"/>,
+  locate: <><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></>,
+  map: <path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zm6-2v16m6-14v16"/>,
+  broadcast: <><path d="M8 7a7 7 0 0 0 0 10M5 4a11 11 0 0 0 0 16M16 7a7 7 0 0 1 0 10M19 4a11 11 0 0 1 0 16"/><circle cx="12" cy="12" r="2" fill="currentColor"/></>,
+  facebook: <path fill="currentColor" stroke="none" d="M21 12a9 9 0 1 0-10.6 8.86v-6.27h-2.3v-2.6h2.3V10c0-2.26 1.35-3.54 3.43-3.54 1 0 2.04.18 2.04.18v2.23h-1.15c-1.12 0-1.47.7-1.47 1.4V12h2.5l-.4 2.59h-2.1v6.32A9 9 0 0 0 21 12Z"/>,
+  youtube: <path fillRule="evenodd" fill="currentColor" stroke="none" d="M2.4 7q.4-2 2.6-2.3Q12 4 19 4.7q2.2.3 2.6 2.3a30 30 0 0 1 0 10q-.4 2-2.6 2.3-7 .7-14 0Q2.8 19 2.4 17a30 30 0 0 1 0-10Zm7.7 1.5v7l6-3.5Z"/>,
   church: <path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-5a3 3 0 0 1 6 0v5M12 8v2" />,
   home: <path d="m3 10 9-7 9 7v11h-6v-7H9v7H3z" />,
   globe: <><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18"/></>,
