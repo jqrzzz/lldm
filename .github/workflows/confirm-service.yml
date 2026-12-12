@@ -1,0 +1,45 @@
+name: Confirmar servicio en vivo
+
+on:
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: Confirmar o renovar un servicio en vivo, o quitarlo al terminar
+        type: choice
+        options: [confirmar, finalizar]
+        required: true
+      iglesia:
+        description: Identificador de la iglesia, o central para una transmisión general
+        type: string
+        required: true
+      enlace:
+        description: Enlace público directo de YouTube o Facebook. Dejar vacío al finalizar
+        type: string
+      confirmado:
+        description: Confirmo que la transmisión está en vivo, es pública y su difusión está autorizada
+        type: boolean
+        default: false
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: mi-iglesia-en-vivo
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'jqrzzz/lldm' && github.ref == 'refs/heads/main' && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 22
+      - run: node scripts/confirm-service.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
