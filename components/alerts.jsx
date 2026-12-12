@@ -18,7 +18,7 @@ function publicKeyBytes(key) {
   return Uint8Array.from(atob(key.replace(/-/g, '+').replace(/_/g, '/')), letter => letter.charCodeAt(0))
 }
 
-export function Alerts({ church, churches, monitoring, dialogRef, live = [] }) {
+export function Alerts({ church, churches, monitoring, dialogRef, watch, seeSchedule, live = [] }) {
   const [registration, setRegistration] = useState(null)
   const [pushKey, setPushKey] = useState(null)
   const [subscription, setSubscription] = useState(null)
@@ -132,7 +132,7 @@ export function Alerts({ church, churches, monitoring, dialogRef, live = [] }) {
       <Icon name="bell" /><span>Avisos</span>{isActive && <span className="alerts-dot" aria-label="activados" />}
     </button>
     {liveId && liveId !== dismissed && <aside className="live-alert" aria-live="polite">
-      <a href={live[0].link.url} referrerPolicy="no-referrer">
+      <a href={live[0].link.url} referrerPolicy="no-referrer" onClick={event => watch(event, live[0].link, live[0].name)}>
         <Icon name="broadcast" /> En vivo · {live[0].name} <Icon name="arrow" />
       </a>
       <button type="button" aria-label="Cerrar aviso" onClick={() => setDismissed(liveId)}><Icon name="close" /></button>
@@ -144,7 +144,8 @@ export function Alerts({ church, churches, monitoring, dialogRef, live = [] }) {
       </header>
       {isActive && <p className="success-note">Avisos activos{active === '' ? ' para todas las transmisiones' : subscribedChurch ? ' para ' + subscribedChurch.name : ''}.</p>}
       {!ready ? <p role="status">Comprobando avisos…</p>
-        : !monitoring ? <p>Todavía no hay un servicio de avisos automáticos conectado. Para recordar una reunión guardada, abre Mi Zoom y toca “Recordarme”.</p>
+        : !monitoring ? <p>Los avisos automáticos aún no están disponibles. Puedes guardar un recordatorio en tu calendario desde Horarios o Mi Zoom.</p>
+        : !pushKey ? <p>Verás los servicios confirmados aquí mientras la aplicación esté abierta. Puedes usar tu calendario para recibir un aviso antes del servicio.</p>
         : ios && !installed ? <p>Para recibir avisos en tu iPhone o iPad, abre la aplicación desde la pantalla de inicio.</p>
         : permission === 'denied' ? <p>Tu navegador bloqueó los avisos. Permite las notificaciones para esta página en los ajustes del dispositivo.</p>
         : hasPush ? <>
@@ -159,6 +160,7 @@ export function Alerts({ church, churches, monitoring, dialogRef, live = [] }) {
             {busy ? 'Guardando…' : isActive ? 'Guardar cambios' : 'Activar avisos'}
           </button>}
         </> : <p>Verás un aviso aquí cuando haya una transmisión en vivo. Los avisos con la aplicación cerrada no están disponibles por ahora.</p>}
+      {ready && !hasPush && <button type="button" className="text-action" onClick={seeSchedule}><Icon name="calendar" /> Ver horarios del domingo</button>}
       {subscription && <button type="button" className="text-action" disabled={busy} onClick={disable}>Desactivar avisos</button>}
       <p role="status">{message}</p>
       {!installed && <div className="install">

@@ -76,7 +76,7 @@ These are dated observations. Publication still requires the pilot evidence gate
 
 ### Current source coverage
 
-The current snapshot includes 1,376 mapped listings in 38 countries and territories, with 490 corroborated destinations for directions. The table counts congregation-specific viewing links. **Ver** also includes 86 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
+The current snapshot includes 1,376 mapped listings in 38 countries and territories, with 490 corroborated destinations for directions. The table counts congregation-specific viewing links. **En vivo** also includes 87 regional or central publisher destinations. Channels, recordings and confirmed live events have distinct labels. [Directory snapshot](../lib/pilot-directory.mjs) · [Viewing links](../lib/viewer.mjs)
 
 Laguna de Torola and Rivas join the map. Laguna de Torola's signed facade and location code support directions from the Torola central park and an approximate OpenStreetMap road point. The province remains under review because its profile names Morazán and gives a Carolina address. Rivas uses the city point corroborated by the local worship profile and the jurisdiction's November report. Las Flores and Colonia Bethel remain in venue reconciliation with the new La Unión temple. [Laguna de Torola road](https://www.openstreetmap.org/way/559262651) · [Rivas city point](https://www.openstreetmap.org/node/175896610) · [La Unión opening](https://www.lldmcentenario.org/un-nuevo-templo-engalana-la-celebracion-del-centenario-en-el-salvador/)
 
@@ -112,7 +112,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Honduras | 72 | 72 | 19 | 22 |
 | Israel | 2 | 2 | 2 | 0 |
 | Italy | 4 | 4 | 3 | 5 |
-| Mexico | 782 | 782 | 155 | 19 |
+| Mexico | 782 | 782 | 155 | 20 |
 | Mozambique | 2 | 2 | 1 | 4 |
 | Netherlands | 1 | 1 | 1 | 0 |
 | New Zealand | 1 | 1 | 0 | 5 |
@@ -127,7 +127,7 @@ National City's signed-out About page links a legacy Livestream event. The provi
 | Spain | 45 | 45 | 38 | 13 |
 | Switzerland | 2 | 2 | 0 | 5 |
 | United Kingdom | 2 | 2 | 2 | 4 |
-| United States | 151 | 151 | 107 | 59 |
+| United States | 151 | 151 | 107 | 60 |
 | Uruguay | 3 | 3 | 2 | 5 |
 | Venezuela | 7 | 7 | 5 | 5 |
 

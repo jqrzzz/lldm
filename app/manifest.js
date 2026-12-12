@@ -16,6 +16,7 @@ export default function manifest() {
     ],
     shortcuts: [
       { name: 'Transmisiones', url: '/?vista=ver' },
+      { name: 'Horarios del domingo', url: '/?vista=horarios' },
       { name: 'Mapa de iglesias', url: '/?vista=mapa' },
     ],
   }
