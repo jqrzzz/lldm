@@ -1,4 +1,11 @@
 const icons = {
+  calendar: <><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h2m3 0h2m-7 3h2"/></>,
+  refresh: <path d="M20 8A9 9 0 1 0 21 14M20 3v5h-5"/>,
+  pause: <path fill="currentColor" stroke="none" d="M6 4h4v16H6zm8 0h4v16h-4z"/>,
+  info: <><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></>,
+  external: <path d="M14 4h6v6M20 4 9.5 14.5M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4"/>,
+  share: <path d="M12 15V3m-4 4 4-4 4 4M6 10H4v11h16V10h-2"/>,
+  addCalendar: <><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></>,
   bell: <><path d="M18 9a6 6 0 0 0-12 0c0 5-2 5-2 8h16c0-3-2-3-2-8ZM10 20a2.5 2.5 0 0 0 4 0"/></>,
   close: <path d="m6 6 12 12M6 18 18 6"/>,
   arrow: <path d="M4 12h16m-6-6 6 6-6 6"/>,

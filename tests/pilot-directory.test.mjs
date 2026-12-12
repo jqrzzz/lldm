@@ -70,6 +70,7 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
     'https://lldmhoustoncentral.org/',
   ])
   assert.equal(houston.destinations[0].state, 'unknown')
+  assert.deepEqual(houston.schedules.map(rule => [rule.weekday, rule.time]), [[7, '10:00'], [7, '17:00']])
   assert.equal(pilotDirectory.broadcasts.find(link => link.id === 'lldm-youtube').url, 'https://www.youtube.com/@IglesiaLaLuzdelMundo')
   const northAustin = pilotDirectory.churches.find(church => church.slug === 'us-tx-austin-north')
   assert.equal(northAustin.precision, 'street')
@@ -78,7 +79,10 @@ test('the reviewed pilot keeps approximate pins, attributable sources, and publi
   assert.equal(vallejo.address, 'Avenida Insurgentes Norte 1113, Vallejo, 07870 Gustavo A. Madero, Ciudad de México')
   assert.equal(vallejo.precision, 'street')
   assert.equal(vallejo.position_attribution, 'inegi')
-  assert.deepEqual(vallejo.destinations.map(link => link.url), ['https://lldmvallejo.org/'])
+  assert.deepEqual(vallejo.destinations.map(link => link.url), [
+    'https://www.youtube.com/c/ElMensajeroLLDMVallejo', 'https://lldmvallejo.org/',
+  ])
+  assert.equal(vallejo.destinations[0].state, 'unknown')
   assert.ok(vallejo.sources.some(source => source.url === 'https://www.facebook.com/VallejoLLDM'))
   const melbourne = pilotDirectory.churches.find(church => church.slug === 'au-vic-melbourne-tullamarine')
   assert.equal(melbourne.address, 'Unit 8, 9 Lindaway Place, Tullamarine VIC 3043')

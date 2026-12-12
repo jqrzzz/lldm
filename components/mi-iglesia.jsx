@@ -2,8 +2,14 @@
 
 import dynamic from 'next/dynamic'
 import Image from 'next/image'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { LiveHero, Refresh, YouTubeSearch } from './live-hero'
+import { Radio, VideoDialog } from './player'
+import { useLiveDirectory } from './use-live-directory'
+import { SundayGuide, SundayPreview } from './sunday'
+import { upcomingServices } from '../lib/service-times.mjs'
+import { embeddedVideo } from '../lib/playback.mjs'
 import { Alerts } from './alerts'
 import { useZoom, ZoomDialog } from './zoom'
 import { Icon } from './icons'
@@ -16,14 +22,14 @@ const ChurchMap = dynamic(() => import('./church-map'), {
   ssr: false,
   loading: () => <div className="map-frame map-fallback" role="status"><Icon name="globe" />Cargando mapa…</div>,
 })
-const nav = [['home', 'Inicio', 'home'], ['map', 'Mapa', 'map'], ['streams', 'Transmisiones', 'broadcast']]
+const nav = [['home', 'Inicio', 'home'], ['streams', 'En vivo', 'broadcast'], ['schedule', 'Horarios', 'calendar'], ['map', 'Mapa', 'map']]
 const directoryPageSize = 24
 const platforms = { youtube: 'YouTube', facebook: 'Facebook', website: 'Sitio web', zoom: 'Zoom' }
 const dayNames = ['lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado', 'domingo']
 const countryNames = new Intl.DisplayNames(['es'], { type: 'region' })
 const watchLabels = { join: 'Entrar a Zoom', watch: 'Abrir video', broadcast_page: 'Página de transmisiones', channel: 'Abrir canal' }
 
-const featuredIds = ['centenario-facebook-broadcasts', 'lldm-youtube', 'us-ny-uniondale-broadcasts', 'us-tx-houston-central-youtube']
+const featuredIds = ['lldm-youtube', 'centenario-facebook-broadcasts', 'us-tx-houston-central-youtube', 'us-ny-uniondale-broadcasts']
 const numberFormat = new Intl.NumberFormat('es-MX')
 const byName = new Intl.Collator('es')
 const platformIcon = { zoom: 'video', website: 'globe', facebook: 'facebook', youtube: 'youtube' }
@@ -53,7 +59,7 @@ function Action({ children, icon = 'play', href, onClick, secondary = false }) {
   const className = `action ${secondary ? 'secondary' : 'primary'}`
   const contents = <><Icon name={icon} /><span>{children}</span></>
   return href
-    ? <a className={className} href={href} referrerPolicy="no-referrer">{contents}</a>
+    ? <a className={className} href={href} onClick={onClick} referrerPolicy="no-referrer">{contents}</a>
     : <button className={className} type="button" onClick={onClick}>{contents}</button>
 }
 
@@ -79,12 +85,13 @@ function ChurchRow({ church, onSelect, favorite, demo, now, id, distance, hasZoo
   </button>
 }
 
-function Destination({ link, now, name, region, saved, onSave }) {
+function Destination({ link, now, name, region, saved, onSave, watch }) {
   const live = liveNow(link, now)
   const provider = platforms[link.provider]
-  const caption = live ? 'En vivo' : link.kind === 'join' || link.kind === 'watch' ? viewingLabel(link) : region
+  const caption = live ? link.confirmation === 'host' ? 'En vivo · Confirmado por el equipo' : 'En vivo' : link.kind === 'join' || link.kind === 'watch' ? viewingLabel(link) : region
   return <div className={`destination${live ? ' destination-live' : ''}`}>
-    <a className="church-row" href={link.url} referrerPolicy="no-referrer" rel="noreferrer">
+    <a className="church-row" href={link.url} referrerPolicy="no-referrer" rel="noreferrer"
+      onClick={event => watch(event, link, name || viewingLabel(link))}>
       <span className={`row-icon provider-${link.provider}`}><Icon name={live ? 'play' : platformIcon[link.provider] || 'globe'} /></span>
       <span className="row-copy">
         <strong>{name ?? viewingLabel(link)}</strong>
@@ -122,7 +129,9 @@ function Results({ items, pageSize, moreLabel, render, limit: controlledLimit, o
   const firstNewResult = useRef(null)
   useEffect(() => {
     if (firstNewResult.current !== null) {
-      list.current?.children[firstNewResult.current]?.focus()
+      const item = list.current?.children[firstNewResult.current]
+      const focus = item?.matches('a,button') ? item : item?.querySelector('a,button')
+      focus?.focus()
       firstNewResult.current = null
     }
   }, [limit])
@@ -135,21 +144,21 @@ function Results({ items, pageSize, moreLabel, render, limit: controlledLimit, o
   </div>
 }
 
-function VenuePhoto({ photo, cover = false }) {
-  const credit = `${photo.author}${photo.year ? ` (${photo.year})` : ''}`
-  return <figure className={cover ? 'home-cover' : 'venue-photo'}>
-    <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} preload={cover}
-      sizes={cover ? '(max-width: 780px) 100vw, 790px'
-        : '(max-width: 680px) calc(100vw - 84px), 575px'} />
+function VenuePhoto({ photo }) {
+  const credit = photo.author + (photo.year ? ' (' + photo.year + ')' : '')
+  return <figure className="venue-photo">
+    <Image src={photo.src} width={photo.width} height={photo.height} alt={photo.alt}
+      sizes="(max-width: 680px) calc(100vw - 84px), 650px" />
     <figcaption className="fine-print">
-      <a href={photo.source} referrerPolicy="no-referrer" aria-label={cover ? `Foto de ${credit}` : undefined}>{cover ? credit : `Foto de ${credit}`}</a>
+      <a href={photo.source} referrerPolicy="no-referrer">Foto de {credit}</a>
       <a href={photo.licenseUrl} referrerPolicy="no-referrer">{photo.license}</a>
     </figcaption>
   </figure>
 }
 
-export function MiIglesia({ directory }) {
-  const router = useRouter()
+export function MiIglesia({ directory: initialDirectory }) {
+  const [playing, setPlaying] = useState(null)
+  const audio = useRef(null)
   const zoom = useZoom()
   const zoomRef = useRef(null)
   const alertsRef = useRef(null)
@@ -162,8 +171,10 @@ export function MiIglesia({ directory }) {
   const initialParams = useSearchParams()
   // Change the screen and its focus target together during a browser traversal.
   const [{ view, slug: selected, demo }, setRoute] = useState(() => viewerRoute(initialParams))
+  const feed = useLiveDirectory(initialDirectory, demo)
+  const { directory } = feed
   const [detailOrigin, setDetailOrigin] = useState(null)
-  const [favorite, setFavorite] = useState('national-city')
+  const [favorite, setFavorite] = useState(null)
   const [search, setSearch] = useState('')
   const [streamSearch, setStreamSearch] = useState('')
   const [country, setCountry] = useState('')
@@ -178,12 +189,15 @@ export function MiIglesia({ directory }) {
   const focusTarget = useRef(null)
   const mapCamera = useRef(null)
   const churches = demo ? demoChurches : directory.churches
+  const services = useMemo(() => upcomingServices(churches, now), [churches, now])
+  const nearService = !demo && services.find(({ church, isNear }) => isNear && church.destinations?.some(link =>
+    link.kind === 'channel' || link.kind === 'broadcast_page'))
   const countries = useMemo(() => [...new Set(churches.map(item => item.country_code).filter(Boolean))]
     .sort((a, b) => countryNames.of(a).localeCompare(countryNames.of(b), 'es')), [churches])
   const selectedCountry = countries.includes(country) ? country : ''
   const directoryKey = JSON.stringify([search, selectedCountry, mapChurchSlug, mapFilter, Boolean(nearby)])
   const directoryLimit = directoryPage?.key === directoryKey ? directoryPage.limit : directoryPageSize
-  const homeChurch = churches.find(church => church.slug === (demo ? 'national-city' : favorite)) ?? (demo ? demoChurches[0] : churches[0])
+  const homeChurch = churches.find(church => church.slug === (demo ? 'national-city' : favorite)) ?? null
   const church = view === 'detail' ? churches.find(item => item.slug === selected) : homeChurch
   const meetings = demo ? [] : zoom.meetings
   const linkedMeetings = meetings.filter(meeting => meeting.slug === church?.slug)
@@ -214,6 +228,10 @@ export function MiIglesia({ directory }) {
   }, [churches, demo, directory.broadcasts, now])
   const allLive = viewingResults.filter(result => result.group === 'live')
     .sort((a, b) => Number(b.slug === favorite) - Number(a.slug === favorite))
+  const firstLive = allLive[0]
+  const landmark = firstLive ? churches.find(item => item.slug === firstLive.slug)
+    : churches.find(item => item.slug === 'mx-guadalajara-hermosa-provincia')
+  const heroPhoto = !demo && landmark && churchPhotoFor(landmark)
   const matching = view !== 'streams' ? [] : viewingResults.filter(({ link, fields }) =>
     (!platform || platform === link.provider) &&
     (!streamSearch.trim() || matchesSearch([...fields, viewingLabel(link), platforms[link.provider], link.publisher], streamSearch)))
@@ -237,7 +255,7 @@ export function MiIglesia({ directory }) {
       mapOptions.push(['zoom', 'Zoom'])
     }
   }
-  const renderViewingResult = ({ link, name, region, group }) => <Destination key={link.id} link={link} name={name}
+  const renderViewingResult = ({ link, name, region, group }) => <Destination key={link.id} watch={watch} link={link} name={name}
     region={region} saved={savedChannels.includes(link.id)} onSave={group === 'link' ? toggleChannel : null} now={now} />
   const matchingMeetings = meetings.filter(item => (!platform || platform === 'zoom') && matchesSearch([item.name, 'Zoom'], streamSearch))
   const links = rankedWatchLinks(church?.destinations, now)
@@ -254,7 +272,7 @@ export function MiIglesia({ directory }) {
     : null
 
   useEffect(() => {
-    try { setFavorite(localStorage.getItem('mi-iglesia-favorite') || 'national-city') } catch {}
+    try { setFavorite(localStorage.getItem('mi-iglesia-favorite')) } catch {}
     try {
       const channels = JSON.parse(localStorage.getItem('mi-iglesia-channels'))
       if (Array.isArray(channels)) setSavedChannels(channels.filter(id => typeof id === 'string'))
@@ -276,28 +294,11 @@ export function MiIglesia({ directory }) {
   }, [view, selected, demo, detailOrigin])
 
   useEffect(() => {
-    if (!directory.configured || demo) return
-    function refresh() {
-      if (document.visibilityState === 'visible') router.refresh()
-    }
-    const timer = window.setInterval(refresh, 60000)
-    document.addEventListener('visibilitychange', refresh)
-    return () => {
-      window.clearInterval(timer)
-      document.removeEventListener('visibilitychange', refresh)
-    }
-  }, [directory.configured, demo, router])
-
-  useEffect(() => {
-    const expiryTimes = [...directory.churches.flatMap(church => church.destinations), ...directory.broadcasts]
-      .filter(link => link.state === 'live')
-      .map(link => Date.parse(link.live_until))
     let timer
     function update() {
       const time = Date.now()
       setNow(time)
-      const next = Math.min(...expiryTimes.filter(expiry => expiry > time))
-      if (Number.isFinite(next)) timer = window.setTimeout(update, Math.min(next - time + 10, 2147483647))
+      timer = window.setTimeout(update, 60000 - time % 60000 + 10)
     }
     function resume() {
       window.clearTimeout(timer)
@@ -333,6 +334,13 @@ export function MiIglesia({ directory }) {
     const href = viewerHref(window.location.href, route)
     window.history[replace ? 'replaceState' : 'pushState'](origin ? { miIglesiaOrigin: origin } : null, '', href)
     setRoute(route)
+  }
+
+  function watch(event, link, name) {
+    if (!embeddedVideo(link) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    audio.current?.pause()
+    setPlaying({ link, name })
   }
 
   function openChurch(slug, resultId = null) {
@@ -422,7 +430,7 @@ export function MiIglesia({ directory }) {
   const churchAction = demo && church?.demoLive
     ? <Action icon="video" onClick={() => dialog.current.showModal()}>Entrar</Action>
     : primary
-      ? <Action href={primary.url} icon={primary.kind === 'join' ? 'video' : primaryLive || primary.kind === 'watch' ? 'play' : 'globe'}>{primary.kind === 'join' ? 'Entrar a Zoom' : primaryLive ? 'Ver en vivo' : primaryRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
+      ? <Action href={primary.url} onClick={event => watch(event, primary, church.name)} icon={primary.kind === 'join' ? 'video' : primaryLive || primary.kind === 'watch' ? 'play' : 'globe'}>{primary.kind === 'join' ? 'Entrar a Zoom' : primaryLive ? 'Ver en vivo' : primaryRecording ? 'Ver grabación' : viewingLabel(primary)}</Action>
       : website
         ? <Action href={website.url} icon="globe">{website.label ?? 'Sitio de la iglesia'}</Action>
         : <Action onClick={showStreams}>Buscar transmisiones</Action>
@@ -439,61 +447,61 @@ export function MiIglesia({ directory }) {
         <span className="brand-text"><span className="wordmark">Mi Iglesia</span><span className="eyebrow">La Luz del Mundo</span></span>
       </button>
       <nav aria-label="Navegación principal" className="bottom-nav">
-        {nav.map(([key, label, icon]) => <button type="button" key={key}
+        {nav.filter(([key]) => !demo || key !== 'schedule').map(([key, label, icon]) => <button type="button" key={key}
           aria-current={(view === key || (view === 'detail' && (detailOrigin?.view ?? 'map') === key)) ? 'page' : undefined}
           onClick={() => go(key)}><Icon name={icon} />{label}
           {key === 'streams' && allLive.length > 0 && <span className="live-dot" aria-label="En vivo" />}</button>)}
       </nav>
-      {!demo && <Alerts dialogRef={alertsRef} church={church} churches={churches} monitoring={directory.configured && !directory.unavailable}
+      {!demo && <Alerts dialogRef={alertsRef} watch={watch} seeSchedule={() => {
+        alertsRef.current.close()
+        go('schedule')
+      }} church={church} churches={churches} monitoring={(directory.configured || directory.confirmations) && !directory.unavailable}
         live={view === 'streams' || view === 'home' || primaryLive && view === 'detail' ? [] : allLive} />}
     </div></header>
     <main className={`main${shellClass}`}>
       {demo && <div className="demo-banner"><span>Modo de prueba</span><button type="button" onClick={toggleDemo}>Salir</button></div>}
       {view === 'home' && <>
-        <section className="home-hero">
-          {photo ? <VenuePhoto photo={photo} cover /> : <div className="hero-art hero-art-brand"><BrandMark /></div>}
-          <div className="hero-content">
-            {church && <div className="favorite-tag"><Icon name={demo || church.slug === favorite ? 'star' : 'church'} />
-              {demo || church.slug === favorite ? 'Mi iglesia' : 'Congregación'}</div>}
-            <h1 tabIndex={-1} ref={heading}>{church?.name ?? 'Directorio'}</h1>
-            {church && <p className="subtitle"><Icon name="pin" />{church.region || church.locality}</p>}
-            {(demo || primaryLive) && <Status church={church} now={now} demo={demo} />}
-            <div className="hero-actions">
-              {demo || primaryLive || primary?.kind === 'join' ? churchAction
-                : <Action onClick={showStreams}>Ver transmisiones</Action>}
-              {church && <button type="button" className="text-action home-details" onClick={() => openChurch(church.slug)}>
-                Ver detalles <Icon name="next" /></button>}
-            </div>
-            {!church && directory.unavailable && <p className="notice">El directorio no está disponible por ahora.</p>}
+        <div className="landing">
+          <div className="landing-main">
+            <LiveHero live={firstLive} service={nearService} photo={heroPhoto} feed={feed} watch={watch}
+              showStreams={showStreams} heading={heading} demo={demo} enterDemo={() => dialog.current.showModal()} />
+            {!demo && <div className="listen"><Radio audioRef={audio} />{zoomShortcut}</div>}
           </div>
-        </section>
-        {!!allLive.length && <section className="watch-section home-live" aria-live="polite">
-          <div className="section-bar"><h2><span className="live-dot" />En vivo ahora</h2>
+          {!demo && <SundayPreview services={services} now={now} openChurch={openChurch} seeAll={() => go('schedule')} />}
+        </div>
+        {allLive.length > 1 && <section className="watch-section home-live" aria-live="polite">
+          <div className="section-bar"><h2><span className="live-dot" />Más transmisiones en vivo</h2>
             <button type="button" className="text-action" onClick={showStreams}>Ver todo <Icon name="arrow" /></button>
           </div>
-          <div className="channel-grid">{allLive.slice(0, 4).map(renderViewingResult)}</div>
+          <div className="channel-grid">{allLive.slice(1, 5).map(renderViewingResult)}</div>
         </section>}
         {!!meetings.length && <div className="channel-grid my-meetings"><MeetingLinks meetings={meetings} /></div>}
-        <div className="quick-actions">
-          {!demo && zoomShortcut}
-          <button type="button" className="church-row home-directory" onClick={() => { clearMapFilters(); setMapVisible(true); go('map') }}>
-            <span className="row-icon"><Icon name="map" /></span>
-            <span className="row-copy"><strong>Mapa de iglesias</strong><span>{churches.length ? numberFormat.format(churches.length) + ' iglesias' : 'Buscar una iglesia'}{countries.length > 1 && ' en ' + countries.length + ' países'}</span></span>
-            <Icon name="next" />
-          </button>
-        </div>
-        {!!publicLinks.length && <section className="watch-section">
+        {!!publicLinks.length && <section className="watch-section featured">
           <div className="section-bar">
-            <h2>{savedCount ? 'Mis canales' : 'Canales destacados'}</h2>
+            <h2>{savedCount >= 4 ? 'Mis canales' : 'Canales destacados'}</h2>
             <button type="button" className="text-action" onClick={showStreams}>Ver todos <Icon name="arrow" /></button>
           </div>
           <div className="channel-grid">{publicLinks.slice(0, Math.max(4, savedCount)).map(renderViewingResult)}</div>
         </section>}
+        <div className="quick-actions">
+          {homeChurch && !demo && <button type="button" className="church-row my-church" onClick={() => openChurch(homeChurch.slug)}>
+            <span className="row-icon"><Icon name="star" /></span>
+            <span className="row-copy"><strong>{homeChurch.name}</strong><span>Mi iglesia · {homeChurch.region}</span></span>
+            <Icon name="next" />
+          </button>}
+          <button type="button" className="church-row home-directory" onClick={() => { clearMapFilters(); setMapVisible(true); go('map') }}>
+            <span className="row-icon"><Icon name="map" /></span>
+            <span className="row-copy"><strong>Explorar el mapa</strong><span>{churches.length ? numberFormat.format(churches.length) + ' iglesias' : 'Buscar una iglesia'}{countries.length > 1 && ' en ' + countries.length + ' países'}</span></span>
+            <Icon name="arrow" />
+          </button>
+        </div>
         <details className="footer-line">
           <summary>Directorio independiente</summary>
           {!demo && <button type="button" className="text-action" onClick={toggleDemo}>Probar la demostración</button>}
         </details>
       </>}
+      {view === 'schedule' && <SundayGuide services={services} now={now} heading={heading}
+        openChurch={openChurch} watch={watch} showStreams={showStreams} />}
       {view === 'map' && <>
         <div className="section-bar directory-title">
           <h1 tabIndex={-1} ref={heading}><span className="map-title-prefix">Mapa de </span><span className="map-title-noun">iglesias</span></h1>
@@ -566,7 +574,10 @@ export function MiIglesia({ directory }) {
         </div>
       </>}
       {view === 'streams' && <>
-        <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
+        <div className="section-bar stream-title">
+          <h1 tabIndex={-1} ref={heading}>Transmisiones</h1>
+          {!demo && <Refresh feed={feed} />}
+        </div>
         {demo ? <section className="watch-section">
           <h2>Iglesias</h2>
           <Results items={churches.filter(item => item.demoLive)} pageSize={5} moreLabel="Mostrar más iglesias"
@@ -580,11 +591,23 @@ export function MiIglesia({ directory }) {
           <section className={`watch-section glass live-panel${liveResults.length ? ' has-live' : ''}`}>
             <div className="live-heading"><span className="row-icon"><Icon name="video" /></span><h2>En vivo ahora</h2></div>
             {liveResults.length ? <Results key={platform + ":" + streamSearch} items={liveResults} pageSize={5} moreLabel="Mostrar más en vivo" render={renderViewingResult} />
-              : <p className="live-note" role="status">{directory.unavailable ? 'Estado en vivo no disponible por ahora.' : streamSearch.trim() || platform
+              : <p className="live-note" role="status">{directory.unavailable || feed.error ? 'Estado en vivo no disponible por ahora.' : streamSearch.trim() || platform
                 ? 'Sin transmisiones en vivo confirmadas para esta búsqueda.' : 'Sin transmisiones en vivo confirmadas.'}</p>}
-            {!liveResults.length && <button className="text-action" type="button" onClick={openAlerts}><Icon name="bell" /> Avisos en vivo</button>}
+            {!liveResults.length && <>
+              {(!platform || platform === 'youtube') && <YouTubeSearch />}
+              <button className="text-action" type="button" onClick={openAlerts}><Icon name="bell" /> Avisos en vivo</button>
+            </>}
+            <details className="coverage">
+              <summary>¿Qué transmisiones aparecen aquí?</summary>
+              <p>{directory.configured
+                ? 'Revisamos los canales conectados mientras tienes la aplicación abierta. Algunas iglesias solo publican enlaces.'
+                : directory.confirmations
+                ? 'El equipo publica los servicios que confirma. Por ahora, los canales no informan automáticamente cuando empiezan.'
+                : 'La detección automática aún no está conectada. Puedes consultar los canales directamente.'}
+                {' '}Los horarios son presenciales. Los resultados de búsqueda de YouTube son externos.</p>
+            </details>
           </section>
-          {(!platform || platform === 'zoom') && <div className="church-list">
+          {(!platform || platform === 'zoom') && <div className="church-list stream-zoom">
             <MeetingLinks meetings={matchingMeetings} />
             {zoomShortcut}
           </div>}
@@ -628,9 +651,9 @@ export function MiIglesia({ directory }) {
             {hasMapPoint(church) &&
               <button type="button" className="text-action" onClick={showChurchOnMap}><Icon name="pin" /> Ver en el mapa</button>}
           </div>
-          {links.length > 1 && <div className="church-list">{links.slice(1).map(link => <Destination key={link.id} link={link} now={now} />)}</div>}
+          {links.length > 1 && <div className="church-list">{links.slice(1).map(link => <Destination key={link.id} link={link} now={now} watch={watch} />)}</div>}
           {!!church.schedules?.length && <section className="schedule">
-            <h2>Horarios habituales</h2>
+            <h2>Horarios habituales</h2><p className="fine-print">Hora local de la iglesia · Servicios presenciales</p>
             <ul>{church.schedules.map(rule => <li key={rule.id}><Icon name="clock" /><span>{dayNames[rule.weekday - 1]} · {rule.time} · {rule.name}</span></li>)}</ul>
           </section>}
           {photo && <VenuePhoto photo={photo} />}
@@ -645,6 +668,7 @@ export function MiIglesia({ directory }) {
         <p className="subtitle">Vuelve al directorio.</p>
         <button type="button" className="text-action back" onClick={returnFromChurch}><Icon name="back" /> Volver</button>
       </>}
+      {!demo && <VideoDialog video={playing} close={() => setPlaying(null)} />}
       {!demo && <ZoomDialog dialogRef={zoomRef} zoom={zoom} church={view === 'streams' ? null : church} />}
       <dialog ref={dialog} className="glass" aria-labelledby="demo-title" aria-describedby="demo-description"><div className="hero-art"><Icon name="video" /></div><h2 id="demo-title">¡Lista para entrar!</h2><p id="demo-description" className="subtitle">Esto es una demostración.</p><form method="dialog"><button className="action primary" autoFocus><Icon name="back" /> Volver</button></form></dialog>
       <div className="sr-only" aria-live="polite">{announcement}</div>

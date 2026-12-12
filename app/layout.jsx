@@ -1,6 +1,7 @@
-import '@fontsource-variable/geist'
-import '@fontsource/instrument-serif/latin-400.css'
+import '@fontsource-variable/dm-sans'
+import '@fontsource-variable/plus-jakarta-sans'
 import './mi-iglesia.css'
+import '../components/services.css'
 
 export const metadata = {
   icons: { apple: '/icons/icon-192.png' },
